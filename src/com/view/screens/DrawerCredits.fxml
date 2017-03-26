@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.Blend?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="menuDrawerPane" minHeight="300.0" minWidth="100.0" style="-fx-background-image: url('images/18.jpg');" xmlns="http://javafx.com/javafx/8.0.65" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <Label fx:id="menuDrawerLabel" onMouseClicked="#tornoMenu" text="CREDITS" underline="true" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+   </top>
+   <effect>
+      <Blend />
+   </effect>
+</BorderPane>
