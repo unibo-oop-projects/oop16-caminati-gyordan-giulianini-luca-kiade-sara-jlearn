@@ -4,18 +4,20 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import org.controlsfx.control.ToggleSwitch;
+
 import com.controller.Main;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
-import com.jfoenix.controls.JFXRadioButton;
 import com.view.FXEnvironment;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 
 public class MenuController {
 
@@ -32,25 +34,16 @@ public class MenuController {
     private Button nodeCreatorOption;
 
     @FXML
-    private JFXRadioButton buttonCredits;
-
-    @FXML
-    private JFXButton buttonOption;
-
-    @FXML
-    private JFXButton buttonEsercizi;
-
-    @FXML
-    private JFXButton buttonTheory;
-
-    @FXML
-    private JFXButton buttonStatistics;
+    private ToggleSwitch buttonCredits;
 
     @FXML
     private JFXDrawer menuDrawer;
 
     @FXML
     private JFXListView<JFXButton> menuListView;
+
+    @FXML
+    private StackPane stackPane;
 
     private FXEnvironment envirolment;
 
@@ -65,6 +58,29 @@ public class MenuController {
         this.menuDrawer.setSidePane((BorderPane) loader.load());
         drawerControl.init();
 
+        /*RadialMenuOptions option = RadialMenuOptionsBuilder.create()
+                .buttonHideOnClose(false)
+                .buttonSize(100)
+                .radius(100)
+                .buttonVisible(true)
+                .buttonHideOnSelect(false)
+                .build();
+
+        RadialMenuItem item = RadialMenuItemBuilder.create()
+                .size(50)
+                .text("bomab")
+                .build();
+        RadialMenuItem item2 = RadialMenuItemBuilder.create()
+                .size(50)
+                .text("caccola")
+                .build();
+        RadialMenu menu = RadialMenuBuilder.create()
+                .items(item, item2)
+                .options(option)
+                .build();
+        this.stackPane.getChildren().add(menu);
+        StackPane.setAlignment(menu, Pos.CENTER_RIGHT);*/
+
     }
 
     public void show() {
@@ -72,20 +88,11 @@ public class MenuController {
     }
 
     @FXML
-    void menuButton(ActionEvent event) throws IOException {
+    void menuButton(MouseEvent event) throws IOException {
+        System.out.println("ciao");
         Object obj = event.getSource();
-        if (obj.equals(buttonOption)) {
-            System.out.println("Opzioni");
-        } else if (obj.equals(buttonStatistics)) {
-            System.out.println("Statistiche");
-            new TimerController();
-        } else if (obj.equals(buttonTheory)) {
-            System.out.println("Theoria");
-        } else if (obj.equals(buttonEsercizi)) {
-            System.out.println("Esericizi");
-            this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
-        } else if (obj.equals(buttonCredits)) {
-            JFXRadioButton radio = (JFXRadioButton) obj;
+        if (obj.equals(buttonCredits)) {
+            ToggleSwitch radio = (ToggleSwitch) obj;
             if (radio.isSelected()) {
                 menuDrawer.open();
             } else {
