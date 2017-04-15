@@ -2,7 +2,7 @@ package com.view.screens;
 
 /**
  * Enumerator of the .fxml resources for the view.
- * 
+ *
  * @author Alessandro Martignano
  *
  */
@@ -11,17 +11,21 @@ public enum FXMLScreens {
     /**
      * Screen of the main menu..
      */
-    MENU("/com/view/screens/Menu.fxml", ""),
-    
+    MENU("/screens/Menu.fxml", "/screens/MenuSheets.css"),
+
     /**
      * Screen of the exercises.
      */
-    ESERCIZI("/com/view/screens/Esercizi.fxml", ""),
+    ESERCIZI("/screens/Esercizi.fxml", ""),
     /**
      * Drawer Screen
      */
-    DRAWER("/com/view/screens/DrawerCredits.fxml", "");
-    
+    DRAWER("/screens/DrawerCredits.fxml", ""),
+    /**
+     * Timer Screen
+     */
+    TIMER("/screens/Timer.fxml", "");
+
     private final String resourcePath;
     private final String cssPath;
 

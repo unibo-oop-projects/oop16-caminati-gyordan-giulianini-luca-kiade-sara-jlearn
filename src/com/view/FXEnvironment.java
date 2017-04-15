@@ -1,7 +1,9 @@
 package com.view;
 
 import java.io.IOException;
+
 import com.view.screens.FXMLScreens;
+
 import javafx.application.Application;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -24,9 +26,12 @@ public class FXEnvironment extends Application {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         loader = new ScreenLoader();
+        // this.mainScene.getStylesheets().add(Main.class.getResource(FXMLScreens.MENU.getCssPath()).toString());
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     *
      * @see javafx.application.Application#start(javafx.stage.Stage)
      */
     @Override
@@ -43,15 +48,16 @@ public class FXEnvironment extends Application {
     public Stage getMainStage() {
         return primaryStage;
     }
-    
+
     /**
-     * 
+     *
      * @param screen
      * @return the Node loaded
      */
     public Node getNode(FXMLScreens screen) {
         return loader.getLoadedNode(screen);
     }
+
     /**
      * Display the main window
      */
@@ -60,7 +66,8 @@ public class FXEnvironment extends Application {
     }
 
     /**
-     * @param screen the screen to display
+     * @param screen
+     *            the screen to display
      */
     public void displayScreen(FXMLScreens screen) {
         try {
@@ -74,6 +81,7 @@ public class FXEnvironment extends Application {
 
     /**
      * Loads a screen ad sets its controller
+     *
      * @param screen
      * @param controller
      */

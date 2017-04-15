@@ -1,0 +1,20 @@
+.root {
+	-fx-background-image: url('/images/england-city-wallpaper.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+	-fx-border-color: #424242;
+    -fx-border-width: 5px;
+    -fx-padding: 5 20 5 5;
+    -fx-spacing: 5;
+}
+
+.drawer {
+	-fx-background-image: url('/images/england-flag-wallpaper.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+	
+	-fx-border-color: #424242;
+    -fx-border-width: 5px;
+    -fx-padding: 5;
+    -fx-spacing: 5;
+}
