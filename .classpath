@@ -14,5 +14,6 @@
 	<classpathentry kind="lib" path="lib/ikonli-material-pack-1.9.0.jar"/>
 	<classpathentry kind="lib" path="lib/ikonli-core-1.9.0.jar"/>
 	<classpathentry kind="lib" path="lib/ikonli-javafx-1.9.0.jar"/>
+	<classpathentry kind="lib" path="lib/Enzo-0.3.6.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
