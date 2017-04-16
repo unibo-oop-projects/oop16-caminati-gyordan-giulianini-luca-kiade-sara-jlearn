@@ -7,22 +7,21 @@
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import org.controlsfx.control.ToggleSwitch?>
 
-<BorderPane fx:id="nodeBorderMenu" cache="true" focusTraversable="true" minHeight="500.0" minWidth="500.0" nodeOrientation="LEFT_TO_RIGHT" styleClass="root" stylesheets="@/sheets/PanelSheets.css" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="nodeBorderMenu" cache="true" focusTraversable="true" minHeight="600.0" minWidth="500.0" nodeOrientation="LEFT_TO_RIGHT" styleClass="root" stylesheets="@/sheets/PanelSheets.css" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <top>
-      <ToolBar cacheHint="SPEED" focusTraversable="false" nodeOrientation="RIGHT_TO_LEFT" opacity="0.50">
+      <ToolBar cacheHint="SPEED" focusTraversable="false" nodeOrientation="RIGHT_TO_LEFT" opacity="0.5" BorderPane.alignment="CENTER">
         <items>
             <HBox>
                <children>
-                <Button fx:id="nodeCreatorOption" alignment="CENTER" contentDisplay="RIGHT" defaultButton="true" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" text="?">
+                <Button fx:id="nodeCreatorOption" alignment="CENTER" contentDisplay="RIGHT" defaultButton="true" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" text="?" HBox.hgrow="ALWAYS">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
-                  <ToggleSwitch fx:id="buttonCredits" onMouseClicked="#menuButton">
+                  <ToggleSwitch fx:id="buttonCredits" onMouseClicked="#handleScreenEvent" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets top="4.0" />
                      </padding>
@@ -33,12 +32,12 @@
       </ToolBar>
    </top>
    <center>
-      <VBox alignment="CENTER" cache="true" prefHeight="500.0" prefWidth="500.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="vboxCenter" alignment="CENTER" cache="true" BorderPane.alignment="CENTER">
          <cursor>
             <Cursor fx:constant="DEFAULT" />
          </cursor>
          <children>
-            <StackPane fx:id="stackPane" prefHeight="500.0" prefWidth="500.0" VBox.vgrow="ALWAYS" />
+            <HBox fx:id="hboxCenter" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" VBox.vgrow="NEVER" />
          </children>
       </VBox>
    </center>
@@ -48,7 +47,4 @@
    <opaqueInsets>
       <Insets />
    </opaqueInsets>
-   <bottom>
-      <HBox nodeOrientation="RIGHT_TO_LEFT" BorderPane.alignment="CENTER" />
-   </bottom>
 </BorderPane>

@@ -2,9 +2,6 @@ package com.view.screens;
 
 import static com.view.ViewUtilities.iconSetter;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
@@ -17,33 +14,34 @@ import javafx.scene.layout.BorderPane;
 public class EserciziController {
 
     @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
-
-    @FXML
     private BorderPane borderEsercizi;
 
     @FXML
-    private JFXButton eserciziButton;
+    private JFXButton menuButton;
+
+    @FXML
+    private JFXButton drawerButton;
 
     private FXEnvironment envirolment;
 
     public EserciziController(FXEnvironment envirolment) {
         this.envirolment = envirolment;
+
+        //LOADING THE SCREEN
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
-        this.eserciziButton.setGraphic(iconSetter(Material.ADD_CIRCLE, 20));
+
+        this.drawerButton.setGraphic(iconSetter(Material.FULLSCREEN, 20));
+        this.menuButton.setGraphic(iconSetter(Material.MENU, 20));
     }
 
     @FXML
-    void tornaAlMenu(ActionEvent event) {
-        this.envirolment.displayScreen(FXMLScreens.MENU);
-    }
-
-    @FXML
-    void openDrawer(ActionEvent event) {
-        this.envirolment.displayScreen(FXMLScreens.DRAWER);
+    void handleExerciseEvent(ActionEvent event) {
+        Object obj = event.getSource();
+        if (obj.equals(this.menuButton)) {
+            this.envirolment.displayScreen(FXMLScreens.MENU);
+        } else if (obj.equals(this.drawerButton)) {
+            this.envirolment.displayScreen(FXMLScreens.DRAWER);
+        }
     }
 
 }

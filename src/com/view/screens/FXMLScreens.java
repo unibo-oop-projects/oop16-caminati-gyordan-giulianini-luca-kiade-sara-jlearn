@@ -11,7 +11,7 @@ public enum FXMLScreens {
     /**
      * Screen of the main menu..
      */
-    MENU("/screens/Menu.fxml", "/screens/MenuSheets.css"),
+    MENU("/screens/Menu.fxml", "/sheets/PanelSheets.css"),
 
     /**
      * Screen of the exercises.

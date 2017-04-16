@@ -20,6 +20,7 @@ public class Main {
         EserciziController esController = new EserciziController(envirolment);
         esController.getClass(); // tolgo il warning
 
+        //NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
                 Stage primaryStage = new Stage();

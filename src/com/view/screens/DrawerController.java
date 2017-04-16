@@ -24,11 +24,6 @@ public class DrawerController {
 
     public DrawerController(FXEnvironment envirolment) {
         this.envirolment = envirolment;
-
-    }
-
-    public void init() {
-
     }
 
     @FXML
