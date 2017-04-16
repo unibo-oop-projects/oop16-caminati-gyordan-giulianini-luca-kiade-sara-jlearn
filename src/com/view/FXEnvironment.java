@@ -2,6 +2,7 @@ package com.view;
 
 import java.io.IOException;
 
+import com.controller.Main;
 import com.view.screens.FXMLScreens;
 
 import javafx.application.Application;
@@ -26,7 +27,7 @@ public class FXEnvironment extends Application {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         loader = new ScreenLoader();
-        // this.mainScene.getStylesheets().add(Main.class.getResource(FXMLScreens.MENU.getCssPath()).toString());
+        this.mainScene.getStylesheets().add(Main.class.getResource(FXMLScreens.MENU.getCssPath()).toString());
     }
 
     /*

@@ -4,10 +4,7 @@ import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
 
-import com.controller.Main;
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
-import com.jfoenix.controls.JFXListView;
 import com.view.FXEnvironment;
 
 import eu.hansolo.enzo.common.SymbolType;
@@ -19,21 +16,21 @@ import eu.hansolo.enzo.radialmenu.RadialMenuOptions;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * Menu controller for the class Menu.
+ *
+ */
 public class MenuController {
+
+    private static final double MENU_ITEM_SIZE = 50;
 
     @FXML
     private BorderPane nodeBorderMenu;
-
-    @FXML
-    private Button nodeCreatorOption;
 
     @FXML
     private ToggleSwitch buttonCredits;
@@ -42,62 +39,83 @@ public class MenuController {
     private JFXDrawer menuDrawer;
 
     @FXML
-    private JFXListView<JFXButton> menuListView;
-
-    @FXML
     private VBox vboxCenter;
 
     @FXML
     private HBox hboxCenter;
 
     //ENVIRONMENT
-    private FXEnvironment envirolment;
+    private final FXEnvironment envirolment;
 
-    //VARIABLES
+    //MENU VARIABLE
+    private RadialMenu menu;
     private RadialMenuItem menuTheory;
     private RadialMenuItem menuPractice;
     private RadialMenuItem menuSettings;
 
-    private RadialMenu menu;
-
-    public MenuController(FXEnvironment envirolment) throws IOException {
+    /**
+     * @param envirolment
+     *            the environlment
+     * @throws IOException
+     *             the exception
+     */
+    public MenuController(final FXEnvironment envirolment) throws IOException {
+        //SETTING ENVIRONMENT
         this.envirolment = envirolment;
 
-        //LOADING THE MENU SCREEN
+        //LOADING THE MENU SCREEN AND DRAWER
         this.envirolment.loadScreen(FXMLScreens.MENU, this);
 
-        // SET DRAWER IN WINDOW
-        FXMLLoader loader = new FXMLLoader(Main.class.getResource(FXMLScreens.DRAWER.getPath()));
-        DrawerController drawerControl = new DrawerController(this.envirolment);
-        loader.setController(drawerControl);
-        this.menuDrawer.setSidePane((BorderPane) loader.load());
+        this.buildDrawer();
+        this.createMenu();
+        this.styleItem();
 
-        this.envirolment.loadScreen(FXMLScreens.DRAWER, this);
+    }
 
+    /**
+     * Show the frame every time.
+     */
+    public void show() {
+        this.envirolment.displayScreen(FXMLScreens.MENU);
+    }
+
+    //STYLE
+    private void styleItem() {
+        this.nodeBorderMenu.getStyleClass().add("appMenu");
+
+    }
+
+    // SET DRAWER IN WINDOW
+    private void buildDrawer() throws IOException {
+        this.menuDrawer.setSidePane((BorderPane) this.envirolment.getNode(FXMLScreens.DRAWER));
+    }
+
+    //CREATE THE MAIN MENU
+    private void createMenu() {
         //CREATE THE OPTIONS FOR THE MENU
-        RadialMenuOptions option = RadialMenuOptionsBuilder.create()
+        final RadialMenuOptions option = RadialMenuOptionsBuilder.create()
                 .buttonHideOnClose(false)
-                .buttonSize(100)
-                .radius(100)
+                .buttonSize(MENU_ITEM_SIZE * 2)
+                .radius(MENU_ITEM_SIZE * 2)
                 .buttonVisible(true)
                 .buttonHideOnSelect(false)
                 .build();
 
         //THEORY
         this.menuTheory = RadialMenuItemBuilder.create()
-                .size(50)
+                .size(MENU_ITEM_SIZE)
                 .symbol(SymbolType.TEXT)
                 .build();
 
         //THEORY
         this.menuPractice = RadialMenuItemBuilder.create()
-                .size(50)
+                .size(MENU_ITEM_SIZE)
                 .symbol(SymbolType.PEN)
                 .build();
 
         //OPTION AND STATS
         this.menuSettings = RadialMenuItemBuilder.create()
-                .size(50)
+                .size(MENU_ITEM_SIZE)
                 .symbol(SymbolType.SETTINGS)
                 .build();
 
@@ -113,39 +131,17 @@ public class MenuController {
         this.hboxCenter.getChildren().add(menu);
 
         //SETTING THE LISTENERS
-        this.menu.setOnMenuOpenStarted((e) -> this.handleMenuEvent(e));
-        this.menuTheory.setOnMouseClicked((e) -> this.handleMenuEvent(e));
-        this.menuPractice.setOnMouseClicked((e) -> this.handleMenuEvent(e));
-        this.menuSettings.setOnMouseClicked((e) -> this.handleMenuEvent(e));
-    }
+        this.menu.setOnMenuOpenStarted((e) -> this.handleEvent(e));
+        this.menuTheory.setOnMouseClicked((e) -> this.handleEvent(e));
+        this.menuPractice.setOnMouseClicked((e) -> this.handleEvent(e));
+        this.menuSettings.setOnMouseClicked((e) -> this.handleEvent(e));
 
-    public void buildMenuItems(final int size, final String name) {
-
-    }
-
-    public void show() {
-        this.envirolment.displayScreen(FXMLScreens.MENU);
-    }
-
-    //HANDLE FXML EVENT
-    @FXML
-    void handleScreenEvent(MouseEvent event) throws IOException {
-        Object obj = event.getSource();
-        //DRAWER
-        if (obj.equals(buttonCredits)) {
-            ToggleSwitch radio = (ToggleSwitch) obj;
-            if (radio.isSelected()) {
-                menuDrawer.open();
-            } else {
-                menuDrawer.close();
-            }
-            System.out.println("Crediti");
-        }
     }
 
     //HANDLE EVENT FROM MENU
-    public void handleMenuEvent(Event event) {
-        Object obj = event.getSource();
+    @FXML
+    private void handleEvent(final Event event) {
+        final Object obj = event.getSource();
 
         if (obj.equals(this.menu)) {
             System.out.println("menu");
@@ -156,6 +152,17 @@ public class MenuController {
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
         } else if (obj.equals(this.menuSettings)) {
             System.out.println("settings");
+        }
+
+        //SCREEN EVENT
+        if (obj.equals(buttonCredits)) {
+            final ToggleSwitch radio = (ToggleSwitch) obj;
+            if (radio.isSelected()) {
+                menuDrawer.open();
+            } else {
+                menuDrawer.close();
+            }
+            System.out.println("Crediti");
         }
 
     }

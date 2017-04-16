@@ -3,8 +3,6 @@ package com.view.screens;
 /**
  * Enumerator of the .fxml resources for the view.
  *
- * @author Alessandro Martignano
- *
  */
 public enum FXMLScreens {
 
@@ -17,12 +15,14 @@ public enum FXMLScreens {
      * Screen of the exercises.
      */
     ESERCIZI("/screens/Esercizi.fxml", ""),
+
     /**
-     * Drawer Screen
+     * Drawer Screen.
      */
     DRAWER("/screens/DrawerCredits.fxml", ""),
+
     /**
-     * Timer Screen
+     * Timer Screen.
      */
     TIMER("/screens/Timer.fxml", "");
 

@@ -9,12 +9,14 @@ import com.view.FXEnvironment;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.layout.BorderPane;
 
+/**
+ * Exercise fxml controller.
+ *
+ */
 public class EserciziController {
 
-    @FXML
-    private BorderPane borderEsercizi;
+    private static final int ICON_SIZE = 20;
 
     @FXML
     private JFXButton menuButton;
@@ -22,25 +24,34 @@ public class EserciziController {
     @FXML
     private JFXButton drawerButton;
 
-    private FXEnvironment envirolment;
+    private final FXEnvironment envirolment;
 
-    public EserciziController(FXEnvironment envirolment) {
+    /**
+     * Constructor.
+     *
+     * @param envirolment
+     *            the environment of the screen
+     */
+    public EserciziController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
-
-        //LOADING THE SCREEN
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
 
-        this.drawerButton.setGraphic(iconSetter(Material.FULLSCREEN, 20));
-        this.menuButton.setGraphic(iconSetter(Material.MENU, 20));
+        //SET ICONS
+        this.setIcon();
+        this.menuButton.setOnAction((e) -> this.handleExerciseEvent(e));
+
+    }
+
+    private void setIcon() {
+        this.drawerButton.setGraphic(iconSetter(Material.FULLSCREEN, ICON_SIZE));
+        this.menuButton.setGraphic(iconSetter(Material.MENU, ICON_SIZE));
     }
 
     @FXML
-    void handleExerciseEvent(ActionEvent event) {
-        Object obj = event.getSource();
+    private void handleExerciseEvent(final ActionEvent event) {
+        final Object obj = event.getSource();
         if (obj.equals(this.menuButton)) {
             this.envirolment.displayScreen(FXMLScreens.MENU);
-        } else if (obj.equals(this.drawerButton)) {
-            this.envirolment.displayScreen(FXMLScreens.DRAWER);
         }
     }
 

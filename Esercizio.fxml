@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXCheckBox?>
+<?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.scene.control.Accordion?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
@@ -13,9 +14,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="400.0" minWidth="600.0" prefHeight="720.0" prefWidth="1280.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.65" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <Accordion BorderPane.alignment="CENTER">
+      <Accordion styleClass="root" stylesheets="@../progettobozza/res/sheets/ExerciseSheets.css" BorderPane.alignment="CENTER">
         <panes>
           <TitledPane text="Vero o Falso">
                <content>
@@ -77,7 +78,7 @@
           </TitledPane>
           <TitledPane text="Risposta Multipla">
                <content>
-                  <SplitPane dividerPositions="0.29797979797979796" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
                     <items>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
@@ -97,10 +98,10 @@
           </TitledPane>
             <TitledPane text="Ascolto Audio">
                <content>
-                  <SplitPane dividerPositions="0.6924882629107981" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane dividerPositions="0.5461847389558233" prefHeight="160.0" prefWidth="200.0">
                     <items>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="414.0" prefWidth="316.0" />
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" styleClass="root" stylesheets="@../progettobozza/res/sheets/ExerciseSheets.css" />
                     </items>
                   </SplitPane>
                </content>
@@ -129,4 +130,11 @@
         </menus>
       </MenuBar>
    </top>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <Lcd alarmVisible="true" batteryVisible="true" crystalOverlayVisible="true" decimals="1" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>
