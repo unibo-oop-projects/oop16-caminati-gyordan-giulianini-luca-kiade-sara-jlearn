@@ -1,14 +1,16 @@
 package com.view.screens;
 
-import static com.view.ViewUtilities.iconSetter;
-
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
 import com.view.FXEnvironment;
+import com.view.ViewUtilities;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.MenuBar;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 
 /**
  * Exercise fxml controller.
@@ -16,13 +18,22 @@ import javafx.fxml.FXML;
  */
 public class EserciziController {
 
-    private static final int ICON_SIZE = 20;
+    private static final int MENU_ICON_SIZE = 20;
 
     @FXML
-    private JFXButton menuButton;
+    private BorderPane mainBorderPanel; //NOPMD
 
     @FXML
-    private JFXButton drawerButton;
+    private HBox toobarHbox; //NOPMD
+
+    @FXML
+    private MenuBar menuBar; //NOPMD
+
+    @FXML
+    private JFXButton menuBackButton;
+
+    @FXML
+    private HBox bottomHbox;
 
     private final FXEnvironment envirolment;
 
@@ -35,22 +46,23 @@ public class EserciziController {
     public EserciziController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
-
-        //SET ICONS
+        this.setSheets();
         this.setIcon();
-        this.menuButton.setOnAction((e) -> this.handleExerciseEvent(e));
 
     }
 
     private void setIcon() {
-        this.drawerButton.setGraphic(iconSetter(Material.FULLSCREEN, ICON_SIZE));
-        this.menuButton.setGraphic(iconSetter(Material.MENU, ICON_SIZE));
+        this.menuBackButton.setGraphic(ViewUtilities.iconSetter(Material.MENU, MENU_ICON_SIZE));
+    }
+
+    private void setSheets() {
+        this.bottomHbox.getStyleClass().add("panelColor");
     }
 
     @FXML
-    private void handleExerciseEvent(final ActionEvent event) {
+    private void handleExerciseEvent(final ActionEvent event) { //NOPMD
         final Object obj = event.getSource();
-        if (obj.equals(this.menuButton)) {
+        if (obj.equals(this.menuBackButton)) {
             this.envirolment.displayScreen(FXMLScreens.MENU);
         }
     }

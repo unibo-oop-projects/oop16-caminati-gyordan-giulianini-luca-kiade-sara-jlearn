@@ -14,17 +14,21 @@ public enum FXMLScreens {
     /**
      * Screen of the exercises.
      */
-    ESERCIZI("/screens/Esercizi.fxml", ""),
+    ESERCIZI("/screens/Esercizi.fxml", "/sheets/ExerciseSheets.css"),
 
     /**
      * Drawer Screen.
      */
-    DRAWER("/screens/DrawerCredits.fxml", ""),
+    DRAWER("/screens/DrawerCredits.fxml", "/sheets/DrawerSheets.css"),
 
     /**
      * Timer Screen.
      */
-    TIMER("/screens/Timer.fxml", "");
+    TIMER("/screens/Timer.fxml", ""),
+    /**
+     * Dialog.
+     */
+    DIALOG("", "/Sheets/DialogSheets.css");
 
     private final String resourcePath;
     private final String cssPath;

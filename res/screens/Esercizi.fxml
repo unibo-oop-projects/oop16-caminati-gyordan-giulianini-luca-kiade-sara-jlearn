@@ -1,13 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import eu.hansolo.enzo.lcd.Lcd?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import jfxtras.scene.layout.HBox?>
 
-<BorderPane fx:id="borderEsercizi" minHeight="200.0" minWidth="200.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="mainBorderPanel" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <JFXButton fx:id="menuButton" onAction="#handleExerciseEvent" text="MENU" BorderPane.alignment="CENTER" />
+      <Accordion BorderPane.alignment="CENTER">
+        <panes>
+          <TitledPane text="Vero o Falso">
+               <content>
+                  <SplitPane dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
+                     <items>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                     </items>
+                  </SplitPane>
+               </content>
+          </TitledPane>
+          <TitledPane text="Risposta Multipla">
+               <content>
+                  <SplitPane dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
+                    <items>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                    </items>
+                  </SplitPane>
+               </content>
+          </TitledPane>
+          <TitledPane text="Completamento">
+               <content>
+                  <SplitPane dividerPositions="0.29797979797979796" prefHeight="160.0" prefWidth="200.0">
+                    <items>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                    </items>
+                  </SplitPane>
+               </content>
+          </TitledPane>
+            <TitledPane text="Ascolto Audio">
+               <content>
+                  <SplitPane dividerPositions="0.5461847389558233" prefHeight="160.0" prefWidth="200.0">
+                    <items>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="414.0" prefWidth="316.0" />
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                    </items>
+                  </SplitPane>
+               </content>
+            </TitledPane>
+        </panes>
+      </Accordion>
    </center>
    <top>
-      <JFXButton fx:id="drawerButton" onAction="#handleExerciseEvent" text="DRAWER" BorderPane.alignment="CENTER" />
+      <HBox fx:id="toobarHbox" alignment="CENTER_LEFT" BorderPane.alignment="CENTER">
+         <children>
+            <MenuBar fx:id="menuBar">
+              <menus>
+                <Menu mnemonicParsing="false" text="File">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="Close" />
+                  </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Edit">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="Delete" />
+                  </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="About" />
+                  </items>
+                </Menu>
+              </menus>
+               <padding>
+                  <Insets right="100.0" />
+               </padding>
+            </MenuBar>
+            <JFXButton fx:id="menuBackButton" onAction="#handleExerciseEvent" text="MENU" />
+         </children>
+      </HBox>
    </top>
+   <bottom>
+      <HBox fx:id="bottomHbox" alignment="CENTER_RIGHT" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <Lcd alarmVisible="true" batteryVisible="true" crystalOverlayVisible="true" decimals="1" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>

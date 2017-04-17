@@ -1,0 +1,15 @@
+
+.contentBackground {
+	-fx-background-color: #448AFF;
+	-fx-font-size: 15;
+	
+	
+}
+.dialogBackground {
+	-fx-background-color: rgba(0,0,0,0.5); 
+	
+	
+}
+.text {
+	-fx-fill: white;
+}

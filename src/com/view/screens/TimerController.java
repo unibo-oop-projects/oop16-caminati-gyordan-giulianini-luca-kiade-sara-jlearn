@@ -16,9 +16,9 @@ import javafx.stage.Stage;
  *
  */
 public class TimerController {
-    private final Stage stage;
-    private final Scene scene;
-    private final Pane pane;
+    private final Stage stage; //NOPMD
+    private Scene scene; //NOPMD
+    private Pane pane; //NOPMD
     private double value;
 
     @FXML

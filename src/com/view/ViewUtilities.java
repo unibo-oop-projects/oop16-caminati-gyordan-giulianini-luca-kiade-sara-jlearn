@@ -3,7 +3,11 @@ package com.view;
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-public class ViewUtilities {
+/**
+ * Utilities for the view.
+ *
+ */
+public final class ViewUtilities {
 
     private ViewUtilities() {
     }
@@ -18,7 +22,7 @@ public class ViewUtilities {
      * @return the fonticon
      */
     public static FontIcon iconSetter(final Ikon icon, final int fontSize) {
-        FontIcon tempIcon = new FontIcon(icon);
+        final FontIcon tempIcon = new FontIcon(icon);
         tempIcon.setIconSize(fontSize);
         return tempIcon;
     }
