@@ -81,10 +81,10 @@ public class EserciziController {
     @FXML
     public void initialize() {
         this.setIcon();
-
+        //CHECKSTYLE:OFF: MagicNumber
         new Thread(() -> {
             int value = 0;
-            for (value = 10; value > 0; value--) {
+            for (value = 20; value >= 0; value--) { //to be settle in different difficulty
                 this.timer.setValue(value);
                 try {
                     Thread.sleep(1000);

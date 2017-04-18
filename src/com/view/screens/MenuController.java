@@ -106,6 +106,7 @@ public class MenuController {
                 .radius(MENU_ITEM_SIZE * 2)
                 .buttonVisible(true)
                 .buttonHideOnSelect(false)
+                .strokeVisible(true)
                 .build();
 
         //THEORY
@@ -168,6 +169,9 @@ public class MenuController {
         if (obj.equals(buttonCredits)) {
             final ToggleSwitch radio = (ToggleSwitch) obj;
             if (radio.isSelected()) {
+                if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
+                    this.menu.close();
+                }
                 menuDrawer.open();
             } else {
                 menuDrawer.close();
