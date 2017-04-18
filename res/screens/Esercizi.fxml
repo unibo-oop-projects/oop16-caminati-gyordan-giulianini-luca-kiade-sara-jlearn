@@ -11,49 +11,48 @@
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import jfxtras.scene.layout.HBox?>
 
 <BorderPane fx:id="mainBorderPanel" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <Accordion BorderPane.alignment="CENTER">
+      <Accordion id="accordion" BorderPane.alignment="CENTER">
         <panes>
-          <TitledPane text="Vero o Falso">
+          <TitledPane id="titledPane" fx:id="titledPaneTrueFalse" text="Vero o Falso">
                <content>
-                  <SplitPane dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane id="splitPane" fx:id="splitPaneTrueFalse" dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
                      <items>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                        <AnchorPane id="anchorPane" fx:id="anchorPaneTrueFalseQuestion" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                        <AnchorPane id="anchorPane" fx:id="anchorPaneTrueFalseAnswer" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
                      </items>
                   </SplitPane>
                </content>
           </TitledPane>
-          <TitledPane text="Risposta Multipla">
+          <TitledPane fx:id="titledPaneMultiple" text="Risposta Multipla">
                <content>
-                  <SplitPane dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane fx:id="splitPaneMultiple" dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
                     <items>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane id="anchorPane" fx:id="anchorPaneMultipleQuestion" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane id="anchorPane" fx:id="anchorPaneMultipleAnswer" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
                     </items>
                   </SplitPane>
                </content>
           </TitledPane>
-          <TitledPane text="Completamento">
+          <TitledPane fx:id="titledPaneComplete" text="Completamento">
                <content>
-                  <SplitPane dividerPositions="0.29797979797979796" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane fx:id="splitPaneComplete" dividerPositions="0.29797979797979796" prefHeight="160.0" prefWidth="200.0">
                     <items>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane id="anchorPane" fx:id="anchorPaneCompleteAnswer" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane id="anchorPane" fx:id="anchorPaneCompleteQuestion" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
                     </items>
                   </SplitPane>
                </content>
           </TitledPane>
-            <TitledPane text="Ascolto Audio">
+            <TitledPane fx:id="titledPaneAudio" text="Ascolto Audio">
                <content>
-                  <SplitPane dividerPositions="0.5461847389558233" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane fx:id="splitPaneAudio" dividerPositions="0.5461847389558233" prefHeight="160.0" prefWidth="200.0">
                     <items>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="414.0" prefWidth="316.0" />
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
+                      <AnchorPane id="anchorPane" fx:id="anchorPaneAudioQuestion" minHeight="0.0" minWidth="0.0" prefHeight="414.0" prefWidth="316.0" />
+                      <AnchorPane id="anchorPane" fx:id="anchorPaneAudioAnswer" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
                     </items>
                   </SplitPane>
                </content>
@@ -91,7 +90,7 @@
       </HBox>
    </top>
    <bottom>
-      <HBox fx:id="bottomHbox" alignment="CENTER_RIGHT" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
+      <HBox id="hbox" fx:id="bottomHbox" alignment="CENTER_RIGHT" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
          <children>
             <Lcd alarmVisible="true" batteryVisible="true" crystalOverlayVisible="true" decimals="1" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
          </children>

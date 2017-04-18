@@ -9,6 +9,9 @@ import com.view.ViewUtilities;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuBar;
+import javafx.scene.control.SplitPane;
+import javafx.scene.control.TitledPane;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 
@@ -33,7 +36,25 @@ public class EserciziController {
     private JFXButton menuBackButton;
 
     @FXML
-    private HBox bottomHbox;
+    private HBox bottomHbox; //NOPMD
+
+    @FXML
+    private TitledPane titledPaneTrueFalse, titledPaneMultiple, titledPaneComplete, titledPaneAudio; //NOPMD
+
+    @FXML
+    private SplitPane splitPaneTrueFalse, splitPaneMultiple, splitPaneComplete, splitPaneAudio; //NOPMD
+
+    @FXML
+    private AnchorPane anchorPaneTrueFalseQuestion, anchorPaneTrueFalseAnswer; //NOPMD
+
+    @FXML
+    private AnchorPane anchorPaneMultipleQuestion, anchorPaneMultipleAnswer; //NOPMD
+
+    @FXML
+    private AnchorPane anchorPaneCompleteAnswer, anchorPaneCompleteQuestion; //NOPMD
+
+    @FXML
+    private AnchorPane anchorPaneAudioQuestion, anchorPaneAudioAnswer; //NOPMD
 
     private final FXEnvironment envirolment;
 
@@ -46,17 +67,12 @@ public class EserciziController {
     public EserciziController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
-        this.setSheets();
         this.setIcon();
 
     }
 
     private void setIcon() {
         this.menuBackButton.setGraphic(ViewUtilities.iconSetter(Material.MENU, MENU_ICON_SIZE));
-    }
-
-    private void setSheets() {
-        this.bottomHbox.getStyleClass().add("panelColor");
     }
 
     @FXML

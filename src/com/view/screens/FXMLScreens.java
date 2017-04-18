@@ -9,7 +9,7 @@ public enum FXMLScreens {
     /**
      * Screen of the main menu..
      */
-    MENU("/screens/Menu.fxml", "/sheets/PanelSheets.css"),
+    MENU("/screens/Menu.fxml", "/sheets/MenuSheets.css"),
 
     /**
      * Screen of the exercises.
@@ -28,7 +28,7 @@ public enum FXMLScreens {
     /**
      * Dialog.
      */
-    DIALOG("", "/Sheets/DialogSheets.css");
+    DIALOG("", "/sheets/DialogSheets.css");
 
     private final String resourcePath;
     private final String cssPath;

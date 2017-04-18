@@ -1,4 +1,68 @@
-.panelColor {
-	-fx-background: #7d7e7d;
-	-fx-background: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);
+
+#hbox {
+	-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);
+}
+
+#accordion {
+	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
+	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+
+#anchorPane {
+	-fx-background-image: url("/images/texture.jpg");
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+
+/*SPLIT PANE */
+.split-pane > .split-pane-divider {  
+    -fx-padding: 1;
+    -fx-background-color: #BDBDBD;  
+} 
+
+/*TITLED PANE */
+.titled-pane {
+	-fx-text-fill: white;
+}
+
+.titled-pane > .title 
+{
+	-fx-background-color: rgb(76,80,83);
+	-fx-background-insets: 0, 1, 2;
+	-fx-background-radius: 5 5 0 0, 4 4 0 0, 3 3 0 0;
+	-fx-border-width: 1px;
+	-fx-border-color: black;
+	-fx-padding: 2mm  1mm  1mm  1mm;
+}
+
+.titled-pane:focused > .title 
+{
+-fx-color: #BDBDBD;
+}
+
+titled-pane > .title > .arrow-button 
+{
+-fx-background-color: azure;
+-fx-background-insets: 0;
+-fx-background-radius: 0;
+-fx-padding: 0.0em 0.25em 0.0em 0.0em; /* 0 3 0 0 */
+}
+
+.titled-pane:collapsed > .title > .arrow-button .arrow 
+{
+-fx-rotate: -90;
+}
+
+.titled-pane > *.content 
+{
+-fx-background-insets: 0, 0 1 1 1;
+-fx-padding: 1px;
+-fx-background-color: #0277BD;
+ }
+
+.titled-pane:focused > .title > .arrow-button .arrow 
+{
+-fx-background-color: white ;
 }

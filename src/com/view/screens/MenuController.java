@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
 
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.view.FXEnvironment;
 
@@ -43,6 +44,9 @@ public class MenuController {
 
     @FXML
     private HBox hboxCenter;
+
+    @FXML
+    private JFXButton helpButton;
 
     //ENVIRONMENT
     private final FXEnvironment envirolment;
@@ -152,6 +156,9 @@ public class MenuController {
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
         } else if (obj.equals(this.menuSettings)) {
             System.out.println("settings");
+        } else if (obj.equals(this.helpButton)) {
+            this.envirolment.showDialog(Dialogs.HELP.getTitle(), Dialogs.HELP.getDescription(),
+                    Dialogs.Dim.MEDIUM);
         }
 
         //SCREEN EVENT
@@ -159,12 +166,17 @@ public class MenuController {
             final ToggleSwitch radio = (ToggleSwitch) obj;
             if (radio.isSelected()) {
                 menuDrawer.open();
+                //this.vboxCenter.getStyleClass().add("shadowMenu");
             } else {
                 menuDrawer.close();
+                //this.vboxCenter.getStyleClass().remove(0);
             }
             System.out.println("Crediti");
+        } else if (obj.equals(this.vboxCenter) && this.menuDrawer.isShown()) {
+            this.menuDrawer.close();
+            this.buttonCredits.fire();
+            //this.vboxCenter.getStyleClass().remove(0);
         }
-
     }
 
 }

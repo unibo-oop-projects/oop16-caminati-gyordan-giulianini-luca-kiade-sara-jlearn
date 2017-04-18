@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.controller.Main;
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
+import com.view.screens.Dialogs.Dim;
 import com.view.screens.FXMLScreens;
 
 import javafx.application.Application;
@@ -50,21 +51,34 @@ public class FXEnvironment extends Application {
      *            the String title dialog
      * @param description
      *            the STring description
+     * @param size
+     *            the size 1, 2, 3
      */
-    public void showDialog(final String title, final String description) {
+    public void showDialog(final String title, final String description, final Dim size) {
+        String css = "";
         final JFXDialogLayout content = new JFXDialogLayout();
         final Text titolo = new Text(title);
         final Text descrizione = new Text(description);
-        descrizione.getStyleClass().add("text");
-        titolo.getStyleClass().add("text");
+        switch (size.getDim()) {
+        case 1:
+            css = "dialogTextSmall";
+            break;
+        case 2:
+            css = "dialogTextMedium";
+            break;
+        case 3:
+            css = "dialogTextBig";
+            break;
+        default:
+            break;
+        }
+        descrizione.getStyleClass().add(css);
+        titolo.getStyleClass().add(css);
         content.setHeading(titolo);
         content.setBody(descrizione);
-        content.getStyleClass().add("contentBackground");
+        content.getStyleClass().add("dialogContentBackground");
         final JFXDialog dialog = new JFXDialog(mainPane, content, JFXDialog.DialogTransition.CENTER);
         dialog.getStyleClass().add("dialogBackground");
-        /*final JFXButton button = new JFXButton("Okay");
-        button.setOnAction((e) -> dialog.close());
-        content.setActions(button);*/
         dialog.show();
     }
 

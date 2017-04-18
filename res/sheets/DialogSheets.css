@@ -1,15 +1,22 @@
 
-.contentBackground {
+.dialogContentBackground {
 	-fx-background-color: #448AFF;
-	-fx-font-size: 15;
-	
-	
 }
 .dialogBackground {
 	-fx-background-color: rgba(0,0,0,0.5); 
-	
-	
 }
-.text {
+.dialogTextSmall {
+	-fx-fill: yellow ;
+	-fx-font-size: 15;
+	-fx-font-family: 'Baskerville'; 
+}
+.dialogTextMedium {
 	-fx-fill: white;
+	-fx-font-size: 20;
+	-fx-font-family: 'Baskerville'; 
+}
+.dialogTextBig {
+	-fx-fill: white;
+	-fx-font-size: 25; 
+	-fx-font-family: 'Baskerville'; 
 }

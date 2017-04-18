@@ -3,6 +3,7 @@ package com.view.screens;
 import org.controlsfx.control.Rating;
 
 import com.view.FXEnvironment;
+import com.view.screens.Dialogs.Dim;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
@@ -14,7 +15,7 @@ import javafx.scene.layout.BorderPane;
 public class DrawerController {
 
     @FXML
-    private BorderPane menuDrawerPane;
+    private BorderPane menuDrawerPane; //NOPMD
 
     @FXML
     private Rating ratings;
@@ -33,12 +34,6 @@ public class DrawerController {
 
         //SET THE HANDLER
         this.setHandlers();
-        //SET SHEETS
-        this.setSheets();
-    }
-
-    private void setSheets() {
-        this.menuDrawerPane.getStyleClass().add("drawerBackground");
     }
 
     private void setHandlers() {
@@ -48,9 +43,9 @@ public class DrawerController {
     private void printRatings() {
         if (this.ratings.getRating() > 2) {
             this.environment.showDialog("Evaluation",
-                    "Thank you for givin us: " + this.ratings.getRating() + " stars.");
+                    "Thank you for givin us: " + this.ratings.getRating() + " stars.", Dim.MEDIUM);
         } else {
-            this.environment.showDialog("Evaluation", "fuck you my app is fantastic");
+            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", Dim.MEDIUM);
         }
     }
 
