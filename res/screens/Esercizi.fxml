@@ -92,7 +92,7 @@
    <bottom>
       <HBox id="hbox" fx:id="bottomHbox" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
          <children>
-            <Lcd alarmVisible="true" batteryVisible="true" crystalOverlayVisible="true" decimals="1" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
+            <Lcd fx:id="timer" alarmVisible="true" batteryVisible="true" cache="true" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
          </children>
       </HBox>
    </bottom>

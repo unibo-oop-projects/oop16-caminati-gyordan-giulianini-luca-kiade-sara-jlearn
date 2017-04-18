@@ -31,7 +31,7 @@ public class MenuController {
     private static final double MENU_ITEM_SIZE = 50;
 
     @FXML
-    private BorderPane nodeBorderMenu;
+    private BorderPane nodeBorderMenu; //NOPMD
 
     @FXML
     private ToggleSwitch buttonCredits;
@@ -70,9 +70,18 @@ public class MenuController {
         //LOADING THE MENU SCREEN AND DRAWER
         this.envirolment.loadScreen(FXMLScreens.MENU, this);
 
+    }
+
+    /**
+     * Init all the nodes.
+     *
+     * @throws IOException
+     *             Expception
+     */
+    @FXML
+    public void initialize() throws IOException {
         this.buildDrawer();
         this.createMenu();
-        this.styleItem();
 
     }
 
@@ -81,12 +90,6 @@ public class MenuController {
      */
     public void show() {
         this.envirolment.displayScreen(FXMLScreens.MENU);
-    }
-
-    //STYLE
-    private void styleItem() {
-        this.nodeBorderMenu.getStyleClass().add("appMenu");
-
     }
 
     // SET DRAWER IN WINDOW
@@ -166,16 +169,13 @@ public class MenuController {
             final ToggleSwitch radio = (ToggleSwitch) obj;
             if (radio.isSelected()) {
                 menuDrawer.open();
-                //this.vboxCenter.getStyleClass().add("shadowMenu");
             } else {
                 menuDrawer.close();
-                //this.vboxCenter.getStyleClass().remove(0);
             }
             System.out.println("Crediti");
         } else if (obj.equals(this.vboxCenter) && this.menuDrawer.isShown()) {
             this.menuDrawer.close();
             this.buttonCredits.fire();
-            //this.vboxCenter.getStyleClass().remove(0);
         }
     }
 

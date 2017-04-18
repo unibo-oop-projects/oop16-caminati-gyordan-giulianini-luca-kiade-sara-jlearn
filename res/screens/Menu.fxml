@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import org.controlsfx.control.ToggleSwitch?>
 
-<BorderPane fx:id="nodeBorderMenu" cache="true" cacheHint="SPEED" focusTraversable="true" minHeight="600.0" minWidth="500.0" nodeOrientation="LEFT_TO_RIGHT" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane id="appMenu" fx:id="nodeBorderMenu" cache="true" cacheHint="SPEED" focusTraversable="true" minHeight="600.0" minWidth="500.0" nodeOrientation="LEFT_TO_RIGHT" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <ToolBar cache="true" cacheHint="SPEED" focusTraversable="false" nodeOrientation="RIGHT_TO_LEFT" opacity="0.5" BorderPane.alignment="CENTER">
         <items>

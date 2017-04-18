@@ -31,6 +31,15 @@ public class DrawerController {
     public DrawerController(final FXEnvironment environment) {
         this.environment = environment;
         this.environment.loadScreen(FXMLScreens.DRAWER, this);
+    }
+
+    /**
+     * Init the nodes.
+     */
+    @FXML
+    public void initialize() {
+        assert menuDrawerPane != null : "fx:id=\"menuDrawerPane\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
+        assert ratings != null : "fx:id=\"ratings\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
 
         //SET THE HANDLER
         this.setHandlers();

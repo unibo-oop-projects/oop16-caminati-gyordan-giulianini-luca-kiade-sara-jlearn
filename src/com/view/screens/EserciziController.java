@@ -6,6 +6,8 @@ import com.jfoenix.controls.JFXButton;
 import com.view.FXEnvironment;
 import com.view.ViewUtilities;
 
+import eu.hansolo.enzo.lcd.Lcd;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuBar;
@@ -56,6 +58,9 @@ public class EserciziController {
     @FXML
     private AnchorPane anchorPaneAudioQuestion, anchorPaneAudioAnswer; //NOPMD
 
+    @FXML
+    private Lcd timer;
+
     private final FXEnvironment envirolment;
 
     /**
@@ -67,8 +72,31 @@ public class EserciziController {
     public EserciziController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
+
+    }
+
+    /**
+     * Init all the nodes.
+     */
+    @FXML
+    public void initialize() {
         this.setIcon();
 
+        new Thread(() -> {
+            int value = 0;
+            for (value = 10; value > 0; value--) {
+                this.timer.setValue(value);
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+            Platform.runLater(() -> {
+                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
+                        com.view.screens.Dialogs.Dim.MEDIUM);
+            });
+        }).start();
     }
 
     private void setIcon() {

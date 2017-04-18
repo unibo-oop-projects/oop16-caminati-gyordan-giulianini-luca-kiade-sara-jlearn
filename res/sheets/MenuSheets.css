@@ -1,4 +1,4 @@
-.appMenu {
+#appMenu {
 	-fx-background-image: url('/images/england-city-wallpaper.jpg');
 	-fx-background-repeat: no-repeat;
 	-fx-background-size: cover;
@@ -7,7 +7,7 @@
     -fx-padding: 5 20 5 5;
     -fx-spacing: 5;
 }
-.shadowMenu {
+#shadowMenu {
 	-fx-background-color: rgba(0,0,0,0.5); 
 }
 
