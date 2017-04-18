@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXHamburger?>
 <?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Accordion?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import jfxtras.scene.layout.HBox?>
 
-<BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" nodeOrientation="RIGHT_TO_LEFT" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <Accordion id="accordion" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
+      <Accordion id="accordion" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER">
         <panes>
           <TitledPane id="titledPane" fx:id="titledPaneTrueFalse" text="Vero o Falso">
                <content>
@@ -61,31 +59,15 @@
       </Accordion>
    </center>
    <top>
-      <HBox fx:id="toobarHbox" alignment="CENTER_LEFT" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
+      <HBox id="hbox" fx:id="toobarHbox" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
          <children>
-            <MenuBar fx:id="menuBar">
-              <menus>
-                <Menu mnemonicParsing="false" text="File">
-                  <items>
-                    <MenuItem mnemonicParsing="false" text="Close" />
-                  </items>
-                </Menu>
-                <Menu mnemonicParsing="false" text="Edit">
-                  <items>
-                    <MenuItem mnemonicParsing="false" text="Delete" />
-                  </items>
-                </Menu>
-                <Menu mnemonicParsing="false" text="Help">
-                  <items>
-                    <MenuItem mnemonicParsing="false" text="About" />
-                  </items>
-                </Menu>
-              </menus>
+            <JFXButton fx:id="itemMenu1" text="Boh" />
+            <JFXButton fx:id="itemMenu2" text="Cose" />
+            <JFXHamburger id="hamburger" fx:id="hamburgerMenu" onContextMenuRequested="#handleExerciseEvent" onMouseClicked="#handleExerciseEvent">
                <padding>
-                  <Insets right="100.0" />
+                  <Insets left="30.0" />
                </padding>
-            </MenuBar>
-            <JFXButton fx:id="menuBackButton" onAction="#handleExerciseEvent" text="MENU" />
+            </JFXHamburger>
          </children>
       </HBox>
    </top>

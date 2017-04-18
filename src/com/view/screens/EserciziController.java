@@ -1,14 +1,12 @@
 package com.view.screens;
 
-import org.kordamp.ikonli.material.Material;
-
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXHamburger;
 import com.view.FXEnvironment;
-import com.view.ViewUtilities;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.SplitPane;
@@ -23,7 +21,7 @@ import javafx.scene.layout.HBox;
  */
 public class EserciziController {
 
-    private static final int MENU_ICON_SIZE = 20;
+    //private static final int MENU_ICON_SIZE = 20;
 
     @FXML
     private BorderPane mainBorderPanel; //NOPMD
@@ -33,9 +31,6 @@ public class EserciziController {
 
     @FXML
     private MenuBar menuBar; //NOPMD
-
-    @FXML
-    private JFXButton menuBackButton;
 
     @FXML
     private HBox bottomHbox; //NOPMD
@@ -61,6 +56,12 @@ public class EserciziController {
     @FXML
     private Lcd timer;
 
+    @FXML
+    private JFXHamburger hamburgerMenu;
+
+    @FXML
+    private JFXButton itemMenu1, itemMenu2; //NOPMD
+
     private final FXEnvironment envirolment;
 
     /**
@@ -80,7 +81,6 @@ public class EserciziController {
      */
     @FXML
     public void initialize() {
-        this.setIcon();
         //CHECKSTYLE:OFF: MagicNumber
         new Thread(() -> {
             int value = 0;
@@ -99,14 +99,11 @@ public class EserciziController {
         }).start();
     }
 
-    private void setIcon() {
-        this.menuBackButton.setGraphic(ViewUtilities.iconSetter(Material.MENU, MENU_ICON_SIZE));
-    }
-
     @FXML
-    private void handleExerciseEvent(final ActionEvent event) { //NOPMD
+    private void handleExerciseEvent(final Event event) { //NOPMD
         final Object obj = event.getSource();
-        if (obj.equals(this.menuBackButton)) {
+        if (obj.equals(this.hamburgerMenu)) {
+            System.out.println("ciao");
             this.envirolment.displayScreen(FXMLScreens.MENU);
         }
     }
