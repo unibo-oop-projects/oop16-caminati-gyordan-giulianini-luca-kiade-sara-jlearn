@@ -106,7 +106,6 @@ public class MenuController {
                 .radius(MENU_ITEM_SIZE * 2)
                 .buttonVisible(true)
                 .buttonHideOnSelect(false)
-                .strokeVisible(true)
                 .build();
 
         //THEORY
