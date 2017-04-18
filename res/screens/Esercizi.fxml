@@ -13,9 +13,9 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import jfxtras.scene.layout.HBox?>
 
-<BorderPane fx:id="mainBorderPanel" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <Accordion id="accordion" BorderPane.alignment="CENTER">
+      <Accordion id="accordion" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
         <panes>
           <TitledPane id="titledPane" fx:id="titledPaneTrueFalse" text="Vero o Falso">
                <content>
@@ -61,7 +61,7 @@
       </Accordion>
    </center>
    <top>
-      <HBox fx:id="toobarHbox" alignment="CENTER_LEFT" BorderPane.alignment="CENTER">
+      <HBox fx:id="toobarHbox" alignment="CENTER_LEFT" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
          <children>
             <MenuBar fx:id="menuBar">
               <menus>
@@ -90,7 +90,7 @@
       </HBox>
    </top>
    <bottom>
-      <HBox id="hbox" fx:id="bottomHbox" alignment="CENTER_RIGHT" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
+      <HBox id="hbox" fx:id="bottomHbox" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
          <children>
             <Lcd alarmVisible="true" batteryVisible="true" crystalOverlayVisible="true" decimals="1" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
          </children>

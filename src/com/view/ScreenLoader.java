@@ -42,7 +42,7 @@ public final class ScreenLoader {
      */
     public void loadScreen(final FXMLScreens screen, final Pane mainPane) throws IOException {
         mainPane.getChildren().setAll(getLoadedNode(screen));
-
+        //mainPane.getScene().setRoot((Parent) this.getLoadedNode(screen));
     }
 
     /**

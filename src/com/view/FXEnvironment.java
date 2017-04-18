@@ -9,6 +9,7 @@ import com.view.screens.Dialogs.Dim;
 import com.view.screens.FXMLScreens;
 
 import javafx.application.Application;
+import javafx.scene.CacheHint;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
@@ -80,6 +81,8 @@ public class FXEnvironment extends Application {
         final JFXDialog dialog = new JFXDialog(mainPane, content, JFXDialog.DialogTransition.CENTER);
         dialog.getStyleClass().add("dialogBackground");
         dialog.show();
+        content.setCache(true);
+        content.setCacheHint(CacheHint.SPEED);
     }
 
     /*

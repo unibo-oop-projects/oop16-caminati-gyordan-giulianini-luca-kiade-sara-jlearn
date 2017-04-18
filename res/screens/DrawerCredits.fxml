@@ -4,11 +4,11 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import org.controlsfx.control.Rating?>
 
-<BorderPane id="drawerBackground" fx:id="menuDrawerPane" minHeight="300.0" minWidth="100.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane id="drawerBackground" fx:id="menuDrawerPane" cache="true" cacheHint="SPEED" minHeight="300.0" minWidth="100.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <effect>
       <Blend />
    </effect>
    <bottom>
-      <Rating fx:id="ratings" BorderPane.alignment="CENTER" />
+      <Rating fx:id="ratings" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER" />
    </bottom>
 </BorderPane>
