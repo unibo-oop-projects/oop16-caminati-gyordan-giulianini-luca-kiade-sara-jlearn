@@ -1,12 +1,12 @@
-package com.view;
+package com.jlearn.view;
 
 import java.io.IOException;
 
-import com.controller.Main;
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
-import com.view.screens.Dialogs.Dim;
-import com.view.screens.FXMLScreens;
+import com.jlearn.controller.Main;
+import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.screens.Dialogs.Dim;
 
 import javafx.application.Application;
 import javafx.scene.CacheHint;

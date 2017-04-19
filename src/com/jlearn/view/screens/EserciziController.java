@@ -1,8 +1,8 @@
-package com.view.screens;
+package com.jlearn.view.screens;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXHamburger;
-import com.view.FXEnvironment;
+import com.jlearn.view.FXEnvironment;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
@@ -94,7 +94,7 @@ public class EserciziController {
             }
             Platform.runLater(() -> {
                 this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
-                        com.view.screens.Dialogs.Dim.MEDIUM);
+                        com.jlearn.view.screens.Dialogs.Dim.MEDIUM);
             });
         }).start();
     }

@@ -1,12 +1,12 @@
-package com.controller;
+package com.jlearn.controller;
 
 import java.io.IOException;
 
+import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.screens.DrawerController;
+import com.jlearn.view.screens.EserciziController;
+import com.jlearn.view.screens.MenuController;
 import com.sun.javafx.application.PlatformImpl;
-import com.view.FXEnvironment;
-import com.view.screens.DrawerController;
-import com.view.screens.EserciziController;
-import com.view.screens.MenuController;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;

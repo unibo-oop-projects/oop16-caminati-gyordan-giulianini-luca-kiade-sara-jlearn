@@ -1,8 +1,8 @@
-package com.view.screens;
+package com.jlearn.view.screens;
 
 import java.io.IOException;
 
-import com.controller.Main;
+import com.jlearn.controller.Main;
 
 import eu.hansolo.medusa.Gauge;
 import javafx.fxml.FXML;

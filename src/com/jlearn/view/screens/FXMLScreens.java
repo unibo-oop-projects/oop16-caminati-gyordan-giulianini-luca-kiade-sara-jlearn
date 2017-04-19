@@ -1,4 +1,4 @@
-package com.view.screens;
+package com.jlearn.view.screens;
 
 /**
  * Enumerator of the .fxml resources for the view.

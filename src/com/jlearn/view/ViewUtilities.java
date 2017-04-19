@@ -1,4 +1,4 @@
-package com.view;
+package com.jlearn.view;
 
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;

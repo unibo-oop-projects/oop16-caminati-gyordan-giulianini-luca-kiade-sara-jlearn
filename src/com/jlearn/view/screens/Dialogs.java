@@ -1,4 +1,4 @@
-package com.view.screens;
+package com.jlearn.view.screens;
 
 /**
  * Enum of predefined desctiption and titles for dialog.

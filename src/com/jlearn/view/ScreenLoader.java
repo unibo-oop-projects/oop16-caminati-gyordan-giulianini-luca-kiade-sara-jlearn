@@ -1,11 +1,11 @@
-package com.view;
+package com.jlearn.view;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.controller.Main;
-import com.view.screens.FXMLScreens;
+import com.jlearn.controller.Main;
+import com.jlearn.view.screens.FXMLScreens;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;

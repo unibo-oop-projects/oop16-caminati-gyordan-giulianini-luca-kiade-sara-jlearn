@@ -1,4 +1,4 @@
-package com.view.screens;
+package com.jlearn.view.screens;
 
 import java.io.IOException;
 
@@ -6,7 +6,7 @@ import org.controlsfx.control.ToggleSwitch;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
-import com.view.FXEnvironment;
+import com.jlearn.view.FXEnvironment;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;

@@ -1,9 +1,9 @@
-package com.view.screens;
+package com.jlearn.view.screens;
 
 import org.controlsfx.control.Rating;
 
-import com.view.FXEnvironment;
-import com.view.screens.Dialogs.Dim;
+import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.screens.Dialogs.Dim;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
