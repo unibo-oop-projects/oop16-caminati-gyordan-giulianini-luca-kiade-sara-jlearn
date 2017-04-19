@@ -11,13 +11,13 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import jfxtras.scene.layout.HBox?>
 
-<BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" nodeOrientation="RIGHT_TO_LEFT" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane id="border-pane-my" fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" nodeOrientation="RIGHT_TO_LEFT" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <Accordion id="accordion" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER">
+      <Accordion id="accordion-my" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER">
         <panes>
           <TitledPane id="titledPane" fx:id="titledPaneTrueFalse" text="Vero o Falso">
                <content>
-                  <SplitPane id="splitPane" fx:id="splitPaneTrueFalse" dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
+                  <SplitPane id="split-pane-my" fx:id="splitPaneTrueFalse" dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
                      <items>
                         <AnchorPane id="anchorPane" fx:id="anchorPaneTrueFalseQuestion" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
                         <AnchorPane id="anchorPane" fx:id="anchorPaneTrueFalseAnswer" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" />
@@ -25,7 +25,7 @@
                   </SplitPane>
                </content>
           </TitledPane>
-          <TitledPane fx:id="titledPaneMultiple" text="Risposta Multipla">
+          <TitledPane id="split-pane-my" fx:id="titledPaneMultiple" text="Risposta Multipla">
                <content>
                   <SplitPane fx:id="splitPaneMultiple" dividerPositions="0.6244979919678715" prefHeight="160.0" prefWidth="200.0">
                     <items>
@@ -35,7 +35,7 @@
                   </SplitPane>
                </content>
           </TitledPane>
-          <TitledPane fx:id="titledPaneComplete" text="Completamento">
+          <TitledPane id="split-pane-my" fx:id="titledPaneComplete" text="Completamento">
                <content>
                   <SplitPane fx:id="splitPaneComplete" dividerPositions="0.29797979797979796" prefHeight="160.0" prefWidth="200.0">
                     <items>
@@ -45,7 +45,7 @@
                   </SplitPane>
                </content>
           </TitledPane>
-            <TitledPane fx:id="titledPaneAudio" text="Ascolto Audio">
+            <TitledPane id="split-pane-my" fx:id="titledPaneAudio" text="Ascolto Audio">
                <content>
                   <SplitPane fx:id="splitPaneAudio" dividerPositions="0.5461847389558233" prefHeight="160.0" prefWidth="200.0">
                     <items>
@@ -61,8 +61,8 @@
    <top>
       <HBox id="hbox" fx:id="toobarHbox" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
          <children>
-            <JFXButton fx:id="itemMenu1" text="Boh" />
-            <JFXButton fx:id="itemMenu2" text="Cose" />
+            <JFXButton id="menu-text" fx:id="itemMenu1" text="Boh" />
+            <JFXButton id="menu-text" fx:id="itemMenu2" text="Cose" />
             <JFXHamburger id="hamburger" fx:id="hamburgerMenu" onContextMenuRequested="#handleExerciseEvent" onMouseClicked="#handleExerciseEvent">
                <padding>
                   <Insets left="30.0" />

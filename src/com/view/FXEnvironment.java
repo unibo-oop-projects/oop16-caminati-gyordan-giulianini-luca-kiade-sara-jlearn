@@ -60,14 +60,14 @@ public class FXEnvironment extends Application {
         final JFXDialogLayout content = new JFXDialogLayout();
         final Text titolo = new Text(title);
         final Text descrizione = new Text(description);
-        switch (size.getDim()) {
-        case 1:
+        switch (size) {
+        case SMALL:
             css = "dialogTextSmall";
             break;
-        case 2:
+        case MEDIUM:
             css = "dialogTextMedium";
             break;
-        case 3:
+        case BIG:
             css = "dialogTextBig";
             break;
         default:

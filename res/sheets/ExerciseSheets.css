@@ -1,28 +1,59 @@
 
-#hbox {
-	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
-	-fx-background-color: #1976D2;
-}
-
-#accordion {
+#border-pane-my {
 	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
 	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
 	-fx-background-repeat: no-repeat;
 	-fx-background-size: cover;
 }
+#hbox {
+	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
+	-fx-background-color: #1976D2;
+	-fx-opacity: 0.9; 
+}
+
+#accordion-my {
+	-fx-opacity: 0.9;
+	-fx-background-insets: 0, 1, 2;
+	-fx-background-radius: 10 10 10 10 ;
+	-fx-border-width: 0.1mm;  
+	-fx-border-color: black;
+	-fx-border-radius: 10 10 10 10  ;
+	-fx-padding: 4px;
+}
 
 #anchorPane {
-	/*-fx-background-image: url("/images/texture.jpg");
-	-fx-background-repeat: no-repeat;
-	-fx-background-size: cover;*/
 	-fx-background-color: #64B5F6;
+	-fx-opacity: 0.9;
+	-fx-background-radius: 10 10 10 10 ;
+	-fx-border-width: 0.1mm;  
+	-fx-border-color: black;
+	-fx-border-radius: 10 10 10 10;
+}
+
+
+/*TEXT COLOR */
+#menu-text{
+	-fx-text-fill: white;
+	-fx-font-size: 17;
+	-fx-font-family: "Roboto"; 
 }
 
 /*SPLIT PANE */
 .split-pane > .split-pane-divider {  
     -fx-padding: 1;
-    -fx-background-color: #BDBDBD;  
+    -fx-background-color: #BDBDBD;
+    -fx-border-radius: 10 10 10 10;
+   	-fx-background-radius: 10 10 10 10 ;
+}
+
+#split-pane-my {
+
+
+
 } 
+
+
+
 
 /*TITLED PANE */
 .titled-pane {
@@ -38,15 +69,21 @@
 	-fx-border-color: black;
 	-fx-border-radius: 15 15 15 15 ;
 	-fx-padding: 4px;
+	-fx-opacity: 0.9;
+}
+
+.titled-pane > .title > .text {
+	
 }
 
 .titled-pane:focused > .title 
 {
--fx-color: #BDBDBD;
+	-fx-font-size: 15;
+	-fx-background-color: #1976D2;
 }
 
 
 .titled-pane:focused > .title > .arrow-button .arrow 
 {
--fx-background-color: white ;
+ 	-fx-background-color: white ;
 }
