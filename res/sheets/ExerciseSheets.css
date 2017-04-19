@@ -1,4 +1,6 @@
-
+#hamburger {
+	-fx-padding: 0 5 0 0;
+}
 #border-pane-my {
 	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
 	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
