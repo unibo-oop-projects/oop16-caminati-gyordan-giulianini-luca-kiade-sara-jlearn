@@ -28,7 +28,11 @@ public enum FXMLScreens {
     /**
      * Dialog.
      */
-    DIALOG("", "/sheets/DialogSheets.css");
+    DIALOG("", "/sheets/DialogSheets.css"),
+    /**
+     * Radial Menu.
+     */
+    RADIAL_MENU("", "/sheets/RadialMenuStyle.css");
 
     private final String resourcePath;
     private final String cssPath;

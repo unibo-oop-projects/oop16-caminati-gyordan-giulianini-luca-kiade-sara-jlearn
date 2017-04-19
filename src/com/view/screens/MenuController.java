@@ -132,8 +132,9 @@ public class MenuController {
                 .options(option)
                 .build();
 
+        this.menu.getStyleClass().add("radialMenu");
         //SETTING THE MENU
-        this.vboxCenter.setAlignment(Pos.CENTER_RIGHT);
+        this.vboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.getChildren().add(menu);
 

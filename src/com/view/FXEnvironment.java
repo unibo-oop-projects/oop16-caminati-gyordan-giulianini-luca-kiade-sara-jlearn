@@ -39,6 +39,7 @@ public class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.DRAWER);
         this.chargeSceneSheets(FXMLScreens.ESERCIZI);
         this.chargeSceneSheets(FXMLScreens.DIALOG);
+        this.chargeSceneSheets(FXMLScreens.RADIAL_MENU);
     }
 
     private void chargeSceneSheets(final FXMLScreens screen) {
