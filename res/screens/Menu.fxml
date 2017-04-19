@@ -16,8 +16,8 @@
         <items>
             <HBox>
                <children>
-                  <JFXButton id="?" fx:id="helpButton" onAction="#handleEvent" text="?" />
-                  <ToggleSwitch fx:id="buttonCredits" onMouseClicked="#handleEvent" HBox.hgrow="ALWAYS">
+                  <JFXButton id="option-button" fx:id="helpButton" onAction="#handleEvent" text="?" />
+                  <ToggleSwitch id="drawer-button" fx:id="buttonCredits" onMouseClicked="#handleEvent" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets top="4.0" />
                      </padding>

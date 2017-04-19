@@ -1,35 +1,39 @@
+
 #hamburger {
-	-fx-padding: 0 5 0 0;
+	-fx-padding: 0 5 0 5;
 }
+#hamburger StackPane {
+    -fx-background-color: #AA2900;
+    -fx-background-radius: 5px;
+}
+#hamburger:hover StackPane {
+	-fx-background-color: white;
+}   
+
 #border-pane-my {
-	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
 	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
 	-fx-background-repeat: no-repeat;
 	-fx-background-size: cover;
 }
-#hbox {
-	/*-fx-background-color: linear-gradient(to bottom, #7d7e7d 0%,#0e0e0e 100%);*/
-	-fx-background-color: #1976D2;
+#hbox-my {
+	-fx-background-color: FF5722;
 	-fx-opacity: 0.9; 
 }
 
 #accordion-my {
 	-fx-opacity: 0.9;
-	-fx-background-insets: 0, 1, 2;
 	-fx-background-radius: 10 10 10 10 ;
 	-fx-border-width: 0.1mm;  
 	-fx-border-color: black;
 	-fx-border-radius: 10 10 10 10  ;
-	-fx-padding: 4px;
+	-fx-padding: 5px;
 }
 
 #anchorPane {
 	-fx-background-color: #64B5F6;
 	-fx-opacity: 0.9;
-	-fx-background-radius: 10 10 10 10 ;
 	-fx-border-width: 0.1mm;  
 	-fx-border-color: black;
-	-fx-border-radius: 10 10 10 10;
 }
 
 
@@ -44,46 +48,30 @@
 .split-pane > .split-pane-divider {  
     -fx-padding: 1;
     -fx-background-color: #BDBDBD;
-    -fx-border-radius: 10 10 10 10;
-   	-fx-background-radius: 10 10 10 10 ;
 }
-
-#split-pane-my {
-
-
-
-} 
-
-
 
 
 /*TITLED PANE */
-.titled-pane {
-	-fx-text-fill: white;
+.titled-pane{
+	/*-fx-text-fill: white;*/
 }
 
 .titled-pane > .title 
 {
-	-fx-background-color: #2196F3; /*rgb(76,80,83);*/
+	/*-fx-background-color: #1E71A2; 
 	-fx-background-insets: 0, 1, 2;
 	-fx-background-radius: 15 15 15 15;
 	-fx-border-width: 0.1mm;  
 	-fx-border-color: black;
-	-fx-border-radius: 15 15 15 15 ;
+	-fx-border-radius: 15 15 15 15 ;*/
 	-fx-padding: 4px;
-	-fx-opacity: 0.9;
-}
-
-.titled-pane > .title > .text {
-	
 }
 
 .titled-pane:focused > .title 
 {
 	-fx-font-size: 15;
-	-fx-background-color: #1976D2;
+	/*-fx-background-color: #1976D2;*/
 }
-
 
 .titled-pane:focused > .title > .arrow-button .arrow 
 {

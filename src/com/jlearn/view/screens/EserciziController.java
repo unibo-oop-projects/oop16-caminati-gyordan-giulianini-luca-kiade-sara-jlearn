@@ -2,6 +2,7 @@ package com.jlearn.view.screens;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.transitions.hamburger.HamburgerNextArrowBasicTransition;
 import com.jlearn.view.FXEnvironment;
 
 import eu.hansolo.enzo.lcd.Lcd;
@@ -11,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TitledPane;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -62,6 +64,7 @@ public class EserciziController {
     @FXML
     private JFXButton itemMenu1, itemMenu2; //NOPMD
 
+    private HamburgerNextArrowBasicTransition hambTrans;
     private final FXEnvironment envirolment;
 
     /**
@@ -81,6 +84,9 @@ public class EserciziController {
      */
     @FXML
     public void initialize() {
+        this.hambTrans = new HamburgerNextArrowBasicTransition(hamburgerMenu);
+        this.hambTrans.setRate(-1);
+
         //CHECKSTYLE:OFF: MagicNumber
         new Thread(() -> {
             int value = 0;
@@ -102,9 +108,13 @@ public class EserciziController {
     @FXML
     private void handleExerciseEvent(final Event event) { //NOPMD
         final Object obj = event.getSource();
-        if (obj.equals(this.hamburgerMenu)) {
+        if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
             System.out.println("ciao");
             this.envirolment.displayScreen(FXMLScreens.MENU);
+        } else if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED)
+                || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            this.hambTrans.setRate(this.hambTrans.getRate() * -1);
+            this.hambTrans.play();
         }
     }
 
