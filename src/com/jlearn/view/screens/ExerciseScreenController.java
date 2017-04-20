@@ -21,7 +21,7 @@ import javafx.scene.layout.HBox;
  * Exercise fxml controller.
  *
  */
-public class EserciziController {
+public class ExerciseScreenController {
 
     //private static final int MENU_ICON_SIZE = 20;
 
@@ -73,7 +73,7 @@ public class EserciziController {
      * @param envirolment
      *            the environment of the screen
      */
-    public EserciziController(final FXEnvironment envirolment) {
+    public ExerciseScreenController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
 

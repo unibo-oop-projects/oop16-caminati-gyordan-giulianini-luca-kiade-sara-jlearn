@@ -26,7 +26,7 @@ import javafx.scene.layout.VBox;
  * Menu controller for the class Menu.
  *
  */
-public class MenuController {
+public class MenuScreenController {
 
     private static final double MENU_ITEM_SIZE = 50;
 
@@ -63,7 +63,7 @@ public class MenuController {
      * @throws IOException
      *             the exception
      */
-    public MenuController(final FXEnvironment envirolment) throws IOException {
+    public MenuScreenController(final FXEnvironment envirolment) throws IOException {
         //SETTING ENVIRONMENT
         this.envirolment = envirolment;
 

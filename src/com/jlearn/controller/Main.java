@@ -3,9 +3,9 @@ package com.jlearn.controller;
 import java.io.IOException;
 
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.DrawerController;
-import com.jlearn.view.screens.EserciziController;
-import com.jlearn.view.screens.MenuController;
+import com.jlearn.view.screens.DrawerScreenController;
+import com.jlearn.view.screens.ExerciseScreenController;
+import com.jlearn.view.screens.MenuScreenController;
 import com.sun.javafx.application.PlatformImpl;
 
 import javafx.application.Platform;
@@ -32,9 +32,9 @@ public final class Main {
         PlatformImpl.startup(() -> {
         });
         final FXEnvironment envirolment = new FXEnvironment();
-        final DrawerController drawerController = new DrawerController(envirolment);
-        final EserciziController esController = new EserciziController(envirolment);
-        final MenuController controller = new MenuController(envirolment);
+        final DrawerScreenController drawerController = new DrawerScreenController(envirolment);
+        final ExerciseScreenController esController = new ExerciseScreenController(envirolment);
+        final MenuScreenController controller = new MenuScreenController(envirolment);
         drawerController.getClass();
         esController.getClass(); // tolgo il warning
 

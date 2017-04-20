@@ -12,7 +12,7 @@ import javafx.scene.layout.BorderPane;
  * The drawer controller.
  *
  */
-public class DrawerController {
+public class DrawerScreenController {
 
     @FXML
     private BorderPane menuDrawerPane; //NOPMD
@@ -28,7 +28,7 @@ public class DrawerController {
      * @param environment
      *            the envirolment passed
      */
-    public DrawerController(final FXEnvironment environment) {
+    public DrawerScreenController(final FXEnvironment environment) {
         this.environment = environment;
         this.environment.loadScreen(FXMLScreens.DRAWER, this);
     }
