@@ -84,7 +84,7 @@ public class EserciziController {
      */
     @FXML
     public void initialize() {
-        this.hambTrans = new HamburgerNextArrowBasicTransition(hamburgerMenu);
+        this.hambTrans = new HamburgerNextArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
 
         //CHECKSTYLE:OFF: MagicNumber
@@ -95,7 +95,7 @@ public class EserciziController {
                 Platform.runLater(() -> this.timer.setValue(counter));
                 try {
                     Thread.sleep(1000);
-                } catch (InterruptedException e) {
+                } catch (final InterruptedException e) {
                     e.printStackTrace();
                 }
             }

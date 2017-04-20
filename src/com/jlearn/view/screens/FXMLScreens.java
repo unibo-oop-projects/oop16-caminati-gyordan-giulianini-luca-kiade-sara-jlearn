@@ -52,13 +52,13 @@ public enum FXMLScreens {
      * @return full qualified path of the .fxml
      */
     public String getPath() {
-        return resourcePath;
+        return this.resourcePath;
     }
 
     /**
      * @return full qualified path of the .css
      */
     public String getCssPath() {
-        return cssPath;
+        return this.cssPath;
     }
 }

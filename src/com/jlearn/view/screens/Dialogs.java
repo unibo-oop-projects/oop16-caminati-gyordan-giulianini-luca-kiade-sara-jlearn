@@ -5,6 +5,7 @@ package com.jlearn.view.screens;
  *
  */
 public enum Dialogs {
+
     /**
      * Help dialog.
      */

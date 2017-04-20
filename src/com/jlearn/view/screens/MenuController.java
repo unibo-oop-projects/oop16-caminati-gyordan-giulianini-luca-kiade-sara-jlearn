@@ -128,7 +128,7 @@ public class MenuController {
 
         //CREATE THE MENU
         this.menu = RadialMenuBuilder.create()
-                .items(menuTheory, menuPractice, menuSettings)
+                .items(this.menuTheory, this.menuPractice, this.menuSettings)
                 .options(option)
                 .build();
 
@@ -137,7 +137,7 @@ public class MenuController {
         //SETTING THE MENU
         this.vboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.setAlignment(Pos.CENTER);
-        this.hboxCenter.getChildren().add(menu);
+        this.hboxCenter.getChildren().add(this.menu);
 
         //SETTING THE LISTENERS
         this.menu.setOnMenuOpenStarted((e) -> this.handleEvent(e));
@@ -167,15 +167,15 @@ public class MenuController {
         }
 
         //SCREEN EVENT
-        if (obj.equals(buttonCredits)) {
+        if (obj.equals(this.buttonCredits)) {
             final ToggleSwitch radio = (ToggleSwitch) obj;
             if (radio.isSelected()) {
                 if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
                     this.menu.close();
                 }
-                menuDrawer.open();
+                this.menuDrawer.open();
             } else {
-                menuDrawer.close();
+                this.menuDrawer.close();
             }
             System.out.println("Crediti");
         } else if (obj.equals(this.vboxCenter) && this.menuDrawer.isShown()) {

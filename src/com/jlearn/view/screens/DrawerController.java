@@ -20,7 +20,7 @@ public class DrawerController {
     @FXML
     private Rating ratings;
 
-    private FXEnvironment environment; //NOPMD
+    private final FXEnvironment environment; //NOPMD
 
     /**
      * Constructor.
@@ -38,8 +38,8 @@ public class DrawerController {
      */
     @FXML
     public void initialize() {
-        assert menuDrawerPane != null : "fx:id=\"menuDrawerPane\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
-        assert ratings != null : "fx:id=\"ratings\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
+        assert this.menuDrawerPane != null : "fx:id=\"menuDrawerPane\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
+        assert this.ratings != null : "fx:id=\"ratings\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
 
         //SET THE HANDLER
         this.setHandlers();

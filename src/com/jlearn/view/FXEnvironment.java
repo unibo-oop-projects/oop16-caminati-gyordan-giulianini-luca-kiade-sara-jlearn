@@ -5,8 +5,8 @@ import java.io.IOException;
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
 import com.jlearn.controller.Main;
-import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.screens.Dialogs.Dim;
+import com.jlearn.view.screens.FXMLScreens;
 
 import javafx.application.Application;
 import javafx.scene.CacheHint;
@@ -32,7 +32,7 @@ public class FXEnvironment extends Application {
     public FXEnvironment() {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
-        loader = new ScreenLoader();
+        this.loader = new ScreenLoader();
 
         //SHEETS
         this.chargeSceneSheets(FXMLScreens.MENU);
@@ -79,7 +79,7 @@ public class FXEnvironment extends Application {
         content.setHeading(titolo);
         content.setBody(descrizione);
         content.getStyleClass().add("dialogContentBackground");
-        final JFXDialog dialog = new JFXDialog(mainPane, content, JFXDialog.DialogTransition.CENTER);
+        final JFXDialog dialog = new JFXDialog(this.mainPane, content, JFXDialog.DialogTransition.CENTER);
         dialog.getStyleClass().add("dialogBackground");
         dialog.show();
         content.setCache(true);
@@ -94,7 +94,7 @@ public class FXEnvironment extends Application {
     @Override
     public void start(final Stage primaryStage) {
         this.primaryStage = primaryStage;
-        this.primaryStage.setScene(mainScene);
+        this.primaryStage.setScene(this.mainScene);
         this.primaryStage.setOnCloseRequest(e -> System.exit(0));
 
     }
@@ -103,7 +103,7 @@ public class FXEnvironment extends Application {
      * @return The main application window
      */
     public Stage getMainStage() {
-        return primaryStage;
+        return this.primaryStage;
     }
 
     /**
@@ -113,7 +113,7 @@ public class FXEnvironment extends Application {
      * @return the Node loaded
      */
     public Node getNode(final FXMLScreens screen) {
-        return loader.getLoadedNode(screen);
+        return this.loader.getLoadedNode(screen);
     }
 
     /**
@@ -130,8 +130,8 @@ public class FXEnvironment extends Application {
     public void displayScreen(final FXMLScreens screen) {
         try {
             this.loader.loadScreen(screen, this.mainPane);
-            show();
-        } catch (IOException e) {
+            this.show();
+        } catch (final IOException e) {
             System.out.println("Unable to display screen " + screen);
             e.printStackTrace();
         }
@@ -148,7 +148,7 @@ public class FXEnvironment extends Application {
     public void loadScreen(final FXMLScreens screen, final Object controller) {
         try {
             this.loader.loadFXMLInCache(screen, controller);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             System.out.println("Unable to load screen " + screen);
             e.printStackTrace();
         }

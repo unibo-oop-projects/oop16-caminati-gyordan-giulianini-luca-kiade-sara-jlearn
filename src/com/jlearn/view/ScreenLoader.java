@@ -41,7 +41,7 @@ public final class ScreenLoader {
      *             if the resource is not found
      */
     public void loadScreen(final FXMLScreens screen, final Pane mainPane) throws IOException {
-        mainPane.getChildren().setAll(getLoadedNode(screen));
+        mainPane.getChildren().setAll(this.getLoadedNode(screen));
         //mainPane.getScene().setRoot((Parent) this.getLoadedNode(screen));
     }
 
@@ -75,11 +75,11 @@ public final class ScreenLoader {
      */
     public Node loadFXMLInCache(final FXMLScreens screen, final Object controller) throws IOException {
 
-        if (cache.containsKey(screen)) {
-            return cache.get(screen);
+        if (this.cache.containsKey(screen)) {
+            return this.cache.get(screen);
         } else {
-            final Node loadedNode = loadFXML(screen, controller);
-            cache.put(screen, loadedNode);
+            final Node loadedNode = this.loadFXML(screen, controller);
+            this.cache.put(screen, loadedNode);
             System.out.println(this.cache);
             return loadedNode;
         }

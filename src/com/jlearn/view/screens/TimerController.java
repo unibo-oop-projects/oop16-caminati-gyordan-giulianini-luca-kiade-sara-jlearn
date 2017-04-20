@@ -17,8 +17,8 @@ import javafx.stage.Stage;
  */
 public class TimerController {
     private final Stage stage; //NOPMD
-    private Scene scene; //NOPMD
-    private Pane pane; //NOPMD
+    private final Scene scene; //NOPMD
+    private final Pane pane; //NOPMD
     private double value;
 
     @FXML
@@ -36,17 +36,17 @@ public class TimerController {
         this.pane = loader.load();
 
         this.stage = new Stage();
-        this.scene = new Scene(pane);
+        this.scene = new Scene(this.pane);
         this.stage.setScene(this.scene);
         this.stage.show();
         this.stage.setOnCloseRequest((e) -> System.exit(0));
 
         new Thread(() -> {
-            for (value = 0; value < 100; value++) {
-                this.gauge.setValue(value);
+            for (this.value = 0; this.value < 100; this.value++) {
+                this.gauge.setValue(this.value);
                 try {
                     Thread.sleep(1000);
-                } catch (InterruptedException e) {
+                } catch (final InterruptedException e) {
                     e.printStackTrace();
                 }
             }
