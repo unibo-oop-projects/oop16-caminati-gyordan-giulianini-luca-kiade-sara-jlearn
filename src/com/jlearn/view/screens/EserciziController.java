@@ -91,7 +91,8 @@ public class EserciziController {
         new Thread(() -> {
             int value = 0;
             for (value = 20; value >= 0; value--) { //to be settle in different difficulty
-                this.timer.setValue(value);
+                final int counter = value;
+                Platform.runLater(() -> this.timer.setValue(counter));
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
