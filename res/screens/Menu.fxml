@@ -16,8 +16,8 @@
         <items>
             <HBox>
                <children>
-                  <JFXButton id="option-button" fx:id="helpButton" onAction="#handleEvent" text="?" />
-                  <ToggleSwitch id="drawer-button" fx:id="buttonCredits" onMouseClicked="#handleEvent" HBox.hgrow="ALWAYS">
+                  <JFXButton id="option-button" fx:id="helpButton" onAction="#handleHelpButton" text="?" />
+                  <ToggleSwitch id="drawer-button" fx:id="buttonCredits" onMouseClicked="#handleButtonCredits" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets top="4.0" />
                      </padding>
@@ -28,7 +28,7 @@
       </ToolBar>
    </top>
    <center>
-      <VBox fx:id="vboxCenter" alignment="CENTER" cache="true" cacheHint="SPEED" onMouseClicked="#handleEvent" BorderPane.alignment="CENTER">
+      <VBox fx:id="vboxCenter" alignment="CENTER" cache="true" cacheHint="SPEED" onMouseClicked="#handleBackground" BorderPane.alignment="CENTER">
          <cursor>
             <Cursor fx:constant="DEFAULT" />
          </cursor>

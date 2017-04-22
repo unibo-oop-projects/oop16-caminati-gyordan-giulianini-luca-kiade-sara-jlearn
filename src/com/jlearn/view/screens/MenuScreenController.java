@@ -46,7 +46,7 @@ public class MenuScreenController {
     private HBox hboxCenter;
 
     @FXML
-    private JFXButton helpButton;
+    private JFXButton helpButton; //NOPMD
 
     //ENVIRONMENT
     private final FXEnvironment envirolment;
@@ -134,22 +134,27 @@ public class MenuScreenController {
 
         //CENTRARE IL MENU
         this.menu.setId("radial-menu");
+
         //SETTING THE MENU
         this.vboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.getChildren().add(this.menu);
 
         //SETTING THE LISTENERS
-        this.menu.setOnMenuOpenStarted((e) -> this.handleEvent(e));
-        this.menuTheory.setOnMouseClicked((e) -> this.handleEvent(e));
-        this.menuPractice.setOnMouseClicked((e) -> this.handleEvent(e));
-        this.menuSettings.setOnMouseClicked((e) -> this.handleEvent(e));
+        this.menu.setOnMenuOpenStarted(this::handleMenuEvent);
+        this.menuTheory.setOnMouseClicked(this::handleMenuEvent);
+        this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
+        this.menuSettings.setOnMouseClicked(this::handleMenuEvent);
 
     }
 
-    //HANDLE EVENT FROM MENU
-    @FXML
-    private void handleEvent(final Event event) {
+    /**
+     * Handle for menu events.
+     *
+     * @param event
+     *            the Event
+     */
+    private void handleMenuEvent(final Event event) {
         final Object obj = event.getSource();
 
         if (obj.equals(this.menu)) {
@@ -161,27 +166,33 @@ public class MenuScreenController {
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
         } else if (obj.equals(this.menuSettings)) {
             System.out.println("settings");
-        } else if (obj.equals(this.helpButton)) {
-            this.envirolment.showDialog(Dialogs.HELP.getTitle(), Dialogs.HELP.getDescription(),
-                    Dialogs.Dim.MEDIUM);
         }
+    }
 
-        //SCREEN EVENT
-        if (obj.equals(this.buttonCredits)) {
-            final ToggleSwitch radio = (ToggleSwitch) obj;
-            if (radio.isSelected()) {
-                if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
-                    this.menu.close();
-                }
-                this.menuDrawer.open();
-            } else {
-                this.menuDrawer.close();
-            }
-            System.out.println("Crediti");
-        } else if (obj.equals(this.vboxCenter) && this.menuDrawer.isShown()) {
+    @FXML
+    private void handleHelpButton(final Event e) { //NOPMD
+        this.envirolment.showDialog(Dialogs.HELP.getTitle(), Dialogs.HELP.getDescription(),
+                Dialogs.Dim.MEDIUM);
+    }
+
+    @FXML
+    private void handleBackground(final Event e) { //NOPMD
+        if (this.menuDrawer.isShown()) {
             this.menuDrawer.close();
             this.buttonCredits.fire();
         }
     }
 
+    //HANDLE EVENT FROM MENU
+    @FXML
+    private void handleButtonCredits(final Event event) { //NOPMD
+        if (this.buttonCredits.isSelected()) {
+            if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
+                this.menu.close();
+            }
+            this.menuDrawer.open();
+        } else {
+            this.menuDrawer.close();
+        }
+    }
 }

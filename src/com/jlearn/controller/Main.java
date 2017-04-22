@@ -31,7 +31,7 @@ public final class Main {
     public static void main(final String[] args) throws IOException {
         PlatformImpl.startup(() -> {
         });
-        final FXEnvironment envirolment = new FXEnvironment();
+        final FXEnvironment envirolment = FXEnvironment.getEnvironment();
         final DrawerScreenController drawerController = new DrawerScreenController(envirolment);
         final ExerciseScreenController esController = new ExerciseScreenController(envirolment);
         final MenuScreenController controller = new MenuScreenController(envirolment);
@@ -44,7 +44,7 @@ public final class Main {
                 final Stage primaryStage = new Stage();
                 primaryStage.setTitle("JLearn");
                 envirolment.start(primaryStage);
-            } catch (Exception e) {
+            } catch (final Exception e) {
                 System.out.println("Unable to load graphic environment.");
                 e.printStackTrace();
             }

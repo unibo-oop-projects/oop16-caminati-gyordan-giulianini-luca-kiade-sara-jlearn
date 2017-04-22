@@ -63,7 +63,7 @@
          <children>
             <JFXButton id="menu-text" fx:id="itemMenu1" text="Boh" />
             <JFXButton id="menu-text" fx:id="itemMenu2" text="Cose" />
-            <JFXHamburger id="hamburger" fx:id="hamburgerMenu" onContextMenuRequested="#handleExerciseEvent" onMouseClicked="#handleExerciseEvent" onMouseEntered="#handleExerciseEvent" onMouseExited="#handleExerciseEvent">
+            <JFXHamburger id="hamburger" fx:id="hamburgerMenu" onMouseClicked="#handleBackMenu" onMouseEntered="#handleBackMenu" onMouseExited="#handleBackMenu">
                <padding>
                   <Insets left="30.0" />
                </padding>
@@ -74,7 +74,7 @@
    <bottom>
       <HBox id="hbox-my" fx:id="bottomHbox" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" BorderPane.alignment="CENTER_LEFT">
          <children>
-            <Lcd fx:id="timer" alarmVisible="true" animationDuration="1000.0" batteryVisible="true" cache="true" crystalOverlayVisible="true" decimals="1" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
+            <Lcd fx:id="timer" alarmVisible="true" animationDuration="1000.0" batteryVisible="true" cache="true" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
          </children>
       </HBox>
    </bottom>

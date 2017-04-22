@@ -19,7 +19,9 @@ import javafx.stage.Stage;
 /**
  * The environlment.
  */
-public class FXEnvironment extends Application {
+public final class FXEnvironment extends Application {
+
+    private static final FXEnvironment SINGLETON = new FXEnvironment();
 
     private final ScreenLoader loader;
     private final StackPane mainPane;
@@ -29,10 +31,10 @@ public class FXEnvironment extends Application {
     /**
      * Constructor.
      */
-    public FXEnvironment() {
+    private FXEnvironment() {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
-        this.loader = new ScreenLoader();
+        this.loader = ScreenLoader.getScreenLoader();
 
         //SHEETS
         this.chargeSceneSheets(FXMLScreens.MENU);
@@ -40,6 +42,15 @@ public class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.ESERCIZI);
         this.chargeSceneSheets(FXMLScreens.DIALOG);
         this.chargeSceneSheets(FXMLScreens.RADIAL_MENU);
+    }
+
+    /**
+     * The getter method for the singleton.
+     *
+     * @return the Fxenviroment
+     */
+    public static FXEnvironment getEnvironment() {
+        return SINGLETON;
     }
 
     private void chargeSceneSheets(final FXMLScreens screen) {

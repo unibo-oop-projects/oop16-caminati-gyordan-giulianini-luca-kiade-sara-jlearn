@@ -89,9 +89,9 @@ public class ExerciseScreenController {
 
         //CHECKSTYLE:OFF: MagicNumber
         new Thread(() -> {
-            int value = 0;
-            for (value = 20; value >= 0; value--) { //to be settle in different difficulty
-                final int counter = value;
+            double value = 0;
+            for (value = 20.0; value >= 0; value--) { //to be settle in different difficulty
+                final double counter = value;
                 Platform.runLater(() -> this.timer.setValue(counter));
                 try {
                     Thread.sleep(1000);
@@ -107,7 +107,7 @@ public class ExerciseScreenController {
     }
 
     @FXML
-    private void handleExerciseEvent(final Event event) { //NOPMD
+    private void handleBackMenu(final Event event) { //NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
             System.out.println("ciao");

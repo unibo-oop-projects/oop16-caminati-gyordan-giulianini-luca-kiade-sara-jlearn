@@ -22,12 +22,22 @@ import javafx.scene.layout.Pane;
 public final class ScreenLoader {
 
     private final Map<FXMLScreens, Node> cache;
+    private static final ScreenLoader SINGLETON = new ScreenLoader();
 
     /**
      *
      */
-    public ScreenLoader() {
+    private ScreenLoader() {
         this.cache = new HashMap<>();
+    }
+
+    /**
+     * Singleton class that return the screen loader.
+     *
+     * @return the Screen Loader
+     */
+    public static ScreenLoader getScreenLoader() {
+        return SINGLETON;
     }
 
     /**
