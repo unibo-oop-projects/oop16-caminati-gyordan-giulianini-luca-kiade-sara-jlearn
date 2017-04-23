@@ -17,13 +17,13 @@ public class Clock {
     /**
      * (non-Javadoc).
      */
-    public static final int N_HOURS = 60;
+    public static final int N_HOURS = 24;
     private int seconds;
     private int hours;
     private int minutes;
 
     /**
-     * Set the clock,For the invalid values the param is set to 0.
+     * Set the clock.
      *
      * @param seconds
      *            the second at start of the clock
@@ -31,6 +31,7 @@ public class Clock {
      *            the minutes at the start of the clock
      * @param hours
      *            the hours at the start of the clock
+     * @throws IllegalArgumentException
      *
      *
      */
@@ -45,24 +46,42 @@ public class Clock {
     }
 
     /**
-     * Increment by 1 the actual seconds.
+     * Decrement by 1 the actual seconds.
      */
-    public void incSeconds() {
-        this.seconds++;
+    public void decSeconds() {
+
+        if (this.seconds == 0) {
+            if (this.checkExpired()) {
+                throw new IllegalStateException("Can't decrease again!");
+            }
+            this.seconds = N_SECONDS - 1;
+            this.decMinutes();
+        } else {
+            this.seconds--;
+        }
     }
 
     /**
-     * Increment by 1 the actual Minutes.
+     * Decrement by 1 the actual Minutes.
      */
-    public void incMinutes() {
-
+    public void decMinutes() {
+        if (this.minutes == 0) {
+            this.minutes = N_MINUTES - 1;
+            this.decHours();
+        } else {
+            this.minutes--;
+        }
     }
 
     /**
-     * Increment by 1 the actual Hours.
+     * Decrement by 1 the actual Hours.
      */
-    public void incHours() {
-
+    public void decHours() {
+        if (this.hours == 0) {
+            this.hours = N_HOURS - 1;
+        } else {
+            this.hours--;
+        }
     }
 
     /**
@@ -123,18 +142,59 @@ public class Clock {
     }
 
     private boolean checkMin(final int num) {
-        return num > 0 && num < N_MINUTES - 1;
+        return num >= 0 && num < N_MINUTES - 1;
 
     }
 
     private boolean checkSec(final int num) {
-        return num > 0 && num < N_SECONDS - 1;
+        return num >= 0 && num < N_SECONDS - 1;
 
     }
 
     private boolean checkHour(final int num) {
-        return num > 0 && num < N_HOURS - 1;
+        return num >= 0 && num < N_HOURS - 1;
 
+    }
+
+    /**
+     * Check if the timer is expired.
+     *
+     * @return true if is expired
+     */
+    public boolean checkExpired() {
+        return (this.seconds == 0 && this.hours == 0 && this.minutes == 0);
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + this.hours;
+        result = prime * result + this.minutes;
+        result = prime * result + this.seconds;
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (this.getClass() != obj.getClass()) {
+            return false;
+        }
+        final Clock other = (Clock) obj;
+        if (this.hours != other.hours) {
+            return false;
+        }
+        if (this.minutes != other.minutes) {
+            return false;
+        }
+
+        return (this.seconds == other.seconds);
     }
 
 }
