@@ -1,5 +1,8 @@
 package com.jlearn.controller.exercise;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Timer second countdown.
  *
@@ -7,6 +10,7 @@ package com.jlearn.controller.exercise;
 public class Timer {
     private int num;
     private final int startNum;
+    private final Set<TimerEventListener> setListener;
 
     /**
      *
@@ -19,6 +23,7 @@ public class Timer {
     public Timer(final int num, final int start) {
         this.num = num;
         this.startNum = start;
+        this.setListener = new HashSet<>();
     }
 
     /**
@@ -28,7 +33,9 @@ public class Timer {
         if (this.num == 0) {
             throw new IllegalStateException("Can't dec again!");
         }
+
         this.num--;
+        this.notifyChange(new TimerEvent(this.num));
     }
 
     /**
@@ -36,6 +43,23 @@ public class Timer {
      */
     public void reset() {
         this.num = this.startNum;
+        this.notifyChange(new TimerEvent(this.num));
+    }
+
+    /**
+     *
+     * @param lis
+     *            the listener to add
+     */
+    public void addListener(final TimerEventListener lis) {
+        this.setListener.add(lis);
+    }
+
+    private void notifyChange(final TimerEvent ev) {
+
+        this.setListener.forEach(TimerEventListner -> {
+            TimerEventListner.changed(ev);
+        });
     }
 
 }

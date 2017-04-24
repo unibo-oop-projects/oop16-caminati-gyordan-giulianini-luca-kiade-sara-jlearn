@@ -7,6 +7,9 @@ public interface TimerEventListener {
 
     /**
      * The method to implement the reaction for the change.
+     * 
+     * @param ev
+     *            the change number
      */
-    void changed();
+    void changed(TimerEvent ev);
 }
