@@ -6,15 +6,19 @@ package com.jlearn.controller.exercise;
  */
 public class Timer {
     private int num;
+    private final int startNum;
 
     /**
      *
      * @param num
      *            the timer start seconds
+     * @param start
+     *            the reset standard num of seconds
      */
 
-    public Timer(final int num) {
+    public Timer(final int num, final int start) {
         this.num = num;
+        this.startNum = start;
     }
 
     /**
@@ -25,6 +29,13 @@ public class Timer {
             throw new IllegalStateException("Can't dec again!");
         }
         this.num--;
+    }
+
+    /**
+     * Reset the Timer seconds.
+     */
+    public void reset() {
+        this.num = this.startNum;
     }
 
 }
