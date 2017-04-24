@@ -39,9 +39,11 @@ public class TimerAgent extends Thread {
             try {
                 super.sleep(1000);
             } catch (final InterruptedException e) {
-                System.out.println("Timer agent interrotto INTERRUPT" + e.getMessage());
+                System.out.println("Timer agent interrotto INTERRUPT " + e.getMessage());
+
             } catch (final Exception e) {
-                System.out.println("Strange error! : " + e.getMessage());
+                System.out.println("Strange error! : " + e.getMessage() + " N.Thread " + this.getId());
+
             }
 
         }
