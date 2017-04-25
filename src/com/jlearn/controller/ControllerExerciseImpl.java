@@ -36,4 +36,14 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         this.uis.forEach((e) -> e.updateTimerView(ev));
     }
 
+    @Override
+    public void pauseTimer() {
+        this.agentTimer.pauseTimer();
+    }
+
+    @Override
+    public void resumeTimer() {
+        this.agentTimer.resumeTimer();
+    }
+
 }

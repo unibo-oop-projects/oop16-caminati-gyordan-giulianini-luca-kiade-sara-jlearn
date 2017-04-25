@@ -76,4 +76,24 @@ public class TimerAgent extends Thread {
         super.interrupt();
         this.running = false;
     }
+
+    /**
+     * Pause the thread.
+     */
+    public synchronized void pauseTimer() {
+        try {
+            super.wait(); //qui si funziona ma poi riparte da solo boh!!
+        } catch (final InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        System.out.println("NON FA NULLA PER ORA");
+    }
+
+    /**
+     * Reseume the thread.
+     */
+    public synchronized void resumeTimer() {
+        System.out.println("NON FA NULLA PER ORA");
+    }
 }

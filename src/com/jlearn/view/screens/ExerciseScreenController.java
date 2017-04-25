@@ -3,6 +3,7 @@ package com.jlearn.view.screens;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.transitions.hamburger.HamburgerNextArrowBasicTransition;
+import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.UI;
@@ -68,16 +69,20 @@ public class ExerciseScreenController implements UI {
 
     private HamburgerNextArrowBasicTransition hambTrans;
     private final FXEnvironment envirolment;
+    private final ControllerExercise controller;
 
     /**
      * Constructor.
      *
      * @param envirolment
      *            the environment of the screen
+     * @param controller
+     *            the ControllerExercise
      */
-    public ExerciseScreenController(final FXEnvironment envirolment) {
+    public ExerciseScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
+        this.controller = controller;
 
     }
 
@@ -125,6 +130,16 @@ public class ExerciseScreenController implements UI {
     @Override
     public void updateTimerView(final TimerEvent ev) {
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
+    }
+
+    @FXML
+    public void pauseTimer() {
+        this.controller.pauseTimer();
+    }
+
+    @FXML
+    public void resumeTimer() {
+        this.controller.resumeTimer();
     }
 
 }
