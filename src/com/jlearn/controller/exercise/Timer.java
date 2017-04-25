@@ -31,14 +31,17 @@ public class Timer {
 
     /**
      * Dec the second number by 1.
+     *
+     * @throws IllegalStateException
+     *             the exception
      */
-    public void dec() {
+    public void dec() throws IllegalStateException {
         if (this.num == 0) {
             throw new IllegalStateException("Can't dec again!");
+        } else {
+            this.num--;
+            this.notifyChange(new TimerEvent(this.num));
         }
-
-        this.num--;
-        this.notifyChange(new TimerEvent(this.num));
     }
 
     /**

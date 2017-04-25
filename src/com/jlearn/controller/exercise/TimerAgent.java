@@ -53,19 +53,22 @@ public class TimerAgent extends Thread {
     public void run() {
         this.running = true;
         while (this.running) {
-            this.timer.dec();
             try {
+                this.timer.dec();
                 super.sleep(1000);
             } catch (final InterruptedException e) {
                 System.out.println("Timer agent interrotto INTERRUPT " + e.getMessage());
+            } catch (final IllegalStateException e) {
+                System.out.println("mi fermo");
+                this.stopTimer();
 
             } catch (final Exception e) {
                 System.out.println("Strange error! : " + e.getMessage() + " N.Thread " + this.getId());
-
             }
 
         }
         System.out.println("Timer agent fermato");
+
     }
 
     /**
