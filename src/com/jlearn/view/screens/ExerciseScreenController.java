@@ -7,6 +7,7 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.UI;
+import com.jlearn.view.screens.Dialogs.Dim;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
@@ -130,6 +131,12 @@ public class ExerciseScreenController implements UI {
     @Override
     public void updateTimerView(final TimerEvent ev) {
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
+        if (ev.getValue() == 0) {
+            Platform.runLater(() -> {
+                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
+                        Dim.MEDIUM);
+            });
+        }
     }
 
     @FXML

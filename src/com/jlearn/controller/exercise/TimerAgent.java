@@ -30,7 +30,7 @@ public class TimerAgent extends Thread {
     /**
      *
      * @param start
-     *            the com.jlearn.controller.exercise.Timer reset value.
+     *            the Timer reset value.
      * @param threadNamez
      *            the String name of the thread
      */
@@ -76,7 +76,7 @@ public class TimerAgent extends Thread {
 
             } catch (final InterruptedException exception) {
                 System.out.println("Timer agent INTERRUPT ");
-            } catch (final OutOfTimerException exception) {
+            } catch (final OutOfTimeException exception) {
                 System.out.println("Agent killed");
                 this.killTimer();
             } catch (final Exception exception) {
@@ -108,5 +108,12 @@ public class TimerAgent extends Thread {
     public synchronized void resumeTimer() {
         this.suspended = false;
         this.notifyAll();
+    }
+
+    /**
+     * Reset the timer.
+     */
+    public void resetTimer() {
+        this.timer.reset();
     }
 }

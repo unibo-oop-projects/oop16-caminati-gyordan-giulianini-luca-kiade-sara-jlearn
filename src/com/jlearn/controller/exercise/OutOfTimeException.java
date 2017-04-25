@@ -3,7 +3,7 @@ package com.jlearn.controller.exercise;
 /**
  * Represents an exception occurring when you try to decrement below 0.
  */
-public class OutOfTimerException extends Exception {
+public class OutOfTimeException extends Exception {
 
     /**
      * First version.
@@ -15,7 +15,7 @@ public class OutOfTimerException extends Exception {
      * @param message
      *            the exception message
      */
-    public OutOfTimerException(final String message) {
+    public OutOfTimeException(final String message) {
         super(message);
     }
 

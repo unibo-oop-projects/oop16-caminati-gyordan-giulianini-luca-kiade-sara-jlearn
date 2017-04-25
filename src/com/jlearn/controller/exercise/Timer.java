@@ -28,15 +28,15 @@ public class Timer {
     }
 
     /**
-     * Decrease the second number of 1.
+     * Decrease by 1 the timer.
      *
-     * @throws OutOfTimerException
+     * @throws OutOfTimeException
      *             the exception
      */
-    public void dec() throws OutOfTimerException {
+    public void dec() throws OutOfTimeException {
 
         if (this.num == 0) {
-            throw new OutOfTimerException("Can't dec again!");
+            throw new OutOfTimeException("Can't dec again!");
         } else {
             this.num--;
             this.notifyChange(new TimerEvent(this.num));
@@ -44,7 +44,7 @@ public class Timer {
     }
 
     /**
-     * Reset the Timer seconds.
+     * Reset the Timer.
      */
     public void reset() {
         this.num = this.startNum;
