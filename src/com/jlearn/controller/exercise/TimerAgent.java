@@ -26,15 +26,13 @@ public class TimerAgent extends Thread {
 
     /**
      *
-     * @param num
-     *            the com.jlearn.controller.exercise.Timer start value.
      * @param start
      *            the com.jlearn.controller.exercise.Timer reset value.
      */
 
-    public TimerAgent(final int num, final int start) {
+    public TimerAgent(final int start) {
         this.controller = new HashSet<>();
-        this.timer = new Timer(num, start, this.controller);
+        this.timer = new Timer(start, this.controller);
         this.running = false;
     }
 

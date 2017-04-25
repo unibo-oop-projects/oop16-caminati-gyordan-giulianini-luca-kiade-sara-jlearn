@@ -15,15 +15,15 @@ public class Timer {
 
     /**
      *
-     * @param num
-     *            the timer start seconds
+     * @param start
+     *            the timer starting value
      * @param controller
      *            the controller
      */
 
-    public Timer(final int num, final Set<UpdatableUi> controller) {
-        this.num = num;
-        this.startNum = num;
+    public Timer(final int start, final Set<UpdatableUi> controller) {
+        this.num = start;
+        this.startNum = start;
         this.controller = controller;
     }
 
