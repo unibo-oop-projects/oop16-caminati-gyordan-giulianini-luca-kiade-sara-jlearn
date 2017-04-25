@@ -9,9 +9,12 @@ import com.jlearn.controller.UpdatableUi;
  * The thread Timer.
  */
 public class TimerAgent extends Thread {
-
+    //THREAD VARIABLES
+    private final String threadName;
+    private volatile boolean suspended;
+    private volatile boolean stopped;
+    //VARIABLES
     private final Timer timer;
-    private volatile boolean running;
     private final Set<UpdatableUi> controller;
 
     /**
@@ -28,72 +31,81 @@ public class TimerAgent extends Thread {
      *
      * @param start
      *            the com.jlearn.controller.exercise.Timer reset value.
+     * @param threadNamez
+     *            the String name of the thread
      */
 
-    public TimerAgent(final int start) {
+    public TimerAgent(final int start, final String threadNamez) {
+        this.threadName = threadNamez;
         this.controller = new HashSet<>();
         this.timer = new Timer(start, this.controller);
-        this.running = false;
+        this.suspended = false;
+
+        System.out.println("CREATED THEAD: " + this.threadName);
     }
 
     /**
      *
      * @param timer
      *            the timer to associate to the agent.
+     * @param threadNamez
+     *            the String name of the thread
      */
-    public TimerAgent(final Timer timer) {
+    public TimerAgent(final Timer timer, final String threadNamez) {
+        this.threadName = threadNamez;
         this.timer = timer;
-        this.running = false;
+        this.suspended = false;
         this.controller = new HashSet<>();
+
+        System.out.println("CREATED THEAD: " + this.threadName);
     }
 
     @Override
     public void run() {
-        this.running = true;
-        while (this.running) {
+        this.stopped = true;
+        while (this.stopped) {
             try {
                 this.timer.dec();
                 super.sleep(1000);
+
+                synchronized (this) {
+                    while (this.suspended) {
+                        this.wait();
+                    }
+                }
+
             } catch (final InterruptedException e) {
                 System.out.println("Timer agent interrotto INTERRUPT " + e.getMessage());
             } catch (final IllegalStateException e) {
                 System.out.println("mi fermo");
-                this.stopTimer();
-
+                this.killTimer();
             } catch (final Exception e) {
                 System.out.println("Strange error! : " + e.getMessage() + " N.Thread " + this.getId());
             }
-
         }
         System.out.println("Timer agent fermato");
-
     }
 
     /**
      * Stop timer agent.
      */
-    public void stopTimer() {
+    public void killTimer() {
         super.interrupt();
-        this.running = false;
+        this.stopped = false;
     }
 
     /**
      * Pause the thread.
      */
     public synchronized void pauseTimer() {
-        try {
-            super.wait(); //qui si funziona ma poi riparte da solo boh!!
-        } catch (final InterruptedException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        System.out.println("NON FA NULLA PER ORA");
+        this.suspended = true;
     }
 
     /**
      * Reseume the thread.
      */
     public synchronized void resumeTimer() {
-        System.out.println("NON FA NULLA PER ORA");
+        this.suspended = false;
+        this.notifyAll();
     }
 }

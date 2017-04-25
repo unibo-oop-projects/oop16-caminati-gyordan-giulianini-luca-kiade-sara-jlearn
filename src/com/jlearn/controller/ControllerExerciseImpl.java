@@ -21,7 +21,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      */
     public ControllerExerciseImpl() {
         this.uis = new HashSet<>();
-        this.agentTimer = new TimerAgent(10);
+        this.agentTimer = new TimerAgent(10, "Timer");
         this.agentTimer.attacheController(this);
         this.agentTimer.start();
     }
