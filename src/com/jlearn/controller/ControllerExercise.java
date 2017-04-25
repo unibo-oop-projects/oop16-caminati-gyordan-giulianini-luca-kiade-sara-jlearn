@@ -9,20 +9,9 @@ import com.jlearn.view.UI;
 public interface ControllerExercise {
     /**
      * Attache the UI.
-     *
+     * 
      * @param observedUI
      *            the UI to change
      */
     void attacheUI(UI observedUI);
-
-    /**
-     * UnBlock the TimerAgent.
-     */
-    void unBlock();
-
-    /**
-     * Block the TimerAgent.
-     */
-    void block();
-
 }

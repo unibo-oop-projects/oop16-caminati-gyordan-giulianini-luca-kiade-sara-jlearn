@@ -38,14 +38,6 @@ public final class Main {
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
         controllerExercise.attacheUI(esController);
 
-        try { // DA TEMPPO AL THREAD DI FINIRE
-            Thread.sleep(10);
-        } catch (final InterruptedException e) {
-            System.out.println("got interrupted!");
-        }
-
-        controllerExercise.unBlock();
-
         final MenuScreenController controller = new MenuScreenController(envirolment);
         drawerController.getClass();
         esController.getClass(); // tolgo il warning
