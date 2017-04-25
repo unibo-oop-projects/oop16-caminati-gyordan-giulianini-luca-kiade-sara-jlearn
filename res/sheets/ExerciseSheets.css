@@ -16,12 +16,12 @@
 	-fx-background-size: cover;
 }
 #hbox-my {
-	-fx-background-color: FF5722;
+	-fx-background-color: #F44336;
 	-fx-opacity: 0.9; 
 }
 
 #accordion-my {
-	-fx-opacity: 0.9;
+	-fx-opacity: 0.98;
 	-fx-background-radius: 10 10 10 10 ;
 	-fx-border-width: 0.1mm;  
 	-fx-border-color: black;
@@ -30,10 +30,7 @@
 }
 
 #anchorPane {
-	-fx-background-color: #64B5F6;
-	-fx-opacity: 0.9;
-	-fx-border-width: 0.1mm;  
-	-fx-border-color: black;
+	-fx-background-color: #FBE9E7;
 }
 
 
@@ -41,36 +38,29 @@
 #menu-text{
 	-fx-text-fill: white;
 	-fx-font-size: 17;
-	-fx-font-family: "Roboto"; 
 }
 
 /*SPLIT PANE */
 .split-pane > .split-pane-divider {  
-    -fx-padding: 1;
-    -fx-background-color: #BDBDBD;
+    -fx-padding: 5px;
+    -fx-background-color: #E0E0E0;
+    -fx-border-width: 0.3;
+    -fx-border-color: black;
 }
 
 
 /*TITLED PANE */
-.titled-pane{
-	/*-fx-text-fill: white;*/
-}
 
 .titled-pane > .title 
 {
-	/*-fx-background-color: #1E71A2; 
-	-fx-background-insets: 0, 1, 2;
-	-fx-background-radius: 15 15 15 15;
-	-fx-border-width: 0.1mm;  
-	-fx-border-color: black;
-	-fx-border-radius: 15 15 15 15 ;*/
-	-fx-padding: 4px;
+	-fx-padding: 5px;
+	-fx-border-color: gray;
+	-fx-border-width: 0.1;
 }
 
 .titled-pane:focused > .title 
 {
 	-fx-font-size: 15;
-	/*-fx-background-color: #1976D2;*/
 }
 
 .titled-pane:focused > .title > .arrow-button .arrow 
