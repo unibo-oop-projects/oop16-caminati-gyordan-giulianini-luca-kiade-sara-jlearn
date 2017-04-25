@@ -5,7 +5,7 @@ import com.jlearn.controller.exercise.TimerEvent;
 /**
  * The interface for timer Listener to receive the change.
  */
-public interface Ui {
+public interface UI {
 
     /**
      * The method to implement the reaction for the change.
@@ -13,5 +13,5 @@ public interface Ui {
      * @param ev
      *            the change number
      */
-    void changedSec(TimerEvent ev);
+    void updateTimerView(TimerEvent ev);
 }

@@ -3,7 +3,11 @@ package com.jlearn.view.screens;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.transitions.hamburger.HamburgerNextArrowBasicTransition;
+import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.UI;
+import com.jlearn.view.screens.Dialogs.Dim;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
@@ -21,7 +25,7 @@ import javafx.scene.layout.HBox;
  * Exercise fxml controller.
  *
  */
-public class ExerciseScreenController {
+public class ExerciseScreenController implements UI {
 
     //private static final int MENU_ICON_SIZE = 20;
 
@@ -66,16 +70,20 @@ public class ExerciseScreenController {
 
     private HamburgerNextArrowBasicTransition hambTrans;
     private final FXEnvironment envirolment;
+    private final ControllerExercise controller;
 
     /**
      * Constructor.
      *
      * @param envirolment
      *            the environment of the screen
+     * @param controller
+     *            the ControllerExercise
      */
-    public ExerciseScreenController(final FXEnvironment envirolment) {
+    public ExerciseScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.ESERCIZI, this);
+        this.controller = controller;
 
     }
 
@@ -86,7 +94,7 @@ public class ExerciseScreenController {
     public void initialize() {
         this.hambTrans = new HamburgerNextArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
-
+        /*
         //CHECKSTYLE:OFF: MagicNumber
         new Thread(() -> {
             double value = 0;
@@ -104,6 +112,7 @@ public class ExerciseScreenController {
                         com.jlearn.view.screens.Dialogs.Dim.MEDIUM);
             });
         }).start();
+        */
     }
 
     @FXML
@@ -117,6 +126,27 @@ public class ExerciseScreenController {
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
+    }
+
+    @Override
+    public void updateTimerView(final TimerEvent ev) {
+        Platform.runLater(() -> this.timer.setValue(ev.getValue()));
+        if (ev.getValue() == 0) {
+            Platform.runLater(() -> {
+                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
+                        Dim.MEDIUM);
+            });
+        }
+    }
+
+    @FXML
+    public void pauseTimer() {
+        this.controller.pauseTimer();
+    }
+
+    @FXML
+    public void resumeTimer() {
+        this.controller.resumeTimer();
     }
 
 }

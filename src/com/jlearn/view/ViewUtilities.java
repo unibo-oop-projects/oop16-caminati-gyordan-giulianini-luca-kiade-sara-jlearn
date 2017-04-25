@@ -19,7 +19,7 @@ public final class ViewUtilities {
      *            the font icon
      * @param fontSize
      *            the font size
-     * @return the fonticon
+     * @return the function
      */
     public static FontIcon iconSetter(final Ikon icon, final int fontSize) {
         final FontIcon tempIcon = new FontIcon(icon);

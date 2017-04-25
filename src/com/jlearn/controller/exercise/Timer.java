@@ -1,9 +1,8 @@
 package com.jlearn.controller.exercise;
 
-import java.util.HashSet;
 import java.util.Set;
 
-import com.jlearn.view.Ui;
+import com.jlearn.controller.UpdatableUi;
 
 /**
  * Timer second countdown.
@@ -12,56 +11,48 @@ import com.jlearn.view.Ui;
 public class Timer {
     private int num;
     private final int startNum;
-    private final Set<Ui> setListener;
+    private final Set<UpdatableUi> controller;
 
     /**
      *
-     * @param num
-     *            the timer start seconds
      * @param start
-     *            the reset standard num of seconds
+     *            the timer starting value
+     * @param controller
+     *            add the exercise controller to the listener
      */
 
-    public Timer(final int num, final int start) {
-        this.num = num;
+    public Timer(final int start, final Set<UpdatableUi> controller) {
+        this.num = start;
         this.startNum = start;
-        this.setListener = new HashSet<>();
+        this.controller = controller;
     }
 
     /**
-     * Dec the second number by 1.
+     * Decrease by 1 the timer.
+     *
+     * @throws OutOfTimeException
+     *             the exception
      */
-    public void dec() {
-        if (this.num == 0) {
-            throw new IllegalStateException("Can't dec again!");
-        }
+    public void dec() throws OutOfTimeException {
 
-        this.num--;
-        this.notifyChange(new TimerEvent(this.num));
+        if (this.num == 0) {
+            throw new OutOfTimeException("Can't dec again!");
+        } else {
+            this.num--;
+            this.notifyChange(new TimerEvent(this.num));
+        }
     }
 
     /**
-     * Reset the Timer seconds.
+     * Reset the Timer.
      */
     public void reset() {
         this.num = this.startNum;
         this.notifyChange(new TimerEvent(this.num));
     }
 
-    /**
-     *
-     * @param lis
-     *            the listener to add
-     */
-    public void addListener(final Ui lis) {
-        this.setListener.add(lis);
-    }
-
     private void notifyChange(final TimerEvent ev) {
-
-        this.setListener.forEach(TimerEventListner -> {
-            TimerEventListner.changedSec(ev);
-        });
+        this.controller.forEach((e) -> e.timerChanged(ev));
     }
 
 }
