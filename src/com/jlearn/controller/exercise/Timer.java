@@ -18,7 +18,7 @@ public class Timer {
      * @param start
      *            the timer starting value
      * @param controller
-     *            the controller
+     *            add the exercise controller to the listener
      */
 
     public Timer(final int start, final Set<UpdatableUi> controller) {
@@ -28,15 +28,15 @@ public class Timer {
     }
 
     /**
-     * Dec the second number by 1.
+     * Decrease the second number of 1.
      *
-     * @throws IllegalStateException
+     * @throws OutOfTimerException
      *             the exception
      */
-    public void dec() throws IllegalStateException {
+    public void dec() throws OutOfTimerException {
 
         if (this.num == 0) {
-            throw new IllegalStateException("Can't dec again!");
+            throw new OutOfTimerException("Can't dec again!");
         } else {
             this.num--;
             this.notifyChange(new TimerEvent(this.num));

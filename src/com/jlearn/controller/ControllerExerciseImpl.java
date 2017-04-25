@@ -8,13 +8,12 @@ import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.UI;
 
 /**
- *
- *
+ * Exercises controller,controls timer and other features.
  */
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UI> uis;
-    private final TimerAgent agentTimer; //NOPMD
+    private final TimerAgent agentTimer;
 
     /**
      * The constructor.
@@ -32,11 +31,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     @Override
-    public void timerChanged(final TimerEvent ev) {
-        this.uis.forEach((e) -> e.updateTimerView(ev));
-    }
-
-    @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
     }
@@ -44,6 +38,11 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void resumeTimer() {
         this.agentTimer.resumeTimer();
+    }
+
+    @Override
+    public void timerChanged(final TimerEvent ev) {
+        this.uis.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
     }
 
 }

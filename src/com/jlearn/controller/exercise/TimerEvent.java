@@ -1,7 +1,7 @@
 package com.jlearn.controller.exercise;
 
 /**
- * The Timer event, decrement of the effective number.
+ * The Timer event, contains the effective number of the timer.
  */
 public class TimerEvent {
 
@@ -10,7 +10,7 @@ public class TimerEvent {
     /**
      *
      * @param currValue
-     *            the current of timer.
+     *            the current value of timer.
      */
     public TimerEvent(final int currValue) {
         this.value = currValue;

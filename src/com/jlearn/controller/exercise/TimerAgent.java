@@ -6,7 +6,7 @@ import java.util.Set;
 import com.jlearn.controller.UpdatableUi;
 
 /**
- * The thread Timer.
+ * The thread Timer, agent timer.
  */
 public class TimerAgent extends Thread {
     //THREAD VARIABLES
@@ -21,7 +21,7 @@ public class TimerAgent extends Thread {
      * Pattern Observer.
      *
      * @param controller
-     *            the conroller;
+     *            add the exercise controller to the listener;
      */
     public void attacheController(final UpdatableUi controller) {
         this.controller.add(controller);
@@ -74,16 +74,17 @@ public class TimerAgent extends Thread {
                     }
                 }
 
-            } catch (final InterruptedException e) {
-                System.out.println("Timer agent interrotto INTERRUPT " + e.getMessage());
-            } catch (final IllegalStateException e) {
-                System.out.println("mi fermo");
+            } catch (final InterruptedException exception) {
+                System.out.println("Timer agent INTERRUPT ");
+            } catch (final OutOfTimerException exception) {
+                System.out.println("Agent killed");
                 this.killTimer();
-            } catch (final Exception e) {
-                System.out.println("Strange error! : " + e.getMessage() + " N.Thread " + this.getId());
+            } catch (final Exception exception) {
+                System.out.println(
+                        "Strange ERROR! : " + exception.getMessage() + " N.Thread " + this.getName() + this.getId());
             }
         }
-        System.out.println("Timer agent fermato");
+        System.out.println("Timer agent morto");
     }
 
     /**
@@ -102,7 +103,7 @@ public class TimerAgent extends Thread {
     }
 
     /**
-     * Reseume the thread.
+     * Resume the thread.
      */
     public synchronized void resumeTimer() {
         this.suspended = false;
