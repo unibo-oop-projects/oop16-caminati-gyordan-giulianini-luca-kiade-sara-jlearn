@@ -1,9 +1,8 @@
 package com.jlearn.controller.exercise;
 
-import java.util.HashSet;
 import java.util.Set;
 
-import com.jlearn.view.Ui;
+import com.jlearn.controller.UpdatableUi;
 
 /**
  * Timer second countdown.
@@ -12,7 +11,7 @@ import com.jlearn.view.Ui;
 public class Timer {
     private int num;
     private final int startNum;
-    private final Set<Ui> setListener;
+    private final Set<UpdatableUi> controller;
 
     /**
      *
@@ -20,12 +19,14 @@ public class Timer {
      *            the timer start seconds
      * @param start
      *            the reset standard num of seconds
+     * @param controller
+     *            the controller
      */
 
-    public Timer(final int num, final int start) {
+    public Timer(final int num, final int start, final Set<UpdatableUi> controller) {
         this.num = num;
         this.startNum = start;
-        this.setListener = new HashSet<>();
+        this.controller = controller;
     }
 
     /**
@@ -48,20 +49,8 @@ public class Timer {
         this.notifyChange(new TimerEvent(this.num));
     }
 
-    /**
-     *
-     * @param lis
-     *            the listener to add
-     */
-    public void addListener(final Ui lis) {
-        this.setListener.add(lis);
-    }
-
     private void notifyChange(final TimerEvent ev) {
-
-        this.setListener.forEach(TimerEventListner -> {
-            TimerEventListner.changedSec(ev);
-        });
+        this.controller.forEach((e) -> e.timerChanged(ev));
     }
 
 }

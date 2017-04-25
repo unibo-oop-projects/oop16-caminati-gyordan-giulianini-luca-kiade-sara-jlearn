@@ -33,7 +33,11 @@ public final class Main {
         });
         final FXEnvironment envirolment = FXEnvironment.getEnvironment();
         final DrawerScreenController drawerController = new DrawerScreenController(envirolment);
+        //ESERCIZI
         final ExerciseScreenController esController = new ExerciseScreenController(envirolment);
+        final ControllerExercise controllerExercise = new ControllerExerciseImpl();
+        controllerExercise.attacheUI(esController);
+
         final MenuScreenController controller = new MenuScreenController(envirolment);
         drawerController.getClass();
         esController.getClass(); // tolgo il warning

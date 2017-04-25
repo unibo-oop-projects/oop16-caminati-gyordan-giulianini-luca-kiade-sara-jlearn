@@ -1,5 +1,10 @@
 package com.jlearn.controller.exercise;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import com.jlearn.controller.UpdatableUi;
+
 /**
  * The thread Timer.
  */
@@ -7,6 +12,17 @@ public class TimerAgent extends Thread {
 
     private final Timer timer;
     private volatile boolean running;
+    private final Set<UpdatableUi> controller;
+
+    /**
+     * Pattern Observer.
+     *
+     * @param controller
+     *            the conroller;
+     */
+    public void attacheController(final UpdatableUi controller) {
+        this.controller.add(controller);
+    }
 
     /**
      *
@@ -17,7 +33,8 @@ public class TimerAgent extends Thread {
      */
 
     public TimerAgent(final int num, final int start) {
-        this.timer = new Timer(num, start);
+        this.controller = new HashSet<>();
+        this.timer = new Timer(num, start, this.controller);
         this.running = false;
     }
 
@@ -29,6 +46,7 @@ public class TimerAgent extends Thread {
     public TimerAgent(final Timer timer) {
         this.timer = timer;
         this.running = false;
+        this.controller = new HashSet<>();
     }
 
     @Override
@@ -56,7 +74,5 @@ public class TimerAgent extends Thread {
     public void stopTimer() {
         super.interrupt();
         this.running = false;
-
     }
-
 }
