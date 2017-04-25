@@ -3,6 +3,8 @@ package com.jlearn.controller.exercise;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.jlearn.view.Ui;
+
 /**
  * Timer second countdown.
  *
@@ -10,7 +12,7 @@ import java.util.Set;
 public class Timer {
     private int num;
     private final int startNum;
-    private final Set<TimerEventListener> setListener;
+    private final Set<Ui> setListener;
 
     /**
      *
@@ -51,14 +53,14 @@ public class Timer {
      * @param lis
      *            the listener to add
      */
-    public void addListener(final TimerEventListener lis) {
+    public void addListener(final Ui lis) {
         this.setListener.add(lis);
     }
 
     private void notifyChange(final TimerEvent ev) {
 
         this.setListener.forEach(TimerEventListner -> {
-            TimerEventListner.changed(ev);
+            TimerEventListner.changedSec(ev);
         });
     }
 

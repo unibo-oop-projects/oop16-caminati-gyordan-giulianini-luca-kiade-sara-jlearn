@@ -28,7 +28,7 @@ public class TimerAgent extends Thread {
      */
     public TimerAgent(final Timer timer) {
         this.timer = timer;
-        this.running = true;
+        this.running = false;
     }
 
     @Override
