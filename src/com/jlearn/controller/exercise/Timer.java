@@ -17,15 +17,13 @@ public class Timer {
      *
      * @param num
      *            the timer start seconds
-     * @param start
-     *            the reset standard num of seconds
      * @param controller
      *            the controller
      */
 
-    public Timer(final int num, final int start, final Set<UpdatableUi> controller) {
+    public Timer(final int num, final Set<UpdatableUi> controller) {
         this.num = num;
-        this.startNum = start;
+        this.startNum = num;
         this.controller = controller;
     }
 
@@ -36,6 +34,7 @@ public class Timer {
      *             the exception
      */
     public void dec() throws IllegalStateException {
+
         if (this.num == 0) {
             throw new IllegalStateException("Can't dec again!");
         } else {
