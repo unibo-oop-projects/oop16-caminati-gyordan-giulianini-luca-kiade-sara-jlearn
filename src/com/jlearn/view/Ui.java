@@ -13,5 +13,5 @@ public interface Ui {
      * @param ev
      *            the change number
      */
-    void changedSec(TimerEvent ev);
+    void updateTimerView(TimerEvent ev);
 }
