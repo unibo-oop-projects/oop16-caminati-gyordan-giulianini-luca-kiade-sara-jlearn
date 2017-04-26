@@ -1,7 +1,10 @@
 package com.jlearn.view.screens;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerNextArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.TimerEvent;
@@ -13,6 +16,7 @@ import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TitledPane;
@@ -26,6 +30,8 @@ import javafx.scene.layout.HBox;
  *
  */
 public class ExerciseScreenController implements UI {
+
+    private static final int N_LEVELS = 10;
 
     //private static final int MENU_ICON_SIZE = 20;
 
@@ -68,7 +74,18 @@ public class ExerciseScreenController implements UI {
     @FXML
     private JFXButton itemMenu1, itemMenu2; //NOPMD
 
+    @FXML
+    private JFXDrawer drawerLevels; //DRAWER FOR LEVELSF
+
+    @FXML
+    private JFXRadioButton radioButtonDrawer;
+
+    //______DRAWER VAR_______
+    private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
+    private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
+
     private HamburgerNextArrowBasicTransition hambTrans;
+
     private final FXEnvironment envirolment;
     private final ControllerExercise controller;
 
@@ -92,8 +109,38 @@ public class ExerciseScreenController implements UI {
      */
     @FXML
     public void initialize() {
+        //INIT THE HAMBURGER TRANSITION
+        this.setHamburgerTransition();
+
+        //INIT LISTVIEW AND DRAWER
+        this.createListView(N_LEVELS);
+    }
+
+    /**
+     * Set the hamburger transition.
+     */
+    public void setHamburgerTransition() {
         this.hambTrans = new HamburgerNextArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
+    }
+
+    /**
+     * Create the list view and set the drawer.
+     *
+     * @param levels
+     *            the number of levels
+     */
+    public void createListView(final int levels) {
+        this.listView = new JFXListView<>();
+        this.borderDrawer = new BorderPane(this.listView);
+        this.drawerLevels.setSidePane(this.borderDrawer);
+
+        for (int i = 0; i < levels; i++) {
+            final Label label = new Label("Level: " + i);
+            this.listView.getItems().add(label);
+        }
+        this.listView.setId("listView");
+
     }
 
     @FXML
@@ -120,14 +167,32 @@ public class ExerciseScreenController implements UI {
         }
     }
 
+    /**
+     * Pause the timer.
+     */
     @FXML
     public void pauseTimer() {
         this.controller.pauseTimer();
     }
 
+    /**
+     * Resume the timer.
+     */
     @FXML
     public void resumeTimer() {
         this.controller.resumeTimer();
+    }
+
+    /**
+     * Open the drawer.
+     */
+    @FXML
+    public void radioButtonPressed() {
+        if (this.radioButtonDrawer.isSelected()) {
+            this.drawerLevels.open();
+        } else {
+            this.drawerLevels.close();
+        }
     }
 
 }

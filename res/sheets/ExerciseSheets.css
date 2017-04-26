@@ -1,6 +1,6 @@
 
 #hamburger {
-	-fx-padding: 0 5 0 5;
+	-fx-padding: 5 5 5 5;
 }
 #hamburger StackPane {
     -fx-background-color: #AA2900;
@@ -9,6 +9,67 @@
 #hamburger:hover StackPane {
 	-fx-background-color: white;
 }   
+
+/*MENU BAR */
+
+#menuBar-my {
+	-fx-background-color: #F44336;
+}
+/*MENU ITEM*/
+
+#menuHamburger-my:hover {
+	-fx-background-color: #F44336;
+}
+#menu-my {
+	-fx-padding: 10 10 10 10;
+	-fx-font-size: 15;
+	-fx-fill: white;
+}
+#menu-my:hover {
+	-fx-background-color: #E57373;
+	-fx-background-radius: 10px;
+}
+#menu-my .label {
+	-fx-text-fill: #AA2900;
+}
+#menu-my .label:hover {
+	-fx-text-fill: white;
+}
+#menu-my:showing {
+	-fx-background-color: #E57373;
+	-fx-background-radius: 10px;
+}
+
+
+#menuItem-my {
+	-fx-background-color: white;
+	-fx-background-radius: 10px;
+}
+#menuItem-my .label {
+	-fx-text-fill: #AA2900;
+	-fx-font-size: 13;
+}
+
+#menuItem-my:hover {
+}
+.context-menu {
+    -fx-background-insets: 0, 1, 2;
+    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
+    -fx-padding: 0.333333em 0.083333em 0.666667em 0.083333em; 
+}
+.context-menu:hover {
+	-fx-background-color: #FFCDD2;
+}
+
+/*LEVEL BUTTON */
+#levelButton-my:hover {
+	-fx-text-fill: white;
+}
+#levelButton-my {
+	-fx-text-fill: #AA2900;
+	-fx-font-size: 15;
+}
+
 
 #border-pane-my {
 	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
@@ -66,4 +127,8 @@
 .titled-pane:focused > .title > .arrow-button .arrow 
 {
  	-fx-background-color: white ;
+}
+
+#drawer {
+	-fx-padding: 10 50 10 10;
 }

@@ -32,7 +32,11 @@ public enum FXMLScreens {
     /**
      * Radial Menu.
      */
-    RADIAL_MENU("", "/sheets/RadialMenuStyle.css");
+    RADIAL_MENU("", "/sheets/RadialMenuStyle.css"),
+    /**
+     * Drawer Exercise.
+     */
+    DRAWER_EXERCISE("", "/sheets/DrawerExerciseSheets.css");
 
     private final String resourcePath;
     private final String cssPath;
