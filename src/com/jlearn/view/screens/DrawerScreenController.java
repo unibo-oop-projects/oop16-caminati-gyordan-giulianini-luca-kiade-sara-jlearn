@@ -38,8 +38,6 @@ public class DrawerScreenController {
      */
     @FXML
     public void initialize() {
-        assert this.menuDrawerPane != null : "fx:id=\"menuDrawerPane\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
-        assert this.ratings != null : "fx:id=\"ratings\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
 
         //SET THE HANDLER
         this.setHandlers();
