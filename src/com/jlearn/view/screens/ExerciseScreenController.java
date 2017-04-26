@@ -94,25 +94,6 @@ public class ExerciseScreenController implements UI {
     public void initialize() {
         this.hambTrans = new HamburgerNextArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
-        /*
-        //CHECKSTYLE:OFF: MagicNumber
-        new Thread(() -> {
-            double value = 0;
-            for (value = 20.0; value >= 0; value--) { //to be settle in different difficulty
-                final double counter = value;
-                Platform.runLater(() -> this.timer.setValue(counter));
-                try {
-                    Thread.sleep(1000);
-                } catch (final InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-            Platform.runLater(() -> {
-                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
-                        com.jlearn.view.screens.Dialogs.Dim.MEDIUM);
-            });
-        }).start();
-        */
     }
 
     @FXML
