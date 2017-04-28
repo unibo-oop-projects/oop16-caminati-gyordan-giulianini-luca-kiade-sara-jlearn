@@ -1,57 +1,73 @@
+/*BACKGROUND BORDER PANE */
+#exercise-background {
+	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
 
-#hamburger {
+/*HBOX AND BARS */
+#exercise-bar {
+	-fx-background-color: #F44336;
+	-fx-opacity: 0.9; 
+}
+
+/*HAMBURGER*/
+#exercise-hamburger {
 	-fx-padding: 5 5 5 5;
 }
-#hamburger StackPane {
+#exercise-hamburger StackPane {
     -fx-background-color: #AA2900;
     -fx-background-radius: 5px;
 }
-#hamburger:hover StackPane {
+#exercise-hamburger:hover StackPane {
 	-fx-background-color: white;
 }   
+#exercise-menu-hamburger:hover {
+	-fx-background-color: #F44336;
+}
+
 
 /*MENU BAR */
-
-#menuBar-my {
+#exercise-menu-bar {
 	-fx-background-color: #F44336;
 }
-/*MENU ITEM*/
 
-#menuHamburger-my:hover {
-	-fx-background-color: #F44336;
-}
-#menu-my {
+
+/*MENU*/
+#exercise-menu {
 	-fx-padding: 10 10 10 10;
 	-fx-font-size: 15;
 	-fx-fill: white;
 }
-#menu-my:hover {
+#exercise-menu:hover {
 	-fx-background-color: #E57373;
 	-fx-background-radius: 10px;
 }
-#menu-my .label {
+#exercise-menu .label {
 	-fx-text-fill: #AA2900;
 }
-#menu-my .label:hover {
+#exercise-menu .label:hover {
 	-fx-text-fill: white;
 }
-#menu-my:showing {
+#exercise-menu:showing {
 	-fx-background-color: #E57373;
 	-fx-background-radius: 10px;
 }
 
-
-#menuItem-my {
+/*ITEMS*/
+#exercise-menu-item {
 	-fx-background-color: white;
 	-fx-background-radius: 10px;
 }
-#menuItem-my .label {
+#exercsie-menu-item .label {
 	-fx-text-fill: #AA2900;
 	-fx-font-size: 13;
 }
 
-#menuItem-my:hover {
+#exercise-menu-item:hover {
 }
+
+
 .context-menu {
     -fx-background-insets: 0, 1, 2;
     -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
@@ -61,73 +77,57 @@
 }
 
 /*LEVEL BUTTON */
-#levelButton-my:hover {
+#exercise-levels-button:hover {
 	-fx-text-fill: white;
 }
-#levelButton-my {
+#exercise-levels-button {
 	-fx-text-fill: #AA2900;
 	-fx-font-size: 15;
 }
 
 
-#border-pane-my {
-	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
-	-fx-background-repeat: no-repeat;
-	-fx-background-size: cover;
-}
-#hbox-my {
-	-fx-background-color: #F44336;
-	-fx-opacity: 0.9; 
-}
-
-#accordion-my {
-	-fx-opacity: 0.98;
-	-fx-background-radius: 10 10 10 10 ;
-	/*-fx-border-width: 0.1mm;  
-	-fx-border-color: black;*/
-	-fx-border-radius: 10 10 10 10  ;
-	-fx-padding: 5px;
-}
-
-#anchorPane {
-	-fx-background-color: #FBE9E7;
-}
-
-
 /*TEXT COLOR */
-#menu-text{
+#exercise-menu-text{
 	-fx-text-fill: white;
 	-fx-font-size: 17;
 }
 
-/*SPLIT PANE */
-.split-pane > .split-pane-divider {  
-    -fx-padding: 5px;
-    -fx-background-color: #E0E0E0;
-    -fx-border-width: 0.3;
-    -fx-border-color: black;
+
+/*TABS*/
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-opacity: 0;
 }
 
-
-/*TITLED PANE */
-
-.titled-pane > .title 
+.tab-pane
 {
-	-fx-padding: 5px;
-	-fx-border-color: gray;
-	-fx-border-width: 0.1;
+    -fx-tab-min-width:90px;
 }
 
-.titled-pane:focused > .title 
+.tab{
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
+}
+.tab-pane .tab
 {
-	-fx-font-size: 15;
+    -fx-background-color: #e6e6e6;
+
 }
 
-.titled-pane:focused > .title > .arrow-button .arrow 
+.tab-pane .tab:selected
 {
- 	-fx-background-color: white ;
+    -fx-background-color: #3c3c3c;
 }
 
-#drawer {
-	-fx-padding: 10 50 10 10;
+.tab .tab-label { 
+    -fx-alignment: CENTER;
+    -fx-text-fill: #828282;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }
+
+.tab:selected .tab-label { 
+    -fx-alignment: CENTER;
+    -fx-text-fill: #96b946;
+}
+
+

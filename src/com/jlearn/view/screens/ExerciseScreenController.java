@@ -5,7 +5,7 @@ import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
-import com.jfoenix.transitions.hamburger.HamburgerNextArrowBasicTransition;
+import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
@@ -84,7 +84,7 @@ public class ExerciseScreenController implements UI {
     private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
     private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
 
-    private HamburgerNextArrowBasicTransition hambTrans;
+    private HamburgerBackArrowBasicTransition hambTrans;
 
     private final FXEnvironment envirolment;
     private final ControllerExercise controller;
@@ -120,7 +120,7 @@ public class ExerciseScreenController implements UI {
      * Set the hamburger transition.
      */
     public void setHamburgerTransition() {
-        this.hambTrans = new HamburgerNextArrowBasicTransition(this.hamburgerMenu);
+        this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
     }
 
