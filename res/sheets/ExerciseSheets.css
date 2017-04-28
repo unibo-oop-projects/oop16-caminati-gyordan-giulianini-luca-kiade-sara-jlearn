@@ -100,7 +100,7 @@
 
 .tab-pane
 {
-    -fx-tab-min-width: 100px;
+    -fx-tab-min-width: 95px;
     -fx-tab-min-height: 30;
 }
 .tabpane:focused{
