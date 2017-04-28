@@ -84,8 +84,8 @@
 #accordion-my {
 	-fx-opacity: 0.98;
 	-fx-background-radius: 10 10 10 10 ;
-	-fx-border-width: 0.1mm;  
-	-fx-border-color: black;
+	/*-fx-border-width: 0.1mm;  
+	-fx-border-color: black;*/
 	-fx-border-radius: 10 10 10 10  ;
 	-fx-padding: 5px;
 }
