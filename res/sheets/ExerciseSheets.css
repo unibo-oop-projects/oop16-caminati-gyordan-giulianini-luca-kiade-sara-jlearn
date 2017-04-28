@@ -7,7 +7,7 @@
 
 /*HBOX AND BARS */
 #exercise-bar {
-	-fx-background-color: #F44336;
+	-fx-background-color: #FF5722;
 	-fx-opacity: 0.9; 
 }
 
@@ -16,20 +16,20 @@
 	-fx-padding: 5 5 5 5;
 }
 #exercise-hamburger StackPane {
-    -fx-background-color: #AA2900;
+    -fx-background-color: #BF360C;
     -fx-background-radius: 5px;
 }
 #exercise-hamburger:hover StackPane {
 	-fx-background-color: white;
 }   
 #exercise-menu-hamburger:hover {
-	-fx-background-color: #F44336;
+	-fx-background-color: #FF5722;
 }
 
 
 /*MENU BAR */
 #exercise-menu-bar {
-	-fx-background-color: #F44336;
+	-fx-background-color: #FF5722;
 }
 
 
@@ -40,40 +40,36 @@
 	-fx-fill: white;
 }
 #exercise-menu:hover {
-	-fx-background-color: #E57373;
+	-fx-background-color: #FF7043;
 	-fx-background-radius: 10px;
 }
 #exercise-menu .label {
-	-fx-text-fill: #AA2900;
+	-fx-text-fill: #BF360C;
 }
 #exercise-menu .label:hover {
 	-fx-text-fill: white;
 }
 #exercise-menu:showing {
-	-fx-background-color: #E57373;
+	-fx-background-color: #FF8A65;
 	-fx-background-radius: 10px;
 }
 
 /*ITEMS*/
 #exercise-menu-item {
 	-fx-background-color: white;
-	-fx-background-radius: 10px;
+	-fx-background-insets: 0, 1, 2;
+    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
 }
-#exercsie-menu-item .label {
-	-fx-text-fill: #AA2900;
-	-fx-font-size: 13;
-}
-
 #exercise-menu-item:hover {
+	-fx-background-color: #FBE9E7;
+	-fx-text-fill: white;
 }
-
-
 .context-menu {
     -fx-background-insets: 0, 1, 2;
     -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
 }
-.context-menu:hover {
-	-fx-background-color: #FFCDD2;
+.context-menu-item .label:hover {
+	-fx-text-fill: white;
 }
 
 /*LEVEL BUTTON */
@@ -81,7 +77,7 @@
 	-fx-text-fill: white;
 }
 #exercise-levels-button {
-	-fx-text-fill: #AA2900;
+	-fx-text-fill: #BF360C;
 	-fx-font-size: 15;
 }
 
@@ -90,6 +86,10 @@
 #exercise-menu-text{
 	-fx-text-fill: white;
 	-fx-font-size: 17;
+}
+#exercise-menu-text:hover {
+	-fx-background-color: #FF7043;
+	-fx-background-radius: 10px;
 }
 
 
@@ -100,34 +100,44 @@
 
 .tab-pane
 {
-    -fx-tab-min-width:90px;
+    -fx-tab-min-width: 100px;
+    -fx-tab-min-height: 30;
+}
+.tabpane:focused{
+	-fx-background-color: #FF8A65;
 }
 
 .tab{
 	-fx-background-insets: 2, 2, 2;
     -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
-}
-.tab-pane .tab
-{
+    
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
     -fx-background-color: #e6e6e6;
-
+    
+    -fx-border-insets:  2, 2, 2;
+    -fx-border-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
+    -fx-border-width: 0.1;
+    -fx-border-color: black;
 }
-
-.tab-pane .tab:selected
-{
-    -fx-background-color: #3c3c3c;
+.tab-pane .tab:selected{
+    -fx-background-color: #FF5722;
+}
+.tab-pane .tab:hover {
+	-fx-background-color: #FF8A65;
 }
 
 .tab .tab-label { 
     -fx-alignment: CENTER;
     -fx-text-fill: #828282;
-    -fx-font-size: 12px;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
 }
 
 .tab:selected .tab-label { 
     -fx-alignment: CENTER;
-    -fx-text-fill: #96b946;
+    -fx-text-fill: white;
 }
+
 
 
