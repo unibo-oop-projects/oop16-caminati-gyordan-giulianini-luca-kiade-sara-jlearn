@@ -102,6 +102,9 @@
 {
     -fx-tab-min-width: 95px;
     -fx-tab-min-height: 30;
+    -fx-background-image: url("/images/texture.jpg");
+    -fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
 }
 .tabpane:focused{
 	-fx-background-color: #FF8A65;
