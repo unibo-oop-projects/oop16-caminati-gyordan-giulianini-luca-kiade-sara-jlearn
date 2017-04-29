@@ -1,0 +1,93 @@
+/*TABS*/
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-opacity: 0;
+}
+
+.tab-pane {
+    -fx-tab-min-width: 95px;
+    -fx-tab-min-height: 30;
+	-fx-background-color: #ff8d22;
+	
+}
+.tabpane:focused{
+	-fx-background-color: #FF8A65;
+}
+
+.tab{
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
+    
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: #e6e6e6;
+    
+    -fx-border-insets:  2, 2, 2;
+    -fx-border-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
+    -fx-border-width: 0.1;
+    -fx-border-color: black;
+}
+.tab-pane .tab:selected{
+    -fx-background-color: #FF5722;
+}
+.tab-pane .tab:hover {
+	-fx-background-color: #FF8A65;
+}
+
+.tab .tab-label { 
+    -fx-alignment: CENTER;
+    -fx-text-fill: #828282;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.tab:selected .tab-label { 
+    -fx-alignment: CENTER;
+    -fx-text-fill: white;
+}
+
+/*__________________________________________________-PANEL TRUE FALSE____________________________________________________ */
+/*TEXT FIELD STYLE */
+
+#exercise-text-field {
+	-fx-background-color: #FFA726;
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 0 10 0 10;
+}
+#exercise-text-field:hover {
+	-fx-background-color: #F57C00;
+}
+
+/*TOOGLE BUTTON */
+#exercise-toggle-button {
+	-fx-background-color: #ff8d22;
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 20;
+}
+#exercise-toggle-button:hover {
+	-fx-background-color: #F57C00;
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 20;
+}
+
+/*__________________________________________________-PANEL MULTIPLE CHOICE____________________________________________________ */
+
+/*COMBO BOX */
+ 
+#exercise-combo-box {
+	-fx-background-color: #ff8d22;
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 5;
+}
+
+#exercise-combo-box:hover {
+	-fx-background-color: #F57C00;
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 5;
+}
+
+#exercise-text-field-complete {
+	-fx-prompt-text-fill: #BF360C;
+}
+#exercise-text-field-complete:hover {
+	-fx-prompt-text-fill: white;
+}

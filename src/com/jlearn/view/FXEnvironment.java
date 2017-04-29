@@ -42,6 +42,7 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.ESERCIZI);
         this.chargeSceneSheets(FXMLScreens.DIALOG);
         this.chargeSceneSheets(FXMLScreens.RADIAL_MENU);
+        this.chargeSceneSheets(FXMLScreens.EXERCISE_TAB);
     }
 
     /**

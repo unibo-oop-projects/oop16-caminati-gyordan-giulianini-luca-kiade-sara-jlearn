@@ -1,14 +1,7 @@
-/*BACKGROUND BORDER PANE */
-#exercise-background {
-	-fx-background-image: url("/images/england-flag-wallpaper.jpg"); 
-	-fx-background-repeat: no-repeat;
-	-fx-background-size: cover;
-}
 
 /*HBOX AND BARS */
 #exercise-bar {
 	-fx-background-color: #FF5722;
-	-fx-opacity: 0.9; 
 }
 
 /*HAMBURGER*/
@@ -81,7 +74,6 @@
 	-fx-font-size: 15;
 }
 
-
 /*TEXT COLOR */
 #exercise-menu-text{
 	-fx-text-fill: white;
@@ -92,55 +84,6 @@
 	-fx-background-radius: 10px;
 }
 
-
-/*TABS*/
-.tab-pane .tab-header-area .tab-header-background {
-    -fx-opacity: 0;
-}
-
-.tab-pane
-{
-    -fx-tab-min-width: 95px;
-    -fx-tab-min-height: 30;
-    -fx-background-image: url("/images/texture.jpg");
-    -fx-background-repeat: no-repeat;
-	-fx-background-size: cover;
-}
-.tabpane:focused{
-	-fx-background-color: #FF8A65;
-}
-
-.tab{
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
-    
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
-    -fx-background-color: #e6e6e6;
-    
-    -fx-border-insets:  2, 2, 2;
-    -fx-border-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
-    -fx-border-width: 0.1;
-    -fx-border-color: black;
-}
-.tab-pane .tab:selected{
-    -fx-background-color: #FF5722;
-}
-.tab-pane .tab:hover {
-	-fx-background-color: #FF8A65;
-}
-
-.tab .tab-label { 
-    -fx-alignment: CENTER;
-    -fx-text-fill: #828282;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-}
-
-.tab:selected .tab-label { 
-    -fx-alignment: CENTER;
-    -fx-text-fill: white;
-}
 
 
 

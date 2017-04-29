@@ -36,7 +36,11 @@ public enum FXMLScreens {
     /**
      * Drawer Exercise.
      */
-    DRAWER_EXERCISE("", "/sheets/DrawerExerciseSheets.css");
+    DRAWER_EXERCISE("", "/sheets/DrawerExerciseSheets.css"),
+    /**
+     * Exercise Tabs Style.
+     */
+    EXERCISE_TAB("", "/sheets/ExerciseTabSheets.css");
 
     private final String resourcePath;
     private final String cssPath;
