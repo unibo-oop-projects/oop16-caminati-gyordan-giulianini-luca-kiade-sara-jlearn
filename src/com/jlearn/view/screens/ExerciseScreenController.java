@@ -18,6 +18,7 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuBar;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TitledPane;
 import javafx.scene.input.MouseEvent;
@@ -80,6 +81,9 @@ public class ExerciseScreenController implements UI {
     @FXML
     private JFXRadioButton radioButtonDrawer;
 
+    @FXML
+    private ProgressIndicator progressBar;
+
     //______DRAWER VAR_______
     private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
     private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
@@ -114,6 +118,27 @@ public class ExerciseScreenController implements UI {
 
         //INIT LISTVIEW AND DRAWER
         this.createListView(N_LEVELS);
+
+        //PROGRESS
+        this.progress();
+    }
+
+    /**
+     * Progress for the exercises.
+     */
+    public void progress() {
+        final Thread progresso = new Thread(() -> {
+            for (double i = 0; i < 1; i += 0.01) {
+                final double progr = i;
+                Platform.runLater(() -> this.progressBar.setProgress(progr));
+                try {
+                    Thread.sleep(1000);
+                } catch (final InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        progresso.start();
     }
 
     /**

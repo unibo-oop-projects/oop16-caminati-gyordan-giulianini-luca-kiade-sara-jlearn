@@ -91,3 +91,24 @@
 #exercise-text-field-complete:hover {
 	-fx-prompt-text-fill: white;
 }
+
+/*BUTTON AUDIO*/
+#button-audio {
+	-fx-background-color: #ff8d22;
+}
+#button-audio:hover {
+	-fx-background-color: #F57C00;
+	-fx-background-insets: 2, 2, 2;
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+}
+
+/*PROGRESS BAR */
+.progress-bar .bar{
+	-fx-background-color: #FF5722;
+	-fx-background-radius: 5;
+}
+.progress-bar .track{
+	-fx-background-radius: 5;
+	-fx-background-color: #FF8A65;
+}
