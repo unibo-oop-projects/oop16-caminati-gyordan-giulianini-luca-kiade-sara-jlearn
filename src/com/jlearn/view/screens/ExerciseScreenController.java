@@ -126,6 +126,7 @@ public class ExerciseScreenController implements UI {
     /**
      * Progress for the exercises.
      */
+    //CHECKSTYLE:OFF: MagicNumber
     public void progress() {
         final Thread progresso = new Thread(() -> {
             for (double i = 0; i < 1; i += 0.01) {
@@ -140,6 +141,7 @@ public class ExerciseScreenController implements UI {
         });
         progresso.start();
     }
+    //CHECKSTYLE:ON: MagicNumber
 
     /**
      * Set the hamburger transition.
