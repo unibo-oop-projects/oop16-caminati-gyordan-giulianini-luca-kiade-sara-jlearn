@@ -6,6 +6,7 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.DrawerScreenController;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.screens.MenuScreenController;
+import com.jlearn.view.screens.TheoryScreenController;
 import com.sun.javafx.application.PlatformImpl;
 
 import javafx.application.Platform;
@@ -37,6 +38,9 @@ public final class Main {
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
         final ExerciseScreenController esController = new ExerciseScreenController(envirolment, controllerExercise);
         controllerExercise.attacheUI(esController);
+        //THEORY
+        final TheoryScreenController thController = new TheoryScreenController(envirolment, controllerExercise);
+        controllerExercise.attacheUI(thController);
 
         final MenuScreenController controller = new MenuScreenController(envirolment);
         drawerController.getClass();

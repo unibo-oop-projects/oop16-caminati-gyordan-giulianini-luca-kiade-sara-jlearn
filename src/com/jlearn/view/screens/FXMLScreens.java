@@ -12,6 +12,11 @@ public enum FXMLScreens {
     MENU("/screens/Menu.fxml", "/sheets/MenuSheets.css"),
 
     /**
+     * Theory screen.
+     */
+    THEORY("/screens/Theory.fxml", ""),
+
+    /**
      * Screen of the exercises.
      */
     ESERCIZI("/screens/Esercizi.fxml", "/sheets/ExerciseSheets.css"),
@@ -21,10 +26,6 @@ public enum FXMLScreens {
      */
     DRAWER("/screens/DrawerCredits.fxml", "/sheets/DrawerSheets.css"),
 
-    /**
-     * Timer Screen.
-     */
-    TIMER("/screens/Timer.fxml", ""),
     /**
      * Dialog.
      */

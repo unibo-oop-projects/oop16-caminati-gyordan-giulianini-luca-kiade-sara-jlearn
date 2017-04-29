@@ -161,6 +161,7 @@ public class MenuScreenController {
             System.out.println("menu");
         } else if (obj.equals(this.menuTheory)) {
             System.out.println("theory");
+            this.envirolment.displayScreen(FXMLScreens.THEORY);
         } else if (obj.equals(this.menuPractice)) {
             System.out.println("practice");
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
