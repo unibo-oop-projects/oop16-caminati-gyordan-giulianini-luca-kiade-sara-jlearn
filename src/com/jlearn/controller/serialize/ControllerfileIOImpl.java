@@ -75,8 +75,6 @@ public class ControllerfileIOImpl implements ControllerfileIO {
             System.out.println("A problem whit acces file" + e.getMessage());
         } catch (final SecurityException e) {
             System.out.println("Problem whit the permission of the file writable,redable" + e.getMessage());
-        } catch (final NullPointerException e) {
-            System.out.println("Check is not null!" + e.getMessage());
         } catch (final IOException e) {
             System.out.println("Error on writing" + e.getMessage());
         } catch (final Exception e) {
@@ -95,8 +93,6 @@ public class ControllerfileIOImpl implements ControllerfileIO {
             System.out.println("A problem whit acces file" + e.getMessage());
         } catch (final SecurityException e) {
             System.out.println("Problem whit the permission of the file writable,redable" + e.getMessage());
-        } catch (final NullPointerException e) {
-            System.out.println("Check is not null!" + e.getMessage());
         } catch (final IOException e) {
             System.out.println("Error on writing" + e.getMessage());
         } catch (final Exception e) {
@@ -120,7 +116,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
     }
 
     private BufferedReader getBufferedReader(final File file) {
-        try (final BufferedReader writer = new BufferedReader(new FileReader(file))) {
+        try (BufferedReader writer = new BufferedReader(new FileReader(file))) {
             return writer;
         } catch (final IOException e) {
             // TODO: handle exception
