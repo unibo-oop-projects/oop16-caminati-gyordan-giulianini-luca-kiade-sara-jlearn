@@ -1,5 +1,9 @@
 package com.jlearn.view.screens;
 
+import javax.swing.text.html.CSS;
+
+import javafx.fxml.FXML;
+
 /**
  * Enumerator of the .fxml resources for the view.
  *
@@ -7,65 +11,63 @@ package com.jlearn.view.screens;
 public enum FXMLScreens {
 
     /**
-     * Screen of the main menu..
+     * Menu {@link FXMLScreens} and {@link CSS}.
      */
     MENU("/screens/Menu.fxml", "/sheets/MenuSheets.css"),
 
     /**
-     * Theory screen.
+     * Theory {@link FXMLScreens}.
      */
     THEORY("/screens/Theory.fxml", ""),
 
     /**
-     * Screen of the exercises.
+     * Exercise {@link FXMLScreens} and {@link CSS}.
      */
     ESERCIZI("/screens/Esercizi.fxml", "/sheets/ExerciseSheets.css"),
 
     /**
-     * Drawer Screen.
+     * Drawer {@link FXMLScreens} and {@link CSS}.
      */
     DRAWER("/screens/DrawerCredits.fxml", "/sheets/DrawerSheets.css"),
 
     /**
-     * Dialog.
+     * Dialog style {@link CSS}.
      */
     DIALOG("", "/sheets/DialogSheets.css"),
     /**
-     * Radial Menu.
+     * Radial style {@link CSS}.
      */
     RADIAL_MENU("", "/sheets/RadialMenuStyle.css"),
     /**
-     * Drawer Exercise.
+     * Drawer Style {@link CSS}.
      */
     DRAWER_EXERCISE("", "/sheets/DrawerExerciseSheets.css"),
     /**
-     * Exercise Tabs Style.
+     * Exercise Tabs Style {@link CSS}.
      */
     EXERCISE_TAB("", "/sheets/ExerciseTabSheets.css");
 
     private final String resourcePath;
     private final String cssPath;
 
-    /**
-     * @param path
-     *            full qualified path of the .fxml
-     * @param cssPath
-     *            full qualified path of the .css
-     */
     FXMLScreens(final String path, final String styleSheetPath) {
         this.resourcePath = path;
         this.cssPath = styleSheetPath;
     }
 
     /**
-     * @return full qualified path of the .fxml
+     * Get the path of the {@link FXML}.
+     *
+     * @return full qualified path of the {@link FXML}
      */
     public String getPath() {
         return this.resourcePath;
     }
 
     /**
-     * @return full qualified path of the .css
+     * Get the path of the {@link CSS}.
+     *
+     * @return full qualified path of the {@link CSS}
      */
     public String getCssPath() {
         return this.cssPath;

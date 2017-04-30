@@ -1,5 +1,7 @@
 package com.jlearn.view.screens;
 
+import java.io.IOException;
+
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
@@ -7,15 +9,17 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.exercise.Timer;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.UI;
-import com.jlearn.view.screens.Dialogs.DimDialogs;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.ProgressIndicator;
@@ -27,7 +31,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 
 /**
- * Exercise fxml controller.
+ * Exercise controller for the Exercise.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
 public class ExerciseScreenController implements UI {
@@ -94,12 +103,14 @@ public class ExerciseScreenController implements UI {
     private final ControllerExercise controller;
 
     /**
-     * Constructor.
+     * The constructor of the controller.
      *
      * @param envirolment
-     *            the environment of the screen
+     *            the {@link FXEnvironment}
      * @param controller
-     *            the ControllerExercise
+     *            the {@link ControllerExercise}
+     * @throws IOException
+     *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public ExerciseScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
         this.envirolment = envirolment;
@@ -108,11 +119,8 @@ public class ExerciseScreenController implements UI {
 
     }
 
-    /**
-     * Init all the nodes.
-     */
     @FXML
-    public void initialize() {
+    private void initialize() { //NOPMD
         //INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
 
@@ -123,11 +131,8 @@ public class ExerciseScreenController implements UI {
         this.progress();
     }
 
-    /**
-     * Progress for the exercises.
-     */
     //CHECKSTYLE:OFF: MagicNumber
-    public void progress() {
+    private void progress() {
         final Thread progresso = new Thread(() -> {
             for (double i = 0; i < 1; i += 0.01) {
                 final double progr = i;
@@ -143,21 +148,12 @@ public class ExerciseScreenController implements UI {
     }
     //CHECKSTYLE:ON: MagicNumber
 
-    /**
-     * Set the hamburger transition.
-     */
-    public void setHamburgerTransition() {
+    private void setHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
     }
 
-    /**
-     * Create the list view and set the drawer.
-     *
-     * @param levels
-     *            the number of levels
-     */
-    public void createListView(final int levels) {
+    private void createListView(final int levels) {
         this.listView = new JFXListView<>();
         this.borderDrawer = new BorderPane(this.listView);
         this.drawerLevels.setSidePane(this.borderDrawer);
@@ -194,7 +190,7 @@ public class ExerciseScreenController implements UI {
     }
 
     /**
-     * Pause the timer.
+     * Pause the {@link Timer}.
      */
     @FXML
     public void pauseTimer() {
@@ -202,18 +198,15 @@ public class ExerciseScreenController implements UI {
     }
 
     /**
-     * Resume the timer.
+     * Resume the {@link Timer}.
      */
     @FXML
     public void resumeTimer() {
         this.controller.resumeTimer();
     }
 
-    /**
-     * Open the drawer.
-     */
     @FXML
-    public void radioButtonPressed() {
+    private void showDrawerModules() { //NOPMD
         if (this.radioButtonDrawer.isSelected()) {
             this.drawerLevels.open();
         } else {

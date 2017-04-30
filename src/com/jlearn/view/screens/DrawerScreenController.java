@@ -2,14 +2,22 @@ package com.jlearn.view.screens;
 
 import org.controlsfx.control.Rating;
 
+import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.Dialogs.DimDialogs;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 
 /**
- * The drawer controller.
+ * Drawer controller for the Drawer.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
 public class DrawerScreenController {
@@ -23,7 +31,8 @@ public class DrawerScreenController {
     private final FXEnvironment environment; //NOPMD
 
     /**
-     * Constructor.
+     * Constructor that calls the {@link FXEnvironment} to store the {@link Node}. This {@link Node} will be charged
+     * into the {@link MenuScreenController}.
      *
      * @param environment
      *            the envirolment passed
@@ -33,11 +42,8 @@ public class DrawerScreenController {
         this.environment.loadScreen(FXMLScreens.DRAWER, this);
     }
 
-    /**
-     * Init the nodes.
-     */
     @FXML
-    public void initialize() {
+    private void initialize() { //NOPMD
 
         //SET THE HANDLER
         this.setHandlers();

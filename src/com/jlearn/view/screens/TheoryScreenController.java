@@ -1,5 +1,7 @@
 package com.jlearn.view.screens;
 
+import java.io.IOException;
+
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
@@ -13,6 +15,7 @@ import com.jlearn.view.UI;
 
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuBar;
 import javafx.scene.input.MouseEvent;
@@ -20,7 +23,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 
 /**
- * Exercise fxml controller.
+ * Theory controller for the Theory.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
 public class TheoryScreenController implements UI {
@@ -63,12 +71,14 @@ public class TheoryScreenController implements UI {
     private final ControllerExercise controller; //NOPMD
 
     /**
-     * Constructor.
+     * The constructor of the controller.
      *
      * @param envirolment
-     *            the environment of the screen
+     *            the {@link FXEnvironment}
      * @param controller
-     *            the ControllerExercise
+     *            the {@link ControllerExercise}
+     * @throws IOException
+     *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public TheoryScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
         this.envirolment = envirolment;
@@ -80,8 +90,12 @@ public class TheoryScreenController implements UI {
     }
 
     /**
-     * Init all the nodes.
+     * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
+     *
+     * @throws IOException
+     *             Expception
      */
+
     @FXML
     public void initialize() {
         //INIT THE HAMBURGER TRANSITION
@@ -91,21 +105,12 @@ public class TheoryScreenController implements UI {
         this.createListView(N_LEVELS);
     }
 
-    /**
-     * Set the hamburger transition.
-     */
-    public void setHamburgerTransition() {
+    private void setHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
     }
 
-    /**
-     * Create the list view and set the drawer.
-     *
-     * @param levels
-     *            the number of levels
-     */
-    public void createListView(final int levels) {
+    private void createListView(final int levels) {
         this.listView = new JFXListView<>();
         this.borderDrawer = new BorderPane(this.listView);
         this.drawerLevels.setSidePane(this.borderDrawer);
@@ -136,10 +141,10 @@ public class TheoryScreenController implements UI {
     }
 
     /**
-     * Open the drawer.
+     * Open the {@link JFXDrawer} that show all the modules.
      */
     @FXML
-    public void radioButtonPressed() {
+    private void showDrawerModules() { //NOPMD
         if (this.radioButtonDrawer.isSelected()) {
             this.drawerLevels.open();
         } else {

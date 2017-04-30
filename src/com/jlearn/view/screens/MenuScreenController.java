@@ -1,13 +1,16 @@
 package com.jlearn.view.screens;
 
+import java.awt.Frame;
 import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
+import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.Dialogs.NotificationType;
+import com.jlearn.view.utilities.DialogsType;
+import com.jlearn.view.utilities.NotificationType;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;
@@ -18,13 +21,19 @@ import eu.hansolo.enzo.radialmenu.RadialMenuOptions;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 /**
- * Menu controller for the class Menu.
+ * Menu controller for the Menu.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
 public class MenuScreenController {
@@ -59,10 +68,12 @@ public class MenuScreenController {
     private RadialMenuItem menuSettings;
 
     /**
+     * The constructor of the controller.
+     *
      * @param envirolment
-     *            the environlment
+     *            the {@link FXEnvironment}
      * @throws IOException
-     *             the exception
+     *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public MenuScreenController(final FXEnvironment envirolment) throws IOException {
         //SETTING ENVIRONMENT
@@ -73,21 +84,15 @@ public class MenuScreenController {
 
     }
 
-    /**
-     * Init all the nodes.
-     *
-     * @throws IOException
-     *             Expception
-     */
     @FXML
-    public void initialize() throws IOException {
+    private void initialize() throws IOException { //NOPMD
         this.buildDrawer();
         this.createMenu();
 
     }
 
     /**
-     * Show the frame every time.
+     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Frame}.
      */
     public void show() {
         this.envirolment.displayScreen(FXMLScreens.MENU);
@@ -149,12 +154,6 @@ public class MenuScreenController {
 
     }
 
-    /**
-     * Handle for menu events.
-     *
-     * @param event
-     *            the Event
-     */
     private void handleMenuEvent(final Event event) {
         final Object obj = event.getSource();
 
@@ -176,8 +175,8 @@ public class MenuScreenController {
 
     @FXML
     private void handleHelpButton(final Event e) { //NOPMD
-        this.envirolment.showDialog(Dialogs.HELP.getTitle(), Dialogs.HELP.getDescription(),
-                Dialogs.DimDialogs.MEDIUM);
+        this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
+                DialogsType.DimDialogs.MEDIUM);
     }
 
     @FXML

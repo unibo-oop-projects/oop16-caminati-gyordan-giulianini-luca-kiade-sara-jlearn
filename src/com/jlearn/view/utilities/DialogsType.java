@@ -1,13 +1,14 @@
-package com.jlearn.view.screens;
+package com.jlearn.view.utilities;
+
+import com.jfoenix.controls.JFXDialog;
 
 /**
- * Enum of predefined desctiption and titles for dialog.
- *
+ * Enum of predefined desctiption and titles for {@link JFXDialog}.
  */
-public enum Dialogs {
+public enum DialogsType {
 
     /**
-     * Help dialog.
+     * Help {@link DialogsType}for help button.
      */
     HELP("DON'T WORRY WE CAN HELP YOU", "1) Click on the menu and select theory.\n"
             + "2) Click on practice and start exercice.\n"
@@ -19,22 +20,14 @@ public enum Dialogs {
     private final String descrizione;
     private final DimDialogs dim;
 
-    /**
-     * Costructor of the Dialog enumeration.
-     *
-     * @param title
-     *            the String title of the dialog
-     * @param description
-     *            the String description of the dialog
-     */
-    Dialogs(final String title, final String description, final DimDialogs size) {
+    DialogsType(final String title, final String description, final DimDialogs size) {
         this.titolo = title;
         this.descrizione = description;
         this.dim = size;
     }
 
     /**
-     * Get the title Dialog.
+     * Get the title {@link DialogsType}.
      *
      * @return the String title.
      */
@@ -43,7 +36,7 @@ public enum Dialogs {
     }
 
     /**
-     * Get the description Dialog.
+     * Get the description {@link DialogsType}.
      *
      * @return the String description
      */
@@ -52,16 +45,16 @@ public enum Dialogs {
     }
 
     /**
-     * Get the dim.
+     * Get the DimDialogs.
      *
-     * @return the Dim
+     * @return the {@link DimDialogs}
      */
     public DimDialogs getDim() {
         return this.dim;
     }
 
     /**
-     * Enum for text dim.
+     * Enum for text {@link DimDialogs}. You can set all the dimensions.
      *
      */
     public enum DimDialogs {
@@ -84,33 +77,5 @@ public enum Dialogs {
         public int getDim() {
             return this.dim;
         }
-
     }
-
-    /**
-     * Enum for icon dimension for Notification.
-     */
-    public enum NotificationType {
-        /**
-         * Dims.
-         */
-        ERROR(1), WARNING(2), SUCCESS(3), INFO(4), DEFAULT(0);
-
-        private int dim;
-
-        NotificationType(final int size) {
-            this.dim = size;
-        }
-
-        /**
-         * Get the dim.
-         *
-         * @return the dim
-         */
-        public int getValue() {
-            return this.dim;
-        }
-
-    }
-
 }

@@ -1,13 +1,15 @@
 package com.jlearn.view;
 
+import java.awt.Frame;
 import java.io.IOException;
+import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
 import com.jlearn.controller.Main;
-import com.jlearn.view.screens.Dialogs.DimDialogs;
-import com.jlearn.view.screens.Dialogs.NotificationType;
 import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -16,13 +18,18 @@ import javafx.event.EventHandler;
 import javafx.scene.CacheHint;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 /**
- * The environlment.
+ * The environlment; this class if the core of the the framework for cahrging new screens. All the javafx application
+ * relie to this class, this is a only instace classs(singleton).
+ * <p>
+ * This environment has all the Nodes of the application: Stages Scenese and Panels.
+ *
  */
 public final class FXEnvironment extends Application {
 
@@ -33,9 +40,6 @@ public final class FXEnvironment extends Application {
     private final Scene mainScene;
     private Stage primaryStage;
 
-    /**
-     * Constructor.
-     */
     private FXEnvironment() {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
@@ -51,7 +55,10 @@ public final class FXEnvironment extends Application {
     }
 
     /**
-     * The getter method for the singleton.
+     * The getter method for the singleton. This retur an instance of the environment, it builds so the Stage the Scene,
+     * charge all the sheets and set the main pane.
+     * <p>
+     * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
      *
      * @return the Fxenviroment
      */
@@ -64,14 +71,14 @@ public final class FXEnvironment extends Application {
     }
 
     /**
-     * Show a Material desing dialog.
+     * Show a {@link JFXDialog} into the main {@link Pane}.
      *
      * @param title
      *            the String title dialog
      * @param description
      *            the STring description
      * @param size
-     *            the size 1, 2, 3
+     *            the {@link DimDialogs} size
      */
     public void showDialog(final String title, final String description, final DimDialogs size) {
         String css = "";
@@ -104,18 +111,18 @@ public final class FXEnvironment extends Application {
     }
 
     /**
-     * Show notification popup.
+     * Show a {@link Notification} popup into the main windows of the operating system.
      *
      * @param title
-     *            the String title of the notification
+     *            the String title of the {@link Notification}
      * @param message
-     *            the String text of the notification
+     *            the String text of the {@link Notification}
      * @param secondsDuration
-     *            the number of second of the notification
+     *            the number of second of the {@link Notification}
      * @param notiType
-     *            the {@link NotificationType} of the notification
+     *            the {@link NotificationType} of the {@link Notification}
      * @param ev
-     *            the {@link EventHandler} ev, lalmba event
+     *            the {@link EventHandler} ev, lalmba
      */
     public void showNotificationPopup(final String title, final String message,
             final int secondsDuration, final NotificationType notiType,
@@ -146,11 +153,6 @@ public final class FXEnvironment extends Application {
 
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see javafx.application.Application#start(javafx.stage.Stage)
-     */
     @Override
     public void start(final Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -160,17 +162,20 @@ public final class FXEnvironment extends Application {
     }
 
     /**
-     * @return The main application window
+     * The main {@link Frame} of the application.
+     *
+     * @return The main application {@link Frame}
      */
     public Stage getMainStage() {
         return this.primaryStage;
     }
 
     /**
+     * All the node are charged in a {@link Map}, this method return the {@link Node} stored.
      *
      * @param screen
-     *            the fxmlscreen
-     * @return the Node loaded
+     *            the {@link FXMLScreens}
+     * @return the {@link Node} loaded
      */
     public Node getNode(final FXMLScreens screen) {
         return this.loader.getLoadedNode(screen);
@@ -184,8 +189,10 @@ public final class FXEnvironment extends Application {
     }
 
     /**
+     * Display the {@link FXMLScreens} into this scene.
+     *
      * @param screen
-     *            the screen to display
+     *            the {@link FXMLScreens} to display
      */
     public void displayScreen(final FXMLScreens screen) {
         try {
@@ -198,10 +205,10 @@ public final class FXEnvironment extends Application {
     }
 
     /**
-     * Loads a screen ad sets its controller.
+     * Loads a {@link FXMLScreens} ad sets its controller.
      *
      * @param screen
-     *            the fxmlscreen
+     *            the {@link FXMLScreens}
      * @param controller
      *            the controller
      */

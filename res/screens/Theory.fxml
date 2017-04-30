@@ -39,7 +39,7 @@
             </HBox>
          </left>
          <right>
-            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#radioButtonPressed" text="Levels" BorderPane.alignment="CENTER">
+            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Levels" BorderPane.alignment="CENTER">
                <padding>
                   <Insets right="20.0" />
                </padding>
