@@ -13,6 +13,12 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVRecord;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
@@ -30,7 +36,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
     public ControllerfileIOImpl() throws IOException {
         this.file1 = new File(System.getProperty("user.home") + System.getProperty("file.separator") + "topars.csv");
 
-        this.chechkfile(this.file1);
+        this.checkfile(this.file1);
     }
 
     @Override
@@ -51,10 +57,10 @@ public class ControllerfileIOImpl implements ControllerfileIO {
 
     }
 
-    private void chechkfile(final File file) throws IOException {
+    private void checkfile(final File file) throws IOException {
 
-        if (!file.exists()) {
-            file.createNewFile();
+        if (!file.exists() && !file.createNewFile()) {
+            System.out.println("ERROR CAN'T CREATE NEW FILE");
         }
 
         if (!file.canRead()) {
@@ -71,15 +77,15 @@ public class ControllerfileIOImpl implements ControllerfileIO {
         try (ObjectOutputStream fileout = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(file)))) {
             return fileout;
-        } catch (final FileNotFoundException e) {
-            System.out.println("A problem whit acces file" + e.getMessage());
-        } catch (final SecurityException e) {
-            System.out.println("Problem whit the permission of the file writable,redable" + e.getMessage());
-        } catch (final IOException e) {
-            System.out.println("Error on writing" + e.getMessage());
-        } catch (final Exception e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
+        } catch (final FileNotFoundException exception) {
+            System.out.println("A problem whit acces file" + exception.getMessage());
+        } catch (final SecurityException exception) {
+            System.out.println("Problem whit the permission of the file writable,redable" + exception.getMessage());
+        } catch (final IOException exception) {
+            System.out.println("Error on writing" + exception.getMessage());
+        } catch (final Exception exception) {
+            System.out.println(exception.getMessage());
+            exception.printStackTrace();
         }
         return null;
 
@@ -89,42 +95,57 @@ public class ControllerfileIOImpl implements ControllerfileIO {
         try (ObjectInputStream filein = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(file)))) {
             return filein;
-        } catch (final FileNotFoundException e) {
-            System.out.println("A problem whit acces file" + e.getMessage());
-        } catch (final SecurityException e) {
-            System.out.println("Problem whit the permission of the file writable,redable" + e.getMessage());
-        } catch (final IOException e) {
-            System.out.println("Error on writing" + e.getMessage());
-        } catch (final Exception e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
+        } catch (final FileNotFoundException exception) {
+            System.out.println("A problem whit acces file" + exception.getMessage());
+        } catch (final SecurityException exception) {
+            System.out.println("Problem whit the permission of the file writable,redable" + exception.getMessage());
+        } catch (final IOException exception) {
+            System.out.println("Error on writing" + exception.getMessage());
+        } catch (final Exception exception) {
+            System.out.println(exception.getMessage());
+            exception.printStackTrace();
         }
         return null;
 
     }
 
     private BufferedWriter getBufferedsWriter(final File file) {
-        try (final BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
             return writer;
-        } catch (final IOException e) {
+        } catch (final IOException exception) {
             // TODO: handle exception
-        } catch (final Exception e) {
-            // TODO: handle exception
+        } catch (final Exception exception) {
+            System.out.println(exception.getMessage());
+            exception.printStackTrace();
         }
         return null;
 
     }
 
     private BufferedReader getBufferedReader(final File file) {
-        try (BufferedReader writer = new BufferedReader(new FileReader(file))) {
-            return writer;
-        } catch (final IOException e) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            return reader;
+        } catch (final IOException exception) {
             // TODO: handle exception
-        } catch (final Exception e) {
-            // TODO: handle exception
+        } catch (final Exception exception) {
+            System.out.println(exception.getMessage());
+            exception.printStackTrace();
         }
         return null;
 
+    }
+
+    public void getcsv(final File file) throws IOException {
+
+        final Reader io = this.getBufferedReader(file);
+        for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter('|').withDelimiter(':').parse(io)) {
+            final List<String> lista = new ArrayList<>();
+            for (final String field : record) {
+                System.out.print("\"" + field + "\", ");
+                lista.add(field);
+            }
+            System.out.println(lista);
+        }
     }
 
 }
