@@ -3,7 +3,7 @@ package com.jlearn.view.screens;
 import org.controlsfx.control.Rating;
 
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.Dialogs.Dim;
+import com.jlearn.view.screens.Dialogs.DimDialogs;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
@@ -50,9 +50,9 @@ public class DrawerScreenController {
     private void printRatings() {
         if (this.ratings.getRating() > 2) {
             this.environment.showDialog("Evaluation",
-                    "Thank you for givin us: " + this.ratings.getRating() + " stars.", Dim.MEDIUM);
+                    "Thank you for givin us: " + this.ratings.getRating() + " stars.", DimDialogs.MEDIUM);
         } else {
-            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", Dim.MEDIUM);
+            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", DimDialogs.MEDIUM);
         }
     }
 

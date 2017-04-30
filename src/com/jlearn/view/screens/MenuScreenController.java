@@ -7,6 +7,7 @@ import org.controlsfx.control.ToggleSwitch;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.screens.Dialogs.NotificationType;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;
@@ -160,20 +161,23 @@ public class MenuScreenController {
         if (obj.equals(this.menu)) {
             System.out.println("menu");
         } else if (obj.equals(this.menuTheory)) {
-            System.out.println("theory");
+            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", 2, NotificationType.INFO,
+                    e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.THEORY);
         } else if (obj.equals(this.menuPractice)) {
-            System.out.println("practice");
+            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", 2, NotificationType.INFO,
+                    e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
         } else if (obj.equals(this.menuSettings)) {
-            System.out.println("settings");
+            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", 2, NotificationType.INFO,
+                    e -> System.out.println("noti clicked"));
         }
     }
 
     @FXML
     private void handleHelpButton(final Event e) { //NOPMD
         this.envirolment.showDialog(Dialogs.HELP.getTitle(), Dialogs.HELP.getDescription(),
-                Dialogs.Dim.MEDIUM);
+                Dialogs.DimDialogs.MEDIUM);
     }
 
     @FXML
@@ -187,6 +191,7 @@ public class MenuScreenController {
     //HANDLE EVENT FROM MENU
     @FXML
     private void handleButtonCredits(final Event event) { //NOPMD
+
         if (this.buttonCredits.isSelected()) {
             if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
                 this.menu.close();

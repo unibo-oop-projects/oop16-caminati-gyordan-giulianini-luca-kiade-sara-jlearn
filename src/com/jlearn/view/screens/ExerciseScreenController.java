@@ -10,7 +10,7 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.UI;
-import com.jlearn.view.screens.Dialogs.Dim;
+import com.jlearn.view.screens.Dialogs.DimDialogs;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import javafx.application.Platform;
@@ -174,7 +174,6 @@ public class ExerciseScreenController implements UI {
     private void handleBackMenu(final Event event) { //NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
-            System.out.println("ciao");
             this.envirolment.displayScreen(FXMLScreens.MENU);
         } else if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED)
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
@@ -189,7 +188,7 @@ public class ExerciseScreenController implements UI {
         if (ev.getValue() == 0) {
             Platform.runLater(() -> {
                 this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
-                        Dim.MEDIUM);
+                        DimDialogs.MEDIUM);
             });
         }
     }

@@ -5,16 +5,21 @@ import java.io.IOException;
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
 import com.jlearn.controller.Main;
-import com.jlearn.view.screens.Dialogs.Dim;
+import com.jlearn.view.screens.Dialogs.DimDialogs;
+import com.jlearn.view.screens.Dialogs.NotificationType;
 import com.jlearn.view.screens.FXMLScreens;
 
+import eu.hansolo.enzo.notification.Notification;
+import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.scene.CacheHint;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * The environlment.
@@ -68,7 +73,7 @@ public final class FXEnvironment extends Application {
      * @param size
      *            the size 1, 2, 3
      */
-    public void showDialog(final String title, final String description, final Dim size) {
+    public void showDialog(final String title, final String description, final DimDialogs size) {
         String css = "";
         final JFXDialogLayout content = new JFXDialogLayout();
         final Text titolo = new Text(title);
@@ -96,6 +101,49 @@ public final class FXEnvironment extends Application {
         dialog.show();
         content.setCache(true);
         content.setCacheHint(CacheHint.SPEED);
+    }
+
+    /**
+     * Show notification popup.
+     *
+     * @param title
+     *            the String title of the notification
+     * @param message
+     *            the String text of the notification
+     * @param secondsDuration
+     *            the number of second of the notification
+     * @param notiType
+     *            the {@link NotificationType} of the notification
+     * @param ev
+     *            the {@link EventHandler} ev, lalmba event
+     */
+    public void showNotificationPopup(final String title, final String message,
+            final int secondsDuration, final NotificationType notiType,
+            final EventHandler<NotificationEvent> ev) {
+
+        final Notification notification = new Notification(title, message);
+        final Notification.Notifier no = Notification.Notifier.INSTANCE;
+
+        no.setOnNotificationPressed(ev);
+        no.setPopupLifetime(Duration.seconds(secondsDuration));
+        switch (notiType.getValue()) {
+        case 1:
+            no.notifyError(title, message);
+            break;
+        case 2:
+            no.notifyWarning(title, message);
+            break;
+        case 3:
+            no.notifySuccess(title, message);
+            break;
+        case 4:
+            no.notifyInfo(title, message);
+            break;
+        default:
+            no.notify(notification);
+            break;
+        }
+
     }
 
     /*

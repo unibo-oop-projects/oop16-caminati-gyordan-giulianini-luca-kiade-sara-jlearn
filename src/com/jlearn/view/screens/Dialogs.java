@@ -14,10 +14,10 @@ public enum Dialogs {
             + "3) Click on statistics and see your stats.\n"
             + "4) Only one player at time.\n"
             + "ENJOY!!!",
-            Dim.SMALL);
+            DimDialogs.SMALL);
     private final String titolo;
     private final String descrizione;
-    private final Dim dim;
+    private final DimDialogs dim;
 
     /**
      * Costructor of the Dialog enumeration.
@@ -27,7 +27,7 @@ public enum Dialogs {
      * @param description
      *            the String description of the dialog
      */
-    Dialogs(final String title, final String description, final Dim size) {
+    Dialogs(final String title, final String description, final DimDialogs size) {
         this.titolo = title;
         this.descrizione = description;
         this.dim = size;
@@ -56,7 +56,7 @@ public enum Dialogs {
      *
      * @return the Dim
      */
-    public Dim getDim() {
+    public DimDialogs getDim() {
         return this.dim;
     }
 
@@ -64,7 +64,7 @@ public enum Dialogs {
      * Enum for text dim.
      *
      */
-    public enum Dim {
+    public enum DimDialogs {
         /**
          * Dims.
          */
@@ -72,7 +72,7 @@ public enum Dialogs {
 
         private int dim;
 
-        Dim(final int size) {
+        DimDialogs(final int size) {
             this.dim = size;
         }
 
@@ -82,6 +82,32 @@ public enum Dialogs {
          * @return the dim
          */
         public int getDim() {
+            return this.dim;
+        }
+
+    }
+
+    /**
+     * Enum for icon dimension for Notification.
+     */
+    public enum NotificationType {
+        /**
+         * Dims.
+         */
+        ERROR(1), WARNING(2), SUCCESS(3), INFO(4), DEFAULT(0);
+
+        private int dim;
+
+        NotificationType(final int size) {
+            this.dim = size;
+        }
+
+        /**
+         * Get the dim.
+         *
+         * @return the dim
+         */
+        public int getValue() {
             return this.dim;
         }
 
