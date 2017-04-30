@@ -2,7 +2,6 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -21,14 +20,9 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuBar;
 import javafx.scene.control.ProgressIndicator;
-import javafx.scene.control.SplitPane;
-import javafx.scene.control.TitledPane;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 
 /**
  * Exercise controller for the Exercise.
@@ -39,42 +33,11 @@ import javafx.scene.layout.HBox;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class ExerciseScreenController implements UI {
+public final class ExerciseScreenController implements UI {
 
     private static final int N_LEVELS = 10;
 
-    //private static final int MENU_ICON_SIZE = 20;
-
-    @FXML
-    private BorderPane mainBorderPanel; //NOPMD
-
-    @FXML
-    private HBox toobarHbox; //NOPMD
-
-    @FXML
-    private MenuBar menuBar; //NOPMD
-
-    @FXML
-    private HBox bottomHbox; //NOPMD
-
-    @FXML
-    private TitledPane titledPaneTrueFalse, titledPaneMultiple, titledPaneComplete, titledPaneAudio; //NOPMD
-
-    @FXML
-    private SplitPane splitPaneTrueFalse, splitPaneMultiple, splitPaneComplete, splitPaneAudio; //NOPMD
-
-    @FXML
-    private AnchorPane anchorPaneTrueFalseQuestion, anchorPaneTrueFalseAnswer; //NOPMD
-
-    @FXML
-    private AnchorPane anchorPaneMultipleQuestion, anchorPaneMultipleAnswer; //NOPMD
-
-    @FXML
-    private AnchorPane anchorPaneCompleteAnswer, anchorPaneCompleteQuestion; //NOPMD
-
-    @FXML
-    private AnchorPane anchorPaneAudioQuestion, anchorPaneAudioAnswer; //NOPMD
-
+    //____________________________________________________FXML VAR________________________________________________
     @FXML
     private Lcd timer;
 
@@ -82,23 +45,22 @@ public class ExerciseScreenController implements UI {
     private JFXHamburger hamburgerMenu;
 
     @FXML
-    private JFXButton itemMenu1, itemMenu2; //NOPMD
-
-    @FXML
-    private JFXDrawer drawerLevels; //DRAWER FOR LEVELSF
-
-    @FXML
     private JFXRadioButton radioButtonDrawer;
 
     @FXML
     private ProgressIndicator progressBar;
 
-    //______DRAWER VAR_______
+    //____________________________________________________DRAWER VAR______________________________________________
+    @FXML
+    private JFXDrawer drawerLevels; //DRAWER FOR LEVELS
+
     private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
     private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
 
+    //____________________________________________________HAMBURGER VAR___________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
 
+    //_____________________________________________________LOCAL VAR______________________________________________
     private final FXEnvironment envirolment;
     private final ControllerExercise controller;
 
@@ -163,7 +125,6 @@ public class ExerciseScreenController implements UI {
             this.listView.getItems().add(label);
         }
         this.listView.setId("listView");
-
     }
 
     @FXML

@@ -8,8 +8,8 @@ import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
 import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
-import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.NotificationType;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -126,7 +126,7 @@ public final class FXEnvironment extends Application {
      */
     public void showNotificationPopup(final String title, final String message,
             final int secondsDuration, final NotificationType notiType,
-            final EventHandler<NotificationEvent> ev) {
+            final EventHandler<NotificationEvent> ev) { //_____________________________PATTERN STRATEGY
 
         final Notification notification = new Notification(title, message);
         final Notification.Notifier no = Notification.Notifier.INSTANCE;

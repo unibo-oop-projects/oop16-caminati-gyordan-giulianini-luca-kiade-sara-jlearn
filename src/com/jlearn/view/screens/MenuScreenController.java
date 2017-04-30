@@ -5,7 +5,6 @@ import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
@@ -36,13 +35,11 @@ import javafx.scene.layout.VBox;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class MenuScreenController {
+public final class MenuScreenController {
 
     private static final double MENU_ITEM_SIZE = 50;
 
-    @FXML
-    private BorderPane nodeBorderMenu; //NOPMD
-
+    //____________________________________________________FXML VAR________________________________________________
     @FXML
     private ToggleSwitch buttonCredits;
 
@@ -54,18 +51,14 @@ public class MenuScreenController {
 
     @FXML
     private HBox hboxCenter;
-
-    @FXML
-    private JFXButton helpButton; //NOPMD
-
-    //ENVIRONMENT
-    private final FXEnvironment envirolment;
-
-    //MENU VARIABLE
+    //____________________________________________________MENU VAR________________________________________________
     private RadialMenu menu;
     private RadialMenuItem menuTheory;
     private RadialMenuItem menuPractice;
     private RadialMenuItem menuSettings;
+
+    //____________________________________________________LOCAL VAR________________________________________________
+    private final FXEnvironment envirolment;
 
     /**
      * The constructor of the controller.

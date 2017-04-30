@@ -2,7 +2,6 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -17,10 +16,8 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuBar;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 
 /**
  * Theory controller for the Theory.
@@ -31,29 +28,14 @@ import javafx.scene.layout.HBox;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class TheoryScreenController implements UI {
+public final class TheoryScreenController implements UI {
 
     private static final int N_LEVELS = 10;
 
-    //private static final int MENU_ICON_SIZE = 20;
-
-    @FXML
-    private BorderPane mainBorderPanel; //NOPMD
-
-    @FXML
-    private HBox toobarHbox; //NOPMD
-
-    @FXML
-    private MenuBar menuBar; //NOPMD
-
-    @FXML
-    private HBox bottomHbox; //NOPMD
+    //____________________________________________________FXML VAR________________________________________________
 
     @FXML
     private JFXHamburger hamburgerMenu;
-
-    @FXML
-    private JFXButton itemMenu1, itemMenu2; //NOPMD
 
     @FXML
     private JFXDrawer drawerLevels; //DRAWER FOR LEVELSF
@@ -61,12 +43,14 @@ public class TheoryScreenController implements UI {
     @FXML
     private JFXRadioButton radioButtonDrawer;
 
-    //______DRAWER VAR_______
+    //____________________________________________________DRAWER VAR________________________________________________
     private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
     private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
 
+    //____________________________________________________HAMBURGER VAR________________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
 
+    //____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
     private final ControllerExercise controller; //NOPMD
 

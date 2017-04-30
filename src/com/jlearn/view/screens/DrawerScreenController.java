@@ -9,7 +9,6 @@ import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.layout.BorderPane;
 
 /**
  * Drawer controller for the Drawer.
@@ -20,15 +19,13 @@ import javafx.scene.layout.BorderPane;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class DrawerScreenController {
+public final class DrawerScreenController {
 
-    @FXML
-    private BorderPane menuDrawerPane; //NOPMD
-
+    //____________________________________________________FXML VAR________________________________________________
     @FXML
     private Rating ratings;
-
-    private final FXEnvironment environment; //NOPMD
+    //____________________________________________________LOCAL VAR________________________________________________
+    private final FXEnvironment environment;
 
     /**
      * Constructor that calls the {@link FXEnvironment} to store the {@link Node}. This {@link Node} will be charged

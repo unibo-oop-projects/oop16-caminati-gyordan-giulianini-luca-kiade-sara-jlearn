@@ -14,10 +14,10 @@
    <top>
       <ToolBar cache="true" cacheHint="SPEED" focusTraversable="false" nodeOrientation="RIGHT_TO_LEFT" opacity="0.5" BorderPane.alignment="CENTER">
         <items>
-            <HBox>
+            <HBox cache="true" cacheHint="SPEED">
                <children>
-                  <JFXButton id="option-button" fx:id="helpButton" onAction="#handleHelpButton" text="?" />
-                  <ToggleSwitch id="drawer-button" fx:id="buttonCredits" onMouseClicked="#handleButtonCredits" HBox.hgrow="ALWAYS">
+                  <JFXButton id="option-button" fx:id="helpButton" cache="true" cacheHint="SPEED" onAction="#handleHelpButton" text="?" />
+                  <ToggleSwitch id="drawer-button" fx:id="buttonCredits" cache="true" cacheHint="SPEED" onMouseClicked="#handleButtonCredits" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets top="4.0" />
                      </padding>
@@ -33,7 +33,7 @@
             <Cursor fx:constant="DEFAULT" />
          </cursor>
          <children>
-            <HBox fx:id="hboxCenter" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" VBox.vgrow="NEVER" />
+            <HBox fx:id="hboxCenter" alignment="CENTER" cache="true" cacheHint="SPEED" nodeOrientation="RIGHT_TO_LEFT" VBox.vgrow="NEVER" />
          </children>
       </VBox>
    </center>
