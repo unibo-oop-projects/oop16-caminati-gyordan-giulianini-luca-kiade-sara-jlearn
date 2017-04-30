@@ -1,5 +1,6 @@
 package com.jlearn.controller.serialize;
 
+import java.io.IOException;
 
 /**
  *
@@ -13,12 +14,13 @@ public interface ControllerfileIO {
 
     /**
      * Save the stats on file.
+     *
+     * @return path
+     *
+     *
+     * @throws ClassNotFoundException
+     *
      */
-    void saveStats();
-
-    /**
-     * Read the stats file.
-     */
-    void readStats();
+    java.util.List<Object> readallperson(String path) throws ClassNotFoundException, IOException;
 
 }

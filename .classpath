@@ -14,5 +14,6 @@
 	<classpathentry kind="lib" path="lib/Enzo-0.3.6.jar"/>
 	<classpathentry kind="lib" path="lib/ikonli-core-1.9.0.jar"/>
 	<classpathentry kind="lib" path="lib/Medusa-7.7.jar"/>
+	<classpathentry kind="lib" path="lib/commons-csv-1.4.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
