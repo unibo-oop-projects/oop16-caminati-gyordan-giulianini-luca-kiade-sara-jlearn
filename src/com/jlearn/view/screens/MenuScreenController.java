@@ -17,6 +17,8 @@ import eu.hansolo.enzo.radialmenu.RadialMenuItem;
 import eu.hansolo.enzo.radialmenu.RadialMenuItemBuilder;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptions;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
+import javafx.animation.RotateTransition;
+import javafx.animation.ScaleTransition;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -25,6 +27,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * Menu controller for the Menu.
@@ -59,6 +62,7 @@ public final class MenuScreenController {
 
     //____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
+    private int easterEgg;
 
     /**
      * The constructor of the controller.
@@ -81,7 +85,6 @@ public final class MenuScreenController {
     private void initialize() throws IOException { //NOPMD
         this.buildDrawer();
         this.createMenu();
-
     }
 
     /**
@@ -170,6 +173,10 @@ public final class MenuScreenController {
     private void handleHelpButton(final Event e) { //NOPMD
         this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
                 DialogsType.DimDialogs.MEDIUM);
+        this.easterEgg++;
+        if (this.easterEgg == 3) {
+            this.esterEggTransition();
+        }
     }
 
     @FXML
@@ -192,5 +199,23 @@ public final class MenuScreenController {
         } else {
             this.menuDrawer.close();
         }
+    }
+
+    private void esterEggTransition() {
+        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
+        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
+
+        scale.setCycleCount(ScaleTransition.INDEFINITE);
+        rotate.setCycleCount(RotateTransition.INDEFINITE);
+
+        //CHECKSTYLE:OFF Magicnumber
+        scale.setAutoReverse(true);
+        scale.setToX(-2);
+        scale.setToY(-2);
+
+        rotate.setToAngle(360);
+        scale.play();
+        rotate.play();
+        //CHECKSTYLE:ON Magicnumber
     }
 }
