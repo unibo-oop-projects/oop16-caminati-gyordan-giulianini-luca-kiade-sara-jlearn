@@ -1,6 +1,5 @@
 package com.jlearn.view.screens;
 
-import java.awt.Frame;
 import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
@@ -25,6 +24,7 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
  * Menu controller for the Menu.
@@ -85,7 +85,7 @@ public final class MenuScreenController {
     }
 
     /**
-     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Frame}.
+     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Stage}.
      */
     public void show() {
         this.envirolment.displayScreen(FXMLScreens.MENU);
