@@ -37,7 +37,8 @@ public final class Main {
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
         final ExerciseScreenController esController = new ExerciseScreenController(envirolment, controllerExercise);
         controllerExercise.attacheUI(esController);
-
+        final ControllerIOImpl ioController = new ControllerIOImpl(); /*j*/
+        ioController.attacheUI(esController); /*j*/
         final MenuScreenController controller = new MenuScreenController(envirolment);
         drawerController.getClass();
         esController.getClass(); // tolgo il warning

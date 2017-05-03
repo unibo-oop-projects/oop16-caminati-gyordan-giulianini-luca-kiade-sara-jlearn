@@ -12,7 +12,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -36,31 +35,14 @@ public class ControllerfileIOImpl implements ControllerfileIO {
      **/
     public ControllerfileIOImpl() throws IOException {
 
-        try {
-            Files.createDirectory(ControllerfileIOImpl.getdefpath());
-        } catch (final FileAlreadyExistsException e) {
-            System.out.println("Directory alredy exist");
-        }
+        Files.createDirectory(ControllerfileIOImpl.getdefpath());
 
-        try {
-            Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), USER));
+        Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), USER));
 
-        } catch (final FileAlreadyExistsException e) {
-            System.out.println("User alredy exist");
-        }
+        Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), EXERCISE));
 
-        try {
-            Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), EXERCISE));
-        } catch (final FileAlreadyExistsException e) {
-            System.out.println("Exercise alredy exist");
-        }
+        Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), UNIT));
 
-        try {
-            Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), UNIT));
-
-        } catch (final FileAlreadyExistsException e) {
-            System.out.println("Unit alredy exist");
-        }
     }
 
     /**
@@ -95,88 +77,64 @@ public class ControllerfileIOImpl implements ControllerfileIO {
         return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), USER);
     }
 
-    private static ObjectOutputStream genOutputStream(final String path) {
+    private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
         try (ObjectOutputStream fileout = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(path)))) {
             return fileout;
-        } catch (final FileNotFoundException exception) {
-            System.out.println("A problem whit acces file" + exception.getMessage());
-        } catch (final SecurityException exception) {
-            System.out.println("Problem whit the permission of the file writable,redable" + exception.getMessage());
-        } catch (final Exception exception) {
-            System.out.println(exception.getMessage());
-            exception.printStackTrace();
         }
-        return null;
 
     }
 
-    private static ObjectInputStream genImputStream(final String path) {
+    private static ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
         try (ObjectInputStream filein = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(path)))) {
             return filein;
-        } catch (final FileNotFoundException exception) {
-            System.out.println("A problem whit acces file" + exception.getMessage());
-        } catch (final SecurityException exception) {
-            System.out.println("Problem whit the permission of the file writable,redable" + exception.getMessage());
-        } catch (final Exception exception) {
-            System.out.println(exception.getMessage());
-            exception.printStackTrace();
         }
-        return null;
 
     }
 
-    private static BufferedWriter genBufferedsWriter(final String path) {
+    private static BufferedWriter genBufferedsWriter(final String path) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
             return writer;
-        } catch (final Exception exception) {
-            System.out.println(exception.getMessage());
-            exception.printStackTrace();
         }
-        return null;
 
     }
 
-    private static BufferedReader genBufferedReader(final String path) {
+    private static BufferedReader genBufferedReader(final String path) throws FileNotFoundException, IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
             return reader;
-        } catch (final Exception exception) {
-            System.out.println(exception.getMessage());
-            exception.printStackTrace();
         }
-        return null;
 
     }
 
     @Override
-    public BufferedWriter getCsvExerciseWriter() {
+    public BufferedWriter getCsvExerciseWriter() throws IOException {
         return ControllerfileIOImpl.genBufferedsWriter(ControllerfileIOImpl.getPathCsv().toString());
     }
 
     @Override
-    public ObjectInputStream getTxtUnitInpObj() {
+    public ObjectInputStream getTxtUnitInpObj() throws FileNotFoundException, IOException {
         return ControllerfileIOImpl.genImputStream(ControllerfileIOImpl.getPathUnit().toString());
     }
 
     @Override
-    public BufferedReader getTxtUserReader() {
+    public BufferedReader getTxtUserReader() throws FileNotFoundException, IOException {
         return ControllerfileIOImpl.genBufferedReader(ControllerfileIOImpl.getPathUser().toString());
     }
 
     @Override
-    public BufferedReader getCsvExerciseReader() {
+    public BufferedReader getCsvExerciseReader() throws FileNotFoundException, IOException {
         return ControllerfileIOImpl.genBufferedReader(ControllerfileIOImpl.getPathCsv().toString());
     }
 
     @Override
-    public ObjectOutputStream getTxtUnitOutObj() {
+    public ObjectOutputStream getTxtUnitOutObj() throws FileNotFoundException, IOException {
         return ControllerfileIOImpl.genOutputStream(ControllerfileIOImpl.getPathCsv().toString());
 
     }
 
     @Override
-    public BufferedWriter getTxtUserWriter() {
+    public BufferedWriter getTxtUserWriter() throws IOException {
         return ControllerfileIOImpl.genBufferedsWriter(ControllerfileIOImpl.getPathCsv().toString());
 
     }

@@ -2,6 +2,8 @@ package com.jlearn.controller.serialize;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
@@ -14,37 +16,59 @@ public interface ControllerfileIO {
     /**
      *
      * @return the objectinputstream of the units file
+     * @throws IOException
+     *             Some error in reading/writing file
+     *
+     * @throws FileNotFoundException
+     *             File not found!
      */
-    ObjectInputStream getTxtUnitInpObj();
+    ObjectInputStream getTxtUnitInpObj() throws FileNotFoundException, IOException;
 
     /**
      *
      * @return the bufferedreader of the users file
+     * @throws IOException
+     *             Some error in reading/writing file
+     * @throws FileNotFoundException
+     *             File not found!
      */
-    BufferedReader getTxtUserReader();
+    BufferedReader getTxtUserReader() throws FileNotFoundException, IOException;
 
     /**
      *
      * @return the objectoutputstream of the unit file
+     * @throws IOException
+     *             Some error in reading/writing file
+     * @throws FileNotFoundException
+     *             File not found!
      */
-    ObjectOutputStream getTxtUnitOutObj();
+    ObjectOutputStream getTxtUnitOutObj() throws FileNotFoundException, IOException;
 
     /**
      *
      * @return the buffered writer of the users file
+     * @throws IOException
+     *             Some error in reading/writing file
+     *
      */
-    BufferedWriter getTxtUserWriter();
+    BufferedWriter getTxtUserWriter() throws IOException;
 
     /**
      *
      * @return the bufferedwriter of the exerciseCSV file
+     * @throws IOException
+     *             Some error in reading/writing file
      */
-    BufferedWriter getCsvExerciseWriter();
+    BufferedWriter getCsvExerciseWriter() throws IOException;
 
     /**
      *
      * @return the bufferedreader of the exerciseCSV file
+     * @throws IOException
+     *             Some error in reading/writing file
+     * @throws FileNotFoundException
+     *             File not found!
      */
-    BufferedReader getCsvExerciseReader();
+    BufferedReader getCsvExerciseReader() throws FileNotFoundException, IOException;
 
 }
