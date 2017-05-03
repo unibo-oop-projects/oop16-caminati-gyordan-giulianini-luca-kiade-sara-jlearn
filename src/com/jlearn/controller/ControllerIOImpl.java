@@ -58,4 +58,16 @@ public class ControllerIOImpl implements ControllerIO {
 
     }
 
+    /**
+     *
+     * @param errorMsg
+     *            the error encounter
+     *
+     * @param type
+     *            the type of message
+     */
+    public void sendError(final String errorMsg, final int type) {
+        System.out.println("x");
+    }
+
 }
