@@ -17,7 +17,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
- * The environlment.
+ * The environment.
  */
 public final class FXEnvironment extends Application {
 

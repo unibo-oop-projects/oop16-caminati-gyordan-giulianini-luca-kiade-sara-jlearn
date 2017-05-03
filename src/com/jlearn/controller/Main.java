@@ -26,7 +26,7 @@ public final class Main {
      * @param args
      *            the args
      * @throws IOException
-     *             teh exceptino
+     *             The exception
      */
     public static void main(final String[] args) throws IOException {
         PlatformImpl.startup(() -> {
