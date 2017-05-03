@@ -1,26 +1,50 @@
 package com.jlearn.controller.serialize;
 
-import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 /**
  *
- * Interface for the read and the save of exercise and stats file.
+ * Interface for reading and saving exercises and stats file.
  */
 public interface ControllerfileIO {
-    /**
-     * Read the exercise file.
-     */
-    void readExercise();
 
     /**
-     * Save the stats on file.
      *
-     * @return path
-     *
-     *
-     * @throws ClassNotFoundException
-     *
+     * @return the objectinputstream of persons file
      */
-    java.util.List<Object> readallperson(String path) throws ClassNotFoundException, IOException;
+    ObjectInputStream getTxtPersonInpObj();
+
+    /**
+     *
+     * @return the bufferedreaderof the users file
+     */
+    BufferedReader getTxtUserReader();
+
+    /**
+     *
+     * @return the objectoutputstream of the person file
+     */
+    ObjectOutputStream getTxtPersonOutObj();
+
+    /**
+     *
+     * @return the buffered writer of the users file
+     */
+    BufferedWriter getTxtUserWriter();
+
+    /**
+     *
+     * @return the bufferedwriter of the exerciseCSV file
+     */
+    BufferedWriter getCsvExerciseWriter();
+
+    /**
+     *
+     * @return the bufferedreader of the exerciseCSV file
+     */
+    BufferedReader getCsvExerciseReader();
 
 }
