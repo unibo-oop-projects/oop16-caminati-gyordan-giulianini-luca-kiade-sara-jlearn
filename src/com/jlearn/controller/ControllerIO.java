@@ -6,5 +6,24 @@ package com.jlearn.controller;
  *
  */
 public interface ControllerIO extends AttacherUI {
+    /**
+     *
+     */
+    void readUnitsFile();
+
+    /**
+     *
+     */
+    void writeUnitsFile();
+
+    /**
+     *
+     */
+    void readUserFile();
+
+    /**
+     *
+     */
+    void writeUserFile();
 
 }

@@ -34,4 +34,28 @@ public class ControllerIOImpl implements ControllerIO {
         this.uis.add(observedUI);
     }
 
+    @Override
+    public void readUnitsFile() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void writeUnitsFile() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void readUserFile() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void writeUserFile() {
+        // TODO Auto-generated method stub
+
+    }
+
 }
