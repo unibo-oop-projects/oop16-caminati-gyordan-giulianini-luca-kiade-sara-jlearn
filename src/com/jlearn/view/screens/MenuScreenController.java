@@ -166,6 +166,7 @@ public final class MenuScreenController {
         } else if (obj.equals(this.menuSettings)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", 2, NotificationType.INFO,
                     e -> System.out.println("noti clicked"));
+            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
         }
     }
 

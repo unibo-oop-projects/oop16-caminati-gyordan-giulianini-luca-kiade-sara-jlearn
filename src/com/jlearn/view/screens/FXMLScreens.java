@@ -18,12 +18,17 @@ public enum FXMLScreens {
     /**
      * Theory {@link FXMLScreens}.
      */
-    THEORY("/screens/Theory.fxml", ""),
+    THEORY("/screens/Theory.fxml", "/sheets/TheorySheets.css"),
 
     /**
      * Exercise {@link FXMLScreens} and {@link CSS}.
      */
     ESERCIZI("/screens/Exercise.fxml", "/sheets/ExerciseSheets.css"),
+
+    /**
+     * Statistics {@link FXMLScreens} adn {@link CSS}.
+     */
+    STATISTICS("/screens/Statistics.fxml", "/sheets/StatisticsSheets.css"),
 
     /**
      * Drawer {@link FXMLScreens} and {@link CSS}.

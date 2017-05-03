@@ -124,7 +124,7 @@ public final class ExerciseScreenController implements UI {
             final Label label = new Label("Level: " + i);
             this.listView.getItems().add(label);
         }
-        this.listView.setId("listView");
+        this.listView.setId("list-view");
     }
 
     @FXML
