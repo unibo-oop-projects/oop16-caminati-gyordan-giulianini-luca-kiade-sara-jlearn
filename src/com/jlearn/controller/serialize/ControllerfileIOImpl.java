@@ -20,16 +20,13 @@ import java.nio.file.Paths;
  * Implement ControllerfileIOImpl interface whit same function.
  */
 public class ControllerfileIOImpl implements ControllerfileIO {
-    /**
-     * name of the directory.
-     */
-    public static final String STD_NAME_DIR = "Jlearn";
 
+    private static final String STD_NAME_DIR = "Jlearn";
     private static final String HOME = "user.home";
     private static final String SEPARATOR = "file.separator";
     private static final String USER = "User.txt";
     private static final String EXERCISE = "Es.csv";
-    private static final String PERSON = "Person.txt";
+    private static final String UNIT = "Unit.txt";
 
     /**
      * Prepare the file and.
@@ -40,49 +37,65 @@ public class ControllerfileIOImpl implements ControllerfileIO {
     public ControllerfileIOImpl() throws IOException {
 
         try {
-            Files.createDirectory(this.getdefpath());
+            Files.createDirectory(ControllerfileIOImpl.getdefpath());
         } catch (final FileAlreadyExistsException e) {
             System.out.println("cartella gia presente");
         }
 
         try {
-            Files.createFile(Paths.get(this.getdefpath().toString(), USER));
+            Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), USER));
 
         } catch (final FileAlreadyExistsException e) {
             System.out.println("User alredy exist");
         }
 
         try {
-            Files.createFile(Paths.get(this.getdefpath().toString(), EXERCISE));
+            Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), EXERCISE));
         } catch (final FileAlreadyExistsException e) {
             System.out.println("Exercise alredy exist");
         }
 
         try {
-            Files.createFile(Paths.get(this.getdefpath().toString(), PERSON));
+            Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), UNIT));
 
         } catch (final FileAlreadyExistsException e) {
-            System.out.println("Person alredy exist");
+            System.out.println("Unit alredy exist");
         }
     }
 
-    private java.nio.file.Path getdefpath() {
+    /**
+     *
+     * @return return the paths of default directory.
+     */
+    public static java.nio.file.Path getdefpath() {
         return Paths.get(System.getProperty(HOME), System.getProperty(SEPARATOR), STD_NAME_DIR);
     }
 
-    private java.nio.file.Path getPathCsv() {
-        return Paths.get(this.getdefpath().toString(), System.getProperty(SEPARATOR), EXERCISE);
+    /**
+     *
+     * @return return the paths of exercise file.
+     */
+    public static java.nio.file.Path getPathCsv() {
+        return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), EXERCISE);
     }
 
-    private java.nio.file.Path getPathPerson() {
-        return Paths.get(this.getdefpath().toString(), System.getProperty(SEPARATOR), PERSON);
+    /**
+     *
+     * @return return the paths of unit file.
+     */
+    public static java.nio.file.Path getPathUnit() {
+        return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), UNIT);
     }
 
-    private java.nio.file.Path getPathUser() {
-        return Paths.get(this.getdefpath().toString(), System.getProperty(SEPARATOR), USER);
+    /**
+     *
+     * @return return the paths of user file..
+     */
+    public static java.nio.file.Path getPathUser() {
+        return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), USER);
     }
 
-    private ObjectOutputStream genOutputStream(final String path) {
+    private static ObjectOutputStream genOutputStream(final String path) {
         try (ObjectOutputStream fileout = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(path)))) {
             return fileout;
@@ -98,7 +111,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
 
     }
 
-    private ObjectInputStream genImputStream(final String path) {
+    private static ObjectInputStream genImputStream(final String path) {
         try (ObjectInputStream filein = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(path)))) {
             return filein;
@@ -114,7 +127,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
 
     }
 
-    private BufferedWriter genBufferedsWriter(final String path) {
+    private static BufferedWriter genBufferedsWriter(final String path) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
             return writer;
         } catch (final Exception exception) {
@@ -125,7 +138,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
 
     }
 
-    private BufferedReader genBufferedReader(final String path) {
+    private static BufferedReader genBufferedReader(final String path) {
         try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
             return reader;
         } catch (final Exception exception) {
@@ -138,33 +151,33 @@ public class ControllerfileIOImpl implements ControllerfileIO {
 
     @Override
     public BufferedWriter getCsvExerciseWriter() {
-        return this.genBufferedsWriter(this.getPathCsv().toString());
+        return ControllerfileIOImpl.genBufferedsWriter(ControllerfileIOImpl.getPathCsv().toString());
     }
 
     @Override
-    public ObjectInputStream getTxtPersonInpObj() {
-        return this.genImputStream(this.getPathPerson().toString());
+    public ObjectInputStream getTxtUnitInpObj() {
+        return ControllerfileIOImpl.genImputStream(ControllerfileIOImpl.getPathUnit().toString());
     }
 
     @Override
     public BufferedReader getTxtUserReader() {
-        return this.genBufferedReader(this.getPathUser().toString());
+        return ControllerfileIOImpl.genBufferedReader(ControllerfileIOImpl.getPathUser().toString());
     }
 
     @Override
     public BufferedReader getCsvExerciseReader() {
-        return this.genBufferedReader(this.getPathCsv().toString());
+        return ControllerfileIOImpl.genBufferedReader(ControllerfileIOImpl.getPathCsv().toString());
     }
 
     @Override
-    public ObjectOutputStream getTxtPersonOutObj() {
-        return this.genOutputStream(this.getPathCsv().toString());
+    public ObjectOutputStream getTxtUnitOutObj() {
+        return ControllerfileIOImpl.genOutputStream(ControllerfileIOImpl.getPathCsv().toString());
 
     }
 
     @Override
     public BufferedWriter getTxtUserWriter() {
-        return this.genBufferedsWriter(this.getPathCsv().toString());
+        return ControllerfileIOImpl.genBufferedsWriter(ControllerfileIOImpl.getPathCsv().toString());
 
     }
 

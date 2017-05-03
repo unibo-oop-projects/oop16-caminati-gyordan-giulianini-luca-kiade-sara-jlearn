@@ -13,21 +13,21 @@ public interface ControllerfileIO {
 
     /**
      *
-     * @return the objectinputstream of persons file
+     * @return the objectinputstream of the units file
      */
-    ObjectInputStream getTxtPersonInpObj();
+    ObjectInputStream getTxtUnitInpObj();
 
     /**
      *
-     * @return the bufferedreaderof the users file
+     * @return the bufferedreader of the users file
      */
     BufferedReader getTxtUserReader();
 
     /**
      *
-     * @return the objectoutputstream of the person file
+     * @return the objectoutputstream of the unit file
      */
-    ObjectOutputStream getTxtPersonOutObj();
+    ObjectOutputStream getTxtUnitOutObj();
 
     /**
      *
