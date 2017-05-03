@@ -29,7 +29,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
     private static final String UNIT = "Unit.txt";
 
     /**
-     * Prepare the file and.
+     * Prepare the file for the first lunch.
      *
      * @throws IOException
      *             an error with the file
@@ -39,7 +39,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
         try {
             Files.createDirectory(ControllerfileIOImpl.getdefpath());
         } catch (final FileAlreadyExistsException e) {
-            System.out.println("cartella gia presente");
+            System.out.println("Directory alredy exist");
         }
 
         try {
