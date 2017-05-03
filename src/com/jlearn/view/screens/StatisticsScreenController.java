@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
-import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -15,7 +14,6 @@ import com.jlearn.view.UI;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -30,7 +28,7 @@ import javafx.scene.layout.BorderPane;
  */
 public final class StatisticsScreenController implements UI {
 
-    private static final int N_LEVELS = 10;
+    // private static final int N_LEVELS = 10;
 
     //____________________________________________________FXML VAR________________________________________________
 
@@ -44,7 +42,6 @@ public final class StatisticsScreenController implements UI {
     private JFXRadioButton radioButtonDrawer;
 
     //____________________________________________________DRAWER VAR________________________________________________
-    private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
     private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
 
     //____________________________________________________HAMBURGER VAR________________________________________________
@@ -86,7 +83,7 @@ public final class StatisticsScreenController implements UI {
         this.setHamburgerTransition();
 
         //INIT LISTVIEW AND DRAWER
-        this.createListView(N_LEVELS);
+        this.createListView();
     }
 
     private void setHamburgerTransition() {
@@ -94,17 +91,9 @@ public final class StatisticsScreenController implements UI {
         this.hambTrans.setRate(-1);
     }
 
-    private void createListView(final int levels) {
-        this.listView = new JFXListView<>();
-        this.borderDrawer = new BorderPane(this.listView);
+    private void createListView() {
+        this.borderDrawer = new BorderPane();
         this.drawerLevels.setSidePane(this.borderDrawer);
-
-        for (int i = 0; i < levels; i++) {
-            final Label label = new Label("Level: " + i);
-            this.listView.getItems().add(label);
-        }
-        this.listView.setId("list-view");
-
     }
 
     @FXML
