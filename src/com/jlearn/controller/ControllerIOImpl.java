@@ -24,8 +24,7 @@ public class ControllerIOImpl implements ControllerIO {
 
     @Override
     public void attacheUI(final UI observedUI) {
-        // TODO Auto-generated method stub
-
+        this.uis.add(observedUI);
     }
 
 }
