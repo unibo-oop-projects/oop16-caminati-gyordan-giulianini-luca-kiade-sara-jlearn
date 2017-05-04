@@ -1,7 +1,7 @@
 package com.jlearn.controller;
 
-import com.jlearn.view.UIMenu;
-import com.jlearn.view.UIStatistics;
+import com.jlearn.view.ui.UIMenu;
+import com.jlearn.view.ui.UIStatistics;
 
 /**
  * Interface for Menu, Settings Theory and Statistic Logic.

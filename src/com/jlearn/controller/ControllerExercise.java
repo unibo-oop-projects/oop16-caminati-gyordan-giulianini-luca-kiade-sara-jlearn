@@ -1,7 +1,7 @@
 package com.jlearn.controller;
 
-import com.jlearn.view.UIExercise;
-import com.jlearn.view.UITheory;
+import com.jlearn.view.ui.UIExercise;
+import com.jlearn.view.ui.UITheory;
 
 /**
  * The controller for exercise.

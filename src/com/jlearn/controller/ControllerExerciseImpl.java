@@ -5,8 +5,10 @@ import java.util.Set;
 
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
-import com.jlearn.view.UIExercise;
-import com.jlearn.view.UITheory;
+import com.jlearn.view.ui.UIExercise;
+import com.jlearn.view.ui.UITheory;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
 /**
  * Exercises controller,controls timer and other features.
@@ -25,6 +27,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(10, "Timer");
         this.agentTimer.attacheController(this);
+
         this.agentTimer.start();
     }
 
@@ -42,6 +45,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
+        this.uiExercise.forEach(t -> t.showNotificationPopup("boma", "nini puzza", Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, (e) -> System.out.println("ciao")));
     }
 
     @Override

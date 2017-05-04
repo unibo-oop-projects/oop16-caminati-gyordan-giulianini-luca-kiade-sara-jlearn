@@ -26,4 +26,30 @@ public enum NotificationType {
         return this.dim;
     }
 
+    /**
+     * Enum for popup duration{@link Duration}.
+     *
+     */
+    public enum Duration {
+        /**
+         * Dims.
+         */
+        VERY_VERY_LONG(10), VERY_LONG(7), LONG(5), MEDIUM(3), SHORT(1), SHORTER(0.5);
+
+        private double dim;
+
+        Duration(final double size) {
+            this.dim = size;
+        }
+
+        /**
+         * Get the dim.
+         *
+         * @return the dim
+         */
+        public double getValue() {
+            return this.dim;
+        }
+    }
+
 }

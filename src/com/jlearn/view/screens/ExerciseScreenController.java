@@ -11,12 +11,16 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UIExercise;
+import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
 import eu.hansolo.enzo.lcd.Lcd;
+import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
 import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -173,6 +177,13 @@ public final class ExerciseScreenController implements UIExercise {
         } else {
             this.drawerLevels.close();
         }
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType,
+            final EventHandler<NotificationEvent> ev) {
+        this.envirolment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
 
 }

@@ -3,8 +3,8 @@ package com.jlearn.controller;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.jlearn.view.UIMenu;
-import com.jlearn.view.UIStatistics;
+import com.jlearn.view.ui.UIMenu;
+import com.jlearn.view.ui.UIStatistics;
 
 /**
  * Class that manages all the logic of the application.

@@ -9,7 +9,7 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UITheory;
+import com.jlearn.view.ui.UITheory;
 
 import javafx.event.Event;
 import javafx.fxml.FXML;

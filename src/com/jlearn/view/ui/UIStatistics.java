@@ -1,4 +1,4 @@
-package com.jlearn.view;
+package com.jlearn.view.ui;
 
 import com.jlearn.view.screens.StatisticsScreenController;
 import com.jlearn.view.utilities.ViewUtilities;

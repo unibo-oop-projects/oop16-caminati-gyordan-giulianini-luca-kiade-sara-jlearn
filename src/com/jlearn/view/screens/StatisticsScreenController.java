@@ -9,7 +9,7 @@ import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UIStatistics;
+import com.jlearn.view.ui.UIStatistics;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

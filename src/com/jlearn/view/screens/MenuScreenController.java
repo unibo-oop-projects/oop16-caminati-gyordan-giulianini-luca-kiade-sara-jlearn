@@ -7,7 +7,7 @@ import org.controlsfx.control.ToggleSwitch;
 import com.jfoenix.controls.JFXDrawer;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UIMenu;
+import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.DialogsType;
 import com.jlearn.view.utilities.NotificationType;
 
@@ -157,15 +157,18 @@ public final class MenuScreenController implements UIMenu {
         if (obj.equals(this.menu)) {
             System.out.println("menu");
         } else if (obj.equals(this.menuTheory)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", 2, NotificationType.INFO,
+            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.MEDIUM,
+                    NotificationType.INFO,
                     e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.THEORY);
         } else if (obj.equals(this.menuPractice)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", 2, NotificationType.INFO,
+            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.MEDIUM,
+                    NotificationType.INFO,
                     e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
         } else if (obj.equals(this.menuSettings)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", 2, NotificationType.INFO,
+            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.MEDIUM,
+                    NotificationType.INFO,
                     e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.STATISTICS);
         }

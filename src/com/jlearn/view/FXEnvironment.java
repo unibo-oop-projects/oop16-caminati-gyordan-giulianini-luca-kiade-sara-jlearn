@@ -120,21 +120,21 @@ public final class FXEnvironment extends Application {
      * @param message
      *            the String text of the {@link Notification}
      * @param secondsDuration
-     *            the number of second of the {@link Notification}
+     *            the number of {@link com.jlearn.view.utilities.NotificationType.Duration} of the {@link Notification}
      * @param notiType
      *            the {@link NotificationType} of the {@link Notification}
      * @param ev
      *            the {@link EventHandler} ev, lalmba
      */
     public void showNotificationPopup(final String title, final String message,
-            final int secondsDuration, final NotificationType notiType,
+            final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) { //_____________________________PATTERN STRATEGY
 
         final Notification notification = new Notification(title, message);
         final Notification.Notifier no = Notification.Notifier.INSTANCE;
 
         no.setOnNotificationPressed(ev);
-        no.setPopupLifetime(Duration.seconds(secondsDuration));
+        no.setPopupLifetime(Duration.seconds(secondsDuration.getValue()));
         switch (notiType.getValue()) {
         case 1:
             no.notifyError(title, message);
