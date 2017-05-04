@@ -7,6 +7,7 @@ import org.controlsfx.control.ToggleSwitch;
 import com.jfoenix.controls.JFXDrawer;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.UIMenu;
 import com.jlearn.view.utilities.DialogsType;
 import com.jlearn.view.utilities.NotificationType;
 
@@ -38,7 +39,7 @@ import javafx.util.Duration;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public final class MenuScreenController {
+public final class MenuScreenController implements UIMenu {
 
     private static final double MENU_ITEM_SIZE = 50;
 

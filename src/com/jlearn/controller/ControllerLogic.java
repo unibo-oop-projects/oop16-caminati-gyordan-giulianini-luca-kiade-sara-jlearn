@@ -1,6 +1,7 @@
 package com.jlearn.controller;
 
-import com.jlearn.view.UI;
+import com.jlearn.view.UIMenu;
+import com.jlearn.view.UIStatistics;
 
 /**
  * Interface for Menu, Settings Theory and Statistic Logic.
@@ -9,10 +10,19 @@ import com.jlearn.view.UI;
 public interface ControllerLogic {
     //METODI DEL LOGIC CONTROLLER
     /**
-     * Attache the UI.
+     * Attache the {@link UIStatistics}.
      *
      * @param observedUI
-     *            the UI to change
+     *            the {@link UIStatistics} to change
      */
-    void attacheUI(UI observedUI);
+    void attacheStatisticsUI(UIStatistics observedUI);
+
+    /**
+     * Attache the {@link UIMenu}.
+     *
+     * @param observedUI
+     *            the {@link UIMenu} to change
+     */
+    void attacheMenuUI(UIMenu observedUI);
+
 }

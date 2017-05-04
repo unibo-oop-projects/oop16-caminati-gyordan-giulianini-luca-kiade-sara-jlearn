@@ -3,25 +3,34 @@ package com.jlearn.controller;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.jlearn.view.UI;
+import com.jlearn.view.UIMenu;
+import com.jlearn.view.UIStatistics;
 
 /**
  * Class that manages all the logic of the application.
  */
 public class ControllerLogicImpl implements ControllerLogic {
 
-    private final Set<UI> uis;
+    private final Set<UIStatistics> uisStatistic;
+    private final Set<UIMenu> uisMenu;
 
     /**
      * The constructor.
      */
     public ControllerLogicImpl() {
-        this.uis = new HashSet<>();
+        this.uisStatistic = new HashSet<>();
+        this.uisMenu = new HashSet<>();
     }
 
     @Override
-    public void attacheUI(final UI observedUI) {
-        this.uis.add(observedUI);
+    public void attacheStatisticsUI(final UIStatistics observedUI) {
+        this.uisStatistic.add(observedUI);
+
+    }
+
+    @Override
+    public void attacheMenuUI(final UIMenu observedUI) {
+        this.uisMenu.add(observedUI);
     }
 
 }

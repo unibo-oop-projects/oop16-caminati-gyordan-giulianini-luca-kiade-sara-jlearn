@@ -8,9 +8,8 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
-import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UI;
+import com.jlearn.view.UITheory;
 
 import javafx.event.Event;
 import javafx.fxml.FXML;
@@ -28,7 +27,7 @@ import javafx.scene.layout.BorderPane;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public final class TheoryScreenController implements UI {
+public final class TheoryScreenController implements UITheory {
 
     private static final int N_LEVELS = 10;
 
@@ -118,10 +117,6 @@ public final class TheoryScreenController implements UI {
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
-    }
-
-    @Override
-    public void updateTimerView(final TimerEvent ev) {
     }
 
     /**

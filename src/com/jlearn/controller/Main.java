@@ -33,35 +33,41 @@ public final class Main {
     public static void main(final String[] args) throws IOException {
         PlatformImpl.startup(() -> {
         });
-        final FXEnvironment envirolment = FXEnvironment.getEnvironment();
-        final DrawerScreenController drawerController = new DrawerScreenController(envirolment);
-        //ESERCIZI
-        final ControllerExercise controllerExercise = new ControllerExerciseImpl();
-        final ExerciseScreenController esController = new ExerciseScreenController(envirolment, controllerExercise);
-        controllerExercise.attacheUI(esController);
-        //THEORY
-        final TheoryScreenController thController = new TheoryScreenController(envirolment, controllerExercise);
-        controllerExercise.attacheUI(thController);
-        //STATISTICS
-        final StatisticsScreenController statController = new StatisticsScreenController(envirolment,
-                controllerExercise);
-        controllerExercise.attacheUI(statController);
+        final FXEnvironment environment = FXEnvironment.getEnvironment();
 
-        final MenuScreenController controller = new MenuScreenController(envirolment);
+        final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();
-        esController.getClass(); // tolgo il warning
+
+        //__________________________EXERCISE AND THEORY___________________________________
+        final ControllerExercise controllerExercise = new ControllerExerciseImpl();
+
+        final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
+        controllerExercise.attacheExerciseUI(esScreenCtrl);
+
+        final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
+        controllerExercise.attacheTheoryUI(thScreenCtrl);
+
+        //__________________________STATISTICS AND MENU___________________________________
+        final ControllerLogic controllerLogic = new ControllerLogicImpl();
+
+        final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment,
+                controllerLogic);
+        controllerLogic.attacheStatisticsUI(statsScreenCtrl);
+
+        final MenuScreenController menuScreenCtrl = new MenuScreenController(environment);
+        controllerLogic.attacheMenuUI(menuScreenCtrl);
 
         //NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
                 final Stage primaryStage = new Stage();
                 primaryStage.setTitle("JLearn");
-                envirolment.start(primaryStage);
+                environment.start(primaryStage);
             } catch (final Exception e) {
                 System.out.println("Unable to load graphic environment.");
                 e.printStackTrace();
             }
-            controller.show();
+            menuScreenCtrl.show();
         });
     }
 }

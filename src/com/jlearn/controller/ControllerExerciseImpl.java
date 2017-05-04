@@ -5,29 +5,38 @@ import java.util.Set;
 
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
-import com.jlearn.view.UI;
+import com.jlearn.view.UIExercise;
+import com.jlearn.view.UITheory;
 
 /**
  * Exercises controller,controls timer and other features.
  */
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
-    private final Set<UI> uis;
+    private final Set<UIExercise> uiExercise;
+    private final Set<UITheory> uiTheory;
     private final TimerAgent agentTimer;
 
     /**
      * The constructor.
      */
     public ControllerExerciseImpl() {
-        this.uis = new HashSet<>();
+        this.uiExercise = new HashSet<>();
+        this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(10, "Timer");
         this.agentTimer.attacheController(this);
         this.agentTimer.start();
     }
 
     @Override
-    public void attacheUI(final UI observedUI) {
-        this.uis.add(observedUI);
+    public void attacheExerciseUI(final UIExercise observedUI) {
+        this.uiExercise.add(observedUI);
+    }
+
+    @Override
+    public void attacheTheoryUI(final UITheory observedUI) {
+        this.uiTheory.add(observedUI);
+
     }
 
     @Override
@@ -42,7 +51,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void timerChanged(final TimerEvent ev) {
-        this.uis.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
+        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
     }
 
 }

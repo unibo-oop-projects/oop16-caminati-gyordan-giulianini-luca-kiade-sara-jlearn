@@ -11,7 +11,7 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UI;
+import com.jlearn.view.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 
 import eu.hansolo.enzo.lcd.Lcd;
@@ -33,7 +33,7 @@ import javafx.scene.layout.BorderPane;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public final class ExerciseScreenController implements UI {
+public final class ExerciseScreenController implements UIExercise {
 
     private static final int N_LEVELS = 10;
 

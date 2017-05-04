@@ -7,9 +7,9 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
-import com.jlearn.controller.exercise.TimerEvent;
+import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.UI;
+import com.jlearn.view.UIStatistics;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -32,7 +32,7 @@ import javafx.scene.layout.BorderPane;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public final class StatisticsScreenController implements UI {
+public final class StatisticsScreenController implements UIStatistics {
 
     // private static final int N_LEVELS = 10;
 
@@ -61,7 +61,7 @@ public final class StatisticsScreenController implements UI {
 
     //____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
-    private final ControllerExercise controller; //NOPMD
+    private final ControllerLogic controller; //NOPMD
 
     /**
      * The constructor of the controller.
@@ -73,7 +73,7 @@ public final class StatisticsScreenController implements UI {
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public StatisticsScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
+    public StatisticsScreenController(final FXEnvironment envirolment, final ControllerLogic controller) {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.STATISTICS, this);
         this.controller = controller;
@@ -136,10 +136,6 @@ public final class StatisticsScreenController implements UI {
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
-    }
-
-    @Override
-    public void updateTimerView(final TimerEvent ev) {
     }
 
     /**
