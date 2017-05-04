@@ -150,7 +150,7 @@
                      <content>
                         <HBox>
                            <children>
-                              <AreaChart>
+                              <AreaChart fx:id="areaChart">
                                 <xAxis>
                                   <CategoryAxis side="BOTTOM" />
                                 </xAxis>
@@ -158,7 +158,7 @@
                                   <NumberAxis side="LEFT" />
                                 </yAxis>
                               </AreaChart>
-                              <PieChart />
+                              <PieChart fx:id="pieChart" />
                            </children>
                         </HBox>
                      </content>

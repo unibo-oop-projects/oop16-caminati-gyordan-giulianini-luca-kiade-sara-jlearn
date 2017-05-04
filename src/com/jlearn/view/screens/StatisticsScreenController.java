@@ -11,9 +11,15 @@ import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.UI;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.chart.AreaChart;
+import javafx.scene.chart.PieChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.chart.XYChart.Data;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -40,6 +46,12 @@ public final class StatisticsScreenController implements UI {
 
     @FXML
     private JFXRadioButton radioButtonDrawer;
+
+    @FXML
+    private AreaChart<String, Integer> areaChart;
+
+    @FXML
+    private PieChart pieChart;
 
     //____________________________________________________DRAWER VAR________________________________________________
     private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
@@ -84,7 +96,24 @@ public final class StatisticsScreenController implements UI {
 
         //INIT LISTVIEW AND DRAWER
         this.createListView();
+
+        this.initChart();
     }
+
+    //CHECKSTYLE:OFF Magicnumber
+    private void initChart() {
+        final XYChart.Series<String, Integer> series = new XYChart.Series<>();
+        final ObservableList<PieChart.Data> list = FXCollections.observableArrayList();
+
+        list.add(new PieChart.Data("jordan", 23));
+        list.add(new PieChart.Data("Sara", 34));
+        list.add(new PieChart.Data("Gnigni", 23));
+        series.getData().add(new Data<String, Integer>("ciao", 89));
+        series.getData().add(new Data<String, Integer>("bomab", 45));
+        this.areaChart.getData().add(series);
+        this.pieChart.setData(list);
+    }
+    //CHECKSTYLE:ON Magicnumber
 
     private void setHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
