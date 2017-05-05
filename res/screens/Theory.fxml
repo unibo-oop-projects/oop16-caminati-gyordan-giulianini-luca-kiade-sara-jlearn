@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXDrawer?>
+<?import com.jfoenix.controls.JFXHamburger?>
+<?import com.jfoenix.controls.JFXRadioButton?>
+<?import com.jfoenix.controls.JFXTextArea?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import jfxtras.scene.layout.HBox?>
+
+<BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <BorderPane id="exercise-bar" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
+         <left>
+            <HBox id="exercise-menu-bar" alignment="CENTER" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
+               <children>
+                  <MenuBar id="exercise-menu-bar" cache="true" cacheHint="SPEED">
+                    <menus>
+                      <Menu id="exercise-menu-hamburger" mnemonicParsing="false">
+                           <graphic>
+                              <JFXHamburger id="exercise-hamburger" fx:id="hamburgerMenu" cache="true" cacheHint="SPEED" onMouseClicked="#handleBackMenu" onMouseEntered="#handleBackMenu" onMouseExited="#handleBackMenu" />
+                           </graphic>
+                      </Menu>
+                      <Menu id="exercise-menu" mnemonicParsing="false" text="Edit">
+                        <items>
+                          <MenuItem id="exercise-menu-item" mnemonicParsing="false" text="Delete" />
+                        </items>
+                      </Menu>
+                      <Menu id="exercise-menu" mnemonicParsing="false" text="Help">
+                        <items>
+                          <MenuItem id="exercise-menu-item" mnemonicParsing="false" text="About" />
+                        </items>
+                      </Menu>
+                    </menus>
+                  </MenuBar>
+               </children>
+            </HBox>
+         </left>
+         <right>
+            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Levels" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets right="20.0" />
+               </padding>
+            </JFXRadioButton>
+         </right>
+      </BorderPane>
+   </top>
+   <bottom>
+      <BorderPane id="exercise-bar" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
+         <center>
+            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="40.0" nodeOrientation="LEFT_TO_RIGHT" />
+         </center>
+      </BorderPane>
+   </bottom>
+   <center>
+      <TabPane cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab text="Intro">
+               <content>
+                  <JFXTextArea id="theory-text-area" wrapText="true">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </JFXTextArea>
+               </content>
+            </Tab>
+          <Tab text="Rules">
+               <content>
+                  <JFXTextArea id="theory-text-area" editable="false">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </JFXTextArea>
+               </content>
+            </Tab>
+          <Tab text="Examples">
+               <content>
+                  <JFXTextArea id="theory-text-area" editable="false">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </JFXTextArea>
+               </content>
+            </Tab>
+            <Tab text="Exceptions">
+               <content>
+                  <JFXTextArea id="theory-text-area" editable="false">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </JFXTextArea>
+               </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+   <right>
+      <JFXDrawer fx:id="drawerLevels" cache="true" cacheHint="SPEED" direction="RIGHT" BorderPane.alignment="CENTER" />
+   </right>
+</BorderPane>
