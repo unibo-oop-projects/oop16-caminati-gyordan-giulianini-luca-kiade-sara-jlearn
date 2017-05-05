@@ -34,4 +34,24 @@ public interface ControllerExercise {
      */
     void resumeTimer();
 
+    /**
+     * I/O.
+     */
+    void readUnitsFile();
+
+    /**
+     * I/O.
+     */
+    void writeUnitsFile();
+
+    /**
+     * i/O.
+     */
+    void readUserFile();
+
+    /**
+     * I/O.
+     */
+    void writeUserFile();
+
 }

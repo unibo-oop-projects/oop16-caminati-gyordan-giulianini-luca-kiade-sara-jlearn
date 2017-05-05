@@ -1,10 +1,13 @@
 package com.jlearn.controller;
 
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
+import com.jlearn.controller.serialize.FileManager;
+import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
@@ -18,11 +21,15 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private final Set<UIExercise> uiExercise;
     private final Set<UITheory> uiTheory;
     private final TimerAgent agentTimer;
+    private final FileManager fileManager;
 
     /**
      * The constructor.
+     * 
+     * @throws IOException
      */
-    public ControllerExerciseImpl() {
+    public ControllerExerciseImpl() throws IOException {
+        this.fileManager = new FileManagerImpl();
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(10, "Timer");
@@ -57,6 +64,30 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void timerChanged(final TimerEvent ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
+    }
+
+    @Override
+    public void readUnitsFile() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void writeUnitsFile() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void readUserFile() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void writeUserFile() {
+        // TODO Auto-generated method stub
+
     }
 
 }

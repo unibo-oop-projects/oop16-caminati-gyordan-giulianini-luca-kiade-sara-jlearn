@@ -18,7 +18,7 @@ import java.nio.file.Paths;
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
-public class ControllerfileIOImpl implements ControllerfileIO {
+public class FileManagerImpl implements FileManager {
 
     private static final String STD_NAME_DIR = "Jlearn";
     private static final String HOME = "user.home";
@@ -33,15 +33,15 @@ public class ControllerfileIOImpl implements ControllerfileIO {
      * @throws IOException
      *             an error with the file
      **/
-    public ControllerfileIOImpl() throws IOException {
+    public FileManagerImpl() throws IOException {
 
-        Files.createDirectory(ControllerfileIOImpl.getdefpath());
+        Files.createDirectory(FileManagerImpl.getdefpath());
 
-        Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), USER));
+        Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), USER));
 
-        Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), EXERCISE));
+        Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), EXERCISE));
 
-        Files.createFile(Paths.get(ControllerfileIOImpl.getdefpath().toString(), UNIT));
+        Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), UNIT));
 
     }
 
@@ -58,7 +58,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
      * @return return the paths of exercise file.
      */
     public static java.nio.file.Path getPathCsv() {
-        return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), EXERCISE);
+        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), EXERCISE);
     }
 
     /**
@@ -66,7 +66,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
      * @return return the paths of unit file.
      */
     public static java.nio.file.Path getPathUnit() {
-        return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), UNIT);
+        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), UNIT);
     }
 
     /**
@@ -74,7 +74,7 @@ public class ControllerfileIOImpl implements ControllerfileIO {
      * @return return the paths of user file..
      */
     public static java.nio.file.Path getPathUser() {
-        return Paths.get(ControllerfileIOImpl.getdefpath().toString(), System.getProperty(SEPARATOR), USER);
+        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), USER);
     }
 
     private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
@@ -109,33 +109,33 @@ public class ControllerfileIOImpl implements ControllerfileIO {
 
     @Override
     public BufferedWriter getCsvExerciseWriter() throws IOException {
-        return ControllerfileIOImpl.genBufferedsWriter(ControllerfileIOImpl.getPathCsv().toString());
+        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv().toString());
     }
 
     @Override
     public ObjectInputStream getTxtUnitInpObj() throws FileNotFoundException, IOException {
-        return ControllerfileIOImpl.genImputStream(ControllerfileIOImpl.getPathUnit().toString());
+        return FileManagerImpl.genImputStream(FileManagerImpl.getPathUnit().toString());
     }
 
     @Override
     public BufferedReader getTxtUserReader() throws FileNotFoundException, IOException {
-        return ControllerfileIOImpl.genBufferedReader(ControllerfileIOImpl.getPathUser().toString());
+        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathUser().toString());
     }
 
     @Override
     public BufferedReader getCsvExerciseReader() throws FileNotFoundException, IOException {
-        return ControllerfileIOImpl.genBufferedReader(ControllerfileIOImpl.getPathCsv().toString());
+        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv().toString());
     }
 
     @Override
     public ObjectOutputStream getTxtUnitOutObj() throws FileNotFoundException, IOException {
-        return ControllerfileIOImpl.genOutputStream(ControllerfileIOImpl.getPathCsv().toString());
+        return FileManagerImpl.genOutputStream(FileManagerImpl.getPathCsv().toString());
 
     }
 
     @Override
     public BufferedWriter getTxtUserWriter() throws IOException {
-        return ControllerfileIOImpl.genBufferedsWriter(ControllerfileIOImpl.getPathCsv().toString());
+        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv().toString());
 
     }
 

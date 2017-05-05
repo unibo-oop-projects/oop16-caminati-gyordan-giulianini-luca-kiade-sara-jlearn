@@ -11,7 +11,7 @@ import java.io.ObjectOutputStream;
  *
  * Interface for reading and saving exercises and stats file.
  */
-public interface ControllerfileIO {
+public interface FileManager {
 
     /**
      *
