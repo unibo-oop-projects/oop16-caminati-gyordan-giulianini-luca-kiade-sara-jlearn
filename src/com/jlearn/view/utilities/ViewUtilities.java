@@ -1,6 +1,7 @@
 package com.jlearn.view.utilities;
 
 import java.lang.reflect.Field;
+import java.util.List;
 
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;
@@ -35,17 +36,31 @@ public final class ViewUtilities {
     }
 
     /**
-     * Method for charging all the textField from outside.
+     * Reflection that manage the loading of questions.
      *
+     * @param targetClass
+     *            the {@link Class} target
+     * @param fieldNameSubString
+     *            the {@link String} fieldNameSubstring, like for example trueFalseQuestion
+     * @param listOfQuestion
+     *            the {@link List} of question to load.
+     * @throws IllegalArgumentException
+     *             the {@link IllegalArgumentException}
+     * @throws IllegalAccessException
+     *             the {@link IllegalAccessException}
      */
     //REFLECTIONS FOR SETTING ALLA THE TEXT FIELD
-    public static void setTextField(final Object clazz, final String fieldNameSubString, final String methodName)
+    public static void setTextField(final Object targetClass, final String fieldNameSubString,
+            final List<String> listOfQuestion)
             throws IllegalArgumentException, IllegalAccessException {
-        for (final Field field : clazz.getClass().getDeclaredFields()) {
+
+        int i = 0;
+        for (final Field field : targetClass.getClass().getDeclaredFields()) {
             if (field.getName().startsWith(fieldNameSubString) && field.getType().equals(TextField.class)) {
                 field.setAccessible(true);
-                final TextField tmp = (TextField) field.get(clazz);
-                tmp.setText("muori DioCane");
+                final TextField tmp = (TextField) field.get(targetClass);
+                tmp.setText(listOfQuestion.get(i));
+                i++;
             }
         }
     }

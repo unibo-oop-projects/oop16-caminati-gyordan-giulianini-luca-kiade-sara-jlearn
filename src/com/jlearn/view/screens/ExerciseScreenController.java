@@ -1,6 +1,8 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
@@ -104,7 +106,10 @@ public final class ExerciseScreenController implements UIExercise {
         this.progress();
 
         //CREATE LIST FOR VARS
-        ViewUtilities.setTextField(this, "trueFalseTextField", "setText");
+        ViewUtilities.setTextField(this, "trueFalseTextField",
+                new ArrayList<>(
+                        Arrays.asList("stri", "bomaosf", "sd", "3", "skf", "£", "34", "isjf", "lkfs", "slkfj",
+                                "soifdj")));
     }
 
     //CHECKSTYLE:OFF: MagicNumber
