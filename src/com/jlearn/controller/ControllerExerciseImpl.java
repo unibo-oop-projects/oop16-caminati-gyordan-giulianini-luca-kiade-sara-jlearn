@@ -1,44 +1,52 @@
 package com.jlearn.controller;
 
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
-import com.jlearn.view.UI;
+import com.jlearn.view.ui.UIExercise;
+import com.jlearn.view.ui.UITheory;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
 /**
  * Exercises controller,controls timer and other features.
  */
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
-    private final Set<UI> uis;
+    private final Set<UIExercise> uiExercise;
+    private final Set<UITheory> uiTheory;
     private final TimerAgent agentTimer;
 
     /**
      * The constructor.
-     *
-     * @throws IOException
-     *             Input/Output error!.
-     *
      */
     public ControllerExerciseImpl() {
-
-        this.uis = new HashSet<>();
+        this.uiExercise = new HashSet<>();
+        this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(10, "Timer");
         this.agentTimer.attacheController(this);
+
         this.agentTimer.start();
     }
 
     @Override
-    public void attacheUI(final UI observedUI) {
-        this.uis.add(observedUI);
+    public void attacheExerciseUI(final UIExercise observedUI) {
+        this.uiExercise.add(observedUI);
+    }
+
+    @Override
+    public void attacheTheoryUI(final UITheory observedUI) {
+        this.uiTheory.add(observedUI);
+
     }
 
     @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
+        this.uiExercise.forEach(t -> t.showNotificationPopup("boma", "nini puzza", Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, (e) -> System.out.println("ciao")));
     }
 
     @Override
@@ -48,7 +56,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void timerChanged(final TimerEvent ev) {
-        this.uis.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
+        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
     }
 
 }

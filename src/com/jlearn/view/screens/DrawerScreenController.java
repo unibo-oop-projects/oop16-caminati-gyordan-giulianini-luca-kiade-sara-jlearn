@@ -2,28 +2,34 @@ package com.jlearn.view.screens;
 
 import org.controlsfx.control.Rating;
 
+import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.Dialogs.Dim;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 
 import javafx.fxml.FXML;
-import javafx.scene.layout.BorderPane;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 
 /**
- * The drawer controller.
+ * Drawer controller for the Drawer.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class DrawerScreenController {
+public final class DrawerScreenController {
 
-    @FXML
-    private BorderPane menuDrawerPane; //NOPMD
-
+    //____________________________________________________FXML VAR________________________________________________
     @FXML
     private Rating ratings;
-
-    private final FXEnvironment environment; //NOPMD
+    //____________________________________________________LOCAL VAR________________________________________________
+    private final FXEnvironment environment;
 
     /**
-     * Constructor.
+     * Constructor that calls the {@link FXEnvironment} to store the {@link Node}. This {@link Node} will be charged
+     * into the {@link MenuScreenController}.
      *
      * @param environment
      *            the envirolment passed
@@ -33,13 +39,8 @@ public class DrawerScreenController {
         this.environment.loadScreen(FXMLScreens.DRAWER, this);
     }
 
-    /**
-     * Init the nodes.
-     */
     @FXML
-    public void initialize() {
-        assert this.menuDrawerPane != null : "fx:id=\"menuDrawerPane\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
-        assert this.ratings != null : "fx:id=\"ratings\" was not injected: check your FXML file 'DrawerCredits.fxml'.";
+    private void initialize() { //NOPMD
 
         //SET THE HANDLER
         this.setHandlers();
@@ -52,9 +53,9 @@ public class DrawerScreenController {
     private void printRatings() {
         if (this.ratings.getRating() > 2) {
             this.environment.showDialog("Evaluation",
-                    "Thank you for givin us: " + this.ratings.getRating() + " stars.", Dim.MEDIUM);
+                    "Thank you for givin us: " + this.ratings.getRating() + " stars.", DimDialogs.MEDIUM);
         } else {
-            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", Dim.MEDIUM);
+            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", DimDialogs.MEDIUM);
         }
     }
 

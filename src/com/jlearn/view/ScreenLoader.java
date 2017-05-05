@@ -24,29 +24,26 @@ public final class ScreenLoader {
     private final Map<FXMLScreens, Node> cache;
     private static final ScreenLoader SINGLETON = new ScreenLoader();
 
-    /**
-     *
-     */
     private ScreenLoader() {
         this.cache = new HashMap<>();
     }
 
     /**
-     * Singleton class that return the screen loader.
+     * Singleton class that return the {@link ScreenLoader}.
      *
-     * @return the Screen Loader
+     * @return the {@link ScreenLoader}
      */
     public static ScreenLoader getScreenLoader() {
         return SINGLETON;
     }
 
     /**
-     * Sets the loaded Node as main screen in the container.
+     * Sets the loaded {@link Node} as main screen in the {@link Pane}.
      *
      * @param screen
-     *            screen to be loaded
+     *            {@link FXMLScreens} to be loaded
      * @param mainPane
-     *            the pane
+     *            the {@link Pane}
      * @throws IOException
      *             if the resource is not found
      */
@@ -56,13 +53,13 @@ public final class ScreenLoader {
     }
 
     /**
-     * Return the loaded node.
+     * Return the loaded {@link Node}.
      *
      * @param screen
-     *            the screen
-     * @return the Node
+     *            the {@link FXMLScreens}
+     * @return the {@link Node}
      * @throws IllegalStateException
-     *             the state excpetion
+     *             the {@link IllegalStateException}n
      */
     public Node getLoadedNode(final FXMLScreens screen) throws IllegalStateException {
         if (!this.cache.containsKey(screen)) {
@@ -73,13 +70,13 @@ public final class ScreenLoader {
     }
 
     /**
-     * Seeks for the required screen in the cache If not present it is loaded then returned.
+     * Seeks for the required {@link FXMLScreens} in the cache If not present it is loaded then returned.
      *
      * @param screen
-     *            screen to be loaded
+     *            {@link FXMLScreens} to be loaded
      * @param controller
      *            the Object controller
-     * @return the Node loaded
+     * @return the {@link Node} rendered
      * @throws IOException
      *             if the resource is not found
      */
@@ -96,13 +93,13 @@ public final class ScreenLoader {
     }
 
     /**
-     * Bypass the cache and loads directly the .fxml.
+     * Bypass the cache and loads directly the {@link FXMLScreens}.
      *
      * @param screen
-     *            screen to be loaded
+     *            {@link FXMLScreens} to be loaded
      * @param controller
      *            the Object controller
-     * @return the Node loaded
+     * @return the {@link Node} loaded
      * @throws IOException
      *             if the resource is not found
      */

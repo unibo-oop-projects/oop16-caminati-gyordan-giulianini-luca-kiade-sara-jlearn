@@ -4,9 +4,12 @@ import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
+import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.ui.UIMenu;
+import com.jlearn.view.utilities.DialogsType;
+import com.jlearn.view.utilities.NotificationType;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;
@@ -15,24 +18,32 @@ import eu.hansolo.enzo.radialmenu.RadialMenuItem;
 import eu.hansolo.enzo.radialmenu.RadialMenuItemBuilder;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptions;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
+import javafx.animation.RotateTransition;
+import javafx.animation.ScaleTransition;
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
- * Menu controller for the class Menu.
+ * Menu controller for the Menu.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class MenuScreenController {
+public final class MenuScreenController implements UIMenu {
 
     private static final double MENU_ITEM_SIZE = 50;
 
-    @FXML
-    private BorderPane nodeBorderMenu; //NOPMD
-
+    //____________________________________________________FXML VAR________________________________________________
     @FXML
     private ToggleSwitch buttonCredits;
 
@@ -44,24 +55,23 @@ public class MenuScreenController {
 
     @FXML
     private HBox hboxCenter;
-
-    @FXML
-    private JFXButton helpButton; //NOPMD
-
-    //ENVIRONMENT
-    private final FXEnvironment envirolment;
-
-    //MENU VARIABLE
+    //____________________________________________________MENU VAR________________________________________________
     private RadialMenu menu;
     private RadialMenuItem menuTheory;
     private RadialMenuItem menuPractice;
     private RadialMenuItem menuSettings;
 
+    //____________________________________________________LOCAL VAR________________________________________________
+    private final FXEnvironment envirolment;
+    private int easterEgg;
+
     /**
+     * The constructor of the controller.
+     *
      * @param envirolment
-     *            the environlment
+     *            the {@link FXEnvironment}
      * @throws IOException
-     *             the exception
+     *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public MenuScreenController(final FXEnvironment envirolment) throws IOException {
         //SETTING ENVIRONMENT
@@ -72,21 +82,14 @@ public class MenuScreenController {
 
     }
 
-    /**
-     * Init all the nodes.
-     *
-     * @throws IOException
-     *             Expception
-     */
     @FXML
-    public void initialize() throws IOException {
+    private void initialize() throws IOException { //NOPMD
         this.buildDrawer();
         this.createMenu();
-
     }
 
     /**
-     * Show the frame every time.
+     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Stage}.
      */
     public void show() {
         this.envirolment.displayScreen(FXMLScreens.MENU);
@@ -148,31 +151,37 @@ public class MenuScreenController {
 
     }
 
-    /**
-     * Handle for menu events.
-     *
-     * @param event
-     *            the Event
-     */
     private void handleMenuEvent(final Event event) {
         final Object obj = event.getSource();
 
         if (obj.equals(this.menu)) {
             System.out.println("menu");
         } else if (obj.equals(this.menuTheory)) {
-            System.out.println("theory");
+            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.MEDIUM,
+                    NotificationType.INFO,
+                    e -> System.out.println("noti clicked"));
+            this.envirolment.displayScreen(FXMLScreens.THEORY);
         } else if (obj.equals(this.menuPractice)) {
-            System.out.println("practice");
+            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.MEDIUM,
+                    NotificationType.INFO,
+                    e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
         } else if (obj.equals(this.menuSettings)) {
-            System.out.println("settings");
+            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.MEDIUM,
+                    NotificationType.INFO,
+                    e -> System.out.println("noti clicked"));
+            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
         }
     }
 
     @FXML
     private void handleHelpButton(final Event e) { //NOPMD
-        this.envirolment.showDialog(Dialogs.HELP.getTitle(), Dialogs.HELP.getDescription(),
-                Dialogs.Dim.MEDIUM);
+        this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
+                DialogsType.DimDialogs.MEDIUM);
+        this.easterEgg++;
+        if (this.easterEgg == 3) {
+            this.esterEggTransition();
+        }
     }
 
     @FXML
@@ -186,6 +195,7 @@ public class MenuScreenController {
     //HANDLE EVENT FROM MENU
     @FXML
     private void handleButtonCredits(final Event event) { //NOPMD
+
         if (this.buttonCredits.isSelected()) {
             if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
                 this.menu.close();
@@ -194,5 +204,23 @@ public class MenuScreenController {
         } else {
             this.menuDrawer.close();
         }
+    }
+
+    private void esterEggTransition() {
+        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
+        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
+
+        scale.setCycleCount(ScaleTransition.INDEFINITE);
+        rotate.setCycleCount(RotateTransition.INDEFINITE);
+
+        //CHECKSTYLE:OFF Magicnumber
+        scale.setAutoReverse(true);
+        scale.setToX(-2);
+        scale.setToY(-2);
+
+        rotate.setToAngle(360);
+        scale.play();
+        rotate.play();
+        //CHECKSTYLE:ON Magicnumber
     }
 }
