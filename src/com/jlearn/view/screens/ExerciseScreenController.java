@@ -15,6 +15,7 @@ import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.ViewUtilities;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -25,6 +26,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -53,6 +55,11 @@ public final class ExerciseScreenController implements UIExercise {
 
     @FXML
     private ProgressIndicator progressBar;
+
+    @FXML
+    private TextField trueFalseTextField0, trueFalseTextField1, trueFalseTextField2, trueFalseTextField3, //NOPMD
+            trueFalseTextField4, trueFalseTextField5, trueFalseTextField6, trueFalseTextField7, trueFalseTextField8, //NOPMD
+            trueFalseTextField9; //NOPMD
 
     //____________________________________________________DRAWER VAR______________________________________________
     @FXML
@@ -86,7 +93,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void initialize() { //NOPMD
+    private void initialize() throws IllegalArgumentException, IllegalAccessException { //NOPMD
         //INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
 
@@ -95,6 +102,9 @@ public final class ExerciseScreenController implements UIExercise {
 
         //PROGRESS
         this.progress();
+
+        //CREATE LIST FOR VARS
+        ViewUtilities.setTextField(this, "trueFalseTextField", "setText");
     }
 
     //CHECKSTYLE:OFF: MagicNumber

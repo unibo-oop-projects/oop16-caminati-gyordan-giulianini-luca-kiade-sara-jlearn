@@ -100,16 +100,16 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField0" cache="true" cacheHint="SPEED" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
+                        <TextField id="exercise-text-field" fx:id="trueFalseTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
                         <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                         <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                         <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
