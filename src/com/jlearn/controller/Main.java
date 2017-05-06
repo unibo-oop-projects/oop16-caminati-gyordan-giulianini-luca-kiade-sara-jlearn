@@ -77,7 +77,7 @@ public final class Main {
         final MenuScreenController menuScreenCtrl = new MenuScreenController(environment);
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 
-        log.debug("StatisticsScreenController Created");
+        log.debug("MenuScreenController Created");
         //NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
