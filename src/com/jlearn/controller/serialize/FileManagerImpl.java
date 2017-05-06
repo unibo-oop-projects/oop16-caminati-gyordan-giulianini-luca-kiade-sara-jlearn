@@ -4,6 +4,7 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -14,6 +15,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
@@ -24,7 +26,8 @@ public class FileManagerImpl implements FileManager {
     private static final String HOME = "user.home";
     private static final String SEPARATOR = "file.separator";
     private static final String USER = "User.txt";
-    private static final String EXERCISE = "Es.csv";
+    private static final String EXERCISE = "Es";
+    private static final String EXERCISE_EXT = ".csv";
     private static final String UNIT = "Unit.txt";
 
     /**
@@ -35,13 +38,49 @@ public class FileManagerImpl implements FileManager {
      **/
     public FileManagerImpl() throws IOException {
 
-        Files.createDirectory(FileManagerImpl.getdefpath());
+        try {
+            Files.createDirectory(FileManagerImpl.getdefpath());
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
 
-        Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), USER));
+        try {
+            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), USER));
 
-        Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), EXERCISE));
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
 
-        Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), UNIT));
+        try {
+            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), EXERCISE));
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+
+        try {
+            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), UNIT));
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+
+        /*java.net.URL url = this.getClass().getClassLoader().getResource("res/file/Es.csv");
+        System.out.println(
+                "Running java from " + new File(
+                        "res" + System.getProperty(SEPARATOR) + "file" + System.getProperty(SEPARATOR) + "Es.csv")
+                                .getName());
+        System.out.println(this.getClass().getClassLoader().getResource("/XXX.csv").getPath());
+          Files.move(
+                Paths.get(new File(
+                        "res" + System.getProperty(SEPARATOR) + "file" + System.getProperty(SEPARATOR) + "Es.scv")
+                                .getAbsolutePath()),
+                Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), "ahahahah.csv"),
+                StandardCopyOption.ATOMIC_MOVE);*/
+
+        Files.copy(Paths.get(new File("res/file/Es.csv").getPath()),
+                Paths.get(FileManagerImpl.getdefpath().toString() + System.getProperty(SEPARATOR) + "ssss.csv"),
+                StandardCopyOption.REPLACE_EXISTING);
+
+        System.out.println(new File("res/file/Es.csv").getPath());
 
     }
 
@@ -54,11 +93,13 @@ public class FileManagerImpl implements FileManager {
     }
 
     /**
-     *
+     * @param num
+     *            num of the Es.csv
      * @return return the paths of exercise file.
      */
-    public static java.nio.file.Path getPathCsv() {
-        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), EXERCISE);
+    public static java.nio.file.Path getPathCsv(final String num) {
+        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), num, EXERCISE,
+                EXERCISE_EXT);
     }
 
     /**
@@ -108,8 +149,8 @@ public class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public BufferedWriter getCsvExerciseWriter() throws IOException {
-        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv().toString());
+    public BufferedWriter getCsvExerciseWriter(final String num) throws IOException {
+        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv(num).toString());
     }
 
     @Override
@@ -123,19 +164,19 @@ public class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public BufferedReader getCsvExerciseReader() throws FileNotFoundException, IOException {
-        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv().toString());
+    public BufferedReader getCsvExerciseReader(final String num) throws FileNotFoundException, IOException {
+        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv(num).toString());
     }
 
     @Override
     public ObjectOutputStream getTxtUnitOutObj() throws FileNotFoundException, IOException {
-        return FileManagerImpl.genOutputStream(FileManagerImpl.getPathCsv().toString());
+        return FileManagerImpl.genOutputStream(FileManagerImpl.getPathUnit().toString());
 
     }
 
     @Override
     public BufferedWriter getTxtUserWriter() throws IOException {
-        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv().toString());
+        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathUser().toString());
 
     }
 

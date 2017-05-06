@@ -56,19 +56,23 @@ public interface FileManager {
     /**
      *
      * @return the bufferedwriter of the exerciseCSV file
+     * @param num
+     *            Es.csv number
      * @throws IOException
      *             Some error in reading/writing file
      */
-    BufferedWriter getCsvExerciseWriter() throws IOException;
+    BufferedWriter getCsvExerciseWriter(String num) throws IOException;
 
     /**
      *
      * @return the bufferedreader of the exerciseCSV file
+     * @param num
+     *            Es.csv number
      * @throws IOException
      *             Some error in reading/writing file
      * @throws FileNotFoundException
      *             File not found!
      */
-    BufferedReader getCsvExerciseReader() throws FileNotFoundException, IOException;
+    BufferedReader getCsvExerciseReader(String num) throws FileNotFoundException, IOException;
 
 }

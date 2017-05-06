@@ -1,5 +1,6 @@
 package com.jlearn.controller;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,6 +28,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * The constructor.
      * 
      * @throws IOException
+     *             Input/Output exeption
      */
     public ControllerExerciseImpl() throws IOException {
         this.fileManager = new FileManagerImpl();
@@ -68,7 +70,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void readUnitsFile() {
-        // TODO Auto-generated method stub
 
     }
 
@@ -80,14 +81,66 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void readUserFile() {
-        // TODO Auto-generated method stub
+        try {
+            this.fileManager.getTxtUserReader();
+        } catch (FileNotFoundException e) {
+            this.fileNotFoundExp(e);
+
+        } catch (IOException e) {
+            this.strangeExp(e);
+        }
 
     }
 
     @Override
     public void writeUserFile() {
-        // TODO Auto-generated method stub
+        try {
+            this.fileManager.getTxtUserReader();
+        } catch (FileNotFoundException e) {
+            this.fileNotFoundExp(e);
 
+        } catch (IOException e) {
+            this.strangeExp(e);
+        }
+
+    }
+
+    @Override
+    public void readEsCsv(final String num) {
+        try {
+            this.fileManager.getCsvExerciseReader(num);
+        } catch (FileNotFoundException e) {
+            this.fileNotFoundExp(e);
+        } catch (IOException e) {
+            this.strangeExp(e);
+        }
+
+    }
+
+    @Override
+    public void writeEsCsv(final String num) {
+        try {
+            this.fileManager.getCsvExerciseWriter(num);
+        } catch (FileNotFoundException e) {
+            this.fileNotFoundExp(e);
+        } catch (IOException e) {
+            this.strangeExp(e);
+        }
+
+    }
+
+    private void fileNotFoundExp(final FileNotFoundException e) {
+        this.uiExercise
+                .forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found", Duration.VERY_VERY_LONG,
+                        NotificationType.ERROR, (x) -> System.out.println("Error File not found")));
+        e.printStackTrace();
+    }
+
+    private void strangeExp(final IOException e) {
+        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error",
+                "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, (x) -> System.out.println("Critical Error")));
+        e.printStackTrace();
     }
 
 }

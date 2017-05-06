@@ -54,4 +54,19 @@ public interface ControllerExercise {
      */
     void writeUserFile();
 
+    /**
+     * I/O.
+     * 
+     * @param num
+     *            the number of Es.csv want read
+     */
+    void readEsCsv(String num);
+
+    /**
+     * I/O.
+     * 
+     * @param num
+     *            the number of Es.csv want read
+     */
+    void writeEsCsv(String num);
 }
