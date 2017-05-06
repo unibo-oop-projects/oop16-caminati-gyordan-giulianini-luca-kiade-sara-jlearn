@@ -35,38 +35,38 @@ public interface ControllerExercise {
     void resumeTimer();
 
     /**
-     * I/O.
+     * Give the InputStream of the stats file.
      */
-    void readUnitsFile();
+    void readStatsFile();
 
     /**
-     * I/O.
+     * Give the OutputStream of the stats file.
      */
-    void writeUnitsFile();
+    void writeStatsFile();
 
     /**
-     * i/O.
+     * Give the BufferedReader of the User file.
      */
     void readUserFile();
 
     /**
-     * I/O.
+     * Give the BufferedWriter of the User file.
      */
     void writeUserFile();
 
     /**
-     * I/O.
+     * Give the BufferedReader of the selected Es.csv file.
      * 
      * @param num
-     *            the number of Es.csv want read
+     *            the number of Es*.csv want read
      */
     void readEsCsv(String num);
 
     /**
-     * I/O.
+     * Give the BufferedWriter of the selected Es.csv file.
      * 
      * @param num
-     *            the number of Es.csv want read
+     *            the number of Es*.csv want read
      */
     void writeEsCsv(String num);
 }

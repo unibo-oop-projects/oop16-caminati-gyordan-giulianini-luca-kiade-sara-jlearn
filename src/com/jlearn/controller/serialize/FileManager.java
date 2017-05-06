@@ -22,7 +22,7 @@ public interface FileManager {
      * @throws FileNotFoundException
      *             File not found!
      */
-    ObjectInputStream getTxtUnitInpObj() throws FileNotFoundException, IOException;
+    ObjectInputStream getTxtStatsInpObj() throws FileNotFoundException, IOException;
 
     /**
      *
@@ -42,7 +42,7 @@ public interface FileManager {
      * @throws FileNotFoundException
      *             File not found!
      */
-    ObjectOutputStream getTxtUnitOutObj() throws FileNotFoundException, IOException;
+    ObjectOutputStream getTxtStatsOutObj() throws FileNotFoundException, IOException;
 
     /**
      *

@@ -54,8 +54,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
-        this.uiExercise.forEach(t -> t.showNotificationPopup("boma", "nini puzza", Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, (e) -> System.out.println("ciao")));
+
     }
 
     @Override
@@ -69,13 +68,25 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     @Override
-    public void readUnitsFile() {
-
+    public void readStatsFile() {
+        try {
+            this.fileManager.getTxtStatsInpObj();
+        } catch (FileNotFoundException e) {
+            this.fileNotFoundExp(e);
+        } catch (IOException e) {
+            this.strangeExp(e);
+        }
     }
 
     @Override
-    public void writeUnitsFile() {
-        // TODO Auto-generated method stub
+    public void writeStatsFile() {
+        try {
+            this.fileManager.getTxtStatsOutObj();
+        } catch (FileNotFoundException e) {
+            this.fileNotFoundExp(e);
+        } catch (IOException e) {
+            this.strangeExp(e);
+        }
 
     }
 
