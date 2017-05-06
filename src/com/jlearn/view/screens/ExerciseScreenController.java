@@ -7,6 +7,7 @@ import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
@@ -72,6 +73,22 @@ public final class ExerciseScreenController implements UIExercise {
     private JFXComboBox<String> multiComboBox0, multiComboBox1, multiComboBox2, multiComboBox3, multiComboBox4, //NOPMD
             multiComboBox5, multiComboBox6, multiComboBox7, multiComboBox8, multiComboBox9; //NOPMD
 
+    //__________COMPLETE VAR__________
+    @FXML
+    private TextField completeTextField0, completeTextField1, completeTextField2, completeTextField3, //NOPMD
+            completeTextField4, completeTextField5, completeTextField6, completeTextField7, completeTextField8, //NOPMD
+            completeTextField9; //NOPMD
+
+    @FXML
+    private JFXTextField completeInsertTextField0, completeInsertTextField1, completeInsertTextField2, //NOPMD
+            completeInsertTextField3, completeInsertTextField4, completeInsertTextField5, completeInsertTextField6, //NOPMD
+            completeInsertTextField7, completeInsertTextField8, completeInsertTextField9; //NOPMD
+
+    //___________AUDIO VAR____________
+    @FXML
+    private TextField audioTextField1, audioTextField2, audioTextField3, audioTextField4, audioTextField5, //NOPMD
+            audioTextField6, audioTextField7, audioTextField8, audioTextField9; //NOPMD
+
     //____________________________________________________DRAWER VAR______________________________________________
     @FXML
     private JFXDrawer drawerLevels; //DRAWER FOR LEVELS
@@ -116,8 +133,11 @@ public final class ExerciseScreenController implements UIExercise {
         this.progress();
 
         //TESTING
-        TestViewUtilities.doTestComboBox(this);
-        TestViewUtilities.doTestTextField(this);
+        TestViewUtilities.doTestComboBox(this, "multiComboBox");
+        TestViewUtilities.doTestTextField(this, "trueFalseTextField");
+        TestViewUtilities.doTestTextField(this, "multiTextField");
+        TestViewUtilities.doTestTextField(this, "completeTextField");
+        TestViewUtilities.doTestTextField(this, "audioTextField");
     }
 
     //CHECKSTYLE:OFF: MagicNumber

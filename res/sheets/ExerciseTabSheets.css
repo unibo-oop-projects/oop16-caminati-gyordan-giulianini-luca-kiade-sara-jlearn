@@ -77,6 +77,8 @@
 	-fx-background-color: #ff8d22;
 	-fx-background-insets: 2, 2, 2;
     -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-pref-width: 100;
 }
 
 #exercise-combo-box:hover {
@@ -85,6 +87,7 @@
     -fx-background-radius: 5;
 }
 
+/*TEXT FIELD */
 #exercise-text-field-complete {
 	-fx-prompt-text-fill: #BF360C;
 }

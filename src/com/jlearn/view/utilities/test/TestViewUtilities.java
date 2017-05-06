@@ -30,11 +30,13 @@ public final class TestViewUtilities {
      *            the targetclass
      * @throws NoSuchFieldException
      *             the {@link NoSuchFieldException}
+     * @param subString
+     *            the {@link String} substring
      *
      */
-    public static void doTestComboBox(final Object targetClass)
+    public static void doTestComboBox(final Object targetClass, final String subString)
             throws IllegalArgumentException, IllegalAccessException, IndexOutOfBoundsException, NoSuchFieldException {
-        ViewUtilities.setComboBox(targetClass, "multiComboBox",
+        ViewUtilities.setComboBox(targetClass, subString,
                 Arrays.asList(Arrays.asList("ciao", "bamba", "diocanw"), Arrays.asList("crepa", "sbam", "casojf"),
                         Arrays.asList("sberla", "boam", "sidfj"), Arrays.asList("boa", "sdjf", "dfj"),
                         Arrays.asList("2e", "234", "£"), Arrays.asList("sdfj", "sdf", "iosdjf"),
@@ -55,10 +57,12 @@ public final class TestViewUtilities {
      *             the {@link IndexOutOfBoundsException}
      * @throws NoSuchFieldException
      *             the {@link NoSuchFieldException}
+     * @param subString
+     *            the {@link String} substring
      */
-    public static void doTestTextField(final Object targetClass)
+    public static void doTestTextField(final Object targetClass, final String subString)
             throws IllegalArgumentException, IllegalAccessException, IndexOutOfBoundsException, NoSuchFieldException {
-        ViewUtilities.setTextField(targetClass, "trueFalseTextField",
+        ViewUtilities.setTextField(targetClass, subString,
                 Arrays.asList("ciao", "molto bene", "perchè", "come stai", "spappolato", "saccagnato",
                         "dilaniato",
                         "triturato", "tritato", "dilaniato"));

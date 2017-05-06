@@ -154,16 +154,16 @@
                         <TextField id="exercise-text-field" fx:id="multiTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
                         <TextField id="exercise-text-field" fx:id="multiTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
                         <TextField id="exercise-text-field" fx:id="multiTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox0" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox1" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox2" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox3" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox4" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox5" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox6" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox7" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox8" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox9" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox0" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox1" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox2" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="2" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox3" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox4" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="4" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox5" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="5" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox6" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="6" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox7" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="7" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox8" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="8" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox9" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="9" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                      </children>
                   </GridPane>
                </content>
@@ -188,26 +188,26 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                        <JFXTextField id="exercise-text-field-complete" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField0" cache="true" cacheHint="SPEED" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
+                        <TextField id="exercise-text-field" fx:id="completeTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField0" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField1" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField2" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField3" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField4" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField5" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField6" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField7" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField8" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField9" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                      </children>
                   </GridPane>
                </content>
@@ -222,23 +222,27 @@
                               <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" />
                            </columnConstraints>
                            <rowConstraints>
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
+                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
                            </rowConstraints>
                            <children>
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                              <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
+                              <TextField id="exercise-text-field" fx:id="audioTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
                               <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                               <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                               <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
@@ -246,6 +250,8 @@
                               <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                               <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
                               <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="7" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                              <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                              <JFXToggleButton id="exercise-toggle-button" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                               <JFXButton id="button-audio" cache="true" cacheHint="SPEED" text="PLAY" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                  <font>
                                     <Font size="17.0" />
