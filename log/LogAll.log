@@ -1,5 +1,41 @@
-2017-05-06 18:32:18 INFO  Main:42 - messaggio
-2017-05-06 18:32:18 ERROR Main:43 - sasassd
-2017-05-06 18:32:18 FATAL Main:44 - asdasd
-2017-05-06 18:32:18 WARN  Main:45 - asdasd
-2017-05-06 18:32:18 DEBUG Main:46 - asdasd
+2017-05-06 20:01:06 DEBUG Main:44 - FXEnvironment Created
+2017-05-06 20:01:06 DEBUG Main:49 - DrawerScreenController created
+2017-05-06 20:01:06 DEBUG Main:53 - ControllerExercise created
+2017-05-06 20:01:06 DEBUG Main:59 - ExerciseScreenController Created
+2017-05-06 20:01:06 DEBUG Main:65 - TheoryScreenController Created
+2017-05-06 20:01:06 DEBUG Main:69 - ControllerLogic Created
+2017-05-06 20:01:06 DEBUG Main:75 - StatisticsScreenController Created
+2017-05-06 20:01:06 DEBUG Main:80 - StatisticsScreenController Created
+2017-05-06 20:01:06 DEBUG Main:93 - Stage lauched
+2017-05-06 20:04:41 DEBUG Main:44 - FXEnvironment Created
+2017-05-06 20:04:41 DEBUG Main:49 - DrawerScreenController created
+2017-05-06 20:04:41 DEBUG Main:53 - ControllerExercise created
+2017-05-06 20:04:41 DEBUG Main:59 - ExerciseScreenController Created
+2017-05-06 20:04:41 DEBUG Main:65 - TheoryScreenController Created
+2017-05-06 20:04:41 DEBUG Main:69 - ControllerLogic Created
+2017-05-06 20:04:41 DEBUG Main:75 - StatisticsScreenController Created
+2017-05-06 20:04:41 DEBUG Main:80 - StatisticsScreenController Created
+2017-05-06 20:04:41 DEBUG Main:93 - Stage lauched
+2017-05-06 20:24:40 DEBUG Main:44 - FXEnvironment Created
+2017-05-06 20:24:40 DEBUG Main:49 - DrawerScreenController created
+2017-05-06 20:24:40 DEBUG Main:53 - ControllerExercise created
+2017-05-06 20:24:41 DEBUG Main:59 - ExerciseScreenController Created
+2017-05-06 20:24:41 DEBUG Main:65 - TheoryScreenController Created
+2017-05-06 20:24:41 DEBUG Main:69 - ControllerLogic Created
+2017-05-06 20:24:41 DEBUG Main:75 - StatisticsScreenController Created
+2017-05-06 20:24:41 DEBUG Main:80 - StatisticsScreenController Created
+2017-05-06 20:24:41 DEBUG Main:93 - Stage lauched
+2017-05-06 20:24:50 DEBUG Main:84 - Timer Agent stopt : no more time
+2017-05-06 20:24:50 DEBUG Main:92 - Timer Agent  died naturally
+2017-05-06 20:27:24 DEBUG Main:44 - FXEnvironment Created
+2017-05-06 20:27:24 DEBUG Main:49 - DrawerScreenController created
+2017-05-06 20:27:24 DEBUG Main:48 - CREATED THEAD: Timer
+2017-05-06 20:27:24 DEBUG Main:53 - ControllerExercise created
+2017-05-06 20:27:24 DEBUG Main:59 - ExerciseScreenController Created
+2017-05-06 20:27:24 DEBUG Main:65 - TheoryScreenController Created
+2017-05-06 20:27:24 DEBUG Main:69 - ControllerLogic Created
+2017-05-06 20:27:24 DEBUG Main:75 - StatisticsScreenController Created
+2017-05-06 20:27:24 DEBUG Main:80 - StatisticsScreenController Created
+2017-05-06 20:27:24 DEBUG Main:93 - Stage lauched
+2017-05-06 20:27:34 DEBUG Main:84 - Timer Agent stopt : no more time
+2017-05-06 20:27:34 DEBUG Main:91 - Timer Agent  died naturally

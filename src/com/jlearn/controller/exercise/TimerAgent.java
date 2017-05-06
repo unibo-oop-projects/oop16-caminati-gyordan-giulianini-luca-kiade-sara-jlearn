@@ -3,6 +3,9 @@ package com.jlearn.controller.exercise;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.apache.log4j.Logger;
+
+import com.jlearn.controller.Main;
 import com.jlearn.controller.UpdatableUi;
 
 /**
@@ -16,6 +19,7 @@ public class TimerAgent extends Thread {
     //VARIABLES
     private final Timer timer;
     private final Set<UpdatableUi> controller;
+    private static final Logger log = Logger.getLogger(Main.class);
 
     /**
      * Pattern Observer.
@@ -41,7 +45,7 @@ public class TimerAgent extends Thread {
         this.timer = new Timer(start, this.controller);
         this.suspended = false;
 
-        System.out.println("CREATED THEAD: " + this.threadName);
+        log.debug("CREATED THEAD: " + this.threadName);
     }
 
     /**
@@ -56,8 +60,8 @@ public class TimerAgent extends Thread {
         this.timer = timer;
         this.suspended = false;
         this.controller = new HashSet<>();
+        log.debug("CREATED THEAD: " + this.threadName);
 
-        System.out.println("CREATED THEAD: " + this.threadName);
     }
 
     @Override
@@ -75,16 +79,16 @@ public class TimerAgent extends Thread {
                 }
 
             } catch (final InterruptedException exception) {
-                System.out.println("Timer agent INTERRUPT ");
+                log.debug("Timer Agent  INTERRUPT");
             } catch (final OutOfTimeException exception) {
-                System.out.println("Agent killed");
+                log.debug("Timer Agent stopt : no more time");
                 this.killTimer();
             } catch (final Exception exception) {
-                System.out.println(
-                        "Strange ERROR! : " + exception.getMessage() + " N.Thread " + this.getName() + this.getId());
+
+                log.debug("Strange ERROR! : " + exception.getMessage() + " N.Thread " + this.getName() + this.getId());
             }
         }
-        System.out.println("Timer agent morto");
+        log.debug("Timer Agent  died naturally");
     }
 
     /**
