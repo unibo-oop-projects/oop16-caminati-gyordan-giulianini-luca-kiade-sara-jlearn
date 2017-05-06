@@ -1,9 +1,8 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
 
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -17,7 +16,7 @@ import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.test.TestViewUtilities;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -58,10 +57,20 @@ public final class ExerciseScreenController implements UIExercise {
     @FXML
     private ProgressIndicator progressBar;
 
+    //__________TRUE FALSE_________
     @FXML
     private TextField trueFalseTextField0, trueFalseTextField1, trueFalseTextField2, trueFalseTextField3, //NOPMD
             trueFalseTextField4, trueFalseTextField5, trueFalseTextField6, trueFalseTextField7, trueFalseTextField8, //NOPMD
             trueFalseTextField9; //NOPMD
+
+    //__________MULTI ANSWER________
+    @FXML
+    private TextField multiTextField0, multiTextField1, multiTextField2, multiTextField3, multiTextField4, //NOPMD
+            multiTextField5, multiTextField6, multiTextField7, multiTextField8, multiTextField9; //NOPMD
+
+    @FXML
+    private JFXComboBox<String> multiComboBox0, multiComboBox1, multiComboBox2, multiComboBox3, multiComboBox4, //NOPMD
+            multiComboBox5, multiComboBox6, multiComboBox7, multiComboBox8, multiComboBox9; //NOPMD
 
     //____________________________________________________DRAWER VAR______________________________________________
     @FXML
@@ -95,7 +104,8 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void initialize() throws IllegalArgumentException, IllegalAccessException { //NOPMD
+    private void initialize() //NOPMD
+            throws IllegalArgumentException, IllegalAccessException, IndexOutOfBoundsException, NoSuchFieldException {
         //INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
 
@@ -105,11 +115,9 @@ public final class ExerciseScreenController implements UIExercise {
         //PROGRESS
         this.progress();
 
-        //CREATE LIST FOR VARS
-        ViewUtilities.setTextField(this, "trueFalseTextField",
-                new ArrayList<>(
-                        Arrays.asList("stri", "bomaosf", "sd", "3", "skf", "£", "34", "isjf", "lkfs", "slkfj",
-                                "soifdj")));
+        //TESTING
+        TestViewUtilities.doTestComboBox(this);
+        TestViewUtilities.doTestTextField(this);
     }
 
     //CHECKSTYLE:OFF: MagicNumber

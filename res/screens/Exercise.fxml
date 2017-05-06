@@ -144,26 +144,26 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                        <TextField id="exercise-text-field" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                        <JFXComboBox id="exercise-combo-box" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField0" cache="true" cacheHint="SPEED" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
+                        <TextField id="exercise-text-field" fx:id="multiTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox0" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox1" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox2" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox3" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox4" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox5" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox6" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox7" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox8" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox9" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                      </children>
                   </GridPane>
                </content>
