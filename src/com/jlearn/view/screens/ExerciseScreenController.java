@@ -1,6 +1,8 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
@@ -8,7 +10,6 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
-import com.jfoenix.controls.JFXToggleButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
@@ -18,7 +19,6 @@ import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.test.TestViewUtilities;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -29,7 +29,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
-import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -59,46 +58,12 @@ public final class ExerciseScreenController implements UIExercise {
     @FXML
     private ProgressIndicator progressBar;
 
-    //__________TRUE FALSE_________
     @FXML
-    private TextField trueFalseTextField0, trueFalseTextField1, trueFalseTextField2, trueFalseTextField3, //NOPMD
-            trueFalseTextField4, trueFalseTextField5, trueFalseTextField6, trueFalseTextField7, trueFalseTextField8, //NOPMD
-            trueFalseTextField9; //NOPMD
-
+    private JFXListView<BorderPane> trueFalseListView;
     @FXML
-    private JFXToggleButton trueFalseToggleButton0, trueFalseToggleButton1, trueFalseToggleButton2, //NOPMD
-            trueFalseToggleButton3, trueFalseToggleButton4, trueFalseToggleButton5, trueFalseToggleButton6, //NOPMD
-            trueFalseToggleButton7, trueFalseToggleButton8, trueFalseToggleButton9; //NOPMD
-
-    //__________MULTI ANSWER________
+    private JFXListView<BorderPane> multiListView;
     @FXML
-    private TextField multiTextField0, multiTextField1, multiTextField2, multiTextField3, multiTextField4, //NOPMD
-            multiTextField5, multiTextField6, multiTextField7, multiTextField8, multiTextField9; //NOPMD
-
-    @FXML
-    private JFXComboBox<String> multiComboBox0, multiComboBox1, multiComboBox2, multiComboBox3, multiComboBox4, //NOPMD
-            multiComboBox5, multiComboBox6, multiComboBox7, multiComboBox8, multiComboBox9; //NOPMD
-
-    //__________COMPLETE VAR__________
-    @FXML
-    private TextField completeTextField0, completeTextField1, completeTextField2, completeTextField3, //NOPMD
-            completeTextField4, completeTextField5, completeTextField6, completeTextField7, completeTextField8, //NOPMD
-            completeTextField9; //NOPMD
-
-    @FXML
-    private JFXTextField completeInsertTextField0, completeInsertTextField1, completeInsertTextField2, //NOPMD
-            completeInsertTextField3, completeInsertTextField4, completeInsertTextField5, completeInsertTextField6, //NOPMD
-            completeInsertTextField7, completeInsertTextField8, completeInsertTextField9; //NOPMD
-
-    //___________AUDIO VAR____________
-    @FXML
-    private TextField audioTextField1, audioTextField2, audioTextField3, audioTextField4, audioTextField5, //NOPMD
-            audioTextField6, audioTextField7, audioTextField8, audioTextField9; //NOPMD
-
-    @FXML
-    private JFXToggleButton audioToggleButton1, audioToggleButton2, audioToggleButton3, audioToggleButton4, //NOPMD
-            audioToggleButton5, audioToggleButton6, audioToggleButton7, audioToggleButton8, audioToggleButton9; //NOPMD
-
+    private JFXListView<BorderPane> compListView;
     //____________________________________________________DRAWER VAR______________________________________________
     @FXML
     private JFXDrawer drawerLevels; //DRAWER FOR LEVELS
@@ -142,12 +107,43 @@ public final class ExerciseScreenController implements UIExercise {
         //PROGRESS
         this.progress();
 
-        //TESTING
-        TestViewUtilities.doTestComboBox(this, "multiComboBox");
-        TestViewUtilities.doTestTextField(this, "trueFalseTextField");
-        TestViewUtilities.doTestTextField(this, "multiTextField");
-        TestViewUtilities.doTestTextField(this, "completeTextField");
-        TestViewUtilities.doTestTextField(this, "audioTextField");
+        final List<BorderPane> border = new ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            final BorderPane panello = new BorderPane();
+            panello.setLeft(new Label("dsdfoj"));
+            panello.setRight(new JFXRadioButton("F"));
+            border.add(panello);
+        }
+        this.trueFalseListView.getItems().addAll(border);
+
+        final List<BorderPane> border2 = new ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            final BorderPane pannello = new BorderPane();
+            pannello.setLeft(new Label("bestia"));
+            pannello.setRight(new JFXComboBox<>());
+            border2.add(pannello);
+        }
+        this.multiListView.getItems().addAll(border2);
+
+        final List<BorderPane> border3 = new ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            final BorderPane pannello = new BorderPane();
+            pannello.setLeft(new Label("bestia"));
+            pannello.setRight(new JFXTextField("merda"));
+            border3.add(pannello);
+        }
+        this.compListView.getItems().addAll(border3);
+
+        this.trueFalseListView.getItems().stream()
+                .map(t -> (JFXRadioButton) t.getRight())
+                .forEach(t -> t.setOnAction(k -> {
+                    if (t.getText().equals("F")) {
+                        t.setText("T");
+                    } else {
+                        t.setText("F");
+                    }
+                }));
+
     }
 
     //CHECKSTYLE:OFF: MagicNumber

@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
-<?import com.jfoenix.controls.JFXComboBox?>
 <?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
+<?import com.jfoenix.controls.JFXListView?>
 <?import com.jfoenix.controls.JFXRadioButton?>
-<?import com.jfoenix.controls.JFXTextField?>
-<?import com.jfoenix.controls.JFXToggleButton?>
 <?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Menu?>
@@ -15,13 +13,7 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import jfxtras.scene.layout.HBox?>
 
 <BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
@@ -82,187 +74,20 @@
         <tabs>
             <Tab text="True False">
                <content>
-                  <GridPane cache="true" cacheHint="SPEED">
-                    <columnConstraints>
-                      <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                     <children>
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField0" cache="true" cacheHint="SPEED" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                        <TextField id="exercise-text-field" fx:id="trueFalseTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton0" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton1" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton2" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton3" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton4" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton5" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton6" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton7" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="7" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton8" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="8" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXToggleButton id="exercise-toggle-button" fx:id="trueFalseToggleButton9" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="9" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                     </children>
-                  </GridPane>
+                  <JFXListView fx:id="trueFalseListView" />
                </content>
             </Tab>
           <Tab text="Multiple Choice">
                <content>
-                  <GridPane cache="true">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <TextField id="exercise-text-field" fx:id="multiTextField0" cache="true" cacheHint="SPEED" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                        <TextField id="exercise-text-field" fx:id="multiTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox0" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox1" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox2" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="2" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox3" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox4" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="4" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox5" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="5" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox6" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="6" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox7" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="7" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox8" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="8" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                        <JFXComboBox id="exercise-combo-box" fx:id="multiComboBox9" cache="true" cacheHint="SPEED" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="9" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                     </children>
-                  </GridPane>
+                  <JFXListView fx:id="multiListView" />
                </content>
             </Tab>
           <Tab text="Complete">
                <content>
-                  <GridPane cache="true" cacheHint="SPEED">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <TextField id="exercise-text-field" fx:id="completeTextField0" cache="true" cacheHint="SPEED" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                        <TextField id="exercise-text-field" fx:id="completeTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField0" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField1" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField2" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField3" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField4" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField5" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField6" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField7" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField8" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                        <JFXTextField id="exercise-text-field-complete" fx:id="completeInsertTextField9" cache="true" cacheHint="SPEED" promptText="Insert Answer(s) [,]" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                     </children>
-                  </GridPane>
+                  <JFXListView fx:id="compListView" />
                </content>
             </Tab>
-            <Tab text="Audio">
-               <content>
-                  <VBox cache="true" cacheHint="SPEED">
-                     <children>
-                        <GridPane cache="true" cacheHint="SPEED">
-                           <columnConstraints>
-                              <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" />
-                           </columnConstraints>
-                           <rowConstraints>
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                              <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="ALWAYS" />
-                           </rowConstraints>
-                           <children>
-                              <TextField id="exercise-text-field" fx:id="audioTextField1" cache="true" cacheHint="SPEED" GridPane.rowIndex="1" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField2" cache="true" cacheHint="SPEED" GridPane.rowIndex="2" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField3" cache="true" cacheHint="SPEED" GridPane.rowIndex="3" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField4" cache="true" cacheHint="SPEED" GridPane.rowIndex="4" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField5" cache="true" cacheHint="SPEED" GridPane.rowIndex="5" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField6" cache="true" cacheHint="SPEED" GridPane.rowIndex="6" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField7" cache="true" cacheHint="SPEED" GridPane.rowIndex="7" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField8" cache="true" cacheHint="SPEED" GridPane.rowIndex="8" />
-                              <TextField id="exercise-text-field" fx:id="audioTextField9" cache="true" cacheHint="SPEED" GridPane.rowIndex="9" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton1" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton2" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton3" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton4" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton5" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton6" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton7" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="7" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton8" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                              <JFXToggleButton id="exercise-toggle-button" fx:id="audioToggleButton9" cache="true" cacheHint="SPEED" text="F" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                              <JFXButton id="button-audio" fx:id="playButton" cache="true" cacheHint="SPEED" text="PLAY" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                                 <font>
-                                    <Font size="17.0" />
-                                 </font>
-                              </JFXButton>
-                           </children>
-                        </GridPane>
-                     </children>
-                  </VBox>
-               </content>
-            </Tab>
+            <Tab text="Audio" />
         </tabs>
       </TabPane>
    </center>
