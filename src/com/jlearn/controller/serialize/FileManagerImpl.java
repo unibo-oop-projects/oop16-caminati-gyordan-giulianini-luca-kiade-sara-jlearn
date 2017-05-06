@@ -4,7 +4,6 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -15,20 +14,20 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
 public class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR = "Jlearn";
+    private static final String STD_NAME_DIR_UT = "Jlearn";
     private static final String HOME = "user.home";
     private static final String SEPARATOR = "file.separator";
     private static final String USER = "User.txt";
-    private static final String EXERCISE = "Es";
+    private static final String EXERCISE_NAME = "Es";
     private static final String EXERCISE_EXT = ".csv";
     private static final String UNIT = "Unit.txt";
+    private static final String STD_DIR_ES = "res" + System.getProperty(SEPARATOR) + "file";
 
     /**
      * Prepare the file for the first lunch.
@@ -39,48 +38,33 @@ public class FileManagerImpl implements FileManager {
     public FileManagerImpl() throws IOException {
 
         try {
-            Files.createDirectory(FileManagerImpl.getdefpath());
+            Files.createDirectory(FileManagerImpl.getDefPath());
+        } catch (Exception e) {
+
+        }
+
+        try {
+            Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), USER));
         } catch (Exception e) {
             // TODO: handle exception
         }
 
-        try {
-            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), USER));
-
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-        try {
+        /* try {
             Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), EXERCISE));
         } catch (Exception e) {
             // TODO: handle exception
-        }
+        }*/
 
         try {
-            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), UNIT));
+            Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), UNIT));
         } catch (Exception e) {
             // TODO: handle exception
         }
-
-        /*java.net.URL url = this.getClass().getClassLoader().getResource("res/file/Es.csv");
-        System.out.println(
-                "Running java from " + new File(
-                        "res" + System.getProperty(SEPARATOR) + "file" + System.getProperty(SEPARATOR) + "Es.csv")
-                                .getName());
-        System.out.println(this.getClass().getClassLoader().getResource("/XXX.csv").getPath());
-          Files.move(
-                Paths.get(new File(
-                        "res" + System.getProperty(SEPARATOR) + "file" + System.getProperty(SEPARATOR) + "Es.scv")
-                                .getAbsolutePath()),
-                Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), "ahahahah.csv"),
-                StandardCopyOption.ATOMIC_MOVE);*/
-
-        Files.copy(Paths.get(new File("res/file/Es.csv").getPath()),
-                Paths.get(FileManagerImpl.getdefpath().toString() + System.getProperty(SEPARATOR) + "ssss.csv"),
+        /* System.out.println(FileManagerImpl.getPathCsv((String.valueOf(1))));
+        Files.copy(Paths.get(FileManagerImpl.getPathCsv(String.valueOf(1)).toString()),
+                Paths.get(FileManagerImpl.getDefPath().toString() + System.getProperty(SEPARATOR) + "ssss1.csv"), // PER SPOSTARE FILE DA RES FINO A UTENTI
                 StandardCopyOption.REPLACE_EXISTING);
-
-        System.out.println(new File("res/file/Es.csv").getPath());
+        System.out.println(Paths.get("res/file/Es.csv"));*/
 
     }
 
@@ -88,8 +72,18 @@ public class FileManagerImpl implements FileManager {
      *
      * @return return the paths of default directory.
      */
-    public static java.nio.file.Path getdefpath() {
-        return Paths.get(System.getProperty(HOME), System.getProperty(SEPARATOR), STD_NAME_DIR);
+    public static java.nio.file.Path getDefPath() {
+        return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
+    }
+
+    /**
+     * * @param num num of the Es.csv
+     * 
+     * @return return the paths of default directory.
+     * 
+     */
+    public static java.nio.file.Path getDefPathCsv(final String num) {
+        return Paths.get(STD_DIR_ES);
     }
 
     /**
@@ -98,8 +92,8 @@ public class FileManagerImpl implements FileManager {
      * @return return the paths of exercise file.
      */
     public static java.nio.file.Path getPathCsv(final String num) {
-        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), num, EXERCISE,
-                EXERCISE_EXT);
+        return Paths.get(FileManagerImpl.getDefPathCsv(num).toString(),
+                EXERCISE_NAME + num + EXERCISE_EXT);
     }
 
     /**
@@ -107,7 +101,7 @@ public class FileManagerImpl implements FileManager {
      * @return return the paths of unit file.
      */
     public static java.nio.file.Path getPathUnit() {
-        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), UNIT);
+        return Paths.get(FileManagerImpl.getDefPath().toString(), UNIT);
     }
 
     /**
@@ -115,7 +109,7 @@ public class FileManagerImpl implements FileManager {
      * @return return the paths of user file..
      */
     public static java.nio.file.Path getPathUser() {
-        return Paths.get(FileManagerImpl.getdefpath().toString(), System.getProperty(SEPARATOR), USER);
+        return Paths.get(FileManagerImpl.getDefPath().toString(), USER);
     }
 
     private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
