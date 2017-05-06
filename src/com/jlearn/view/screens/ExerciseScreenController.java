@@ -8,6 +8,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
+import com.jfoenix.controls.JFXToggleButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
@@ -64,6 +65,11 @@ public final class ExerciseScreenController implements UIExercise {
             trueFalseTextField4, trueFalseTextField5, trueFalseTextField6, trueFalseTextField7, trueFalseTextField8, //NOPMD
             trueFalseTextField9; //NOPMD
 
+    @FXML
+    private JFXToggleButton trueFalseToggleButton0, trueFalseToggleButton1, trueFalseToggleButton2, //NOPMD
+            trueFalseToggleButton3, trueFalseToggleButton4, trueFalseToggleButton5, trueFalseToggleButton6, //NOPMD
+            trueFalseToggleButton7, trueFalseToggleButton8, trueFalseToggleButton9; //NOPMD
+
     //__________MULTI ANSWER________
     @FXML
     private TextField multiTextField0, multiTextField1, multiTextField2, multiTextField3, multiTextField4, //NOPMD
@@ -88,6 +94,10 @@ public final class ExerciseScreenController implements UIExercise {
     @FXML
     private TextField audioTextField1, audioTextField2, audioTextField3, audioTextField4, audioTextField5, //NOPMD
             audioTextField6, audioTextField7, audioTextField8, audioTextField9; //NOPMD
+
+    @FXML
+    private JFXToggleButton audioToggleButton1, audioToggleButton2, audioToggleButton3, audioToggleButton4, //NOPMD
+            audioToggleButton5, audioToggleButton6, audioToggleButton7, audioToggleButton8, audioToggleButton9; //NOPMD
 
     //____________________________________________________DRAWER VAR______________________________________________
     @FXML
