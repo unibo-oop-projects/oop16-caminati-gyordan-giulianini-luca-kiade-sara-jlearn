@@ -2,12 +2,14 @@ package com.jlearn.view.utilities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
+import com.jlearn.view.screens.ExerciseScreenController;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -139,5 +141,97 @@ public final class FactoryView {
                         t.setText("F");
                     }
                 }));
+    }
+
+    /**
+     * Takes a {@link List} and fills the {@link JFXListView} consuming it.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     * @param list
+     *            the {@link List}
+     * @exception IllegalStateException
+     *                the {@link IllegalStateException}
+     */
+    public static void fillQuestionListView(final JFXListView<BorderPane> listView, final List<String> list)
+            throws IllegalStateException {
+        if (list.size() != ExerciseScreenController.N_LIST_ITEMS) {
+            throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
+        } else {
+            listView.getItems().stream()
+                    .map(t -> (Label) t.getCenter())
+                    .forEach(k -> {
+                        k.setText(list.remove(0));
+                    });
+        }
+    }
+
+    /**
+     * Takes a {@link List} and fills the {@link JFXComboBox} consuming it.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     * @param list
+     *            the {@link List}
+     * @exception IllegalStateException
+     *                the {@link IllegalStateException}
+     */
+    @SuppressWarnings("unchecked")
+    public static void fillComboBoxListView(final JFXListView<BorderPane> listView, final List<List<String>> list)
+            throws IllegalStateException {
+        if (list.size() != ExerciseScreenController.N_LIST_ITEMS) {
+            throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
+        } else {
+            listView.getItems().stream()
+                    .map(t -> (JFXComboBox<String>) t.getRight())
+                    .forEach(k -> {
+                        k.getItems().addAll(list.remove(0));
+                    });
+        }
+    }
+
+    //__________________________________________________GET VALUES_________________________________________________________
+
+    /**
+     * Collect all the trueFalse answers in a {@link List}.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     * @return the {@link List}
+     */
+    public static List<Boolean> getTrueFalse(final JFXListView<BorderPane> listView) {
+        return listView.getItems().stream()
+                .map(t -> (JFXRadioButton) t.getRight())
+                .map(k -> k.isSelected())
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Collect all the {@link JFXComboBox} in a {@link List}.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     * @return the {@link List}
+     */
+    @SuppressWarnings("unchecked")
+    public static List<String> getComboAnswer(final JFXListView<BorderPane> listView) {
+        return listView.getItems().stream()
+                .map(t -> (JFXComboBox<String>) t.getRight())
+                .map(k -> k.getSelectionModel().getSelectedItem())
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Collect all the {@link JFXComboBox} in a {@link List}.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     * @return the {@link List}
+     */
+    public static List<String> getTextCompleteAnswer(final JFXListView<BorderPane> listView) {
+        return listView.getItems().stream()
+                .map(t -> (JFXTextField) t.getRight())
+                .map(k -> k.getText())
+                .collect(Collectors.toList());
     }
 }

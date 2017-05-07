@@ -1,6 +1,9 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import org.kordamp.ikonli.material.Material;
 
@@ -47,19 +50,18 @@ import javafx.scene.layout.BorderPane;
 public final class ExerciseScreenController implements UIExercise {
 
     private static final int N_LEVELS = 20;
-
-    private static final int N_LIST_ITEMS = 20;
+    /**
+     * Number of question per level.
+     */
+    public static final int N_LIST_ITEMS = 5;
 
     //____________________________________________________FXML VAR________________________________________________
     @FXML
     private Lcd timer;
-
     @FXML
     private JFXHamburger hamburgerMenu;
-
     @FXML
     private JFXRadioButton radioButtonDrawer;
-
     @FXML
     private JFXListView<BorderPane> trueFalseListView;
     @FXML
@@ -68,17 +70,10 @@ public final class ExerciseScreenController implements UIExercise {
     private JFXListView<BorderPane> compListView;
     @FXML
     private JFXListView<BorderPane> audioListView;
-
     @FXML
-    private JFXButton audioPlayButotn;
-
-    @FXML
-    private JFXButton audioStopButton;
-
+    private JFXButton audioPlayButotn, audioStopButton;
     @FXML
     private TextField audioTitleTextField; //NOPMD
-
-    //TITLE
     @FXML
     private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; //NOPMD
 
@@ -115,8 +110,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void initialize() //NOPMD
-            throws IllegalArgumentException, IllegalAccessException, IndexOutOfBoundsException, NoSuchFieldException {
+    private void initialize() { //NOPMD
         //INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
 
@@ -137,6 +131,23 @@ public final class ExerciseScreenController implements UIExercise {
         FactoryView.setOnActionTrueFalse(this.trueFalseListView);
         FactoryView.setOnActionTrueFalse(this.audioListView);
 
+        final List<String> lista = new ArrayList<>(
+                Arrays.asList("cia", "bomb", "£sfjo", "fd", "dfj"));
+        final List<List<String>> listaCombo = new ArrayList<>(
+                Arrays.asList(Arrays.asList("sofij", "sdfji", "siodf"), Arrays.asList("dsfsdf", "sdfi", "dsdf"),
+                        Arrays.asList("sfa", "sdf", "sddf"), Arrays.asList("sdf", "dfs", "Fds"),
+                        Arrays.asList("sdfoij", "Wfs", "dsfi")));
+        FactoryView.fillComboBoxListView(this.multiListView, listaCombo);
+
+        FactoryView.fillQuestionListView(this.audioListView, new ArrayList<>(lista));
+        FactoryView.fillQuestionListView(this.compListView, new ArrayList<>(lista));
+        FactoryView.fillQuestionListView(this.multiListView, new ArrayList<>(lista));
+        FactoryView.fillQuestionListView(this.trueFalseListView, new ArrayList<>(lista));
+
+        System.out.println(FactoryView.getTrueFalse(this.trueFalseListView));
+        System.out.println(FactoryView.getTrueFalse(this.audioListView));
+        System.out.println(FactoryView.getComboAnswer(this.multiListView));
+        System.out.println(FactoryView.getTextCompleteAnswer(this.compListView));
     }
     //CHECKSTYLE:ON: MagicNumber
 

@@ -135,17 +135,17 @@ public final class FXEnvironment extends Application {
 
         no.setOnNotificationPressed(ev);
         no.setPopupLifetime(Duration.seconds(secondsDuration.getValue()));
-        switch (notiType.getValue()) {
-        case 1:
+        switch (notiType) {
+        case ERROR:
             no.notifyError(title, message);
             break;
-        case 2:
+        case WARNING:
             no.notifyWarning(title, message);
             break;
-        case 3:
+        case SUCCESS:
             no.notifySuccess(title, message);
             break;
-        case 4:
+        case INFO:
             no.notifyInfo(title, message);
             break;
         default:
