@@ -5,15 +5,19 @@
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXListView?>
 <?import com.jfoenix.controls.JFXRadioButton?>
+<?import eu.hansolo.enzo.experimental.pbutton.PushButton?>
 <?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 <?import jfxtras.scene.layout.HBox?>
 
 <BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
@@ -58,14 +62,18 @@
          <center>
             <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT">
                <children>
-                  <JFXButton id="exercise-menu-text" cache="true" cacheHint="SPEED" onAction="#pauseTimer" text="pause" />
-                  <JFXButton id="exercise-menu-text" cache="true" cacheHint="SPEED" onAction="#resumeTimer" text="resume" />
+                  <JFXButton id="exercise-menu-text" cache="true" cacheHint="SPEED" onAction="#pauseTimer" text="PAUSE" />
+                  <JFXButton id="exercise-menu-text" cache="true" cacheHint="SPEED" onAction="#resumeTimer" text="RESUME" />
                   <Lcd fx:id="timer" alarmVisible="true" animationDuration="1000.0" batteryVisible="true" cache="true" cacheHint="SPEED" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
                </children>
             </HBox>
          </center>
          <left>
-            <ProgressBar id="exercise-progress-bar" fx:id="progressBar" cache="true" cacheHint="SPEED" prefWidth="200.0" progress="0.0" BorderPane.alignment="CENTER" />
+            <PushButton fx:id="doneButton" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets left="2.0" top="2.0" />
+               </padding>
+            </PushButton>
          </left>
       </BorderPane>
    </bottom>
@@ -74,20 +82,97 @@
         <tabs>
             <Tab text="True False">
                <content>
-                  <JFXListView fx:id="trueFalseListView" />
+                  <VBox alignment="CENTER">
+                     <children>
+                        <Label fx:id="trueFalseModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXListView id="exercise-listView" fx:id="trueFalseListView" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
           <Tab text="Multiple Choice">
                <content>
-                  <JFXListView fx:id="multiListView" />
+                  <VBox alignment="CENTER">
+                     <children>
+                        <Label fx:id="multiModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXListView id="exercise-listView" fx:id="multiListView" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
           <Tab text="Complete">
                <content>
-                  <JFXListView fx:id="compListView" />
+                  <VBox alignment="CENTER">
+                     <children>
+                        <Label fx:id="completeModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXListView id="exercise-listView" fx:id="compListView" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
-            <Tab text="Audio" />
+            <Tab text="Audio">
+               <content>
+                  <BorderPane>
+                     <center>
+                        <JFXListView id="exercise-listView" fx:id="audioListView" />
+                     </center>
+                     <top>
+                        <BorderPane>
+                           <left>
+                              <HBox alignment="CENTER" BorderPane.alignment="CENTER">
+                                 <children>
+                                    <Label text="Title of audio: ">
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                       <font>
+                                          <Font name="Georgia" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="exercise-audio-textField" minWidth="200.0" text="Null">
+                                       <padding>
+                                          <Insets left="10.0" />
+                                       </padding>
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                           </left>
+                           <right>
+                              <ButtonBar id="exercise-button-bar" buttonMinWidth="20.0" BorderPane.alignment="CENTER">
+                                 <buttons>
+                                    <JFXButton id="exercise-audio-button" fx:id="audioPlayButotn" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" />
+                                    <JFXButton id="exercise-audio-button" fx:id="audioStopButton" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" />
+                                 </buttons>
+                              </ButtonBar>
+                           </right>
+                        </BorderPane>
+                     </top>
+                  </BorderPane>
+               </content></Tab>
         </tabs>
       </TabPane>
    </center>
