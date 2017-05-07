@@ -3,7 +3,6 @@ package com.jlearn.view.ui;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.ViewUtilities;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;

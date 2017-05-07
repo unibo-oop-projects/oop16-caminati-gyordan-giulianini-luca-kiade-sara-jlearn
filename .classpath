@@ -2,7 +2,7 @@
 <classpath>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="src" path="res"/>
-	<classpathentry excluding="src/|res/|lib/" kind="src" path=""/>
+	<classpathentry excluding="src/|res/|lib/|log/|properties/" kind="src" path=""/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-1.8"/>
 	<classpathentry kind="con" path="org.eclipse.fx.ide.jdt.core.JAVAFX_CONTAINER"/>
 	<classpathentry kind="lib" path="lib/jfoenix.jar"/>
@@ -14,5 +14,8 @@
 	<classpathentry kind="lib" path="lib/Enzo-0.3.6.jar"/>
 	<classpathentry kind="lib" path="lib/ikonli-core-1.9.0.jar"/>
 	<classpathentry kind="lib" path="lib/Medusa-7.7.jar"/>
+	<classpathentry kind="lib" path="lib/log4j-1.2.17.jar"/>
+	<classpathentry kind="lib" path="log"/>
+	<classpathentry kind="lib" path="properties"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
