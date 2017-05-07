@@ -3,8 +3,6 @@ package com.jlearn.controller;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
-
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 

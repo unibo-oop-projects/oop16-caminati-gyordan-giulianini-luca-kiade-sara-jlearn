@@ -22,7 +22,7 @@ import javafx.stage.Stage;
 @SuppressWarnings("restriction")
 public final class Main {
 
-    private static final Logger log = Logger.getLogger(Main.class);
+    private static final Logger LOG = Logger.getLogger(Main.class);
 
     private Main() {
     }
@@ -41,43 +41,28 @@ public final class Main {
 
         final FXEnvironment environment = FXEnvironment.getEnvironment();
 
-        log.debug("FXEnvironment Created");
-
         final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();
 
-        log.debug("DrawerScreenController created");
         //__________________________EXERCISE AND THEORY___________________________________
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
 
-        log.debug("ControllerExercise created");
-
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
-
         controllerExercise.attacheExerciseUI(esScreenCtrl);
 
-        log.debug("ExerciseScreenController Created");
-
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
-
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        log.debug("TheoryScreenController Created");
         //__________________________STATISTICS AND MENU___________________________________
         final ControllerLogic controllerLogic = new ControllerLogicImpl();
-
-        log.debug("ControllerLogic Created");
 
         final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment,
                 controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
 
-        log.debug("StatisticsScreenController Created");
-
         final MenuScreenController menuScreenCtrl = new MenuScreenController(environment);
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 
-        log.debug("MenuScreenController Created");
         //NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
@@ -90,6 +75,6 @@ public final class Main {
             }
             menuScreenCtrl.show();
         });
-        log.debug("Stage lauched");
+        LOG.debug("Stage lauched");
     }
 }
