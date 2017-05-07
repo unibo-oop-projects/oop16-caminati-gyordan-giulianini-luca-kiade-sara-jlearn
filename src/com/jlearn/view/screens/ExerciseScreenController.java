@@ -48,7 +48,7 @@ public final class ExerciseScreenController implements UIExercise {
 
     private static final int N_LEVELS = 20;
 
-    private static final int N_LIST_ITEMS = 2000;
+    private static final int N_LIST_ITEMS = 20;
 
     //____________________________________________________FXML VAR________________________________________________
     @FXML
