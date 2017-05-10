@@ -130,7 +130,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     @Override
-    public void readEsCsv(final String num) {
+    public void readEsCsv(final int num) {
         try {
             this.fileManager.getCsvExerciseReader(num);
         } catch (final FileNotFoundException e) {
@@ -142,7 +142,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     @Override
-    public void writeEsCsv(final String num) {
+    public void writeEsCsv(final int num) {
         try {
             this.fileManager.getCsvExerciseWriter(num);
         } catch (final FileNotFoundException e) {
@@ -172,6 +172,21 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void moduleSelected(final int selectedIndex) {
         LOG.debug("Livello: " + selectedIndex + "\n" + "CARICO LISTA");
+
+        try {
+            try {
+                this.fileManager.getCsvExerciseReader(selectedIndex);
+            } catch (final FileNotFoundException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            } catch (final IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        } catch (final Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
 
         //PROVA
 

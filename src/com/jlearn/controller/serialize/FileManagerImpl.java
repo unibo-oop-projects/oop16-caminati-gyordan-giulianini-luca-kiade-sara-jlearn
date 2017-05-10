@@ -151,13 +151,13 @@ public class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public BufferedWriter getCsvExerciseWriter(final String num) throws IOException {
-        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv(num).toString());
+    public BufferedWriter getCsvExerciseWriter(final int num) throws IOException {
+        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv(String.valueOf(num)).toString());
     }
 
     @Override
-    public BufferedReader getCsvExerciseReader(final String num) throws FileNotFoundException, IOException {
-        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv(num).toString());
+    public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
+        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv(String.valueOf(num)).toString());
     }
 
     @Override
