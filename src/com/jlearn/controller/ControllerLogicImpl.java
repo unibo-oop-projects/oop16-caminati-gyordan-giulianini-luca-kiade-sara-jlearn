@@ -24,6 +24,7 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void attacheStatisticsUI(final UIStatistics observedUI) {
+
         this.uisStatistic.add(observedUI);
 
     }

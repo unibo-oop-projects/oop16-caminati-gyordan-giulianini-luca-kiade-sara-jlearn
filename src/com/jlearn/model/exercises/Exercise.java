@@ -1,0 +1,31 @@
+package com.jlearn.model.exercises;
+
+import java.util.List;
+ /**
+ * Exercises interface.
+ *
+ */
+public interface Exercise {
+    /**
+     * 
+     * @return a List containing the questions
+     */
+    List<String> getQuestions();
+    /**
+     * 
+     * @param question the question you want to know the answer to
+     * @return the answer related to the question parameter
+     */
+    String getAnswer(String question);
+    /**
+     * 
+     * @return a List containing all the answers of this exercise
+     */
+    List<String> getAnswers();
+    /**
+     * 
+     * @return the total number of answers related to the whole exercise
+     */
+    int getNumAnswers();
+
+}

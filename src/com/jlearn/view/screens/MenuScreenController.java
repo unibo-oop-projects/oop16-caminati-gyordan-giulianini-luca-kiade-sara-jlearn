@@ -46,13 +46,10 @@ public final class MenuScreenController implements UIMenu {
     //____________________________________________________FXML VAR________________________________________________
     @FXML
     private ToggleSwitch buttonCredits;
-
     @FXML
     private JFXDrawer menuDrawer;
-
     @FXML
     private VBox vboxCenter;
-
     @FXML
     private HBox hboxCenter;
     //____________________________________________________MENU VAR________________________________________________

@@ -35,10 +35,8 @@ public final class TheoryScreenController implements UITheory {
 
     @FXML
     private JFXHamburger hamburgerMenu;
-
     @FXML
     private JFXDrawer drawerLevels; //DRAWER FOR LEVELSF
-
     @FXML
     private JFXRadioButton radioButtonDrawer;
 
