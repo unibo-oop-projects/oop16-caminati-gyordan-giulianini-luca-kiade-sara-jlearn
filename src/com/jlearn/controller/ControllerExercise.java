@@ -69,4 +69,12 @@ public interface ControllerExercise {
      *            the number of Es*.csv want read
      */
     void writeEsCsv(String num);
+
+    /**
+     * The module number is selected.
+     * 
+     * @param selectedIndex
+     *            the index
+     */
+    void moduleSelected(int selectedIndex);
 }

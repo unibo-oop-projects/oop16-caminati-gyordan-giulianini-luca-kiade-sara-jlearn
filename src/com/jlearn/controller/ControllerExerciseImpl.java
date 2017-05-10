@@ -160,4 +160,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     }
 
+    //LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
+    @Override
+    public void moduleSelected(final int selectedIndex) {
+        LOG.debug("Livello: " + selectedIndex);
+    }
+
 }

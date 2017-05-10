@@ -159,6 +159,7 @@ public final class ExerciseScreenController implements UIExercise {
             this.trueFalseModuleTitle.setText(tmp);
             this.completeModuleTitle.setText(tmp);
             this.multiModuleTitle.setText(tmp);
+            this.controller.moduleSelected(this.drawerListView.getSelectionModel().getSelectedIndex());
         });
 
     }
