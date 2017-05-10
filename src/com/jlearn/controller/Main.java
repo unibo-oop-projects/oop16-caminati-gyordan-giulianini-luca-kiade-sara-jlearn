@@ -39,7 +39,9 @@ public final class Main {
         PlatformImpl.startup(() -> {
         });
 
+
         final FXEnvironment environment = FXEnvironment.getEnvironment();
+
 
         final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();
