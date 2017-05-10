@@ -1,6 +1,9 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import org.kordamp.ikonli.material.Material;
 
@@ -27,6 +30,7 @@ import com.jlearn.view.utilities.ViewUtilities.IconDim;
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -70,7 +74,7 @@ public final class ExerciseScreenController implements UIExercise {
     @FXML
     private JFXListView<BorderPane> audioListView;
     @FXML
-    private JFXButton audioPlayButotn, audioStopButton;
+    private JFXButton audioPlayButotn, audioStopButton, doneButton;
     @FXML
     private TextField audioTitleTextField; //NOPMD
     @FXML
@@ -119,21 +123,17 @@ public final class ExerciseScreenController implements UIExercise {
         this.setOnActionDrawerListView();
 
         //AUDIO BUTTON
-        this.setAudioButtons();
+        this.setButtons();
 
         //POPULATING THE LISTVIEWS
         FactoryView.populateTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
         FactoryView.populateMultiListView(this.multiListView, N_LIST_ITEMS);
         FactoryView.populateCompListView(this.compListView, N_LIST_ITEMS);
         FactoryView.populateTrueFalseListView(this.audioListView, N_LIST_ITEMS);
-
+        //SET THE HANDLER ON BUTTONS
         FactoryView.setOnActionTrueFalse(this.trueFalseListView);
         FactoryView.setOnActionTrueFalse(this.audioListView);
 
-        System.out.println(FactoryView.getTrueFalse(this.trueFalseListView));
-        System.out.println(FactoryView.getTrueFalse(this.audioListView));
-        System.out.println(FactoryView.getComboAnswer(this.multiListView));
-        System.out.println(FactoryView.getTextCompleteAnswer(this.compListView));
     }
     //CHECKSTYLE:ON: MagicNumber
 
@@ -150,19 +150,14 @@ public final class ExerciseScreenController implements UIExercise {
 
     }
 
-    private void setAudioButtons() {
+    private void setButtons() {
         //SET ICONS
         this.audioPlayButotn
                 .setGraphic(this.playGraphic);
         this.audioStopButton
                 .setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
-        this.audioPlayButotn.setOnAction(t -> {
-            if (this.audioPlayButotn.getGraphic().equals(this.playGraphic)) {
-                this.audioPlayButotn.setGraphic(this.pauseGraphic);
-            } else {
-                this.audioPlayButotn.setGraphic(this.playGraphic);
-            }
-        });
+
+        this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.DONE, IconDim.BIG));
     }
 
     private void setHamburgerTransition() {
@@ -234,6 +229,33 @@ public final class ExerciseScreenController implements UIExercise {
                 dataOutToView.getMappaTextField().get(ExerciseType.COMPLETE));
         FactoryView.fillQuestionListView(this.audioListView, dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
         FactoryView.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
+    }
+
+    @FXML
+    private void sendDataToConroller(final ActionEvent event) { //NOPMD
+        final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
+        mappaOut.put(ExerciseType.TRUE_FALSE, FactoryView.getTrueFalse(this.trueFalseListView));
+        mappaOut.put(ExerciseType.COMPLETE, FactoryView.getTextCompleteAnswer(this.compListView));
+        mappaOut.put(ExerciseType.MULTI, FactoryView.getComboAnswer(this.multiListView));
+        mappaOut.put(ExerciseType.AUDIO, FactoryView.getTrueFalse(this.audioListView));
+        this.controller.getViewModule(mappaOut);
+    }
+
+    @FXML
+    private void stopAudioExercise(final ActionEvent event) { //NOPMD
+        this.controller.stopAudioExercise();
+    }
+
+    @FXML
+    private void playPauseAudioExercise(final ActionEvent event) { //NOPMD
+        if (this.audioPlayButotn.getGraphic().equals(this.playGraphic)) {
+            this.audioPlayButotn.setGraphic(this.pauseGraphic);
+            this.controller.pauseAudioExercise();
+        } else {
+            this.audioPlayButotn.setGraphic(this.playGraphic);
+            this.controller.playAudioExercise();
+        }
+
     }
 
 }

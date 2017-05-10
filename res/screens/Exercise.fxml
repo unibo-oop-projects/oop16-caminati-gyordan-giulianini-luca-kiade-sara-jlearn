@@ -5,7 +5,6 @@
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXListView?>
 <?import com.jfoenix.controls.JFXRadioButton?>
-<?import eu.hansolo.enzo.experimental.pbutton.PushButton?>
 <?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ButtonBar?>
@@ -69,11 +68,14 @@
             </HBox>
          </center>
          <left>
-            <PushButton fx:id="doneButton" BorderPane.alignment="CENTER">
+            <JFXButton fx:id="doneButton" onAction="#sendDataToConroller" text="Done" BorderPane.alignment="CENTER">
                <padding>
-                  <Insets left="2.0" top="2.0" />
+                  <Insets left="10.0" />
                </padding>
-            </PushButton>
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+            </JFXButton>
          </left>
       </BorderPane>
    </bottom>
@@ -164,8 +166,8 @@
                            <right>
                               <ButtonBar id="exercise-button-bar" buttonMinWidth="20.0" BorderPane.alignment="CENTER">
                                  <buttons>
-                                    <JFXButton id="exercise-audio-button" fx:id="audioPlayButotn" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" />
-                                    <JFXButton id="exercise-audio-button" fx:id="audioStopButton" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" />
+                                    <JFXButton id="exercise-audio-button" fx:id="audioPlayButotn" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" onAction="#playPauseAudioExercise" />
+                                    <JFXButton id="exercise-audio-button" fx:id="audioStopButton" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" onAction="#stopAudioExercise" />
                                  </buttons>
                               </ButtonBar>
                            </right>
