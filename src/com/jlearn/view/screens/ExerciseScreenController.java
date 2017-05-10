@@ -1,9 +1,6 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 import org.kordamp.ikonli.material.Material;
 
@@ -19,9 +16,11 @@ import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.FactoryView;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.QuestionToView;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -131,19 +130,6 @@ public final class ExerciseScreenController implements UIExercise {
         FactoryView.setOnActionTrueFalse(this.trueFalseListView);
         FactoryView.setOnActionTrueFalse(this.audioListView);
 
-        final List<String> lista = new ArrayList<>(
-                Arrays.asList("cia", "bomb", "£sfjo", "fd", "dfj"));
-        final List<List<String>> listaCombo = new ArrayList<>(
-                Arrays.asList(Arrays.asList("sofij", "sdfji", "siodf"), Arrays.asList("dsfsdf", "sdfi", "dsdf"),
-                        Arrays.asList("sfa", "sdf", "sddf"), Arrays.asList("sdf", "dfs", "Fds"),
-                        Arrays.asList("sdfoij", "Wfs", "dsfi")));
-        FactoryView.fillComboBoxListView(this.multiListView, listaCombo);
-
-        FactoryView.fillQuestionListView(this.audioListView, new ArrayList<>(lista));
-        FactoryView.fillQuestionListView(this.compListView, new ArrayList<>(lista));
-        FactoryView.fillQuestionListView(this.multiListView, new ArrayList<>(lista));
-        FactoryView.fillQuestionListView(this.trueFalseListView, new ArrayList<>(lista));
-
         System.out.println(FactoryView.getTrueFalse(this.trueFalseListView));
         System.out.println(FactoryView.getTrueFalse(this.audioListView));
         System.out.println(FactoryView.getComboAnswer(this.multiListView));
@@ -237,6 +223,17 @@ public final class ExerciseScreenController implements UIExercise {
             final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) {
         this.envirolment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+    }
+
+    @Override
+    public void setViewModule(final QuestionToView dataOutToView) {
+        FactoryView.fillQuestionListView(this.trueFalseListView,
+                dataOutToView.getMappaTextField().get(ExerciseType.TRUE_FALSE));
+        FactoryView.fillQuestionListView(this.multiListView, dataOutToView.getMappaTextField().get(ExerciseType.MULTI));
+        FactoryView.fillQuestionListView(this.compListView,
+                dataOutToView.getMappaTextField().get(ExerciseType.COMPLETE));
+        FactoryView.fillQuestionListView(this.audioListView, dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
+        FactoryView.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
     }
 
 }

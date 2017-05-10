@@ -19,7 +19,6 @@ import javafx.stage.Stage;
  * Class main.
  *
  */
-@SuppressWarnings("restriction")
 public final class Main {
 
     private static final Logger LOG = Logger.getLogger(Main.class);
@@ -39,9 +38,7 @@ public final class Main {
         PlatformImpl.startup(() -> {
         });
 
-
         final FXEnvironment environment = FXEnvironment.getEnvironment();
-
 
         final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();

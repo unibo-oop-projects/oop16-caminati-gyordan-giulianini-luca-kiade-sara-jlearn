@@ -2,7 +2,12 @@ package com.jlearn.controller;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.apache.log4j.Logger;
@@ -13,8 +18,10 @@ import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
+import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.QuestionToView;
 
 /**
  * Exercises controller,controls timer and other features.
@@ -59,6 +66,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
+
     }
 
     @Override
@@ -163,7 +171,22 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     //LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public void moduleSelected(final int selectedIndex) {
-        LOG.debug("Livello: " + selectedIndex);
+        LOG.debug("Livello: " + selectedIndex + "\n" + "CARICO LISTA");
+
+        //PROVA
+
+        final List<String> lista = new ArrayList<>(
+                Arrays.asList("cia", "bomb", "£sfjo", "fd", "dfj"));
+        final List<List<String>> listaCombo = new ArrayList<>(
+                Arrays.asList(Arrays.asList("sofij", "sdfji", "siodf"), Arrays.asList("dsfsdf", "sdfi", "dsdf"),
+                        Arrays.asList("sfa", "sdf", "sddf"), Arrays.asList("sdf", "dfs", "Fds"),
+                        Arrays.asList("sdfoij", "Wfs", "dsfi")));
+        final Map<ExerciseType, List<String>> mappa = new HashMap<>();
+        mappa.put(ExerciseType.TRUE_FALSE, new ArrayList<>(lista));
+        mappa.put(ExerciseType.MULTI, new ArrayList<>(lista));
+        mappa.put(ExerciseType.COMPLETE, new ArrayList<>(lista));
+        mappa.put(ExerciseType.AUDIO, new ArrayList<>(lista));
+        this.uiExercise.forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mappa, listaCombo)));
     }
 
 }
