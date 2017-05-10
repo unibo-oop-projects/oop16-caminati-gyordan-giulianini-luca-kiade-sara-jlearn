@@ -250,10 +250,10 @@ public final class ExerciseScreenController implements UIExercise {
     private void playPauseAudioExercise(final ActionEvent event) { //NOPMD
         if (this.audioPlayButotn.getGraphic().equals(this.playGraphic)) {
             this.audioPlayButotn.setGraphic(this.pauseGraphic);
-            this.controller.pauseAudioExercise();
+            this.controller.playAudioExercise();
         } else {
             this.audioPlayButotn.setGraphic(this.playGraphic);
-            this.controller.playAudioExercise();
+            this.controller.pauseAudioExercise();
         }
 
     }
