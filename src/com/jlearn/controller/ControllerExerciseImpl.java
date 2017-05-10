@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.apache.log4j.Logger;
+
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.controller.serialize.FileManager;
@@ -23,12 +25,13 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private final Set<UITheory> uiTheory;
     private final TimerAgent agentTimer;
     private final FileManager fileManager;
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
      * The constructor.
      *
      * @throws IOException
-     *             Input/Output exeption
+     *             Input/Output Exception
      */
 
     public ControllerExerciseImpl() throws IOException {
@@ -56,10 +59,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
-
-        this.uiExercise.forEach(t -> t.showNotificationPopup("boma", "", Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, (e) -> System.out.println("ciao")));
-
     }
 
     @Override
@@ -149,14 +148,14 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private void fileNotFoundExp(final FileNotFoundException e) {
         this.uiExercise
                 .forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found", Duration.VERY_VERY_LONG,
-                        NotificationType.ERROR, (x) -> System.out.println("Error File not found")));
+                        NotificationType.ERROR, (x) -> LOG.error("Error File not found" + e.getMessage())));
         e.printStackTrace();
     }
 
     private void strangeExp(final IOException e) {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error",
                 "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, (x) -> System.out.println("Critical Error")));
+                NotificationType.ERROR, (x) -> LOG.error("Critical error! :" + e.getMessage())));
         e.printStackTrace();
 
     }

@@ -56,7 +56,7 @@ public interface ControllerExercise {
 
     /**
      * Give the BufferedReader of the selected Es.csv file.
-     * 
+     *
      * @param num
      *            the number of Es*.csv want read
      */
@@ -64,7 +64,7 @@ public interface ControllerExercise {
 
     /**
      * Give the BufferedWriter of the selected Es.csv file.
-     * 
+     *
      * @param num
      *            the number of Es*.csv want read
      */
