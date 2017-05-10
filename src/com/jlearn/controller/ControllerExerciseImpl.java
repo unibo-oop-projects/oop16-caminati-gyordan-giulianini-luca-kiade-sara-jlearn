@@ -7,11 +7,8 @@ import java.util.Set;
 
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
-<<<<<<< HEAD
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
-=======
->>>>>>> develop
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
@@ -29,7 +26,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     /**
      * The constructor.
-     * 
+     *
      * @throws IOException
      *             Input/Output exeption
      */
@@ -80,9 +77,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void readStatsFile() {
         try {
             this.fileManager.getTxtStatsInpObj();
-        } catch (FileNotFoundException e) {
+        } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             this.strangeExp(e);
         }
     }
@@ -91,9 +88,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void writeStatsFile() {
         try {
             this.fileManager.getTxtStatsOutObj();
-        } catch (FileNotFoundException e) {
+        } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             this.strangeExp(e);
         }
 
@@ -103,10 +100,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void readUserFile() {
         try {
             this.fileManager.getTxtUserReader();
-        } catch (FileNotFoundException e) {
+        } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
 
-        } catch (IOException e) {
+        } catch (final IOException e) {
             this.strangeExp(e);
         }
 
@@ -116,10 +113,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void writeUserFile() {
         try {
             this.fileManager.getTxtUserReader();
-        } catch (FileNotFoundException e) {
+        } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
 
-        } catch (IOException e) {
+        } catch (final IOException e) {
             this.strangeExp(e);
         }
 
@@ -129,9 +126,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void readEsCsv(final String num) {
         try {
             this.fileManager.getCsvExerciseReader(num);
-        } catch (FileNotFoundException e) {
+        } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             this.strangeExp(e);
         }
 
@@ -141,9 +138,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void writeEsCsv(final String num) {
         try {
             this.fileManager.getCsvExerciseWriter(num);
-        } catch (FileNotFoundException e) {
+        } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             this.strangeExp(e);
         }
 
