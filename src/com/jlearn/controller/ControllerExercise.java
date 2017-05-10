@@ -1,7 +1,11 @@
 package com.jlearn.controller;
 
+import java.util.List;
+import java.util.Map;
+
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
+import com.jlearn.view.utilities.ExerciseType;
 
 /**
  * The controller for exercise.
@@ -77,4 +81,27 @@ public interface ControllerExercise {
      *            the index
      */
     void moduleSelected(int selectedIndex);
+
+    /**
+     * Stop playing audio {@link ExerciseType} audio.
+     */
+    void stopAudioExercise();
+
+    /**
+     * Pause playing {@link ExerciseType} audio.
+     */
+    void pauseAudioExercise();
+
+    /**
+     * Play {@link ExerciseType} audio.
+     */
+    void playAudioExercise();
+
+    /**
+     * Get the answers of the user.
+     *
+     * @param mappaOut
+     *            the {@link Map} of {@link List} of answers.
+     */
+    void getViewModule(Map<ExerciseType, List<?>> mappaOut);
 }

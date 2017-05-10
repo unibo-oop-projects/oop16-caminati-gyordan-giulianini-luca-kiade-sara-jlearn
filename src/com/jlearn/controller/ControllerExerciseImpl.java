@@ -204,4 +204,23 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         this.uiExercise.forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mappa, listaCombo)));
     }
 
+    @Override
+    public void stopAudioExercise() {
+        LOG.info("audio stopped");
+    }
+
+    @Override
+    public void pauseAudioExercise() {
+        LOG.info("audio paused");
+    }
+
+    @Override
+    public void playAudioExercise() {
+        LOG.info("audio played");
+    }
+
+    @Override
+    public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
+        LOG.debug(mappaOut);
+    }
 }
