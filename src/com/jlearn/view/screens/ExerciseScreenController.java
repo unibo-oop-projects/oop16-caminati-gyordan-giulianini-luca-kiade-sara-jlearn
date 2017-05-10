@@ -2,6 +2,9 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
+import org.kordamp.ikonli.material.Material;
+
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -13,8 +16,11 @@ import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.FactoryView;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -23,8 +29,9 @@ import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -39,7 +46,9 @@ import javafx.scene.layout.BorderPane;
  */
 public final class ExerciseScreenController implements UIExercise {
 
-    private static final int N_LEVELS = 10;
+    private static final int N_LEVELS = 20;
+
+    private static final int N_LIST_ITEMS = 20;
 
     //____________________________________________________FXML VAR________________________________________________
     @FXML
@@ -52,14 +61,34 @@ public final class ExerciseScreenController implements UIExercise {
     private JFXRadioButton radioButtonDrawer;
 
     @FXML
-    private ProgressIndicator progressBar;
+    private JFXListView<BorderPane> trueFalseListView;
+    @FXML
+    private JFXListView<BorderPane> multiListView;
+    @FXML
+    private JFXListView<BorderPane> compListView;
+    @FXML
+    private JFXListView<BorderPane> audioListView;
+
+    @FXML
+    private JFXButton audioPlayButotn;
+
+    @FXML
+    private JFXButton audioStopButton;
+
+    @FXML
+    private TextField audioTitleTextField; //NOPMD
+
+    //TITLE
+    @FXML
+    private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; //NOPMD
+
+    private final Node playGraphic = ViewUtilities.iconSetter(Material.PLAY_CIRCLE_FILLED, IconDim.BIG);
+    private final Node pauseGraphic = ViewUtilities.iconSetter(Material.PAUSE_CIRCLE_FILLED, IconDim.BIG);
 
     //____________________________________________________DRAWER VAR______________________________________________
     @FXML
     private JFXDrawer drawerLevels; //DRAWER FOR LEVELS
-
-    private JFXListView<Label> listView; //THE LIST OF LEVELS //NOPMD
-    private BorderPane borderDrawer; //BACKGROUND FOR DRAWER //NOPMD
+    private final JFXListView<Label> drawerListView = new JFXListView<>();
 
     //____________________________________________________HAMBURGER VAR___________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
@@ -86,49 +115,61 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void initialize() { //NOPMD
+    private void initialize() //NOPMD
+            throws IllegalArgumentException, IllegalAccessException, IndexOutOfBoundsException, NoSuchFieldException {
         //INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
 
         //INIT LISTVIEW AND DRAWER
-        this.createListView(N_LEVELS);
 
-        //PROGRESS
-        this.progress();
-    }
+        FactoryView.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        this.setOnActionDrawerListView();
 
-    //CHECKSTYLE:OFF: MagicNumber
-    private void progress() {
-        final Thread progresso = new Thread(() -> {
-            for (double i = 0; i < 1; i += 0.01) {
-                final double progr = i;
-                Platform.runLater(() -> this.progressBar.setProgress(progr));
-                try {
-                    Thread.sleep(1000);
-                } catch (final InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-        progresso.start();
+        //AUDIO BUTTON
+        this.setAudioButtons();
+
+        //POPULATING THE LISTVIEWS
+        FactoryView.populateTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
+        FactoryView.populateMultiListView(this.multiListView, N_LIST_ITEMS);
+        FactoryView.populateCompListView(this.compListView, N_LIST_ITEMS);
+        FactoryView.populateTrueFalseListView(this.audioListView, N_LIST_ITEMS);
+
+        FactoryView.setOnActionTrueFalse(this.trueFalseListView);
+        FactoryView.setOnActionTrueFalse(this.audioListView);
+
     }
     //CHECKSTYLE:ON: MagicNumber
+
+    private void setOnActionDrawerListView() {
+        this.drawerListView.setOnMouseClicked(t -> {
+            final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();
+            this.envirolment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM, NotificationType.INFO,
+                    null);
+            this.trueFalseModuleTitle.setText(tmp);
+            this.completeModuleTitle.setText(tmp);
+            this.multiModuleTitle.setText(tmp);
+        });
+
+    }
+
+    private void setAudioButtons() {
+        //SET ICONS
+        this.audioPlayButotn
+                .setGraphic(this.playGraphic);
+        this.audioStopButton
+                .setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
+        this.audioPlayButotn.setOnAction(t -> {
+            if (this.audioPlayButotn.getGraphic().equals(this.playGraphic)) {
+                this.audioPlayButotn.setGraphic(this.pauseGraphic);
+            } else {
+                this.audioPlayButotn.setGraphic(this.playGraphic);
+            }
+        });
+    }
 
     private void setHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
-    }
-
-    private void createListView(final int levels) {
-        this.listView = new JFXListView<>();
-        this.borderDrawer = new BorderPane(this.listView);
-        this.drawerLevels.setSidePane(this.borderDrawer);
-
-        for (int i = 0; i < levels; i++) {
-            final Label label = new Label("Level: " + i);
-            this.listView.getItems().add(label);
-        }
-        this.listView.setId("list-view");
     }
 
     @FXML

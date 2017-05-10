@@ -7,8 +7,11 @@ import java.util.Set;
 
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
+<<<<<<< HEAD
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
+=======
+>>>>>>> develop
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
@@ -30,8 +33,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * @throws IOException
      *             Input/Output exeption
      */
+
     public ControllerExerciseImpl() throws IOException {
         this.fileManager = new FileManagerImpl();
+
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(10, "Timer");
@@ -55,6 +60,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
 
+        this.uiExercise.forEach(t -> t.showNotificationPopup("boma", "", Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, (e) -> System.out.println("ciao")));
+
     }
 
     @Override
@@ -65,6 +73,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void timerChanged(final TimerEvent ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
+
     }
 
     @Override
@@ -152,6 +161,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                 "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG,
                 NotificationType.ERROR, (x) -> System.out.println("Critical Error")));
         e.printStackTrace();
+
     }
 
 }

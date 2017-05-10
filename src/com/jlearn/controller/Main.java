@@ -2,6 +2,8 @@ package com.jlearn.controller;
 
 import java.io.IOException;
 
+import org.apache.log4j.Logger;
+
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.DrawerScreenController;
 import com.jlearn.view.screens.ExerciseScreenController;
@@ -19,6 +21,9 @@ import javafx.stage.Stage;
  */
 @SuppressWarnings("restriction")
 public final class Main {
+
+    private static final Logger LOG = Logger.getLogger(Main.class);
+
     private Main() {
     }
 
@@ -33,7 +38,10 @@ public final class Main {
     public static void main(final String[] args) throws IOException {
         PlatformImpl.startup(() -> {
         });
+
+
         final FXEnvironment environment = FXEnvironment.getEnvironment();
+
 
         final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();
@@ -69,5 +77,6 @@ public final class Main {
             }
             menuScreenCtrl.show();
         });
+        LOG.debug("Stage lauched");
     }
 }

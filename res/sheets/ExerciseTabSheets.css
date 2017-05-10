@@ -45,18 +45,7 @@
     -fx-text-fill: white;
 }
 
-/*__________________________________________________-PANEL TRUE FALSE____________________________________________________ */
-/*TEXT FIELD STYLE */
-
-#exercise-text-field {
-	-fx-background-color: #FFA726;
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 0 10 0 10;
-}
-#exercise-text-field:hover {
-	-fx-background-color: #F57C00;
-}
-
+/*____________________________________________________PANEL TRUE FALSE____________________________________________________ */
 /*TOOGLE BUTTON */
 #exercise-toggle-button {
 	-fx-background-color: #ff8d22;
@@ -69,7 +58,7 @@
     -fx-background-radius: 20;
 }
 
-/*__________________________________________________-PANEL MULTIPLE CHOICE____________________________________________________ */
+/*___________________________________________________-PANEL MULTIPLE CHOICE____________________________________________________ */
 
 /*COMBO BOX */
  
@@ -77,6 +66,8 @@
 	-fx-background-color: #ff8d22;
 	-fx-background-insets: 2, 2, 2;
     -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-pref-width: 100;
 }
 
 #exercise-combo-box:hover {
@@ -84,31 +75,39 @@
 	-fx-background-insets: 2, 2, 2;
     -fx-background-radius: 5;
 }
-
-#exercise-text-field-complete {
-	-fx-prompt-text-fill: #BF360C;
-}
-#exercise-text-field-complete:hover {
-	-fx-prompt-text-fill: white;
-}
-
+/*______________________________________________________PANEL AUDIO____________________________________________________ */
 /*BUTTON AUDIO*/
-#button-audio {
-	-fx-background-color: #ff8d22;
+#exercise-audio-button{
+	-fx-background-radius: 200;
 }
-#button-audio:hover {
-	-fx-background-color: #F57C00;
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 5;
-    -fx-text-fill: white;
+#exercise-audio-button:hover {
+	-fx-background-radius: 200;
+	-fx-background-color: #FF7043;
 }
 
-/*PROGRESS BAR */
-.progress-bar .bar{
-	-fx-background-color: #FF5722;
-	-fx-background-radius: 5;
+#exercise-button-bar {
 }
-.progress-bar .track{
-	-fx-background-radius: 5;
-	-fx-background-color: #FF8A65;
+
+#exercise-audio-textField {
+	-fx-background-color: #FBE9E7;
+	-fx-background-radius: 10;
+	-fx-prompt-text-fill: white;
+	-fx-border-color: black;
+	-fx-border-width: 0.1;
+	-fx-border-radius: 10;
+}
+
+/*_____________________________________________________LIST VIEW____________________________________________________ */
+
+/*LIST VIEW */
+
+#exercise-listView .list-cell:hover {
+	-fx-background-color: #CDE6F4;
+}
+#exercise-listView .list-cell:selected {
+	-fx-background-color: #CDE6F4;
+}
+
+#exercise-number-label {
+	-fx-text-fill: #BDBDBD
 }

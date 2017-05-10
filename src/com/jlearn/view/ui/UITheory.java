@@ -1,7 +1,6 @@
 package com.jlearn.view.ui;
 
 import com.jlearn.view.screens.TheoryScreenController;
-import com.jlearn.view.utilities.ViewUtilities;
 
 /**
  * Inteface only for {@link TheoryScreenController}.
