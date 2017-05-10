@@ -246,6 +246,7 @@ public final class ExerciseScreenController implements UIExercise {
 
     @FXML
     private void stopAudioExercise(final ActionEvent event) { //NOPMD
+        this.audioPlayButotn.setGraphic(this.playGraphic);
         this.controller.stopAudioExercise();
 
         this.envirolment.showNotificationPopup("STOP", "Audio stopped", Duration.MEDIUM, NotificationType.WARNING,
