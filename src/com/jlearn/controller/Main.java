@@ -17,7 +17,7 @@ import javafx.stage.Stage;
  * Class main.
  *
  */
-@SuppressWarnings("restriction")
+
 public final class Main {
     private Main() {
     }
