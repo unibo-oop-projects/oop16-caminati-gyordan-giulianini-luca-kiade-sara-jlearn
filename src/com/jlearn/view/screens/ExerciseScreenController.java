@@ -239,11 +239,18 @@ public final class ExerciseScreenController implements UIExercise {
         mappaOut.put(ExerciseType.MULTI, FactoryView.getComboAnswer(this.multiListView));
         mappaOut.put(ExerciseType.AUDIO, FactoryView.getTrueFalse(this.audioListView));
         this.controller.getViewModule(mappaOut);
+
+        this.envirolment.showNotificationPopup("COMPLETED", "Exercise completed, data sent", Duration.MEDIUM,
+                NotificationType.SUCCESS, null);
     }
 
     @FXML
     private void stopAudioExercise(final ActionEvent event) { //NOPMD
+        this.audioPlayButotn.setGraphic(this.playGraphic);
         this.controller.stopAudioExercise();
+
+        this.envirolment.showNotificationPopup("STOP", "Audio stopped", Duration.MEDIUM, NotificationType.WARNING,
+                null);
     }
 
     @FXML
@@ -251,9 +258,15 @@ public final class ExerciseScreenController implements UIExercise {
         if (this.audioPlayButotn.getGraphic().equals(this.playGraphic)) {
             this.audioPlayButotn.setGraphic(this.pauseGraphic);
             this.controller.playAudioExercise();
+
+            this.envirolment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO,
+                    null);
         } else {
             this.audioPlayButotn.setGraphic(this.playGraphic);
             this.controller.pauseAudioExercise();
+
+            this.envirolment.showNotificationPopup("PAUSE", "Audio paused", Duration.MEDIUM, NotificationType.INFO,
+                    null);
         }
 
     }
