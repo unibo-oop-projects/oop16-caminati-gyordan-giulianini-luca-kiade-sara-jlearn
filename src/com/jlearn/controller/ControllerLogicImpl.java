@@ -33,5 +33,4 @@ public class ControllerLogicImpl implements ControllerLogic {
     public void attacheMenuUI(final UIMenu observedUI) {
         this.uisMenu.add(observedUI);
     }
-
 }

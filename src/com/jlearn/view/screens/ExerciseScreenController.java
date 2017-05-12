@@ -37,6 +37,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
@@ -59,6 +60,8 @@ public final class ExerciseScreenController implements UIExercise {
     public static final int N_LIST_ITEMS = 5;
 
     //____________________________________________________FXML VAR________________________________________________
+    @FXML
+    private TabPane tabPane;
     @FXML
     private Lcd timer;
     @FXML
@@ -118,9 +121,9 @@ public final class ExerciseScreenController implements UIExercise {
         this.setHamburgerTransition();
 
         //INIT LISTVIEW AND DRAWER
-
         FactoryView.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
         this.setOnActionDrawerListView();
+        this.setOnActionListViews();
 
         //AUDIO BUTTON
         this.setButtons();
@@ -133,9 +136,9 @@ public final class ExerciseScreenController implements UIExercise {
         //SET THE HANDLER ON BUTTONS
         FactoryView.setOnActionTrueFalse(this.trueFalseListView);
         FactoryView.setOnActionTrueFalse(this.audioListView);
-
+        //STARTING VIEW
+        this.tabPane.setDisable(true);
     }
-    //CHECKSTYLE:ON: MagicNumber
 
     private void setOnActionDrawerListView() {
         this.drawerListView.setOnMouseClicked(t -> {
@@ -146,6 +149,7 @@ public final class ExerciseScreenController implements UIExercise {
             this.completeModuleTitle.setText(tmp);
             this.multiModuleTitle.setText(tmp);
             this.controller.moduleSelected(this.drawerListView.getSelectionModel().getSelectedIndex());
+            this.tabPane.setDisable(false);
         });
 
     }
@@ -156,8 +160,14 @@ public final class ExerciseScreenController implements UIExercise {
                 .setGraphic(this.playGraphic);
         this.audioStopButton
                 .setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
-
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.DONE, IconDim.BIG));
+    }
+
+    private void setOnActionListViews() {
+        this.trueFalseListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.multiListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.completeModuleTitle.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.audioListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
     }
 
     private void setHamburgerTransition() {
@@ -240,6 +250,7 @@ public final class ExerciseScreenController implements UIExercise {
         mappaOut.put(ExerciseType.AUDIO, FactoryView.getTrueFalse(this.audioListView));
         this.controller.getViewModule(mappaOut);
 
+        this.resetScreen();
         this.envirolment.showNotificationPopup("COMPLETED", "Exercise completed, data sent", Duration.MEDIUM,
                 NotificationType.SUCCESS, null);
     }
@@ -268,7 +279,24 @@ public final class ExerciseScreenController implements UIExercise {
             this.envirolment.showNotificationPopup("PAUSE", "Audio paused", Duration.MEDIUM, NotificationType.INFO,
                     null);
         }
+    }
 
+    @Override
+    public void resetScreen() {
+        FactoryView.resetTrueFalseAnswer(this.trueFalseListView);
+        FactoryView.resetTrueFalseAnswer(this.audioListView);
+        FactoryView.resetComboBox(this.multiListView);
+        FactoryView.resetCompleteTextField(this.compListView);
+        this.tabPane.setDisable(true);
+        this.envirolment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM);
+    }
+
+    @FXML
+    private void tabPaneClicked(final MouseEvent event) { //NOPMD
+        if (this.drawerLevels.isShown()) {
+            this.drawerLevels.close();
+            this.radioButtonDrawer.fire();
+        }
     }
 
 }

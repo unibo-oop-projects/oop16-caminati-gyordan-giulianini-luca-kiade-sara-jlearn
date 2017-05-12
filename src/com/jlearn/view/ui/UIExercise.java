@@ -49,4 +49,9 @@ public interface UIExercise {
      *            the {@link QuestionToView} data structure.
      */
     void setViewModule(QuestionToView dataOutToView);
+
+    /**
+     * Reset modules of {@link ExerciseScreenController}.
+     */
+    void resetScreen();
 }

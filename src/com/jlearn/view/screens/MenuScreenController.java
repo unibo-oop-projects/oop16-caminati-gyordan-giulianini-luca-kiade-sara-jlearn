@@ -6,9 +6,11 @@ import org.controlsfx.control.ToggleSwitch;
 
 import com.jfoenix.controls.JFXDrawer;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.DialogsType;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 
 import eu.hansolo.enzo.common.SymbolType;
@@ -60,6 +62,7 @@ public final class MenuScreenController implements UIMenu {
 
     //____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
+    private final ControllerLogic controller;
     private int easterEgg;
 
     /**
@@ -67,11 +70,16 @@ public final class MenuScreenController implements UIMenu {
      *
      * @param envirolment
      *            the {@link FXEnvironment}
+     * @param controller
+     *            the {@link ControllerLogic}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public MenuScreenController(final FXEnvironment envirolment) throws IOException {
+    public MenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller)
+            throws IOException {
         //SETTING ENVIRONMENT
+
+        this.controller = controller;
         this.envirolment = envirolment;
 
         //LOADING THE MENU SCREEN AND DRAWER
@@ -83,6 +91,7 @@ public final class MenuScreenController implements UIMenu {
     private void initialize() throws IOException { //NOPMD
         this.buildDrawer();
         this.createMenu();
+        this.controller.getClass(); //GOAWAYWARNING
     }
 
     /**
@@ -163,6 +172,8 @@ public final class MenuScreenController implements UIMenu {
                     NotificationType.INFO,
                     e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
+            this.envirolment.showDialog("SELECT LEVEL", "Select an exercise from the drawer on the right",
+                    DimDialogs.MEDIUM);
         } else if (obj.equals(this.menuSettings)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.MEDIUM,
                     NotificationType.INFO,

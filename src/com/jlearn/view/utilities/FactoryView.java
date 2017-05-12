@@ -13,6 +13,7 @@ import com.jlearn.view.screens.ExerciseScreenController;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 
 /**
@@ -185,7 +186,7 @@ public final class FactoryView {
             listView.getItems().stream()
                     .map(t -> (JFXComboBox<String>) t.getRight())
                     .forEach(k -> {
-                        k.getItems().addAll(list.remove(0));
+                        k.getItems().setAll(list.remove(0));
                     });
         }
     }
@@ -234,4 +235,48 @@ public final class FactoryView {
                 .map(k -> k.getText())
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Reset the {@link ListView} true false.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     */
+    public static void resetTrueFalseAnswer(final JFXListView<BorderPane> listView) {
+        listView.getItems().stream()
+                .map(t -> (JFXRadioButton) t.getRight())
+                .forEach(k -> {
+                    k.setSelected(false);
+                    k.setText("F");
+                });
+    }
+
+    /**
+     * Reset the {@link ListView} true false.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     */
+    @SuppressWarnings("unchecked")
+    public static void resetComboBox(final JFXListView<BorderPane> listView) {
+        listView.getItems().stream()
+                .map(t -> (JFXComboBox<String>) t.getRight())
+                .forEach(k -> {
+                    k.getSelectionModel().clearSelection();
+                    k.getItems().clear();
+                });
+    }
+
+    /**
+     * Reset the {@link ListView} true false.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     */
+    public static void resetCompleteTextField(final JFXListView<BorderPane> listView) {
+        listView.getItems().stream()
+                .map(t -> (JFXTextField) t.getRight())
+                .forEach(k -> k.setText(""));
+    }
+
 }

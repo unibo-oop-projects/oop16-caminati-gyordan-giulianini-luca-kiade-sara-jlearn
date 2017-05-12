@@ -59,7 +59,7 @@ public final class Main {
                 controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
 
-        final MenuScreenController menuScreenCtrl = new MenuScreenController(environment);
+        final MenuScreenController menuScreenCtrl = new MenuScreenController(environment, controllerLogic);
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 
         //NEW TRHEAD FOR JAVAFX

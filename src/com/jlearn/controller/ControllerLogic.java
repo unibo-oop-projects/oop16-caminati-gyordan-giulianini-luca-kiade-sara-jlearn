@@ -24,5 +24,4 @@ public interface ControllerLogic {
      *            the {@link UIMenu} to change
      */
     void attacheMenuUI(UIMenu observedUI);
-
 }
