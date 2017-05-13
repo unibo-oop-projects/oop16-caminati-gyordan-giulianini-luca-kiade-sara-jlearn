@@ -1,19 +1,19 @@
-Stock Name,Company Name      \/  V
-AXP,American Express Co			\/  V
-BA,Boeing Co						\/  V
+Stock Name,Company Name      #  V
+AXP,American Express Co			#  V
+BA,Boeing Co						#  V
 CAT,Caterpillar Inc
-CSC, Cisco Systems Inc		\/  F
-CVX,Chevron Corp		\/  F
-DD,Dupont E I De Nemours & Co		\/  F
+CSC, Cisco Systems Inc		#  F
+CVX,Chevron Corp		#  F
+DD,Dupont E I De Nemours & Co		#  F
 
 --------------------------------------------------
-Stock Name,Company Name      \/  V
-AXP,American Express Co			\/  V
-BA,Boeing Co						\/  V
+Stock Name,Company Name      #  V
+AXP,American Express Co			#  V
+BA,Boeing Co						#  V
 CAT,Caterpillar Inc
-CSC, Cisco Systems Inc		\/  F
-CVX,Chevron Corp		\/  F
-DD,Dupont E I De Nemours & Co		\/  F
+CSC, Cisco Systems Inc		#  F
+CVX,Chevron Corp		#  F
+DD,Dupont E I De Nemours & Co		#  F
 ----------------------------------------------------
 V
 F
@@ -29,14 +29,14 @@ F
 F
 F
 ----------------------------------------------------------
-A\/B\/C \/ C
-A\/B\/C \/ A
-A\/B\/C \/ A
-A\/B\/C \/ C
-A\/B\/C \/ B
-A\/B\/C \/ B
-A\/B\/C \/ C
-A\/B\/C \/ A
+A#B#C # C
+A#B#C # A
+A#B#C # A
+A#B#C # C
+A#B#C # B
+A#B#C # B
+A#B#C # C
+A#B#C # A
 
 
 

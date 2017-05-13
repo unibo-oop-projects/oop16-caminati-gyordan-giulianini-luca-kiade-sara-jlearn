@@ -55,22 +55,12 @@ public class FileManagerImpl implements FileManager {
                 this.fileExist(e, "Alredy exists! ");
             }
 
-            /* try {
-            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), EXERCISE));
-            } catch (Exception e) {
-            // TODO: handle exception
-            }*/
-
             try {
                 Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), STATS_F));
             } catch (final FileAlreadyExistsException e) {
                 this.fileExist(e, "Alredy exists! ");
             }
-            /* System.out.println(FileManagerImpl.getPathCsv((String.valueOf(1))));
-            Files.copy(Paths.get(FileManagerImpl.getPathCsv(String.valueOf(1)).toString()),
-                Paths.get(FileManagerImpl.getDefPath().toString() + System.getProperty(SEPARATOR) + "ssss1.csv"), // PER SPOSTARE FILE DA RES FINO A UTENTI
-                StandardCopyOption.REPLACE_EXISTING);
-            System.out.println(Paths.get("res/file/Es.csv"));*/
+
         } catch (final Exception e) {
             LOG.error("Strange error occur! : " + e.getMessage());
         }
@@ -121,32 +111,28 @@ public class FileManagerImpl implements FileManager {
     }
 
     private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
-        try (ObjectOutputStream fileout = new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(path)))) {
-            return fileout;
-        }
+
+        return new ObjectOutputStream(
+                new BufferedOutputStream(new FileOutputStream(path)));
 
     }
 
     private static ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
-        try (ObjectInputStream filein = new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(path)))) {
-            return filein;
-        }
+
+        return new ObjectInputStream(
+                new BufferedInputStream(new FileInputStream(path)));
 
     }
 
     private static BufferedWriter genBufferedsWriter(final String path) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
-            return writer;
-        }
+
+        return new BufferedWriter(new FileWriter(path));
 
     }
 
     private static BufferedReader genBufferedReader(final String path) throws FileNotFoundException, IOException {
-        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
-            return reader;
-        }
+
+        return new BufferedReader(new FileReader(path));
 
     }
 

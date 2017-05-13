@@ -2,14 +2,15 @@ package com.jlearn.controller;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.Reader;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.exercise.TimerAgent;
@@ -21,7 +22,6 @@ import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.QuestionToView;
 
 /**
  * Exercises controller,controls timer and other features.
@@ -173,35 +173,57 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void moduleSelected(final int selectedIndex) {
         LOG.debug("Livello: " + selectedIndex + "\n" + "CARICO LISTA");
 
-        try {
+        try (Reader reader = this.fileManager.getCsvExerciseReader(1)) {
+
             try {
-                this.fileManager.getCsvExerciseReader(selectedIndex);
-            } catch (final FileNotFoundException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            } catch (final IOException e) {
+                try {
+                    final List<String> lista = new ArrayList<>();
+                    for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter('#')
+                            .parse(reader)) {
+
+                        for (final String field : record) {
+                            System.out.print(field);
+                            lista.add(field);
+                        }
+
+                        // System.out.println();
+                    }
+
+                } catch (final FileNotFoundException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                } catch (final IOException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+            } catch (final Exception e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-        } catch (final Exception e) {
+
+            //PROVA
+
+            /*  final List<String> lista = new ArrayList<>(
+                    Arrays.asList("cia", "bomb", "£sfjo", "fd", "dfj"));
+            final List<List<String>> listaCombo = new ArrayList<>(
+                    Arrays.asList(Arrays.asList("sofij", "sdfji", "siodf"), Arrays.asList("dsfsdf", "sdfi", "dsdf"),
+                            Arrays.asList("sfa", "sdf", "sddf"), Arrays.asList("sdf", "dfs", "Fds"),
+                            Arrays.asList("sdfoij", "Wfs", "dsfi")));
+            final Map<ExerciseType, List<String>> mappa = new HashMap<>();
+            mappa.put(ExerciseType.TRUE_FALSE, new ArrayList<>(lista));
+            mappa.put(ExerciseType.MULTI, new ArrayList<>(lista));
+            mappa.put(ExerciseType.COMPLETE, new ArrayList<>(lista));
+            mappa.put(ExerciseType.AUDIO, new ArrayList<>(lista));
+            this.uiExercise.forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mappa, listaCombo)));*/
+
+        } catch (final FileNotFoundException e1) {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            e1.printStackTrace();
+        } catch (final IOException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
         }
 
-        //PROVA
-
-        final List<String> lista = new ArrayList<>(
-                Arrays.asList("cia", "bomb", "£sfjo", "fd", "dfj"));
-        final List<List<String>> listaCombo = new ArrayList<>(
-                Arrays.asList(Arrays.asList("sofij", "sdfji", "siodf"), Arrays.asList("dsfsdf", "sdfi", "dsdf"),
-                        Arrays.asList("sfa", "sdf", "sddf"), Arrays.asList("sdf", "dfs", "Fds"),
-                        Arrays.asList("sdfoij", "Wfs", "dsfi")));
-        final Map<ExerciseType, List<String>> mappa = new HashMap<>();
-        mappa.put(ExerciseType.TRUE_FALSE, new ArrayList<>(lista));
-        mappa.put(ExerciseType.MULTI, new ArrayList<>(lista));
-        mappa.put(ExerciseType.COMPLETE, new ArrayList<>(lista));
-        mappa.put(ExerciseType.AUDIO, new ArrayList<>(lista));
-        this.uiExercise.forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mappa, listaCombo)));
     }
 
     @Override
