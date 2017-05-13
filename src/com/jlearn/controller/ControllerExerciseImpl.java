@@ -171,7 +171,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     //LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public void moduleSelected(final int selectedIndex) {
-        LOG.debug("Livello: " + selectedIndex + "\n" + "CARICO LISTA");
+        LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
 
         try (Reader reader = this.fileManager.getCsvExerciseReader(1)) {
 
@@ -182,7 +182,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                             .parse(reader)) {
 
                         for (final String field : record) {
-                            System.out.print(field);
+
+                            System.out.print(field + System.getProperty("line.separator"));
                             lista.add(field);
                         }
 
