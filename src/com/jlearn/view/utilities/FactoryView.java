@@ -59,8 +59,9 @@ public final class FactoryView {
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
             final Label label = new Label("Null");
-            final Label labelNumber = new Label(i + ""); //NOPMD
+            final Label labelNumber = new Label(i + ""); // NOPMD
             final JFXRadioButton radio = new JFXRadioButton("F");
+            radio.setId("true-false-RadioButton");
             label.setId("exercise-text-field");
             labelNumber.setId("exercise-number-label");
             pane.setCenter(label);
@@ -85,8 +86,9 @@ public final class FactoryView {
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
             final Label label = new Label("Null");
-            final Label labelNumber = new Label(i + ""); //NOPMD
+            final Label labelNumber = new Label(i + ""); // NOPMD
             final JFXComboBox<String> combo = new JFXComboBox<>();
+            combo.setId("exercise-combo-box");
             combo.setPromptText("Choose Value");
             label.setId("exercise-text-field");
             labelNumber.setId("exercise-number-label");
@@ -112,8 +114,9 @@ public final class FactoryView {
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
             final Label label = new Label("Null");
-            final Label labelNumber = new Label(i + ""); //NOPMD
+            final Label labelNumber = new Label(i + ""); // NOPMD
             final JFXTextField text = new JFXTextField();
+            text.setId("exercise-text-field");
             text.setPromptText("Insert");
             label.setId("exercise-text-field");
             labelNumber.setId("exercise-number-label");
@@ -133,15 +136,13 @@ public final class FactoryView {
      *            the {@link JFXListView}
      */
     public static void setOnActionTrueFalse(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream()
-                .map(t -> (JFXRadioButton) t.getRight())
-                .forEach(t -> t.setOnAction(k -> {
-                    if (t.getText().equals("F")) {
-                        t.setText("T");
-                    } else {
-                        t.setText("F");
-                    }
-                }));
+        listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
+            if (t.getText().equals("F")) {
+                t.setText("T");
+            } else {
+                t.setText("F");
+            }
+        }));
     }
 
     /**
@@ -159,11 +160,9 @@ public final class FactoryView {
         if (list.size() != ExerciseScreenController.N_LIST_ITEMS) {
             throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
         } else {
-            listView.getItems().stream()
-                    .map(t -> (Label) t.getCenter())
-                    .forEach(k -> {
-                        k.setText(list.remove(0));
-                    });
+            listView.getItems().stream().map(t -> (Label) t.getCenter()).forEach(k -> {
+                k.setText(list.remove(0));
+            });
         }
     }
 
@@ -183,15 +182,14 @@ public final class FactoryView {
         if (list.size() != ExerciseScreenController.N_LIST_ITEMS) {
             throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
         } else {
-            listView.getItems().stream()
-                    .map(t -> (JFXComboBox<String>) t.getRight())
-                    .forEach(k -> {
-                        k.getItems().setAll(list.remove(0));
-                    });
+            listView.getItems().stream().map(t -> (JFXComboBox<String>) t.getRight()).forEach(k -> {
+                k.getItems().setAll(list.remove(0));
+            });
         }
     }
 
-    //__________________________________________________GET VALUES_________________________________________________________
+    // __________________________________________________GET
+    // VALUES_________________________________________________________
 
     /**
      * Collect all the trueFalse answers in a {@link List}.
@@ -201,9 +199,7 @@ public final class FactoryView {
      * @return the {@link List}
      */
     public static List<Boolean> getTrueFalse(final JFXListView<BorderPane> listView) {
-        return listView.getItems().stream()
-                .map(t -> (JFXRadioButton) t.getRight())
-                .map(k -> k.isSelected())
+        return listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).map(k -> k.isSelected())
                 .collect(Collectors.toList());
     }
 
@@ -216,10 +212,8 @@ public final class FactoryView {
      */
     @SuppressWarnings("unchecked")
     public static List<String> getComboAnswer(final JFXListView<BorderPane> listView) {
-        return listView.getItems().stream()
-                .map(t -> (JFXComboBox<String>) t.getRight())
-                .map(k -> k.getSelectionModel().getSelectedItem())
-                .collect(Collectors.toList());
+        return listView.getItems().stream().map(t -> (JFXComboBox<String>) t.getRight())
+                .map(k -> k.getSelectionModel().getSelectedItem()).collect(Collectors.toList());
     }
 
     /**
@@ -230,9 +224,7 @@ public final class FactoryView {
      * @return the {@link List}
      */
     public static List<String> getTextCompleteAnswer(final JFXListView<BorderPane> listView) {
-        return listView.getItems().stream()
-                .map(t -> (JFXTextField) t.getRight())
-                .map(k -> k.getText())
+        return listView.getItems().stream().map(t -> (JFXTextField) t.getRight()).map(k -> k.getText())
                 .collect(Collectors.toList());
     }
 
@@ -243,12 +235,10 @@ public final class FactoryView {
      *            the {@link JFXListView}
      */
     public static void resetTrueFalseAnswer(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream()
-                .map(t -> (JFXRadioButton) t.getRight())
-                .forEach(k -> {
-                    k.setSelected(false);
-                    k.setText("F");
-                });
+        listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(k -> {
+            k.setSelected(false);
+            k.setText("F");
+        });
     }
 
     /**
@@ -259,12 +249,10 @@ public final class FactoryView {
      */
     @SuppressWarnings("unchecked")
     public static void resetComboBox(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream()
-                .map(t -> (JFXComboBox<String>) t.getRight())
-                .forEach(k -> {
-                    k.getSelectionModel().clearSelection();
-                    k.getItems().clear();
-                });
+        listView.getItems().stream().map(t -> (JFXComboBox<String>) t.getRight()).forEach(k -> {
+            k.getSelectionModel().clearSelection();
+            k.getItems().clear();
+        });
     }
 
     /**
@@ -274,9 +262,7 @@ public final class FactoryView {
      *            the {@link JFXListView}
      */
     public static void resetCompleteTextField(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream()
-                .map(t -> (JFXTextField) t.getRight())
-                .forEach(k -> k.setText(""));
+        listView.getItems().stream().map(t -> (JFXTextField) t.getRight()).forEach(k -> k.setText(""));
     }
 
 }

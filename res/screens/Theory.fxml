@@ -5,13 +5,15 @@
 <?import com.jfoenix.controls.JFXRadioButton?>
 <?import com.jfoenix.controls.JFXTextArea?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 <?import jfxtras.scene.layout.HBox?>
 
 <BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
@@ -54,47 +56,79 @@
    <bottom>
       <BorderPane id="exercise-bar" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
          <center>
-            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="40.0" nodeOrientation="LEFT_TO_RIGHT" />
+            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="48.0" nodeOrientation="LEFT_TO_RIGHT" />
          </center>
       </BorderPane>
    </bottom>
    <center>
-      <TabPane cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <TabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
-            <Tab text="Intro">
+            <Tab text="1">
                <content>
-                  <JFXTextArea id="theory-text-area" wrapText="true">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </JFXTextArea>
+                  <VBox id="exercise-title-level" alignment="CENTER">
+                     <children>
+                        <Label fx:id="moduleTitle1" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXTextArea fx:id="textArea1" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
-          <Tab text="Rules">
+          <Tab text="2">
                <content>
-                  <JFXTextArea id="theory-text-area" editable="false">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </JFXTextArea>
+                  <VBox id="exercise-title-level" alignment="CENTER">
+                     <children>
+                        <Label fx:id="moduleTitle2" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXTextArea fx:id="textArea2" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
-          <Tab text="Examples">
+          <Tab text="3">
                <content>
-                  <JFXTextArea id="theory-text-area" editable="false">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </JFXTextArea>
+                  <VBox id="exercise-title-level" alignment="CENTER">
+                     <children>
+                        <Label fx:id="moduleTitle3" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXTextArea fx:id="textArea3" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
-            <Tab text="Exceptions">
+            <Tab text="3">
                <content>
-                  <JFXTextArea id="theory-text-area" editable="false">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </JFXTextArea>
+                  <VBox id="exercise-title-level" alignment="CENTER">
+                     <children>
+                        <Label fx:id="moduleTitle4" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
+                           <padding>
+                              <Insets bottom="5.0" top="5.0" />
+                           </padding>
+                           <font>
+                              <Font name="Georgia" size="18.0" />
+                           </font>
+                        </Label>
+                        <JFXTextArea fx:id="textArea4" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
                </content>
             </Tab>
         </tabs>

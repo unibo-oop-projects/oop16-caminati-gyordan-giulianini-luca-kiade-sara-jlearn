@@ -4,85 +4,115 @@
 }
 
 .tab-pane {
-    -fx-tab-min-width: 95px;
-    -fx-tab-min-height: 30;
-	-fx-background-color: #ff8d22;
-	
-}
-.tabpane:focused{
-	-fx-background-color: #FF8A65;
+    -fx-tab-min-width: 20;
+	-fx-background-color: #f9f9f9;
 }
 
+.tab-header-area {
+	-fx-background-color: #B3E5FC;
+	-fx-alignment: center;
+	-fx-fill-width: true;
+}
+
+#exercise-title-level {
+	-fx-background-color: #03A9F4;
+}
 .tab{
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
+	-fx-background-insets: 2;
+    -fx-background-radius: 2000;
     
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
-    -fx-background-color: #e6e6e6;
-    
-    -fx-border-insets:  2, 2, 2;
-    -fx-border-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
-    -fx-border-width: 0.1;
-    -fx-border-color: black;
+    -fx-background-color: #B3E5FC;
 }
 .tab-pane .tab:selected{
-    -fx-background-color: #FF5722;
+    -fx-background-color: #B3E5FC;
 }
 .tab-pane .tab:hover {
-	-fx-background-color: #FF8A65;
+	-fx-background-color: #B3E5FC;
+	-fx-text-fill: white;
 }
-
+.tab:hover .tab-label {
+	-fx-text-fill: white;
+}
 .tab .tab-label { 
     -fx-alignment: CENTER;
-    -fx-text-fill: #828282;
+    -fx-text-fill: black;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
 }
 
-.tab:selected .tab-label { 
-    -fx-alignment: CENTER;
+.tab:selected .tab-label {
     -fx-text-fill: white;
 }
 
 /*____________________________________________________PANEL TRUE FALSE____________________________________________________ */
 /*TOOGLE BUTTON */
-#exercise-toggle-button {
-	-fx-background-color: #ff8d22;
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 20;
+#true-false-RadioButton {
+	-fx-cursor: hand;
 }
-#exercise-toggle-button:hover {
-	-fx-background-color: #F57C00;
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 20;
-}
-
 /*___________________________________________________-PANEL MULTIPLE CHOICE____________________________________________________ */
 
 /*COMBO BOX */
- 
+
 #exercise-combo-box {
-	-fx-background-color: #ff8d22;
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 5;
-    -fx-cursor: hand;
-    -fx-pref-width: 100;
+	-fx-background-color: transparent;
+}
+#exercise-combo-box .text-input {
+	-fx-background-color: transparent;
+}
+#exercise-combo-box .list-cell {
+	-fx-text-fill: black;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell {
+	-fx-background-radius: 10 10 10 30;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell:odd:selected {
+	-fx-background-color: transparent;
+	-fx-text-fill: white;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell:even:selected {
+	-fx-background-color: transparent;
+	-fx-text-fill: white;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell:odd {
+	-fx-background-color: transparent;
+	-fx-text-fill: white;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell:even {
+	-fx-background-color: transparent;
+	-fx-text-fill: white;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell:even:hover {
+	-fx-background-color: rgba(0,0,0,0.4);
+	-fx-text-fill: white;
+}
+#exercise-combo-box .combo-box-popup .list-view .list-cell:odd:hover {
+	-fx-background-color: rgba(0,0,9,0.4);
+	-fx-text-fill: white;
+}
+#exercise-combo-box .combo-box-popup .list-view {
+	-fx-background-color: rgba(3,171,244,0.7);
+	-fx-background-radius: 0 0 10 30;
+	-fx-opacity: 1;
 }
 
-#exercise-combo-box:hover {
-	-fx-background-color: #F57C00;
-	-fx-background-insets: 2, 2, 2;
-    -fx-background-radius: 5;
+
+/*___________________________________________________-PANEL INSERT____________________________________________________ */
+/*TEXT FIELD */
+#exercise-text-field {
+	-fx-background-color: transparent;
 }
+
 /*______________________________________________________PANEL AUDIO____________________________________________________ */
 /*BUTTON AUDIO*/
 #exercise-audio-button{
 	-fx-background-radius: 200;
 }
-#exercise-audio-button:hover {
+#exercise-audio-button:pressed {
 	-fx-background-radius: 200;
-	-fx-background-color: #FF7043;
+	-fx-scale-x: 0.9;
+	-fx-scale-y: 0.9;
 }
 
 #exercise-button-bar {
@@ -101,11 +131,15 @@
 
 /*LIST VIEW */
 
-#exercise-listView .list-cell:hover {
-	-fx-background-color: #CDE6F4;
+#exercise-listView .list-cell:filled:selected {
+  -fx-background: -fx-control-inner-background ;
+  -fx-background-color: -fx-table-cell-border-color, -fx-background ;
+  -fx-background-insets: 0, 0 0 1 0 ;
+  -fx-border-width: 0;
 }
-#exercise-listView .list-cell:selected {
-	-fx-background-color: #CDE6F4;
+
+#exercise-listView .list-cell:odd:filled:selected {
+  -fx-background: -fx-control-inner-background-alt ;
 }
 
 #exercise-number-label {

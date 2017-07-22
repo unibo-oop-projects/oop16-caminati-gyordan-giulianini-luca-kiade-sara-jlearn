@@ -61,14 +61,14 @@
          <center>
             <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT">
                <children>
-                  <JFXButton id="exercise-menu-text" cache="true" cacheHint="SPEED" onAction="#pauseTimer" text="PAUSE" />
-                  <JFXButton id="exercise-menu-text" cache="true" cacheHint="SPEED" onAction="#resumeTimer" text="RESUME" />
+                  <JFXButton id="resume-button" cache="true" cacheHint="SPEED" onAction="#pauseTimer" text="PAUSE" />
+                  <JFXButton id="resume-button" cache="true" cacheHint="SPEED" onAction="#resumeTimer" text="RESUME" />
                   <Lcd fx:id="timer" alarmVisible="true" animationDuration="1000.0" batteryVisible="true" cache="true" cacheHint="SPEED" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
                </children>
             </HBox>
          </center>
          <left>
-            <JFXButton fx:id="doneButton" onAction="#sendDataToConroller" text="Done" BorderPane.alignment="CENTER">
+            <JFXButton id="done-button" fx:id="doneButton" onAction="#sendDataToConroller" text="Done" BorderPane.alignment="CENTER">
                <padding>
                   <Insets left="10.0" />
                </padding>
@@ -82,9 +82,9 @@
    <center>
       <TabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
-            <Tab text="True False">
+            <Tab text="1">
                <content>
-                  <VBox alignment="CENTER">
+                  <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
                         <Label fx:id="trueFalseModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
                            <padding>
@@ -99,9 +99,9 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="Multiple Choice">
+          <Tab text="2">
                <content>
-                  <VBox alignment="CENTER">
+                  <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
                         <Label fx:id="multiModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
                            <padding>
@@ -116,9 +116,9 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="Complete">
+          <Tab text="3">
                <content>
-                  <VBox alignment="CENTER">
+                  <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
                         <Label fx:id="completeModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
                            <padding>
@@ -133,7 +133,7 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab text="Audio">
+            <Tab text="4">
                <content>
                   <BorderPane>
                      <center>

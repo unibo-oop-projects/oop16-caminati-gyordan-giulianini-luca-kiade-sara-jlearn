@@ -6,7 +6,7 @@
 	-fx-background-color: rgba(0,0,0,0.5); 
 }
 .dialogTextSmall {
-	-fx-fill: yellow ;
+	-fx-fill: white ;
 	-fx-font-size: 15;
 	-fx-font-family: 'Baskerville'; 
 }

@@ -1,7 +1,7 @@
 
 /*HBOX AND BARS */
 #exercise-bar {
-	-fx-background-color: #FF5722;
+	-fx-background-color: #03A9F4;
 }
 
 /*HAMBURGER*/
@@ -9,20 +9,20 @@
 	-fx-padding: 5 5 5 5;
 }
 #exercise-hamburger StackPane {
-    -fx-background-color: #BF360C;
+    -fx-background-color: #01579B;
     -fx-background-radius: 5px;
 }
 #exercise-hamburger:hover StackPane {
 	-fx-background-color: white;
 }   
 #exercise-menu-hamburger:hover {
-	-fx-background-color: #FF5722;
+	-fx-background-color: #03A9F4;
 }
 
 
 /*MENU BAR */
 #exercise-menu-bar {
-	-fx-background-color: #FF5722;
+	-fx-background-color: #03A9F4;
 }
 
 
@@ -33,17 +33,17 @@
 	-fx-fill: white;
 }
 #exercise-menu:hover {
-	-fx-background-color: #FF7043;
+	-fx-background-color: #03A9F4;
 	-fx-background-radius: 10px;
 }
 #exercise-menu .label {
-	-fx-text-fill: #BF360C;
+	-fx-text-fill: #01579B;
 }
 #exercise-menu .label:hover {
 	-fx-text-fill: white;
 }
 #exercise-menu:showing {
-	-fx-background-color: #FF8A65;
+	-fx-background-color: #03A9F4;
 	-fx-background-radius: 10px;
 }
 
@@ -70,7 +70,7 @@
 	-fx-text-fill: white;
 }
 #exercise-levels-button {
-	-fx-text-fill: #BF360C;
+	-fx-text-fill: #01579B;
 	-fx-font-size: 15;
 }
 
@@ -80,8 +80,17 @@
 	-fx-font-size: 17;
 }
 #exercise-menu-text:hover {
-	-fx-background-color: #FF7043;
-	-fx-background-radius: 10px;
+	-fx-background-color: #03A9F4;
+}
+
+#resume-button {
+	-fx-text-fill: #01579B;
+	-fx-font-size: 17;
+}
+
+#done-button:pressed {
+	-fx-scale-x: 0.9;
+	-fx-scale-y: 0.9;
 }
 
 
