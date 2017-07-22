@@ -2,18 +2,23 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
+import org.apache.log4j.Logger;
+
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
-import com.jfoenix.controls.JFXTextArea;
+import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 
+import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,6 +26,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.web.WebEngine;
+import javafx.scene.web.WebView;
 
 /**
  * Theory controller for the Theory.
@@ -48,7 +55,7 @@ public final class TheoryScreenController implements UITheory {
     @FXML
     private Label moduleTitle1, moduleTitle2, moduleTitle3, moduleTitle4; // NOPMD
     @FXML
-    private JFXTextArea textArea1, textArea2, textArea3, textArea4; // NOPMD
+    private BorderPane borderTheory;
 
     // ____________________________________________________DRAWER VAR________________________________________________
     private JFXListView<Label> listView; // THE LIST OF LEVELS //NOPMD
@@ -57,9 +64,14 @@ public final class TheoryScreenController implements UITheory {
     // ____________________________________________________HAMBURGER VAR________________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
 
+    // ____________________________________________________BROWSER VAR________________________________________________
+    private WebEngine engine;
+    private WebView browser;
+
     // ____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
     private final ControllerExercise controller; // NOPMD
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
      * The constructor of the controller.
@@ -92,6 +104,8 @@ public final class TheoryScreenController implements UITheory {
         this.createListView(N_LEVELS);
         // INIT THE ACTIONS ON LIST VIEW MODULES
         this.setOnActionDrawerListView();
+        // INIT THE BROWSER
+        this.initBrowser();
     }
 
     private void setHamburgerTransition() {
@@ -112,11 +126,15 @@ public final class TheoryScreenController implements UITheory {
 
     }
 
+    /**
+     * Set the {@link JFXTextField} of the modules.
+     */
     private void setOnActionDrawerListView() {
         this.listView.setOnMouseClicked(t -> {
             final String tmp = this.listView.getSelectionModel().getSelectedItem().getText();
-            this.envirolment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM, NotificationType.INFO,
+            this.envirolment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
                     null);
+            this.loadPdf(null);
             this.moduleTitle1.setText(tmp);
             this.moduleTitle2.setText(tmp);
             this.moduleTitle3.setText(tmp);
@@ -159,4 +177,26 @@ public final class TheoryScreenController implements UITheory {
         }
     }
 
+    private void initBrowser() {
+        Platform.runLater(() -> {
+            this.browser = new WebView();
+            this.engine = this.browser.getEngine();
+            this.borderTheory.setCenter(this.browser);
+            this.engine.getLoadWorker().exceptionProperty().addListener(
+                    (ChangeListener<Throwable>) (observable, oldValue, newValue) -> Platform.runLater(() -> {
+                        if (newValue != null) {
+                            TheoryScreenController.this.envirolment.showNotificationPopup("Exception",
+                                    newValue.getMessage() + '\n' + "Check Internet Connection!", Duration.LONG,
+                                    NotificationType.ERROR, null);
+                        }
+                    }));
+        });
+    }
+
+    private void loadPdf(final String uri) {
+        LOG.debug("showing pdf" + uri);
+        final String pdf = "http://www.adobe.com/devnet/acrobat/pdfs/pdf_open_parameters.pdf";
+        this.engine.load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + pdf);
+
+    }
 }

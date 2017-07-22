@@ -116,15 +116,12 @@
 }
 
 #exercise-button-bar {
+	-fx-background-color: #03A9F4;
 }
 
 #exercise-audio-textField {
-	-fx-background-color: #FBE9E7;
-	-fx-background-radius: 10;
-	-fx-prompt-text-fill: white;
-	-fx-border-color: black;
-	-fx-border-width: 0.1;
-	-fx-border-radius: 10;
+	-fx-background-color: #B3E5FC;
+	-fx-background-radius: 3 3 10 3;
 }
 
 /*_____________________________________________________LIST VIEW____________________________________________________ */

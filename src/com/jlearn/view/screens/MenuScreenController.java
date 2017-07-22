@@ -20,6 +20,7 @@ import eu.hansolo.enzo.radialmenu.RadialMenuItem;
 import eu.hansolo.enzo.radialmenu.RadialMenuItemBuilder;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptions;
 import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
+import javafx.animation.Animation;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
 import javafx.event.Event;
@@ -45,7 +46,7 @@ public final class MenuScreenController implements UIMenu {
 
     private static final double MENU_ITEM_SIZE = 50;
 
-    //____________________________________________________FXML VAR________________________________________________
+    // ____________________________________________________FXML VAR________________________________________________
     @FXML
     private ToggleSwitch buttonCredits;
     @FXML
@@ -54,13 +55,13 @@ public final class MenuScreenController implements UIMenu {
     private VBox vboxCenter;
     @FXML
     private HBox hboxCenter;
-    //____________________________________________________MENU VAR________________________________________________
+    // ____________________________________________________MENU VAR________________________________________________
     private RadialMenu menu;
     private RadialMenuItem menuTheory;
     private RadialMenuItem menuPractice;
     private RadialMenuItem menuSettings;
 
-    //____________________________________________________LOCAL VAR________________________________________________
+    // ____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
     private final ControllerLogic controller;
     private int easterEgg;
@@ -75,23 +76,22 @@ public final class MenuScreenController implements UIMenu {
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public MenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller)
-            throws IOException {
-        //SETTING ENVIRONMENT
+    public MenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller) throws IOException {
+        // SETTING ENVIRONMENT
 
         this.controller = controller;
         this.envirolment = envirolment;
 
-        //LOADING THE MENU SCREEN AND DRAWER
+        // LOADING THE MENU SCREEN AND DRAWER
         this.envirolment.loadScreen(FXMLScreens.MENU, this);
 
     }
 
     @FXML
-    private void initialize() throws IOException { //NOPMD
+    private void initialize() throws IOException { // NOPMD
         this.buildDrawer();
         this.createMenu();
-        this.controller.getClass(); //GOAWAYWARNING
+        this.controller.getClass(); // GOAWAYWARNING
     }
 
     /**
@@ -106,50 +106,35 @@ public final class MenuScreenController implements UIMenu {
         this.menuDrawer.setSidePane((BorderPane) this.envirolment.getNode(FXMLScreens.DRAWER));
     }
 
-    //CREATE THE MAIN MENU
+    // CREATE THE MAIN MENU
     private void createMenu() {
-        //CREATE THE OPTIONS FOR THE MENU
-        final RadialMenuOptions option = RadialMenuOptionsBuilder.create()
-                .buttonHideOnClose(false)
-                .buttonSize(MENU_ITEM_SIZE * 2)
-                .radius(MENU_ITEM_SIZE * 2)
-                .buttonVisible(true)
-                .buttonHideOnSelect(false)
+        // CREATE THE OPTIONS FOR THE MENU
+        final RadialMenuOptions option = RadialMenuOptionsBuilder.create().buttonHideOnClose(false)
+                .buttonSize(MENU_ITEM_SIZE * 2).radius(MENU_ITEM_SIZE * 2).buttonVisible(true).buttonHideOnSelect(false)
                 .build();
 
-        //THEORY
-        this.menuTheory = RadialMenuItemBuilder.create()
-                .size(MENU_ITEM_SIZE)
-                .symbol(SymbolType.TEXT)
-                .build();
+        // THEORY
+        this.menuTheory = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.TEXT).build();
 
-        //THEORY
-        this.menuPractice = RadialMenuItemBuilder.create()
-                .size(MENU_ITEM_SIZE)
-                .symbol(SymbolType.PEN)
-                .build();
+        // THEORY
+        this.menuPractice = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.PEN).build();
 
-        //OPTION AND STATS
-        this.menuSettings = RadialMenuItemBuilder.create()
-                .size(MENU_ITEM_SIZE)
-                .symbol(SymbolType.SETTINGS)
-                .build();
+        // OPTION AND STATS
+        this.menuSettings = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.SETTINGS).build();
 
-        //CREATE THE MENU
-        this.menu = RadialMenuBuilder.create()
-                .items(this.menuTheory, this.menuPractice, this.menuSettings)
-                .options(option)
-                .build();
+        // CREATE THE MENU
+        this.menu = RadialMenuBuilder.create().items(this.menuTheory, this.menuPractice, this.menuSettings)
+                .options(option).build();
 
-        //CENTRARE IL MENU
+        // CENTRARE IL MENU
         this.menu.setId("radial-menu");
 
-        //SETTING THE MENU
+        // SETTING THE MENU
         this.vboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.getChildren().add(this.menu);
 
-        //SETTING THE LISTENERS
+        // SETTING THE LISTENERS
         this.menu.setOnMenuOpenStarted(this::handleMenuEvent);
         this.menuTheory.setOnMouseClicked(this::handleMenuEvent);
         this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
@@ -163,27 +148,24 @@ public final class MenuScreenController implements UIMenu {
         if (obj.equals(this.menu)) {
             System.out.println("menu");
         } else if (obj.equals(this.menuTheory)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.MEDIUM,
-                    NotificationType.INFO,
-                    e -> System.out.println("noti clicked"));
+            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.SHORTER,
+                    NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.THEORY);
         } else if (obj.equals(this.menuPractice)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.MEDIUM,
-                    NotificationType.INFO,
-                    e -> System.out.println("noti clicked"));
+            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.SHORTER,
+                    NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
             this.envirolment.showDialog("SELECT LEVEL", "Select an exercise from the drawer on the right",
                     DimDialogs.MEDIUM);
         } else if (obj.equals(this.menuSettings)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.MEDIUM,
-                    NotificationType.INFO,
-                    e -> System.out.println("noti clicked"));
+            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.SHORTER,
+                    NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.STATISTICS);
         }
     }
 
     @FXML
-    private void handleHelpButton(final Event e) { //NOPMD
+    private void handleHelpButton(final Event e) { // NOPMD
         this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
                 DialogsType.DimDialogs.MEDIUM);
         this.easterEgg++;
@@ -193,16 +175,16 @@ public final class MenuScreenController implements UIMenu {
     }
 
     @FXML
-    private void handleBackground(final Event e) { //NOPMD
+    private void handleBackground(final Event e) { // NOPMD
         if (this.menuDrawer.isShown()) {
             this.menuDrawer.close();
             this.buttonCredits.fire();
         }
     }
 
-    //HANDLE EVENT FROM MENU
+    // HANDLE EVENT FROM MENU
     @FXML
-    private void handleButtonCredits(final Event event) { //NOPMD
+    private void handleButtonCredits(final Event event) { // NOPMD
 
         if (this.buttonCredits.isSelected()) {
             if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
@@ -218,10 +200,10 @@ public final class MenuScreenController implements UIMenu {
         final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
         final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
 
-        scale.setCycleCount(ScaleTransition.INDEFINITE);
-        rotate.setCycleCount(RotateTransition.INDEFINITE);
+        scale.setCycleCount(Animation.INDEFINITE);
+        rotate.setCycleCount(Animation.INDEFINITE);
 
-        //CHECKSTYLE:OFF Magicnumber
+        // CHECKSTYLE:OFF Magicnumber
         scale.setAutoReverse(true);
         scale.setToX(-2);
         scale.setToY(-2);
@@ -229,6 +211,6 @@ public final class MenuScreenController implements UIMenu {
         rotate.setToAngle(360);
         scale.play();
         rotate.play();
-        //CHECKSTYLE:ON Magicnumber
+        // CHECKSTYLE:ON Magicnumber
     }
 }

@@ -140,7 +140,7 @@
                         <JFXListView id="exercise-listView" fx:id="audioListView" />
                      </center>
                      <top>
-                        <BorderPane>
+                        <BorderPane id="exercise-bar">
                            <left>
                               <HBox alignment="CENTER" BorderPane.alignment="CENTER">
                                  <children>

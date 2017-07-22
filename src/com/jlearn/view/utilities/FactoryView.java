@@ -62,7 +62,7 @@ public final class FactoryView {
             final Label labelNumber = new Label(i + ""); // NOPMD
             final JFXRadioButton radio = new JFXRadioButton("F");
             radio.setId("true-false-RadioButton");
-            label.setId("exercise-text-field");
+            label.setId("exercise-text-field"); // NOPMD
             labelNumber.setId("exercise-number-label");
             pane.setCenter(label);
             pane.setLeft(labelNumber);

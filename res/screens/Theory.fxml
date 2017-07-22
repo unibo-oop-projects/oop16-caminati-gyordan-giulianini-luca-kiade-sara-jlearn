@@ -75,7 +75,7 @@
                               <Font name="Georgia" size="18.0" />
                            </font>
                         </Label>
-                        <JFXTextArea fx:id="textArea1" VBox.vgrow="ALWAYS" />
+                        <BorderPane fx:id="borderTheory" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </content>
@@ -114,7 +114,7 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab text="3">
+            <Tab text="4">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
