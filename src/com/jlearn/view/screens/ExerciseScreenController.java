@@ -26,6 +26,7 @@ import com.jlearn.view.utilities.FactoryView;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
+import com.jlearn.view.utilities.Transitions;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -63,6 +64,10 @@ public final class ExerciseScreenController implements UIExercise {
 
     // ____________________________________________________FXML VAR________________________________________________
 
+    @FXML
+    private BorderPane toolbarBorder;
+    @FXML
+    private BorderPane mainBorderPanel;
     @FXML
     private JFXButton menuButton;
     @FXML
@@ -106,6 +111,7 @@ public final class ExerciseScreenController implements UIExercise {
     // _____________________________________________________LOCAL VAR______________________________________________
     private final FXEnvironment envirolment;
     private final ControllerExercise controller;
+    private Transitions trans = null;
 
     /**
      * The constructor of the controller.
@@ -128,14 +134,14 @@ public final class ExerciseScreenController implements UIExercise {
     private void initialize() { // NOPMD
         // INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
-
         // INIT LISTVIEW AND DRAWER
         FactoryView.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
         this.setOnActionDrawerListView();
         this.setOnActionListViews();
-
         // AUDIO BUTTON
         this.setButtons();
+        // INIT THE TRANSITION
+        this.initTransitions();
 
         // POPULATING THE LISTVIEWS
         FactoryView.populateTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
@@ -194,9 +200,7 @@ public final class ExerciseScreenController implements UIExercise {
             final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();
             this.envirolment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM, NotificationType.INFO,
                     null);
-            this.trueFalseModuleTitle.setText(tmp);
-            this.completeModuleTitle.setText(tmp);
-            this.multiModuleTitle.setText(tmp);
+            this.radioButtonDrawer.setText(tmp);
             this.controller.moduleSelected(this.drawerListView.getSelectionModel().getSelectedIndex());
             this.tabPane.setDisable(false);
         });
@@ -207,13 +211,13 @@ public final class ExerciseScreenController implements UIExercise {
         // SET ICONS
         this.audioPlayButotn.setGraphic(this.playGraphic);
         this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
-        this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.DONE, IconDim.BIG));
+        this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.ARROW_DROP_DOWN_CIRCLE, IconDim.BIG));
     }
 
     private void setOnActionListViews() {
         this.trueFalseListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
         this.multiListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
-        this.completeModuleTitle.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.compListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
         this.audioListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
     }
 
@@ -343,6 +347,11 @@ public final class ExerciseScreenController implements UIExercise {
             this.drawerLevels.close();
             this.radioButtonDrawer.fire();
         }
+        this.trans.mouseClicked(event);
+    }
+
+    private void initTransitions() {
+        this.trans = new Transitions(this.mainBorderPanel, this.toolbarBorder);
     }
 
 }

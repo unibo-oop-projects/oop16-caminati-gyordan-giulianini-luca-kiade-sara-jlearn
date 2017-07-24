@@ -22,10 +22,10 @@
 /*MENU */
 #exercise-menu-button {
 	-fx-background-radius: 200;
-	-fx-background-color: #03A9F4;
+	-fx-background-color: #01579B;
 }
 #exercise-menu-button-icon {
-	-fx-fill: #01579B;
+	-fx-fill: black;
 }
 
 
@@ -41,7 +41,7 @@
 	-fx-text-fill: white;
 }
 #exercise-levels-button {
-	-fx-text-fill: #01579B;
+	-fx-text-fill: black;
 	-fx-font-size: 15;
 }
 

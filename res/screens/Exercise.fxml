@@ -51,7 +51,7 @@
             </HBox>
          </center>
          <left>
-            <JFXButton id="done-button" fx:id="doneButton" onAction="#sendDataToConroller" text="Done" BorderPane.alignment="CENTER">
+            <JFXButton id="done-button" fx:id="doneButton" onAction="#sendDataToConroller" BorderPane.alignment="CENTER">
                <padding>
                   <Insets left="10.0" />
                </padding>
@@ -69,14 +69,6 @@
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
-                        <Label fx:id="trueFalseModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
-                           <padding>
-                              <Insets bottom="5.0" top="5.0" />
-                           </padding>
-                           <font>
-                              <Font name="Georgia" size="18.0" />
-                           </font>
-                        </Label>
                         <JFXListView id="exercise-listView" fx:id="trueFalseListView" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
@@ -86,14 +78,6 @@
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
-                        <Label fx:id="multiModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
-                           <padding>
-                              <Insets bottom="5.0" top="5.0" />
-                           </padding>
-                           <font>
-                              <Font name="Georgia" size="18.0" />
-                           </font>
-                        </Label>
                         <JFXListView id="exercise-listView" fx:id="multiListView" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
@@ -103,14 +87,6 @@
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
-                        <Label fx:id="completeModuleTitle" alignment="CENTER" contentDisplay="CENTER" text="Select Level">
-                           <padding>
-                              <Insets bottom="5.0" top="5.0" />
-                           </padding>
-                           <font>
-                              <Font name="Georgia" size="18.0" />
-                           </font>
-                        </Label>
                         <JFXListView id="exercise-listView" fx:id="compListView" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>

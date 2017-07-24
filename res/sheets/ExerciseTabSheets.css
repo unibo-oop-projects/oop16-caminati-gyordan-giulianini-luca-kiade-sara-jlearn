@@ -119,12 +119,12 @@
 }
 
 #exercise-button-bar {
-	-fx-background-color: #03A9F4;
+	-fx-background-color: #01579B;
 }
 
 #exercise-audio-textField {
-	-fx-background-color: #B3E5FC;
-	-fx-background-radius: 3 3 10 3;
+	-fx-background-color: #03A9F4;
+	-fx-background-radius: 5 10 10 5;
 }
 
 /*_____________________________________________________LIST VIEW____________________________________________________ */

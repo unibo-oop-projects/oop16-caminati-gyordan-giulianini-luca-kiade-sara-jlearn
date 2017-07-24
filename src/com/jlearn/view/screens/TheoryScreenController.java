@@ -197,9 +197,7 @@ public final class TheoryScreenController implements UITheory {
             this.envirolment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
                     null);
             this.loadPdf(null);
-            this.moduleTitle1.setText(tmp);
-            this.moduleTitle2.setText(tmp);
-            this.moduleTitle3.setText(tmp);
+            this.radioButtonDrawer.setText(tmp);
             this.controller.moduleSelected(this.listView.getSelectionModel().getSelectedIndex());
             this.tabPane.setDisable(false);
         });
