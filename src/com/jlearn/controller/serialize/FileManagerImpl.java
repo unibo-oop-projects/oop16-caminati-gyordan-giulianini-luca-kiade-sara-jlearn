@@ -24,14 +24,14 @@ import org.apache.log4j.Logger;
 public class FileManagerImpl implements FileManager {
 
     private static final String STD_NAME_DIR_UT = "Jlearn";
-    private static final String HOME = "user.home";
-    private static final String SEPARATOR = "file.separator";
-    private static final String USER_F = "User.txt";
-    private static final String EXERCISE_NAME = "Es";
-    private static final String EXERCISE_EXT = ".csv";
-    private static final String STATS_F = "Stats.txt";
-    private static final String STD_DIR_ES = "res" + System.getProperty(SEPARATOR) + "file";
-    private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
+    private static final String HOME            = "user.home";
+    private static final String SEPARATOR       = "file.separator";
+    private static final String USER_F          = "User.txt";
+    private static final String EXERCISE_NAME   = "Es";
+    private static final String EXERCISE_EXT    = ".csv";
+    private static final String STATS_F         = "Stats.txt";
+    private static final String STD_DIR_ES      = "res" + System.getProperty(SEPARATOR) + "file";
+    private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
 
     /**
      * Prepare the file for the first lunch.
@@ -45,8 +45,7 @@ public class FileManagerImpl implements FileManager {
             try {
                 Files.createDirectory(FileManagerImpl.getDefPath());
             } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e,
-                        "Alredy exists! ");
+                this.fileExist(e, "Alredy exists! ");
             }
 
             try {
@@ -80,7 +79,7 @@ public class FileManagerImpl implements FileManager {
      * @return return the paths of default directory.
      *
      */
-    public static java.nio.file.Path getDefPathCsv(final String num) {
+    public static java.nio.file.Path getDefPathCsv() {
         return Paths.get(STD_DIR_ES);
     }
 
@@ -90,8 +89,7 @@ public class FileManagerImpl implements FileManager {
      * @return return the paths of exercise file.
      */
     public static java.nio.file.Path getPathCsv(final String num) {
-        return Paths.get(FileManagerImpl.getDefPathCsv(num).toString(),
-                EXERCISE_NAME + num + EXERCISE_EXT);
+        return Paths.get(FileManagerImpl.getDefPathCsv().toString(), EXERCISE_NAME + num + EXERCISE_EXT);
     }
 
     /**
@@ -112,15 +110,13 @@ public class FileManagerImpl implements FileManager {
 
     private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
 
-        return new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(path)));
+        return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
 
     }
 
     private static ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
 
-        return new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(path)));
+        return new ObjectInputStream(new BufferedInputStream(new FileInputStream(path)));
 
     }
 
