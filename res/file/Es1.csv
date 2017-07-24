@@ -1,42 +1,27 @@
 Stock Name,Company Name      #  V
 AXP,American Express Co			#  V
 BA,Boeing Co						#  V
-CAT,Caterpillar Inc
-CSC, Cisco Systems Inc		#  F
-CVX,Chevron Corp		#  F
-DD,Dupont E I De Nemours & Co		#  F
-
---------------------------------------------------
-Stock Name,Company Name      #  V
-AXP,American Express Co			#  V
+CAT,Caterpillar Inc #  F
 BA,Boeing Co						#  V
-CAT,Caterpillar Inc
-CSC, Cisco Systems Inc		#  F
-CVX,Chevron Corp		#  F
-DD,Dupont E I De Nemours & Co		#  F
+--------------------------------------------------
+CXXXC #A#B#C#D # +A
+ AVCB #A#B#C#D #+A
+E4TGQE #A#B#C#D # C+
+AFDTRHTY #A#B#C#D #+C 
+E4TGQE #A#B#C#D # C+
 ----------------------------------------------------
-V
-F
-V
-F
-F
-V
-V
-V
-V
-F
-F
-F
-F
+CAT,Caterpillar_____Inc #  SDF
+CSC, Cisco Systems______Inc		#  SDF
+CVX,Chevron_____Corp		#  JHGJ
+DD,Dupont E I De Nemours_______& Co		#  HKJ
+CVX,Chevron_____Corp		#  JHGJ
 ----------------------------------------------------------
-A#B#C # C
-A#B#C # A
-A#B#C # A
-A#B#C # C
-A#B#C # B
-A#B#C # B
-A#B#C # C
-A#B#C # A
+Stock Name,Company Name 	#V
+Stock Name,Company Name		#F
+Stock Name,Company Name	#	V
+Stock Name,Company Name	#	F
+Stock Name,Company Name	#	V
+----------------------------------------------------------
 
 
 

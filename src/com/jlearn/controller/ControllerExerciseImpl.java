@@ -4,6 +4,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,7 @@ import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.QuestionToView;
 
 /**
  * Exercises controller,controls timer and other features.
@@ -29,10 +31,10 @@ import com.jlearn.view.utilities.NotificationType.Duration;
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final TimerAgent agentTimer;
-    private final FileManager fileManager;
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UITheory>   uiTheory;
+    private final TimerAgent      agentTimer;
+    private final FileManager     fileManager;
+    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
      * The constructor.
@@ -46,7 +48,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.agentTimer = new TimerAgent(10, "Timer");
+        this.agentTimer = new TimerAgent(100, "Timer");
         this.agentTimer.attacheController(this);
 
         this.agentTimer.start();
@@ -87,7 +89,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
-            this.strangeExp(e);
+            this.strangeIOExp(e);
         }
     }
 
@@ -98,7 +100,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
-            this.strangeExp(e);
+            this.strangeIOExp(e);
         }
 
     }
@@ -111,7 +113,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             this.fileNotFoundExp(e);
 
         } catch (final IOException e) {
-            this.strangeExp(e);
+            this.strangeIOExp(e);
         }
 
     }
@@ -124,7 +126,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             this.fileNotFoundExp(e);
 
         } catch (final IOException e) {
-            this.strangeExp(e);
+            this.strangeIOExp(e);
         }
 
     }
@@ -136,7 +138,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
-            this.strangeExp(e);
+            this.strangeIOExp(e);
         }
 
     }
@@ -148,7 +150,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
-            this.strangeExp(e);
+            this.strangeIOExp(e);
         }
 
     }
@@ -160,15 +162,23 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         e.printStackTrace();
     }
 
-    private void strangeExp(final IOException e) {
-        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error",
-                "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, (x) -> LOG.error("Critical error! :" + e.getMessage())));
+    private void strangeIOExp(final IOException e) {
+        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error", "Some Error occured" + e.getMessage(),
+                Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                (x) -> LOG.error("Critical error! :" + e.getMessage())));
         e.printStackTrace();
 
     }
 
-    //LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
+    private void strangeExp(final Exception e) {
+        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error, see log.",
+                "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                (x) -> LOG.error("Critical error! :" + e.getMessage())));
+        e.printStackTrace();
+
+    }
+
+    // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public void moduleSelected(final int selectedIndex) {
         LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
@@ -177,52 +187,114 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
             try {
                 try {
-                    final List<String> lista = new ArrayList<>();
-                    for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter('#')
-                            .parse(reader)) {
+                    int x = 1;
+                    int es = 1;
+                    final List<String> listaRisp = new ArrayList<>();
+                    final List<String> listaDom = new ArrayList<>();
+                    final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
+                    final Map<ExerciseType, List<String>> mapContRisp = new HashMap<>();
+                    final List<String> listaProvv = new ArrayList<>();
+                    final List<List<String>> listaCombo = new ArrayList<>();
 
+                    for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter('#').parse(reader)) {
                         for (final String field : record) {
 
-                            System.out.print(field + System.getProperty("line.separator"));
-                            lista.add(field);
+                            if (field.contains("---")) {
+                                System.out.println(es);
+                                switch (es) {
+
+                                case 1:
+                                    mapViewDom.put(ExerciseType.TRUE_FALSE, new ArrayList<>(listaDom));
+                                    mapContRisp.put(ExerciseType.TRUE_FALSE, new ArrayList<>(listaRisp));
+                                    break;
+                                case 2:
+                                    mapViewDom.put(ExerciseType.MULTI, new ArrayList<>(listaDom));
+                                    mapContRisp.put(ExerciseType.MULTI, new ArrayList<>(listaRisp));
+                                    break;
+
+                                case 3:
+                                    mapViewDom.put(ExerciseType.COMPLETE, new ArrayList<>(listaDom));
+                                    mapContRisp.put(ExerciseType.COMPLETE, new ArrayList<>(listaRisp));
+                                    break;
+                                case 4:
+                                    mapViewDom.put(ExerciseType.AUDIO, new ArrayList<>(listaDom));
+                                    mapContRisp.put(ExerciseType.AUDIO, new ArrayList<>(listaRisp));
+                                    break;
+                                default:
+                                    LOG.warn("Enter in Default case switch MAP for csv WARNING!");
+                                    break;
+                                }
+                                listaDom.clear();
+                                listaRisp.clear();
+                                es++;
+                                x = 1;
+                            } else {
+                                switch (es) {
+                                case 1:
+                                    if (x >= 2) {
+                                        listaRisp.add(field.trim());
+                                        x = 1;
+                                    } else {
+                                        listaDom.add(field.trim());
+                                        x++;
+                                    }
+                                    break;
+                                case 2:
+                                    if (x == 1) {
+                                        listaDom.add(field.trim());
+                                        x++;
+                                    } else {
+                                        if (field.contains("+")) {
+                                            listaRisp.add(field.replace("+", "").trim());
+                                            listaCombo.add(new ArrayList<>(listaProvv));
+                                            x = 1;
+                                            listaProvv.clear();
+                                        } else {
+                                            listaProvv.add(field.trim());
+                                        }
+                                    }
+                                    break;
+                                case 3:
+                                    if (x >= 2) {
+                                        listaRisp.add(field.trim());
+                                        x = 1;
+                                    } else {
+                                        listaDom.add(field.trim());
+                                        x++;
+                                    }
+                                    break;
+
+                                case 4:
+                                    if (x >= 2) {
+                                        listaRisp.add(field.trim());
+                                        x = 1;
+                                    } else {
+                                        listaDom.add(field.trim());
+                                        x++;
+                                    }
+                                    break;
+                                default:
+                                    LOG.warn("Enter in Default case switch LIST for csv WARNING!");
+                                    break;
+                                }
+                            }
                         }
 
-                        // System.out.println();
                     }
-
+                    this.uiExercise
+                            .forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo)));
                 } catch (final FileNotFoundException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
+                    this.fileNotFoundExp(e);
                 } catch (final IOException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
+                    this.strangeIOExp(e);
                 }
             } catch (final Exception e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
+                this.strangeExp(e);
             }
-
-            //PROVA
-
-            /*  final List<String> lista = new ArrayList<>(
-                    Arrays.asList("cia", "bomb", "£sfjo", "fd", "dfj"));
-            final List<List<String>> listaCombo = new ArrayList<>(
-                    Arrays.asList(Arrays.asList("sofij", "sdfji", "siodf"), Arrays.asList("dsfsdf", "sdfi", "dsdf"),
-                            Arrays.asList("sfa", "sdf", "sddf"), Arrays.asList("sdf", "dfs", "Fds"),
-                            Arrays.asList("sdfoij", "Wfs", "dsfi")));
-            final Map<ExerciseType, List<String>> mappa = new HashMap<>();
-            mappa.put(ExerciseType.TRUE_FALSE, new ArrayList<>(lista));
-            mappa.put(ExerciseType.MULTI, new ArrayList<>(lista));
-            mappa.put(ExerciseType.COMPLETE, new ArrayList<>(lista));
-            mappa.put(ExerciseType.AUDIO, new ArrayList<>(lista));
-            this.uiExercise.forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mappa, listaCombo)));*/
-
         } catch (final FileNotFoundException e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
+            this.fileNotFoundExp(e1);
         } catch (final IOException e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
+            this.strangeIOExp(e1);
         }
 
     }
