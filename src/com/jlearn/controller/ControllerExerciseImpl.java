@@ -161,6 +161,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         e.printStackTrace();
     }
 
+
     private void strangeIOExp(final IOException e) {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error", "Some Error occured" + e.getMessage(),
                 Duration.VERY_VERY_LONG, NotificationType.ERROR,
@@ -173,8 +174,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error, see log.",
                 "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
                 (x) -> LOG.error("Critical error! :" + e.getMessage())));
-        e.printStackTrace();
-
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO

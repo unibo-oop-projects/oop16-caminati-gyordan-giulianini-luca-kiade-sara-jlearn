@@ -35,6 +35,7 @@ public final class Main {
      *             teh exceptino
      */
     public static void main(final String[] args) throws IOException {
+
         PlatformImpl.startup(() -> {
         });
 
@@ -43,7 +44,8 @@ public final class Main {
         final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();
 
-        //__________________________EXERCISE AND THEORY___________________________________
+        // __________________________EXERCISE AND
+        // THEORY___________________________________
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
 
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
@@ -52,17 +54,17 @@ public final class Main {
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        //__________________________STATISTICS AND MENU___________________________________
+        // __________________________STATISTICS AND
+        // MENU___________________________________
         final ControllerLogic controllerLogic = new ControllerLogicImpl();
 
-        final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment,
-                controllerLogic);
+        final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
 
         final MenuScreenController menuScreenCtrl = new MenuScreenController(environment);
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 
-        //NEW TRHEAD FOR JAVAFX
+        // NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
                 final Stage primaryStage = new Stage();
@@ -75,5 +77,6 @@ public final class Main {
             menuScreenCtrl.show();
         });
         LOG.debug("Stage lauched");
+
     }
 }
