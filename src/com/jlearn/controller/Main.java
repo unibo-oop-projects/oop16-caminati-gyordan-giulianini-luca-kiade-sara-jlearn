@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.apache.log4j.Logger;
 
+import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.DrawerScreenController;
 import com.jlearn.view.screens.ExerciseScreenController;
@@ -21,8 +22,8 @@ import javafx.stage.Stage;
  */
 @SuppressWarnings("restriction")
 public final class Main {
-
-    private static final Logger LOG = Logger.getLogger(Main.class);
+    private final AudioAgent    prova = new AudioAgent("prova", "AUD.wav");
+    private static final Logger LOG   = Logger.getLogger(Main.class);
 
     private Main() {
     }
@@ -39,14 +40,13 @@ public final class Main {
         PlatformImpl.startup(() -> {
         });
 
-
         final FXEnvironment environment = FXEnvironment.getEnvironment();
-
 
         final DrawerScreenController drawerController = new DrawerScreenController(environment);
         drawerController.getClass();
 
-        //__________________________EXERCISE AND THEORY___________________________________
+        // __________________________EXERCISE AND
+        // THEORY___________________________________
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
 
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
@@ -55,17 +55,17 @@ public final class Main {
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        //__________________________STATISTICS AND MENU___________________________________
+        // __________________________STATISTICS AND
+        // MENU___________________________________
         final ControllerLogic controllerLogic = new ControllerLogicImpl();
 
-        final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment,
-                controllerLogic);
+        final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
 
         final MenuScreenController menuScreenCtrl = new MenuScreenController(environment);
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 
-        //NEW TRHEAD FOR JAVAFX
+        // NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
                 final Stage primaryStage = new Stage();

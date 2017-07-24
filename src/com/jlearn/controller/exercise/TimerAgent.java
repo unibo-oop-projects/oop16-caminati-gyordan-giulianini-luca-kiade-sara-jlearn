@@ -45,7 +45,7 @@ public class TimerAgent extends Thread {
         this.timer = new Timer(start, this.controller);
         this.suspended = false;
 
-        LOG.debug("CREATED THEAD: " + this.threadName);
+        LOG.debug("CREATED TIMER THREAD: " + this.threadName);
     }
 
     /**
