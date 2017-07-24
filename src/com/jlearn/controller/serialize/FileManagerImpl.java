@@ -74,7 +74,6 @@ public class FileManagerImpl implements FileManager {
     }
 
     /**
-     * * @param num num of the Es.csv
      *
      * @return return the paths of default directory.
      *
