@@ -13,7 +13,9 @@ import com.jlearn.view.utilities.NotificationType;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.animation.FadeTransition;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.scene.CacheHint;
 import javafx.scene.Node;
@@ -40,12 +42,16 @@ public final class FXEnvironment extends Application {
     private final Scene mainScene;
     private Stage primaryStage;
 
+    private final FadeTransition transition;
+
     private FXEnvironment() {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         this.loader = ScreenLoader.getScreenLoader();
 
-        //SHEETS
+        this.transition = new FadeTransition();
+
+        // SHEETS
         this.chargeSceneSheets(FXMLScreens.MENU);
         this.chargeSceneSheets(FXMLScreens.DRAWER);
         this.chargeSceneSheets(FXMLScreens.ESERCIZI);
@@ -128,7 +134,7 @@ public final class FXEnvironment extends Application {
      */
     public void showNotificationPopup(final String title, final String message,
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
-            final EventHandler<NotificationEvent> ev) { //_____________________________PATTERN STRATEGY
+            final EventHandler<NotificationEvent> ev) { // _____________________________PATTERN STRATEGY
 
         final Notification notification = new Notification(title, message);
         final Notification.Notifier no = Notification.Notifier.INSTANCE;
@@ -153,6 +159,17 @@ public final class FXEnvironment extends Application {
             break;
         }
 
+    }
+
+    /**
+     * Play the transition.
+     */
+    public void fadeTransition() {
+        this.transition.setDuration(Duration.seconds(NotificationType.Duration.SHORTEST.getValue()));
+        this.transition.setNode(this.mainPane);
+        this.transition.setFromValue(0.5);
+        this.transition.setToValue(1);
+        Platform.runLater(() -> this.transition.play());
     }
 
     @Override
@@ -200,6 +217,7 @@ public final class FXEnvironment extends Application {
         try {
             this.loader.loadScreen(screen, this.mainPane);
             this.show();
+            this.fadeTransition();
         } catch (final IOException e) {
             System.out.println("Unable to display screen " + screen);
             e.printStackTrace();

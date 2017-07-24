@@ -16,6 +16,7 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.Transitions;
 
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -45,6 +46,8 @@ public final class TheoryScreenController implements UITheory {
     // ____________________________________________________FXML VAR________________________________________________
 
     @FXML
+    private BorderPane toolbarBorder;
+    @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
     private JFXDrawer drawerLevels; // DRAWER FOR LEVELSF
@@ -54,6 +57,8 @@ public final class TheoryScreenController implements UITheory {
     private TabPane tabPane;
     @FXML
     private Label moduleTitle1, moduleTitle2, moduleTitle3, moduleTitle4; // NOPMD
+    @FXML
+    private BorderPane mainBorderPanel;
     @FXML
     private BorderPane borderTheory;
 
@@ -73,6 +78,9 @@ public final class TheoryScreenController implements UITheory {
     private final ControllerExercise controller; // NOPMD
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
+    private Transitions trans = null; // NOPMD sono stato costretto, altrimenti avrei inizializzato dei null vsito che
+                                      // le variabili fxml vengono injected nel controller solo dopo il costruttore
+
     /**
      * The constructor of the controller.
      *
@@ -87,6 +95,7 @@ public final class TheoryScreenController implements UITheory {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.THEORY, this);
         this.controller = controller;
+
     }
 
     /**
@@ -106,6 +115,8 @@ public final class TheoryScreenController implements UITheory {
         this.setOnActionDrawerListView();
         // INIT THE BROWSER
         this.initBrowser();
+        // INIT THE TRANSITION
+        this.initTransitions();
     }
 
     private void setHamburgerTransition() {
@@ -191,6 +202,11 @@ public final class TheoryScreenController implements UITheory {
                         }
                     }));
         });
+    }
+
+    private void initTransitions() {
+        this.trans = new Transitions(this.mainBorderPanel, this.toolbarBorder);
+        this.tabPane.setOnMouseClicked((e) -> this.trans.mouseClicked(e));
     }
 
     private void loadPdf(final String uri) {
