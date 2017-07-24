@@ -13,7 +13,7 @@
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -63,9 +63,9 @@
       </BorderPane>
    </bottom>
    <center>
-      <TabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
-            <Tab text="1">
+            <Tab text="True False">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -82,7 +82,7 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="2">
+          <Tab text="Multiple Choice">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -99,7 +99,7 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="3">
+          <Tab text="Complete">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -116,7 +116,7 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab text="4">
+            <Tab text="Audio">
                <content>
                   <BorderPane>
                      <center>
@@ -159,7 +159,7 @@
                   </BorderPane>
                </content></Tab>
         </tabs>
-      </TabPane>
+      </JFXTabPane>
    </center>
    <right>
       <JFXDrawer fx:id="drawerLevels" cache="true" cacheHint="SPEED" direction="RIGHT" BorderPane.alignment="CENTER" />

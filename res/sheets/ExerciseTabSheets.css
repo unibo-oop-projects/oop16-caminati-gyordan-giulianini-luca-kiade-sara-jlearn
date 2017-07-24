@@ -8,8 +8,10 @@
 	-fx-background-color: #f9f9f9;
 }
 
-.tab-header-area {
-	-fx-background-color: #B3E5FC;
+
+
+.tab-header-background {
+	-fx-background-color: #01579B;
 	-fx-alignment: center;
 	-fx-fill-width: true;
 }
@@ -17,16 +19,18 @@
 #exercise-title-level {
 	-fx-background-color: #03A9F4;
 }
+
 .tab{
-	-fx-background-insets: 2;
+	/*-fx-background-insets: 2;
     -fx-background-radius: 2000;
-    
+    */
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
-    -fx-background-color: #B3E5FC;
+    -fx-background-color: #01579B;
 }
+
 .tab-pane .tab:selected{
-    -fx-background-color: #B3E5FC;
+    -fx-background-color: #B3E5FC;	
 }
 .tab-pane .tab:hover {
 	-fx-background-color: #B3E5FC;
@@ -37,8 +41,8 @@
 }
 .tab .tab-label { 
     -fx-alignment: CENTER;
-    -fx-text-fill: black;
-    -fx-font-size: 13px;
+    -fx-text-fill: #03A9F4;
+    -fx-font-size: 17px;
     -fx-font-weight: bold;
 }
 

@@ -11,6 +11,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -29,7 +30,6 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.web.WebEngine;
@@ -62,7 +62,7 @@ public final class TheoryScreenController implements UITheory {
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
-    private TabPane tabPane;
+    private JFXTabPane tabPane;
     @FXML
     private Label moduleTitle1, moduleTitle2, moduleTitle3, moduleTitle4; // NOPMD
     @FXML

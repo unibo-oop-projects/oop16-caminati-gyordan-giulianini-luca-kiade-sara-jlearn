@@ -74,7 +74,7 @@
 }
 
 #popup-list-view .list-cell:hover{
-	-fx-background-color: rgba(3,171,244,0.7);
+	-fx-background-color: rgba(255,255,255,0.2);
 	-fx-background-radius: 5 5 10 5;
 }
 
@@ -84,7 +84,7 @@
 }
 .jfx-popup-container {
 	-fx-background-radius: 5 5 10 5;
-	-fx-background-color: rgba(3,171,244,0.8);
+	-fx-background-color: rgba(200,200,230,0.8);
 }
 #label-list-view{
 	-fx-text-fill: #01579B;

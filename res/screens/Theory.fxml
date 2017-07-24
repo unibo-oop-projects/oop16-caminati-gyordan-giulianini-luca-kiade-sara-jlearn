@@ -5,10 +5,10 @@
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXRadioButton?>
 <?import com.jfoenix.controls.JFXTextArea?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -42,9 +42,9 @@
       </BorderPane>
    </bottom>
    <center>
-      <TabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED"  nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
-            <Tab text="1">
+            <Tab text="Theory">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -61,7 +61,7 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="2">
+          <Tab text="Examples">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -78,7 +78,7 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="3">
+          <Tab text="Boh">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -95,7 +95,7 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab text="4">
+            <Tab text="Altro">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -113,7 +113,7 @@
                </content>
             </Tab>
         </tabs>
-      </TabPane>
+      </JFXTabPane>
    </center>
    <right>
       <JFXDrawer fx:id="drawerLevels" cache="true" cacheHint="SPEED" direction="RIGHT" BorderPane.alignment="CENTER" />
