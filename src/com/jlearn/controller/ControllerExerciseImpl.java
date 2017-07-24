@@ -42,7 +42,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * @throws IOException
      *             Input/Output Exception
      */
-
     public ControllerExerciseImpl() throws IOException {
         this.fileManager = new FileManagerImpl();
 
@@ -183,7 +182,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void moduleSelected(final int selectedIndex) {
         LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
 
-        try (Reader reader = this.fileManager.getCsvExerciseReader(1)) {
+        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             try {
                 try {
