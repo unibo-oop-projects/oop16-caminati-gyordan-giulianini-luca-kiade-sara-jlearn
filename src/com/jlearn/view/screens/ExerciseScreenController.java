@@ -11,6 +11,7 @@ import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -54,12 +55,16 @@ import javafx.scene.layout.BorderPane;
 public final class ExerciseScreenController implements UIExercise {
 
     private static final int N_LEVELS = 20;
+    private static final int DIM_LIST_VIEW_WIDTH = 100;
     /**
      * Number of question per level.
      */
     public static final int N_LIST_ITEMS = 5;
 
     // ____________________________________________________FXML VAR________________________________________________
+
+    @FXML
+    private JFXButton menuButton;
     @FXML
     private TabPane tabPane;
     @FXML
@@ -93,6 +98,10 @@ public final class ExerciseScreenController implements UIExercise {
 
     // ____________________________________________________HAMBURGER VAR___________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
+
+    // _____________________________________________________POPUP VAR________________________________________________
+    private Label menu1, menu2, menu3; // NOPMD
+    private JFXPopup popup;
 
     // _____________________________________________________LOCAL VAR______________________________________________
     private final FXEnvironment envirolment;
@@ -138,6 +147,37 @@ public final class ExerciseScreenController implements UIExercise {
         FactoryView.setOnActionTrueFalse(this.audioListView);
         // STARTING VIEW
         this.tabPane.setDisable(true);
+        // INIT POPUP
+        this.initPopup();
+    }
+
+    private void initPopup() {
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
+        this.menuButton.getGraphic().setId("exercise-menu-button-icon");
+        this.menu1 = new Label("button1");
+        this.menu2 = new Label("button2");
+        this.menu3 = new Label("button3");
+        this.menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
+        this.menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
+        this.menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
+
+        final JFXListView<Label> menuListView = new JFXListView<>();
+        menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
+        menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
+        this.popup = new JFXPopup();
+        this.popup.setPopupContent(menuListView);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+        });
+        menuListView.setOnMouseClicked(e -> {
+            this.popup.hide();
+        });
+        menuListView.setId("popup-list-view");
+        this.popup.setId("popup-list-view");
+        menuListView.getItems().forEach(e -> {
+            e.setId("label-list-view");
+        });
+
     }
 
     private void setOnActionDrawerListView() {

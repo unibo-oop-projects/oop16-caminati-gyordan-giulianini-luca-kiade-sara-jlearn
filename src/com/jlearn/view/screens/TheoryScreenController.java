@@ -77,8 +77,8 @@ public final class TheoryScreenController implements UITheory {
     // ____________________________________________________HAMBURGER VAR________________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
 
-    // ____________________________________________________HAMBURGER VAR________________________________________________
-    private Label menu1, menu2, menu3;
+    // ____________________________________________________POPUP VAR________________________________________________
+    private Label menu1, menu2, menu3; // NOPMD
     private JFXPopup popup;
 
     // ____________________________________________________BROWSER VAR________________________________________________
@@ -128,13 +128,13 @@ public final class TheoryScreenController implements UITheory {
         // INIT THE BROWSER
         this.initBrowser();
         // INIT THE TRANSITION
-        // this.initTransitions();
+        this.initTransitions();
         // INIT POPUP
         this.initPopup();
     }
 
     private void initPopup() {
-        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.CHEVRON_RIGHT, IconDim.MEDIUM));
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
         this.menu1 = new Label("button1");
         this.menu2 = new Label("button2");
@@ -229,6 +229,7 @@ public final class TheoryScreenController implements UITheory {
             this.drawerLevels.close();
             this.radioButtonDrawer.fire();
         }
+        this.trans.mouseClicked(event);
     }
 
     private void initBrowser() {
@@ -249,7 +250,6 @@ public final class TheoryScreenController implements UITheory {
 
     private void initTransitions() {
         this.trans = new Transitions(this.mainBorderPanel, this.toolbarBorder);
-        this.tabPane.setOnMouseClicked((e) -> this.trans.mouseClicked(e));
     }
 
     private void loadPdf(final String uri) {

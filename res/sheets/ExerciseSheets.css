@@ -24,11 +24,6 @@
 	-fx-background-radius: 200;
 	-fx-background-color: #03A9F4;
 }
-
-#exercise-menu-button:hover {
-	-fx-rotate: 90;
-}
-
 #exercise-menu-button-icon {
 	-fx-fill: #01579B;
 }
