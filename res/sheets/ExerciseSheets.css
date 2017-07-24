@@ -95,6 +95,8 @@
 	-fx-text-fill: #01579B;
 }
 
-
+#list-view .list-cell:hover {
+	-fx-background-color: #B3E5FC;
+}
 
 
