@@ -11,12 +11,12 @@ import com.jlearn.controller.UpdatableUi;
  * The thread Timer, agent timer.
  */
 public class TimerAgent extends Thread {
-    //THREAD VARIABLES
-    private final String threadName;
+    // THREAD VARIABLES
+    private final String     threadName;
     private volatile boolean suspended;
     private volatile boolean stopped;
-    //VARIABLES
-    private final Timer timer;
+    // VARIABLES
+    private final Timer            timer;
     private final Set<UpdatableUi> controller;
 
     private static final Logger LOG = Logger.getLogger(TimerAgent.class);
@@ -35,12 +35,12 @@ public class TimerAgent extends Thread {
      *
      * @param start
      *            the Timer reset value.
-     * @param threadNamez
+     * @param threadName
      *            the String name of the thread
      */
 
-    public TimerAgent(final int start, final String threadNamez) {
-        this.threadName = threadNamez;
+    public TimerAgent(final int start, final String threadName) {
+        this.threadName = threadName;
         this.controller = new HashSet<>();
         this.timer = new Timer(start, this.controller);
         this.suspended = false;
