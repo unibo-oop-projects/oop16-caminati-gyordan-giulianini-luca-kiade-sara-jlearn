@@ -1,5 +1,6 @@
 package com.jlearn.controller;
 
+import java.io.File;
 import java.io.IOException;
 
 import org.apache.log4j.Logger;
@@ -22,8 +23,8 @@ import javafx.stage.Stage;
  */
 @SuppressWarnings("restriction")
 public final class Main {
-    private final AudioAgent    prova = new AudioAgent("prova", "AUD.wav");
-    private static final Logger LOG   = Logger.getLogger(Main.class);
+
+    private static final Logger LOG = Logger.getLogger(Main.class);
 
     private Main() {
     }
@@ -37,6 +38,10 @@ public final class Main {
      *             teh exceptino
      */
     public static void main(final String[] args) throws IOException {
+        System.out.println(System.getProperty(File.separator));
+        final AudioAgent prova = new AudioAgent("prova",
+                "res" + "\file.audio" + System.getProperty(File.separator) + "AUD.wav");
+        prova.run();
         PlatformImpl.startup(() -> {
         });
 

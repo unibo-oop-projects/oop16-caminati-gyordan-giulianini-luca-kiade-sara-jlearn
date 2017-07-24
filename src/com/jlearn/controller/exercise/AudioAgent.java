@@ -21,12 +21,13 @@ public class AudioAgent extends Thread {
     private volatile boolean       stop;
     private volatile boolean       suspended;
     private final String           fileName;
-
+    // private static final String STD_DIR_ES = "res" +
+    // System.getProperty(SEPARATOR) + "file";
     private static final Logger LOG = Logger.getLogger(AudioAgent.class);
 
     /**
      * The AudioAgent constructor.
-     * 
+     *
      * @param threadName
      *            the name for the agent.
      * @param filename
