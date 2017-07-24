@@ -32,10 +32,5 @@
 	-fx-background-color: #FFA726;
 }
 
-/*LIST VIEW */
-#list-view {
-}
-#list-view .list-cell:hover {
-	-fx-background-color: #ABCCEE;
-}
+
 

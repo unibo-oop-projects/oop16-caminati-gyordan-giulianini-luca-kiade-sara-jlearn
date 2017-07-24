@@ -3,10 +3,13 @@ package com.jlearn.view.screens;
 import java.io.IOException;
 
 import org.apache.log4j.Logger;
+import org.kordamp.ikonli.material.Material;
 
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
@@ -17,6 +20,8 @@ import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.Transitions;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -42,9 +47,12 @@ import javafx.scene.web.WebView;
 public final class TheoryScreenController implements UITheory {
 
     private static final int N_LEVELS = 10;
+    private static final int DIM_LIST_VIEW_WIDTH = 100;
 
     // ____________________________________________________FXML VAR________________________________________________
 
+    @FXML
+    private JFXButton menuButton;
     @FXML
     private BorderPane toolbarBorder;
     @FXML
@@ -68,6 +76,10 @@ public final class TheoryScreenController implements UITheory {
 
     // ____________________________________________________HAMBURGER VAR________________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
+
+    // ____________________________________________________HAMBURGER VAR________________________________________________
+    private Label menu1, menu2, menu3;
+    private JFXPopup popup;
 
     // ____________________________________________________BROWSER VAR________________________________________________
     private WebEngine engine;
@@ -116,7 +128,38 @@ public final class TheoryScreenController implements UITheory {
         // INIT THE BROWSER
         this.initBrowser();
         // INIT THE TRANSITION
-        this.initTransitions();
+        // this.initTransitions();
+        // INIT POPUP
+        this.initPopup();
+    }
+
+    private void initPopup() {
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.CHEVRON_RIGHT, IconDim.MEDIUM));
+        this.menuButton.getGraphic().setId("exercise-menu-button-icon");
+        this.menu1 = new Label("button1");
+        this.menu2 = new Label("button2");
+        this.menu3 = new Label("button3");
+        this.menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
+        this.menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
+        this.menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
+
+        final JFXListView<Label> menuListView = new JFXListView<>();
+        menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
+        menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
+        this.popup = new JFXPopup();
+        this.popup.setPopupContent(menuListView);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+        });
+        menuListView.setOnMouseClicked(e -> {
+            this.popup.hide();
+        });
+        menuListView.setId("popup-list-view");
+        this.popup.setId("popup-list-view");
+        menuListView.getItems().forEach(e -> {
+            e.setId("label-list-view");
+        });
+
     }
 
     private void setHamburgerTransition() {

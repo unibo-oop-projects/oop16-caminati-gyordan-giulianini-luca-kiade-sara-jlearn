@@ -19,51 +19,27 @@
 	-fx-background-color: #03A9F4;
 }
 
+/*MENU */
+#exercise-menu-button {
+	-fx-background-radius: 200;
+	-fx-background-color: #03A9F4;
+}
+
+#exercise-menu-button:hover {
+	-fx-rotate: 90;
+}
+
+#exercise-menu-button-icon {
+	-fx-fill: #01579B;
+}
+
+
 
 /*MENU BAR */
 #exercise-menu-bar {
 	-fx-background-color: #03A9F4;
 }
 
-
-/*MENU*/
-#exercise-menu {
-	-fx-padding: 10 10 10 10;
-	-fx-font-size: 15;
-	-fx-fill: white;
-}
-#exercise-menu:hover {
-	-fx-background-color: #03A9F4;
-	-fx-background-radius: 10px;
-}
-#exercise-menu .label {
-	-fx-text-fill: #01579B;
-}
-#exercise-menu .label:hover {
-	-fx-text-fill: white;
-}
-#exercise-menu:showing {
-	-fx-background-color: #03A9F4;
-	-fx-background-radius: 10px;
-}
-
-/*ITEMS*/
-#exercise-menu-item {
-	-fx-background-color: white;
-	-fx-background-insets: 0, 1, 2;
-    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
-}
-#exercise-menu-item:hover {
-	-fx-background-color: #FBE9E7;
-	-fx-text-fill: white;
-}
-.context-menu {
-    -fx-background-insets: 0, 1, 2;
-    -fx-background-radius: 0 6 6 6, 0 5 5 5, 0 4 4 4;
-}
-.context-menu-item .label:hover {
-	-fx-text-fill: white;
-}
 
 /*LEVEL BUTTON */
 #exercise-levels-button:hover {
@@ -91,6 +67,32 @@
 #done-button:pressed {
 	-fx-scale-x: 0.9;
 	-fx-scale-y: 0.9;
+}
+
+/*LIST VIEW */
+#popup-list-view .list-cell:selected {
+	-fx-background-color: transparent ;
+}
+#popup-list-view .list-cell{
+	-fx-background-color: transparent;
+	-fx-background-radius: 5 5 10 5;
+}
+
+#popup-list-view .list-cell:hover{
+	-fx-background-color: rgba(3,171,244,0.7);
+	-fx-background-radius: 5 5 10 5;
+}
+
+#popup-list-view {
+	-fx-background-radius: 5 5 10 5;
+	-fx-background-color: transparent;
+}
+.jfx-popup-container {
+	-fx-background-radius: 5 5 10 5;
+	-fx-background-color: rgba(3,171,244,0.8);
+}
+#label-list-view{
+	-fx-text-fill: #01579B;
 }
 
 
