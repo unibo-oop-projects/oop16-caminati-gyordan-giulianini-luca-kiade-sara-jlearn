@@ -1,12 +1,8 @@
 package com.jlearn.controller.exercise;
 
 import java.io.File;
-import java.util.HashSet;
-import java.util.Set;
 
 import org.apache.log4j.Logger;
-
-import com.jlearn.controller.UpdatableUi;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -14,52 +10,62 @@ import javafx.scene.media.MediaPlayer;
 /**
  * The thread Timer, agent timer.
  */
-public class AudioAgent extends Thread {
-
-    private final String           threadName;
-    private final Set<UpdatableUi> controller;
-    private volatile boolean       stop;
-    private volatile boolean       suspended;
-    private final String           fileName;
+public class AudioAgent {
+    private final String fileName;
+    private Media        mediaWav;
+    private MediaPlayer  mediaPlayer;
     // private static final String STD_DIR_ES = "res" +
     // System.getProperty(SEPARATOR) + "file";
     private static final Logger LOG = Logger.getLogger(AudioAgent.class);
 
     /**
      * The AudioAgent constructor.
-     *
-     * @param threadName
-     *            the name for the agent.
+     * 
      * @param filename
      *            the file to play.
      *
      */
-    public AudioAgent(final String threadName, final String filename) {
+    public AudioAgent(final String filename) {
         this.fileName = filename;
-        this.threadName = threadName;
-        this.controller = new HashSet<>();
-        LOG.debug("CREATED AUDIO THREAD: " + this.threadName);
-        this.stop = false;
-        this.suspended = false;
+        this.mediaWav = new Media(new File(this.fileName).toURI().toString());
+        this.mediaPlayer = new MediaPlayer(this.mediaWav);
+        LOG.debug("Create audio thread");
     }
 
     /**
-     * Pattern Observer.
+     * Change the file played.
      *
-     * @param controller
-     *            add the exercise controller to the listener;
+     * @param filename
+     *            The new File to play.
      */
-    public void attacheController(final UpdatableUi controller) {
-        this.controller.add(controller);
+    public void changeTrack(final String filename) {
+        this.stopPlayer();
+        this.mediaWav = new Media(new File(this.fileName).toURI().toString());
+        this.mediaPlayer = new MediaPlayer(this.mediaWav);
     }
 
-    @Override
-    public void run() {
-        super.run();
-        final Media hit = new Media(new File(this.fileName).toURI().toString());
-        final MediaPlayer mediaPlayer = new MediaPlayer(hit);
-        mediaPlayer.play();
+    /**
+     * Pauses the player.
+     *
+     */
+    public void pausePlayer() {
+        this.mediaPlayer.pause();
+    }
 
+    /**
+     * Starts playing the media.
+     *
+     */
+    public void startPlayer() {
+        this.mediaPlayer.play();
+    }
+
+    /**
+     * Stops playing the media. This operation resets playback to startTime.
+     *
+     */
+    public synchronized void stopPlayer() {
+        this.mediaPlayer.stop();
     }
 
 }

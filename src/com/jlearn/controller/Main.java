@@ -1,11 +1,9 @@
 package com.jlearn.controller;
 
-import java.io.File;
 import java.io.IOException;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.DrawerScreenController;
 import com.jlearn.view.screens.ExerciseScreenController;
@@ -38,10 +36,7 @@ public final class Main {
      *             teh exceptino
      */
     public static void main(final String[] args) throws IOException {
-        System.out.println(System.getProperty(File.separator));
-        final AudioAgent prova = new AudioAgent("prova",
-                "res" + "\file.audio" + System.getProperty(File.separator) + "AUD.wav");
-        prova.run();
+
         PlatformImpl.startup(() -> {
         });
 
@@ -83,5 +78,6 @@ public final class Main {
             menuScreenCtrl.show();
         });
         LOG.debug("Stage lauched");
+
     }
 }

@@ -22,10 +22,10 @@ import com.jlearn.view.utilities.NotificationType.Duration;
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final TimerAgent agentTimer;
-    private final FileManager fileManager;
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UITheory>   uiTheory;
+    private final TimerAgent      agentTimer;
+    private final FileManager     fileManager;
+    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
      * The constructor.
@@ -153,9 +153,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     private void strangeExp(final IOException e) {
-        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error",
-                "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, (x) -> LOG.error("Critical error! :" + e.getMessage())));
+        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error", "Some Error occured" + e.getMessage(),
+                Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                (x) -> LOG.error("Critical error! :" + e.getMessage())));
         e.printStackTrace();
 
     }
