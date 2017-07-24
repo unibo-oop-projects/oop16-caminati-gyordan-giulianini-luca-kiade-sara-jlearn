@@ -2,14 +2,21 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
+import org.kordamp.ikonli.material.Material;
+
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UIStatistics;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,6 +27,7 @@ import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.XYChart.Data;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -35,9 +43,12 @@ import javafx.scene.layout.BorderPane;
 public final class StatisticsScreenController implements UIStatistics {
 
     // private static final int N_LEVELS = 10;
+    private static final int DIM_LIST_VIEW_WIDTH = 100;
 
     // ____________________________________________________FXML VAR________________________________________________
 
+    @FXML
+    private JFXButton menuButton;
     @FXML
     private JFXHamburger hamburgerMenu;
 
@@ -58,6 +69,10 @@ public final class StatisticsScreenController implements UIStatistics {
 
     // ____________________________________________________HAMBURGER VAR________________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
+
+    // ____________________________________________________POPUP VAR________________________________________________
+    private Label menu1, menu2, menu3; // NOPMD
+    private JFXPopup popup;
 
     // ____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
@@ -93,11 +108,41 @@ public final class StatisticsScreenController implements UIStatistics {
     public void initialize() {
         // INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
-
         // INIT LISTVIEW AND DRAWER
         this.createListView();
-
+        // INIT CHARTS
         this.initChart();
+        // INIT POPUP
+        this.initPopup();
+    }
+
+    private void initPopup() {
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
+        this.menuButton.getGraphic().setId("exercise-menu-button-icon");
+        this.menu1 = new Label("button1");
+        this.menu2 = new Label("button2");
+        this.menu3 = new Label("button3");
+        this.menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
+        this.menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
+        this.menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
+
+        final JFXListView<Label> menuListView = new JFXListView<>();
+        menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
+        menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
+        this.popup = new JFXPopup();
+        this.popup.setPopupContent(menuListView);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+        });
+        menuListView.setOnMouseClicked(e -> {
+            this.popup.hide();
+        });
+        menuListView.setId("popup-list-view");
+        this.popup.setId("popup-list-view");
+        menuListView.getItems().forEach(e -> {
+            e.setId("label-list-view");
+        });
+
     }
 
     // CHECKSTYLE:OFF Magicnumber
