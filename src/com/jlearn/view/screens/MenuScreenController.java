@@ -151,16 +151,19 @@ public final class MenuScreenController implements UIMenu {
             this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.SHORTER,
                     NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.THEORY);
+            this.envirolment.fadeTransition();
         } else if (obj.equals(this.menuPractice)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.SHORTER,
                     NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
+            this.envirolment.fadeTransition();
             this.envirolment.showDialog("SELECT LEVEL", "Select an exercise from the drawer on the right",
                     DimDialogs.MEDIUM);
         } else if (obj.equals(this.menuSettings)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.SHORTER,
                     NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.STATISTICS);
+            this.envirolment.fadeTransition();
         }
     }
 

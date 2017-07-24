@@ -159,8 +159,8 @@ public final class TheoryScreenController implements UITheory {
     private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
-            System.out.println("ciao");
             this.envirolment.displayScreen(FXMLScreens.MENU);
+            this.envirolment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);

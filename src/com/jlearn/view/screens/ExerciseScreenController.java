@@ -59,7 +59,7 @@ public final class ExerciseScreenController implements UIExercise {
      */
     public static final int N_LIST_ITEMS = 5;
 
-    //____________________________________________________FXML VAR________________________________________________
+    // ____________________________________________________FXML VAR________________________________________________
     @FXML
     private TabPane tabPane;
     @FXML
@@ -79,22 +79,22 @@ public final class ExerciseScreenController implements UIExercise {
     @FXML
     private JFXButton audioPlayButotn, audioStopButton, doneButton;
     @FXML
-    private TextField audioTitleTextField; //NOPMD
+    private TextField audioTitleTextField; // NOPMD
     @FXML
-    private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; //NOPMD
+    private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; // NOPMD
 
     private final Node playGraphic = ViewUtilities.iconSetter(Material.PLAY_CIRCLE_FILLED, IconDim.BIG);
     private final Node pauseGraphic = ViewUtilities.iconSetter(Material.PAUSE_CIRCLE_FILLED, IconDim.BIG);
 
-    //____________________________________________________DRAWER VAR______________________________________________
+    // ____________________________________________________DRAWER VAR______________________________________________
     @FXML
-    private JFXDrawer drawerLevels; //DRAWER FOR LEVELS
+    private JFXDrawer drawerLevels; // DRAWER FOR LEVELS
     private final JFXListView<Label> drawerListView = new JFXListView<>();
 
-    //____________________________________________________HAMBURGER VAR___________________________________________
+    // ____________________________________________________HAMBURGER VAR___________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
 
-    //_____________________________________________________LOCAL VAR______________________________________________
+    // _____________________________________________________LOCAL VAR______________________________________________
     private final FXEnvironment envirolment;
     private final ControllerExercise controller;
 
@@ -116,27 +116,27 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void initialize() { //NOPMD
-        //INIT THE HAMBURGER TRANSITION
+    private void initialize() { // NOPMD
+        // INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
 
-        //INIT LISTVIEW AND DRAWER
+        // INIT LISTVIEW AND DRAWER
         FactoryView.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
         this.setOnActionDrawerListView();
         this.setOnActionListViews();
 
-        //AUDIO BUTTON
+        // AUDIO BUTTON
         this.setButtons();
 
-        //POPULATING THE LISTVIEWS
+        // POPULATING THE LISTVIEWS
         FactoryView.populateTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
         FactoryView.populateMultiListView(this.multiListView, N_LIST_ITEMS);
         FactoryView.populateCompListView(this.compListView, N_LIST_ITEMS);
         FactoryView.populateTrueFalseListView(this.audioListView, N_LIST_ITEMS);
-        //SET THE HANDLER ON BUTTONS
+        // SET THE HANDLER ON BUTTONS
         FactoryView.setOnActionTrueFalse(this.trueFalseListView);
         FactoryView.setOnActionTrueFalse(this.audioListView);
-        //STARTING VIEW
+        // STARTING VIEW
         this.tabPane.setDisable(true);
     }
 
@@ -155,11 +155,9 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     private void setButtons() {
-        //SET ICONS
-        this.audioPlayButotn
-                .setGraphic(this.playGraphic);
-        this.audioStopButton
-                .setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
+        // SET ICONS
+        this.audioPlayButotn.setGraphic(this.playGraphic);
+        this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.DONE, IconDim.BIG));
     }
 
@@ -176,11 +174,12 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void handleBackMenu(final Event event) { //NOPMD
+    private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
             this.envirolment.displayScreen(FXMLScreens.MENU);
-        } else if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED)
+            this.envirolment.translateTransition();
+        } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
@@ -192,8 +191,7 @@ public final class ExerciseScreenController implements UIExercise {
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
         if (ev.getValue() == 0) {
             Platform.runLater(() -> {
-                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ",
-                        DimDialogs.MEDIUM);
+                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ", DimDialogs.MEDIUM);
             });
         }
     }
@@ -215,7 +213,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void showDrawerModules() { //NOPMD
+    private void showDrawerModules() { // NOPMD
         if (this.radioButtonDrawer.isSelected()) {
             this.drawerLevels.open();
         } else {
@@ -225,8 +223,7 @@ public final class ExerciseScreenController implements UIExercise {
 
     @Override
     public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
-            final NotificationType notiType,
-            final EventHandler<NotificationEvent> ev) {
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
         this.envirolment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
 
@@ -242,7 +239,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void sendDataToConroller(final ActionEvent event) { //NOPMD
+    private void sendDataToConroller(final ActionEvent event) { // NOPMD
         final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
         mappaOut.put(ExerciseType.TRUE_FALSE, FactoryView.getTrueFalse(this.trueFalseListView));
         mappaOut.put(ExerciseType.COMPLETE, FactoryView.getTextCompleteAnswer(this.compListView));
@@ -256,7 +253,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void stopAudioExercise(final ActionEvent event) { //NOPMD
+    private void stopAudioExercise(final ActionEvent event) { // NOPMD
         this.audioPlayButotn.setGraphic(this.playGraphic);
         this.controller.stopAudioExercise();
 
@@ -265,7 +262,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void playPauseAudioExercise(final ActionEvent event) { //NOPMD
+    private void playPauseAudioExercise(final ActionEvent event) { // NOPMD
         if (this.audioPlayButotn.getGraphic().equals(this.playGraphic)) {
             this.audioPlayButotn.setGraphic(this.pauseGraphic);
             this.controller.playAudioExercise();
@@ -292,7 +289,7 @@ public final class ExerciseScreenController implements UIExercise {
     }
 
     @FXML
-    private void tabPaneClicked(final MouseEvent event) { //NOPMD
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
         if (this.drawerLevels.isShown()) {
             this.drawerLevels.close();
             this.radioButtonDrawer.fire();
