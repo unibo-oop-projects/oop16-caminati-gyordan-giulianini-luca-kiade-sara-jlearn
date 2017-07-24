@@ -10,6 +10,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -46,7 +47,8 @@ public final class StatisticsScreenController implements UIStatistics {
     private static final int DIM_LIST_VIEW_WIDTH = 100;
 
     // ____________________________________________________FXML VAR________________________________________________
-
+    @FXML
+    private JFXTabPane tabPane;
     @FXML
     private JFXButton menuButton;
     @FXML
@@ -114,6 +116,15 @@ public final class StatisticsScreenController implements UIStatistics {
         this.initChart();
         // INIT POPUP
         this.initPopup();
+        // INIT GRAPHIC
+        this.initGraphicTab();
+    }
+
+    private void initGraphicTab() {
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.BUBBLE_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PIE_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.MULTILINE_CHART, IconDim.MEDIUM));
     }
 
     private void initPopup() {

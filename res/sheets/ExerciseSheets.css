@@ -1,7 +1,7 @@
 
 /*HBOX AND BARS */
 #exercise-bar {
-	-fx-background-color: #03A9F4;
+	-fx-background-color: #01579B;
 }
 
 /*HAMBURGER*/
@@ -9,7 +9,7 @@
 	-fx-padding: 5 5 5 5;
 }
 #exercise-hamburger StackPane {
-    -fx-background-color: #01579B;
+    -fx-background-color: black;
     -fx-background-radius: 5px;
 }
 #exercise-hamburger:hover StackPane {
@@ -32,7 +32,7 @@
 
 /*MENU BAR */
 #exercise-menu-bar {
-	-fx-background-color: #03A9F4;
+	-fx-background-color: #01579B;
 }
 
 

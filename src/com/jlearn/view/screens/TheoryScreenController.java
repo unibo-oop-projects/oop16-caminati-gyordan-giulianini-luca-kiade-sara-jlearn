@@ -131,6 +131,14 @@ public final class TheoryScreenController implements UITheory {
         this.initTransitions();
         // INIT POPUP
         this.initPopup();
+        // INIT GRAPHIC TAB
+        this.initGraphicTab();
+    }
+
+    private void initGraphicTab() {
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_QUILT, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.HEARING, IconDim.MEDIUM));
     }
 
     private void initPopup() {

@@ -65,7 +65,7 @@
    <center>
       <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
-            <Tab text="True False">
+            <Tab text="">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -82,7 +82,7 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="Multiple Choice">
+          <Tab text="">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -99,7 +99,7 @@
                   </VBox>
                </content>
             </Tab>
-          <Tab text="Complete">
+          <Tab text="">
                <content>
                   <VBox id="exercise-title-level" alignment="CENTER">
                      <children>
@@ -116,7 +116,7 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab text="Audio">
+            <Tab text="">
                <content>
                   <BorderPane>
                      <center>

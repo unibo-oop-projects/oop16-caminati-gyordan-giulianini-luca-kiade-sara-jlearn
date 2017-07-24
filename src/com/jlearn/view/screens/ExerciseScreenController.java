@@ -149,6 +149,15 @@ public final class ExerciseScreenController implements UIExercise {
         this.tabPane.setDisable(true);
         // INIT POPUP
         this.initPopup();
+        // INIT GRAPHIC TAB
+        this.initGraphicTab();
+    }
+
+    private void initGraphicTab() {
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.CHECK_BOX, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.LIST, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.TEXT_FIELDS, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.AUDIOTRACK, IconDim.MEDIUM));
     }
 
     private void initPopup() {
