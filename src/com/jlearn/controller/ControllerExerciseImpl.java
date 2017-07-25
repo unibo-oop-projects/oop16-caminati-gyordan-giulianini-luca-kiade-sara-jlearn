@@ -14,6 +14,7 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
+import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.controller.serialize.FileManager;
@@ -33,6 +34,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private final Set<UIExercise> uiExercise;
     private final Set<UITheory>   uiTheory;
     private final TimerAgent      agentTimer;
+    private final AudioAgent      agentAudio;
     private final FileManager     fileManager;
     private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
@@ -43,6 +45,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      *             Input/Output Exception
      */
     public ControllerExerciseImpl() throws IOException {
+        this.agentAudio = new AudioAgent();
         this.fileManager = new FileManagerImpl();
 
         this.uiExercise = new HashSet<>();
@@ -161,10 +164,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         e.printStackTrace();
     }
 
-
     private void strangeIOExp(final IOException e) {
-        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error", "Some Error occured" + e.getMessage(),
-                Duration.VERY_VERY_LONG, NotificationType.ERROR,
+        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error",
+                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
                 (x) -> LOG.error("Critical error! :" + e.getMessage())));
         e.printStackTrace();
 
@@ -215,6 +217,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                                     mapContRisp.put(ExerciseType.COMPLETE, new ArrayList<>(listaRisp));
                                     break;
                                 case 4:
+                                    this.agentAudio.firstTrack(
+                                            FileManagerImpl.getPathAud(Integer.toString(selectedIndex)).toString());
                                     mapViewDom.put(ExerciseType.AUDIO, new ArrayList<>(listaDom));
                                     mapContRisp.put(ExerciseType.AUDIO, new ArrayList<>(listaRisp));
                                     break;
@@ -300,16 +304,19 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void stopAudioExercise() {
         LOG.info("audio stopped");
+        this.agentAudio.stopPlayer();
     }
 
     @Override
     public void pauseAudioExercise() {
         LOG.info("audio paused");
+        this.agentAudio.pausePlayer();
     }
 
     @Override
     public void playAudioExercise() {
         LOG.info("audio played");
+        this.agentAudio.startPlayer();
     }
 
     @Override

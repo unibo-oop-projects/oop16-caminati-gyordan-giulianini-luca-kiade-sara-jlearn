@@ -11,25 +11,33 @@ import javafx.scene.media.MediaPlayer;
  * The thread Timer, agent timer.
  */
 public class AudioAgent {
-    private final String fileName;
-    private Media        mediaWav;
-    private MediaPlayer  mediaPlayer;
+
+    private MediaPlayer mediaPlayer;
     // private static final String STD_DIR_ES = "res" +
     // System.getProperty(SEPARATOR) + "file";
     private static final Logger LOG = Logger.getLogger(AudioAgent.class);
 
     /**
      * The AudioAgent constructor.
-     * 
-     * @param filename
-     *            the file to play.
-     *
      */
-    public AudioAgent(final String filename) {
-        this.fileName = filename;
-        this.mediaWav = new Media(new File(this.fileName).toURI().toString());
-        this.mediaPlayer = new MediaPlayer(this.mediaWav);
+    public AudioAgent() {
         LOG.debug("Create audio thread");
+    }
+
+    /**
+     * Set the first track to play.
+     *
+     * @param filename
+     *            The new File to play.
+     */
+    public void firstTrack(final String filename) {
+        if (this.mediaPlayer != null) {
+            this.stopPlayer();
+        }
+
+        Media mediaWav;
+        mediaWav = new Media(new File(filename).toURI().toString());
+        this.mediaPlayer = new MediaPlayer(mediaWav);
     }
 
     /**
@@ -40,8 +48,7 @@ public class AudioAgent {
      */
     public void changeTrack(final String filename) {
         this.stopPlayer();
-        this.mediaWav = new Media(new File(this.fileName).toURI().toString());
-        this.mediaPlayer = new MediaPlayer(this.mediaWav);
+        this.firstTrack(filename);
     }
 
     /**

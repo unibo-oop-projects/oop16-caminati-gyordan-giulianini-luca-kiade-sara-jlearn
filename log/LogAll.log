@@ -1,15 +1,22 @@
-2017-07-24 17:56:40 INFO  FileManagerImpl:172 - C:\Users\Rad\Jlearn Alredy exists! 
-2017-07-24 17:56:40 INFO  FileManagerImpl:172 - C:\Users\Rad\Jlearn\User.txt Alredy exists! 
-2017-07-24 17:56:40 INFO  FileManagerImpl:172 - C:\Users\Rad\Jlearn\Stats.txt Alredy exists! 
-2017-07-24 17:56:40 DEBUG TimerAgent:48 - CREATED THEAD: Timer
-2017-07-24 17:56:40 DEBUG Main:77 - Stage lauched
-2017-07-24 17:56:46 DEBUG ControllerExerciseImpl:184 - Livello: 0
+2017-07-25 04:06:15 DEBUG AudioAgent:24 - Create audio thread
+2017-07-25 04:06:15 INFO  FileManagerImpl:188 - C:\Users\Rad\Jlearn Alredy exists! 
+2017-07-25 04:06:15 INFO  FileManagerImpl:188 - C:\Users\Rad\Jlearn\User.txt Alredy exists! 
+2017-07-25 04:06:15 INFO  FileManagerImpl:188 - C:\Users\Rad\Jlearn\Stats.txt Alredy exists! 
+2017-07-25 04:06:15 DEBUG TimerAgent:48 - CREATED TIMER THREAD: Timer
+2017-07-25 04:06:16 DEBUG Main:79 - Stage lauched
+2017-07-25 04:06:26 DEBUG ControllerExerciseImpl:184 - Livello: 0
 CARICO LISTA
-2017-07-24 17:57:14 DEBUG ControllerExerciseImpl:184 - Livello: 0
+2017-07-25 04:06:30 INFO  ControllerExerciseImpl:318 - audio played
+2017-07-25 04:06:32 INFO  ControllerExerciseImpl:306 - audio stopped
+2017-07-25 04:06:33 INFO  ControllerExerciseImpl:312 - audio paused
+2017-07-25 04:06:35 INFO  ControllerExerciseImpl:318 - audio played
+2017-07-25 04:06:37 DEBUG ControllerExerciseImpl:184 - Livello: 1
 CARICO LISTA
-2017-07-24 17:57:17 DEBUG ControllerExerciseImpl:184 - Livello: 2
+2017-07-25 04:06:39 INFO  ControllerExerciseImpl:312 - audio paused
+2017-07-25 04:06:40 INFO  ControllerExerciseImpl:318 - audio played
+2017-07-25 04:06:41 DEBUG ControllerExerciseImpl:184 - Livello: 0
 CARICO LISTA
-2017-07-24 17:57:18 DEBUG ControllerExerciseImpl:184 - Livello: 1
+2017-07-25 04:06:42 DEBUG ControllerExerciseImpl:184 - Livello: 1
 CARICO LISTA
-2017-07-24 17:57:19 DEBUG ControllerExerciseImpl:184 - Livello: 0
-CARICO LISTA
+2017-07-25 04:06:43 INFO  ControllerExerciseImpl:312 - audio paused
+2017-07-25 04:06:43 INFO  ControllerExerciseImpl:318 - audio played

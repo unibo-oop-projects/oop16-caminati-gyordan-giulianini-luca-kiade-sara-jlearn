@@ -28,8 +28,11 @@ public class FileManagerImpl implements FileManager {
     private static final String SEPARATOR       = "file.separator";
     private static final String USER_F          = "User.txt";
     private static final String EXERCISE_NAME   = "Es";
+    private static final String AUD_EXT         = ".wav";
     private static final String EXERCISE_EXT    = ".csv";
     private static final String STATS_F         = "Stats.txt";
+    private static final String STD_DIR_ES_AUD  = "res" + System.getProperty(SEPARATOR) + "file"
+            + System.getProperty(SEPARATOR) + "audio" + System.getProperty(SEPARATOR);
     private static final String STD_DIR_ES      = "res" + System.getProperty(SEPARATOR) + "file";
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
 
@@ -80,6 +83,24 @@ public class FileManagerImpl implements FileManager {
      */
     public static java.nio.file.Path getDefPathCsv() {
         return Paths.get(STD_DIR_ES);
+    }
+
+    /**
+     *
+     * @return return the paths of default directory.
+     *
+     */
+    public static java.nio.file.Path getDefPathAud() {
+        return Paths.get(STD_DIR_ES_AUD);
+    }
+
+    /**
+     * @param num
+     *            num of the audio file number Es*.wav
+     * @return return the paths of exercise file.
+     */
+    public static java.nio.file.Path getPathAud(final String num) {
+        return Paths.get(FileManagerImpl.getDefPathAud().toString(), EXERCISE_NAME + num + AUD_EXT);
     }
 
     /**
