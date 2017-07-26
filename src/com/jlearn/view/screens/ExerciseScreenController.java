@@ -13,6 +13,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -38,12 +39,15 @@ import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 
 /**
  * Exercise controller for the Exercise.
@@ -66,6 +70,12 @@ public final class ExerciseScreenController implements UIExercise {
     // ____________________________________________________FXML VAR________________________________________________
 
     @FXML
+    private JFXScrollPane scrollTrueFalse;
+    @FXML
+    private BorderPane audioPanel;
+    @FXML
+    private JFXListView<BorderPane> trueFalseListView;
+    @FXML
     private BorderPane toolbarBorder;
     @FXML
     private BorderPane mainBorderPanel;
@@ -80,13 +90,9 @@ public final class ExerciseScreenController implements UIExercise {
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
-    private JFXListView<BorderPane> trueFalseListView;
+    private JFXListView<BorderPane> compListView, audioListView, multiListView;
     @FXML
-    private JFXListView<BorderPane> multiListView;
-    @FXML
-    private JFXListView<BorderPane> compListView;
-    @FXML
-    private JFXListView<BorderPane> audioListView;
+    private JFXScrollPane scrollMultiple, scrollComplete, scrollAudio;
     @FXML
     private JFXButton audioPlayButotn, audioStopButton, doneButton;
     @FXML
@@ -108,6 +114,7 @@ public final class ExerciseScreenController implements UIExercise {
     // _____________________________________________________POPUP VAR________________________________________________
     private Label menu1, menu2, menu3; // NOPMD
     private JFXPopup popup;
+    private JFXListView<Label> menuListView;
 
     // _____________________________________________________LOCAL VAR______________________________________________
     private final FXEnvironment envirolment;
@@ -140,6 +147,11 @@ public final class ExerciseScreenController implements UIExercise {
         this.setOnActionListViews();
         // AUDIO BUTTON
         this.setButtons();
+        // INIT SCROLLING
+        this.initScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
+        this.initScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
+        this.initScrollPane(this.scrollComplete, this.compListView, "Complete");
+        this.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
 
         // POPULATING THE LISTVIEWS
         FactoryView.populateTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
@@ -150,11 +162,41 @@ public final class ExerciseScreenController implements UIExercise {
         FactoryView.setOnActionTrueFalse(this.trueFalseListView);
         FactoryView.setOnActionTrueFalse(this.audioListView);
         // STARTING VIEW
-        this.tabPane.setDisable(true);
+        // this.tabPane.setDisable(true);
         // INIT POPUP
         this.initPopup();
         // INIT GRAPHIC TAB
         this.initGraphicTab();
+    }
+
+    // CHECKSTYLE:OFF Magicnumber
+    private void initScrollPane(final JFXScrollPane pane, final JFXListView<BorderPane> list,
+            final String titleString) {
+        list.setMaxHeight(3400);
+        final StackPane container = new StackPane(list);
+        container.setPadding(new Insets(-1));
+        pane.setContent(container);
+        final Label title = new Label(titleString);
+        pane.getBottomBar().getChildren().add(title);
+        title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
+        StackPane.setMargin(title, new Insets(0, 0, 0, 80));
+        StackPane.setAlignment(title, Pos.CENTER_LEFT);
+        pane.getMainHeader().setId("header");
+        // CHECKSTYLE:ON Magicnumber
+    }
+
+    // CHECKSTYLE:OFF Magicnumber
+    private void initScrollPaneAudio(final JFXScrollPane pane, final BorderPane audioPanel, final String titleString) {
+        audioPanel.setMaxHeight(3400);
+        System.out.println(pane);
+        pane.setContent(audioPanel);
+        final Label title = new Label(titleString);
+        pane.getBottomBar().getChildren().add(title);
+        title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
+        StackPane.setMargin(title, new Insets(0, 0, 0, 80));
+        StackPane.setAlignment(title, Pos.CENTER_LEFT);
+        pane.getMainHeader().setId("header");
+        // CHECKSTYLE:ON Magicnumber
     }
 
     private void initGraphicTab() {
@@ -167,30 +209,37 @@ public final class ExerciseScreenController implements UIExercise {
     private void initPopup() {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
-        this.menu1 = new Label("button1");
+        this.menu1 = new Label("Help");
         this.menu2 = new Label("button2");
         this.menu3 = new Label("button3");
         this.menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
         this.menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
         this.menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
 
-        final JFXListView<Label> menuListView = new JFXListView<>();
-        menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
-        menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
+        this.menuListView = new JFXListView<>();
+        this.menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
+        this.menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
         this.popup = new JFXPopup();
-        this.popup.setPopupContent(menuListView);
+        this.popup.setPopupContent(this.menuListView);
         this.menuButton.setOnMouseClicked((e) -> {
             this.popup.show(this.menuButton);
         });
-        menuListView.setOnMouseClicked(e -> {
+        this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
         });
-        menuListView.setId("popup-list-view");
+        this.menuListView.setId("popup-list-view");
         this.popup.setId("popup-list-view");
-        menuListView.getItems().forEach(e -> {
+        this.menuListView.getItems().forEach(e -> {
             e.setId("label-list-view");
         });
 
+        this.menuListView.setOnMouseClicked(e -> {
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.envirolment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            }
+        });
     }
 
     private void setOnActionDrawerListView() {
@@ -242,7 +291,8 @@ public final class ExerciseScreenController implements UIExercise {
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
         if (ev.getValue() == 0) {
             Platform.runLater(() -> {
-                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ", DimDialogs.MEDIUM);
+                this.envirolment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ", DimDialogs.MEDIUM,
+                        null);
             });
         }
     }
@@ -335,8 +385,8 @@ public final class ExerciseScreenController implements UIExercise {
         FactoryView.resetTrueFalseAnswer(this.audioListView);
         FactoryView.resetComboBox(this.multiListView);
         FactoryView.resetCompleteTextField(this.compListView);
-        this.tabPane.setDisable(true);
-        this.envirolment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM);
+        // this.tabPane.setDisable(true);
+        this.envirolment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }
 
     @FXML

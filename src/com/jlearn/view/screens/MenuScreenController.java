@@ -10,7 +10,6 @@ import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.DialogsType;
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 
 import eu.hansolo.enzo.common.SymbolType;
@@ -157,8 +156,6 @@ public final class MenuScreenController implements UIMenu {
                     NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
             this.envirolment.fadeTransition();
-            this.envirolment.showDialog("SELECT LEVEL", "Select an exercise from the drawer on the right",
-                    DimDialogs.MEDIUM);
         } else if (obj.equals(this.menuSettings)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.SHORTER,
                     NotificationType.INFO, e -> System.out.println("noti clicked"));
@@ -170,7 +167,7 @@ public final class MenuScreenController implements UIMenu {
     @FXML
     private void handleHelpButton(final Event e) { // NOPMD
         this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
-                DialogsType.DimDialogs.MEDIUM);
+                DialogsType.DimDialogs.MEDIUM, null);
         this.easterEgg++;
         if (this.easterEgg == 3) {
             this.esterEggTransition();

@@ -21,6 +21,7 @@ import javafx.event.EventHandler;
 import javafx.scene.CacheHint;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
@@ -90,8 +91,11 @@ public final class FXEnvironment extends Application {
      *            the STring description
      * @param size
      *            the {@link DimDialogs} size
+     * @param ev
+     *            the {@link MouseEvent}
      */
-    public void showDialog(final String title, final String description, final DimDialogs size) {
+    public void showDialog(final String title, final String description, final DimDialogs size,
+            final EventHandler<? super MouseEvent> ev) {
         String css = "";
         final JFXDialogLayout content = new JFXDialogLayout();
         final Text titolo = new Text(title);
@@ -119,6 +123,7 @@ public final class FXEnvironment extends Application {
         dialog.show();
         content.setCache(true);
         content.setCacheHint(CacheHint.SPEED);
+        dialog.setOnMouseClicked(ev);
     }
 
     /**

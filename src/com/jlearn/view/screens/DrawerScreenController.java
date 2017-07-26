@@ -21,10 +21,10 @@ import javafx.scene.Node;
  */
 public final class DrawerScreenController {
 
-    //____________________________________________________FXML VAR________________________________________________
+    // ____________________________________________________FXML VAR________________________________________________
     @FXML
     private Rating ratings;
-    //____________________________________________________LOCAL VAR________________________________________________
+    // ____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment environment;
 
     /**
@@ -40,9 +40,9 @@ public final class DrawerScreenController {
     }
 
     @FXML
-    private void initialize() { //NOPMD
+    private void initialize() { // NOPMD
 
-        //SET THE HANDLER
+        // SET THE HANDLER
         this.setHandlers();
     }
 
@@ -52,10 +52,10 @@ public final class DrawerScreenController {
 
     private void printRatings() {
         if (this.ratings.getRating() > 2) {
-            this.environment.showDialog("Evaluation",
-                    "Thank you for givin us: " + this.ratings.getRating() + " stars.", DimDialogs.MEDIUM);
+            this.environment.showDialog("Evaluation", "Thank you for givin us: " + this.ratings.getRating() + " stars.",
+                    DimDialogs.MEDIUM, null);
         } else {
-            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", DimDialogs.MEDIUM);
+            this.environment.showDialog("Evaluation", "Fuck you my app is fantastic!!", DimDialogs.MEDIUM, null);
         }
     }
 

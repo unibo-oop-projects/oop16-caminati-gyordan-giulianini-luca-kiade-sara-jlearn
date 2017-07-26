@@ -10,6 +10,8 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -23,17 +25,19 @@ import javafx.collections.ObservableList;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 
 /**
  * Theory controller for the Theory.
@@ -51,7 +55,7 @@ public final class StatisticsScreenController implements UIStatistics {
 
     // ____________________________________________________FXML VAR________________________________________________
     @FXML
-    private TabPane tabPane;
+    private JFXTabPane tabPane;
     @FXML
     private JFXButton menuButton;
     @FXML
@@ -68,6 +72,8 @@ public final class StatisticsScreenController implements UIStatistics {
 
     @FXML
     private LineChart<String, Integer> lineChart;
+    @FXML
+    private JFXScrollPane scrollo;
 
     @FXML
     private PieChart pieChart;
@@ -124,6 +130,21 @@ public final class StatisticsScreenController implements UIStatistics {
         this.initPopup();
         // INIT GRAPHIC
         this.initGraphicTab();
+        // INIT SCROLLING
+        this.initScrollPane();
+
+    }
+
+    // CHECKSTYLE:OFF Magicnumber
+    private void initScrollPane() {
+        final Label title = new Label("Title");
+        this.scrollo.getBottomBar().getChildren().add(title);
+        title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
+        StackPane.setMargin(title, new Insets(0, 0, 0, 80));
+        StackPane.setAlignment(title, Pos.CENTER_LEFT);
+        this.scrollo.getMainHeader().setId("header");
+        this.tabPane.getTabs().get(0).setContent(this.scrollo);
+        // CHECKSTYLE:ON Magicnumber
     }
 
     private void initGraphicTab() {
