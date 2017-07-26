@@ -1,63 +1,16 @@
 /*TABS*/
-.tab-pane .tab-header-area .tab-header-background {
-    -fx-opacity: 0;
-}
-
-.tab-pane {
-    -fx-tab-min-width: 20;
-	-fx-background-color: #f9f9f9;
-}
-
-
-
 .tab-header-background {
 	-fx-background-color: #01579B;
 	-fx-alignment: center;
 	-fx-fill-width: true;
 }
-
-#exercise-title-level {
-	-fx-background-color: #03A9F4;
-}
-
-.tab{
-	/*-fx-background-insets: 2;
-    -fx-background-radius: 2000;
-    */
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
-    -fx-background-color: #01579B;
-}
-
-.tab-pane .tab:selected{
-    -fx-background-color: #B3E5FC;	
-}
-.tab-pane .tab:hover {
-	-fx-background-color: #B3E5FC;
-	-fx-text-fill: white;
-}
-.tab:hover .tab-label {
-	-fx-text-fill: white;
-}
-.tab .tab-label { 
-    -fx-alignment: CENTER;
-    -fx-text-fill: #03A9F4;
-    -fx-font-size: 15px;
-}
-
-.tab:selected .tab-label {
-    -fx-text-fill: white;
-}
-
 /*____________________________________________________PANEL TRUE FALSE____________________________________________________ */
 /*TOOGLE BUTTON */
 #true-false-RadioButton {
 	-fx-cursor: hand;
 }
 /*___________________________________________________-PANEL MULTIPLE CHOICE____________________________________________________ */
-
 /*COMBO BOX */
-
 #exercise-combo-box {
 	-fx-background-color: transparent;
 }
@@ -72,30 +25,24 @@
 }
 #exercise-combo-box .combo-box-popup .list-view .list-cell:odd:selected {
 	-fx-background-color: transparent;
-	-fx-text-fill: white;
 }
 #exercise-combo-box .combo-box-popup .list-view .list-cell:even:selected {
 	-fx-background-color: transparent;
-	-fx-text-fill: white;
 }
 #exercise-combo-box .combo-box-popup .list-view .list-cell:odd {
 	-fx-background-color: transparent;
-	-fx-text-fill: white;
 }
 #exercise-combo-box .combo-box-popup .list-view .list-cell:even {
 	-fx-background-color: transparent;
-	-fx-text-fill: white;
 }
 #exercise-combo-box .combo-box-popup .list-view .list-cell:even:hover {
-	-fx-background-color: rgba(0,0,0,0.4);
-	-fx-text-fill: white;
+	-fx-background-color: rgba(255,255,255,0.6);
 }
 #exercise-combo-box .combo-box-popup .list-view .list-cell:odd:hover {
-	-fx-background-color: rgba(0,0,9,0.4);
-	-fx-text-fill: white;
+	-fx-background-color: rgba(255,255,255,0.6);
 }
 #exercise-combo-box .combo-box-popup .list-view {
-	-fx-background-color: rgba(3,171,244,0.7);
+	-fx-background-color: rgba(255,255,255,0.95);
 	-fx-background-radius: 0 0 10 30;
 	-fx-opacity: 1;
 }
@@ -112,36 +59,24 @@
 #exercise-audio-button{
 	-fx-background-radius: 200;
 }
-#exercise-audio-button:pressed {
-	-fx-background-radius: 200;
-	-fx-scale-x: 0.9;
-	-fx-scale-y: 0.9;
-}
-
 #exercise-button-bar {
 	-fx-background-color: #01579B;
 }
-
 #exercise-audio-textField {
 	-fx-background-color: #03A9F4;
 	-fx-background-radius: 5 10 10 5;
 }
-
 /*_____________________________________________________LIST VIEW____________________________________________________ */
-
 /*LIST VIEW */
-
 #exercise-listView .list-cell:filled:selected {
   -fx-background: -fx-control-inner-background ;
   -fx-background-color: -fx-table-cell-border-color, -fx-background ;
   -fx-background-insets: 0, 0 0 1 0 ;
   -fx-border-width: 0;
 }
-
 #exercise-listView .list-cell:odd:filled:selected {
   -fx-background: -fx-control-inner-background-alt ;
 }
-
 #exercise-number-label {
 	-fx-text-fill: #BDBDBD
 }

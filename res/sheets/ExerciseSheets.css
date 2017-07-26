@@ -3,7 +3,6 @@
 #exercise-bar {
 	-fx-background-color: #01579B;
 }
-
 /*HAMBURGER*/
 #exercise-hamburger {
 	-fx-padding: 5 5 5 5;
@@ -18,7 +17,6 @@
 #exercise-menu-hamburger:hover {
 	-fx-background-color: #03A9F4;
 }
-
 /*MENU */
 #exercise-menu-button {
 	-fx-background-radius: 200;
@@ -27,15 +25,6 @@
 #exercise-menu-button-icon {
 	-fx-fill: black;
 }
-
-
-
-/*MENU BAR */
-#exercise-menu-bar {
-	-fx-background-color: #01579B;
-}
-
-
 /*LEVEL BUTTON */
 #exercise-levels-button:hover {
 	-fx-text-fill: white;
@@ -43,26 +32,15 @@
 #exercise-levels-button {
 	-fx-text-fill: black;
 	-fx-font-size: 15;
+	-fx-font-weight: bold;
 }
-
 /*TEXT COLOR */
-#exercise-menu-text{
+
+#resume-button {
 	-fx-text-fill: white;
 	-fx-font-size: 17;
 }
-#exercise-menu-text:hover {
-	-fx-background-color: #03A9F4;
-}
 
-#resume-button {
-	-fx-text-fill: #01579B;
-	-fx-font-size: 17;
-}
-
-#done-button:pressed {
-	-fx-scale-x: 0.9;
-	-fx-scale-y: 0.9;
-}
 
 /*LIST VIEW */
 #popup-list-view .list-cell:selected {
@@ -74,17 +52,23 @@
 }
 
 #popup-list-view .list-cell:hover{
-	-fx-background-color: rgba(255,255,255,0.2);
+	-fx-background-color: rgba(255,255,255,0.6);
 	-fx-background-radius: 5 5 10 5;
 }
 
 #popup-list-view {
 	-fx-background-radius: 5 5 10 5;
-	-fx-background-color: transparent;
+	-fx-background-color: transparent ;
+	-fx-background-insets: 0;
+    -jfx-cell-horizontal-margin: 0.0;
+    -jfx-cell-vertical-margin: 5.0;
+    -jfx-vertical-gap: 10;
+    -jfx-expanded: false;
+    -fx-pref-width: 200;
 }
 .jfx-popup-container {
 	-fx-background-radius: 5 5 10 5;
-	-fx-background-color: rgba(200,200,230,0.8);
+	-fx-background-color: rgba(255,255,255,0.95);
 }
 #label-list-view{
 	-fx-text-fill: #01579B;
