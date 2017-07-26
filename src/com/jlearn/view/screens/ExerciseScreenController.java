@@ -26,12 +26,12 @@ import com.jlearn.view.utilities.FactoryView;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
-import com.jlearn.view.utilities.Transitions;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -41,6 +41,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 
@@ -111,7 +112,6 @@ public final class ExerciseScreenController implements UIExercise {
     // _____________________________________________________LOCAL VAR______________________________________________
     private final FXEnvironment envirolment;
     private final ControllerExercise controller;
-    private Transitions trans = null;
 
     /**
      * The constructor of the controller.
@@ -140,8 +140,6 @@ public final class ExerciseScreenController implements UIExercise {
         this.setOnActionListViews();
         // AUDIO BUTTON
         this.setButtons();
-        // INIT THE TRANSITION
-        this.initTransitions();
 
         // POPULATING THE LISTVIEWS
         FactoryView.populateTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
@@ -343,15 +341,23 @@ public final class ExerciseScreenController implements UIExercise {
 
     @FXML
     private void tabPaneClicked(final MouseEvent event) { // NOPMD
+        final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
+                this.mainBorderPanel);
+        fade.setFromValue(0.5);
+        fade.setToValue(1);
+        fade.setAutoReverse(true);
+
         if (this.drawerLevels.isShown()) {
             this.drawerLevels.close();
             this.radioButtonDrawer.fire();
         }
-        this.trans.mouseClicked(event);
-    }
-
-    private void initTransitions() {
-        this.trans = new Transitions(this.mainBorderPanel, this.toolbarBorder);
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+        }
     }
 
 }

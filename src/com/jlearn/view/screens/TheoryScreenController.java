@@ -20,16 +20,17 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.Transitions;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
+import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.web.WebEngine;
@@ -90,9 +91,6 @@ public final class TheoryScreenController implements UITheory {
     private final ControllerExercise controller; // NOPMD
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private Transitions trans = null; // NOPMD sono stato costretto, altrimenti avrei inizializzato dei null vsito che
-                                      // le variabili fxml vengono injected nel controller solo dopo il costruttore
-
     /**
      * The constructor of the controller.
      *
@@ -127,8 +125,6 @@ public final class TheoryScreenController implements UITheory {
         this.setOnActionDrawerListView();
         // INIT THE BROWSER
         this.initBrowser();
-        // INIT THE TRANSITION
-        this.initTransitions();
         // INIT POPUP
         this.initPopup();
         // INIT GRAPHIC TAB
@@ -231,11 +227,23 @@ public final class TheoryScreenController implements UITheory {
 
     @FXML
     private void tabPaneClicked(final MouseEvent event) { // NOPMD
+        final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
+                this.mainBorderPanel);
+        fade.setFromValue(0.5);
+        fade.setToValue(1);
+        fade.setAutoReverse(true);
+
         if (this.drawerLevels.isShown()) {
             this.drawerLevels.close();
             this.radioButtonDrawer.fire();
         }
-        this.trans.mouseClicked(event);
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+        }
     }
 
     private void initBrowser() {
@@ -252,10 +260,6 @@ public final class TheoryScreenController implements UITheory {
                         }
                     }));
         });
-    }
-
-    private void initTransitions() {
-        this.trans = new Transitions(this.mainBorderPanel, this.toolbarBorder);
     }
 
     private void loadPdf(final String uri) {
