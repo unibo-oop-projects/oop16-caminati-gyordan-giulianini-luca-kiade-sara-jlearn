@@ -7,11 +7,9 @@
 <?import com.jfoenix.controls.JFXTabPane?>
 <?import com.jfoenix.controls.JFXTextArea?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import jfxtras.scene.layout.HBox?>
 
 <BorderPane fx:id="mainBorderPanel" cache="true" cacheHint="SPEED" minHeight="600.0" minWidth="500.0" snapToPixel="false" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
@@ -55,11 +53,7 @@
             </Tab>
           <Tab text="">
                <content>
-                  <VBox id="exercise-title-level" alignment="CENTER">
-                     <children>
-                        <JFXTextArea fx:id="textArea2" VBox.vgrow="ALWAYS" />
-                     </children>
-                  </VBox>
+                  <VBox id="exercise-title-level" alignment="CENTER" />
                </content>
             </Tab>
           <Tab text="">

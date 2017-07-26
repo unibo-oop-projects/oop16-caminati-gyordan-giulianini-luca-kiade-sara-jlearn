@@ -10,7 +10,6 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
-import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -25,12 +24,16 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.chart.AreaChart;
+import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 
 /**
  * Theory controller for the Theory.
@@ -48,7 +51,7 @@ public final class StatisticsScreenController implements UIStatistics {
 
     // ____________________________________________________FXML VAR________________________________________________
     @FXML
-    private JFXTabPane tabPane;
+    private TabPane tabPane;
     @FXML
     private JFXButton menuButton;
     @FXML
@@ -62,6 +65,9 @@ public final class StatisticsScreenController implements UIStatistics {
 
     @FXML
     private AreaChart<String, Integer> areaChart;
+
+    @FXML
+    private LineChart<String, Integer> lineChart;
 
     @FXML
     private PieChart pieChart;
@@ -158,7 +164,11 @@ public final class StatisticsScreenController implements UIStatistics {
 
     // CHECKSTYLE:OFF Magicnumber
     private void initChart() {
+        HBox.setHgrow(this.lineChart, Priority.ALWAYS);
+        HBox.setHgrow(this.areaChart, Priority.ALWAYS);
+
         final XYChart.Series<String, Integer> series = new XYChart.Series<>();
+        final XYChart.Series<String, Integer> series1 = new XYChart.Series<>();
         final ObservableList<PieChart.Data> list = FXCollections.observableArrayList();
 
         list.add(new PieChart.Data("jordan", 23));
@@ -166,8 +176,11 @@ public final class StatisticsScreenController implements UIStatistics {
         list.add(new PieChart.Data("Gnigni", 23));
         series.getData().add(new Data<String, Integer>("ciao", 89));
         series.getData().add(new Data<String, Integer>("bomab", 45));
-        this.areaChart.getData().add(series);
+        series1.getData().add(new Data<String, Integer>("ciao", 89));
+        series1.getData().add(new Data<String, Integer>("bomab", 45));
         this.pieChart.setData(list);
+        this.lineChart.getData().add(series);
+        this.areaChart.getData().add(series1);
     }
     // CHECKSTYLE:ON Magicnumber
 
