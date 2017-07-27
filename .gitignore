@@ -2,5 +2,7 @@ bin/
 doc/
 *.pdf
 *.DS_Store
-log/
+log/LogCritic.log
 /bin/
+log/LogAll.log
+log/
