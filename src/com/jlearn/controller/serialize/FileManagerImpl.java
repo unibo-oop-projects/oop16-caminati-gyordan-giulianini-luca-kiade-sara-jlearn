@@ -24,14 +24,17 @@ import org.apache.log4j.Logger;
 public class FileManagerImpl implements FileManager {
 
     private static final String STD_NAME_DIR_UT = "Jlearn";
-    private static final String HOME = "user.home";
-    private static final String SEPARATOR = "file.separator";
-    private static final String USER_F = "User.txt";
-    private static final String EXERCISE_NAME = "Es";
-    private static final String EXERCISE_EXT = ".csv";
-    private static final String STATS_F = "Stats.txt";
-    private static final String STD_DIR_ES = "res" + System.getProperty(SEPARATOR) + "file";
-    private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
+    private static final String HOME            = "user.home";
+    private static final String SEPARATOR       = "file.separator";
+    private static final String USER_F          = "User.txt";
+    private static final String EXERCISE_NAME   = "Es";
+    private static final String AUD_EXT         = ".wav";
+    private static final String EXERCISE_EXT    = ".csv";
+    private static final String STATS_F         = "Stats.txt";
+    private static final String STD_DIR_ES_AUD  = "res" + System.getProperty(SEPARATOR) + "file"
+            + System.getProperty(SEPARATOR) + "audio" + System.getProperty(SEPARATOR);
+    private static final String STD_DIR_ES      = "res" + System.getProperty(SEPARATOR) + "file";
+    private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
 
     /**
      * Prepare the file for the first lunch.
@@ -45,8 +48,7 @@ public class FileManagerImpl implements FileManager {
             try {
                 Files.createDirectory(FileManagerImpl.getDefPath());
             } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e,
-                        "Alredy exists! ");
+                this.fileExist(e, "Alredy exists! ");
             }
 
             try {
@@ -55,22 +57,12 @@ public class FileManagerImpl implements FileManager {
                 this.fileExist(e, "Alredy exists! ");
             }
 
-            /* try {
-            Files.createFile(Paths.get(FileManagerImpl.getdefpath().toString(), EXERCISE));
-            } catch (Exception e) {
-            // TODO: handle exception
-            }*/
-
             try {
                 Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), STATS_F));
             } catch (final FileAlreadyExistsException e) {
                 this.fileExist(e, "Alredy exists! ");
             }
-            /* System.out.println(FileManagerImpl.getPathCsv((String.valueOf(1))));
-            Files.copy(Paths.get(FileManagerImpl.getPathCsv(String.valueOf(1)).toString()),
-                Paths.get(FileManagerImpl.getDefPath().toString() + System.getProperty(SEPARATOR) + "ssss1.csv"), // PER SPOSTARE FILE DA RES FINO A UTENTI
-                StandardCopyOption.REPLACE_EXISTING);
-            System.out.println(Paths.get("res/file/Es.csv"));*/
+
         } catch (final Exception e) {
             LOG.error("Strange error occur! : " + e.getMessage());
         }
@@ -85,13 +77,30 @@ public class FileManagerImpl implements FileManager {
     }
 
     /**
-     * * @param num num of the Es.csv
      *
      * @return return the paths of default directory.
      *
      */
-    public static java.nio.file.Path getDefPathCsv(final String num) {
+    public static java.nio.file.Path getDefPathCsv() {
         return Paths.get(STD_DIR_ES);
+    }
+
+    /**
+     *
+     * @return return the paths of default directory.
+     *
+     */
+    public static java.nio.file.Path getDefPathAud() {
+        return Paths.get(STD_DIR_ES_AUD);
+    }
+
+    /**
+     * @param num
+     *            num of the audio file number Es*.wav
+     * @return return the paths of exercise file.
+     */
+    public static java.nio.file.Path getPathAud(final String num) {
+        return Paths.get(FileManagerImpl.getDefPathAud().toString(), EXERCISE_NAME + num + AUD_EXT);
     }
 
     /**
@@ -100,8 +109,7 @@ public class FileManagerImpl implements FileManager {
      * @return return the paths of exercise file.
      */
     public static java.nio.file.Path getPathCsv(final String num) {
-        return Paths.get(FileManagerImpl.getDefPathCsv(num).toString(),
-                EXERCISE_NAME + num + EXERCISE_EXT);
+        return Paths.get(FileManagerImpl.getDefPathCsv().toString(), EXERCISE_NAME + num + EXERCISE_EXT);
     }
 
     /**
@@ -121,43 +129,37 @@ public class FileManagerImpl implements FileManager {
     }
 
     private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
-        try (ObjectOutputStream fileout = new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(path)))) {
-            return fileout;
-        }
+
+        return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
 
     }
 
     private static ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
-        try (ObjectInputStream filein = new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(path)))) {
-            return filein;
-        }
+
+        return new ObjectInputStream(new BufferedInputStream(new FileInputStream(path)));
 
     }
 
     private static BufferedWriter genBufferedsWriter(final String path) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
-            return writer;
-        }
+
+        return new BufferedWriter(new FileWriter(path));
 
     }
 
     private static BufferedReader genBufferedReader(final String path) throws FileNotFoundException, IOException {
-        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
-            return reader;
-        }
+
+        return new BufferedReader(new FileReader(path));
 
     }
 
     @Override
-    public BufferedWriter getCsvExerciseWriter(final String num) throws IOException {
-        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv(num).toString());
+    public BufferedWriter getCsvExerciseWriter(final int num) throws IOException {
+        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv(String.valueOf(num)).toString());
     }
 
     @Override
-    public BufferedReader getCsvExerciseReader(final String num) throws FileNotFoundException, IOException {
-        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv(num).toString());
+    public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
+        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv(String.valueOf(num)).toString());
     }
 
     @Override

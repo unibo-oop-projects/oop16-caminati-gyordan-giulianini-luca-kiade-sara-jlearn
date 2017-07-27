@@ -64,7 +64,7 @@ public interface ControllerExercise {
      * @param num
      *            the number of Es*.csv want read
      */
-    void readEsCsv(String num);
+    void readEsCsv(int num);
 
     /**
      * Give the BufferedWriter of the selected Es.csv file.
@@ -72,7 +72,7 @@ public interface ControllerExercise {
      * @param num
      *            the number of Es*.csv want read
      */
-    void writeEsCsv(String num);
+    void writeEsCsv(int num);
 
     /**
      * The module number is selected.

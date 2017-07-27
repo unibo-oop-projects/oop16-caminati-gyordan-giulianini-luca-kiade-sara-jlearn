@@ -1,0 +1,28 @@
+Stock Name,Company Name      #  V
+AXP,American Express Co			#  V
+BA,Boeing Co						#  V
+CAT,Caterpillar Inc #  F
+BA,Boeing Co						#  V
+--------------------------------------------------
+CXXXC #A#B#C#D # +A
+ AVCB #A#B#C#D #+A
+E4TGQE #A#B#C#D # C+
+AFDTRHTY #A#B#C#D #+C 
+E4TGQE #A#B#C#D # C+
+----------------------------------------------------
+CAT,Caterpillar_____Inc #  SDF
+CSC, Cisco Systems______Inc		#  SDF
+CVX,Chevron_____Corp		#  JHGJ
+DD,Dupont E I De Nemours_______& Co		#  HKJ
+CVX,Chevron_____Corp		#  JHGJ
+----------------------------------------------------------
+Stock Name,Company Name 	#V
+Stock Name,Company Name		#F
+Stock Name,Company Name	#	V
+Stock Name,Company Name	#	F
+Stock Name,Company Name	#	V
+----------------------------------------------------------
+
+
+
+
