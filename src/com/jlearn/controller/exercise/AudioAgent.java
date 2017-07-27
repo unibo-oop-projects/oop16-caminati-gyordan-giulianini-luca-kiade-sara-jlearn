@@ -47,7 +47,6 @@ public class AudioAgent {
      *            The new File to play.
      */
     public void changeTrack(final String filename) {
-        this.stopPlayer();
         this.firstTrack(filename);
     }
 
@@ -71,8 +70,53 @@ public class AudioAgent {
      * Stops playing the media. This operation resets playback to startTime.
      *
      */
-    public synchronized void stopPlayer() {
+    public void stopPlayer() {
         this.mediaPlayer.stop();
+    }
+
+    /**
+     * Return the starting time,default is 0.
+     * 
+     * @return the start time.
+     */
+    public double getStartTime() {
+        return this.mediaPlayer.getStartTime().toSeconds();
+    }
+
+    /**
+     * Return the stop time.
+     * 
+     * @return the stop time.
+     */
+    public double getStopTime() {
+        return this.mediaPlayer.getStopTime().toSeconds();
+    }
+
+    /**
+     * Return the starting time.
+     * 
+     * @return the current media time
+     */
+    public double getCurrentTime() {
+        return this.mediaPlayer.getCurrentTime().toSeconds();
+    }
+
+    /**
+     * Return the remaining time.
+     *
+     * @return the remain playback duration.
+     */
+    public double getRemainingTime() {
+        return this.getAudioDuration() - this.getCurrentTime();
+    }
+
+    /**
+     * Retrieves the total playback duration.
+     * 
+     * @return the total playback duration
+     */
+    public double getAudioDuration() {
+        return this.mediaPlayer.getTotalDuration().toSeconds();
     }
 
 }

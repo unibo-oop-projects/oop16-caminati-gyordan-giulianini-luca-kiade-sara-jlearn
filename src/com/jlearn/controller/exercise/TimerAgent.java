@@ -44,7 +44,7 @@ public class TimerAgent extends Thread {
         this.controller = new HashSet<>();
         this.timer = new Timer(start, this.controller);
         this.suspended = false;
-
+        this.stopped = false;
         LOG.debug("CREATED TIMER THREAD: " + this.threadName);
     }
 
