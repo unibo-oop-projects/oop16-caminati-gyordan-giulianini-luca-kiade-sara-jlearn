@@ -1,8 +1,0 @@
-2017-07-25 22:53:57 DEBUG AudioAgent:24 - Create audio thread
-2017-07-25 22:53:57 INFO  FileManagerImpl:188 - C:\Users\Rad\Jlearn Alredy exists! 
-2017-07-25 22:53:57 INFO  FileManagerImpl:188 - C:\Users\Rad\Jlearn\User.txt Alredy exists! 
-2017-07-25 22:53:57 INFO  FileManagerImpl:188 - C:\Users\Rad\Jlearn\Stats.txt Alredy exists! 
-2017-07-25 22:53:57 DEBUG TimerAgent:48 - CREATED TIMER THREAD: Timer
-2017-07-25 22:53:59 DEBUG Main:79 - Stage lauched
-2017-07-25 22:55:37 DEBUG TimerAgent:84 - Timer Agent stopt : no more time
-2017-07-25 22:55:37 DEBUG TimerAgent:91 - Timer Agent  died naturally
