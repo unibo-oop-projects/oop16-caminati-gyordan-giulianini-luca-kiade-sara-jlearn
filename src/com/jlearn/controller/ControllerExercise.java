@@ -3,6 +3,7 @@ package com.jlearn.controller;
 import java.util.List;
 import java.util.Map;
 
+import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -50,13 +51,25 @@ public interface ControllerExercise {
 
     /**
      * Give the BufferedReader of the User file.
+     *
+     * @return the list of all user registered.
      */
-    void readUserFile();
+    List<User> readUserFile();
 
     /**
      * Give the BufferedWriter of the User file.
+     *
+     * @param name
+     *            Name of the User.
+     * @param surname
+     *            Surname of the User.
+     * @param nickname
+     *            The nickname of the User.
+     * @param age
+     *            The age of User.
+     *
      */
-    void writeUserFile();
+    void writeUserFileFromParam(String name, String surname, String nickname, int age);
 
     /**
      * Give the BufferedReader of the selected Es.csv file.
@@ -78,7 +91,7 @@ public interface ControllerExercise {
      * The module number is selected.
      *
      * @param selectedIndex
-     *            the index
+     *            the index of the csv file for the exercise
      */
     void moduleSelected(int selectedIndex);
 
@@ -98,7 +111,7 @@ public interface ControllerExercise {
     void playAudioExercise();
 
     /**
-     * Get the answers of the user.
+     * Get the answers of the user from view.
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.
