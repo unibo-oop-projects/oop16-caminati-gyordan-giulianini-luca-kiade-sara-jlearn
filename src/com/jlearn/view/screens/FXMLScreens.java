@@ -36,6 +36,11 @@ public enum FXMLScreens {
     DRAWER("/screens/DrawerCredits.fxml", "/sheets/DrawerSheets.css"),
 
     /**
+     * Person {@link FXML} and {@link CSS}.
+     */
+    PERSON("/screens/Person.fxml", ""),
+
+    /**
      * Dialog style {@link CSS}.
      */
     DIALOG("", "/sheets/DialogSheets.css"),
