@@ -1,9 +1,15 @@
 package com.jlearn.view.screens;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+
+import javax.imageio.ImageIO;
 
 import org.kordamp.ikonli.material.Material;
 
+import com.github.sarxos.webcam.Webcam;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
@@ -18,9 +24,12 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.ui.UIStatistics;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.Event;
@@ -309,6 +318,7 @@ public final class StatisticsScreenController implements UIStatistics {
 
         private final ControllerLogic controller;
         private final FXEnvironment environment;
+        private Webcam webcam;
 
         /**
          * Constructor.
@@ -349,7 +359,28 @@ public final class StatisticsScreenController implements UIStatistics {
 
         @FXML
         private void webCamPhoto() {
-            this.imageViewPerson.setImage(new Image("/images/england-city-wallpaper.jpg"));
+            new Thread(() -> {
+                if (Webcam.getDefault() != null) {
+                    this.webcam = Webcam.getDefault();
+                    this.webcam.open();
+                    try {
+                        ImageIO.write(this.webcam.getImage(), "PNG",
+                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
+                        final InputStream is = new FileInputStream(
+                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
+                        this.imageViewPerson.setImage(new Image(is));
+                        is.close();
+                        this.webcam.close();
+
+                    } catch (final IOException e) {
+                        Platform.runLater(() -> {
+                            this.environment.showNotificationPopup("Webcam Error", "Error opening webcam",
+                                    Duration.MEDIUM, NotificationType.ERROR, null);
+                        });
+                    }
+                }
+            }).start();
+
         }
 
     }
