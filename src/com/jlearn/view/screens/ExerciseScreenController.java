@@ -15,6 +15,7 @@ import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.controls.JFXTabPane;
+import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
@@ -258,7 +259,10 @@ public final class ExerciseScreenController implements UIExercise {
         // SET ICONS
         this.audioPlayButotn.setGraphic(this.playGraphic);
         this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
-        this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.ARROW_DROP_DOWN_CIRCLE, IconDim.BIG));
+        this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
+        JFXDepthManager.setDepth(this.doneButton, 10);
+        JFXDepthManager.setDepth(this.radioButtonDrawer, 10);
+        JFXDepthManager.setDepth(this.hamburgerMenu, 10);
     }
 
     private void setOnActionListViews() {

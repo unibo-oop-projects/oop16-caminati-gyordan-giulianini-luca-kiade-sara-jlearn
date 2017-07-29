@@ -5,14 +5,18 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane id="personBorder" fx:id="mainPersonPane" maxHeight="500.0" maxWidth="300.0" minHeight="500.0" minWidth="300.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <AnchorPane id="personBackgroundImage" fx:id="backgroundImagePerson" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <ImageView fx:id="imageViewPerson" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" />
-            <JFXButton id="webCamButton" fx:id="webCamButton" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-15.0" AnchorPane.rightAnchor="30.0" />
-            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Marco Rossi" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" />
+            <JFXButton id="webCamButton" fx:id="webCamButton" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="15.0" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Alessandro Alessandri" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
+               <font>
+                  <Font size="20.0" />
+               </font></Label>
          </children>
       </AnchorPane>
       <Label layoutX="25.0" layoutY="250.0" text="via Fiesole 88" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="250.0" />

@@ -7,13 +7,11 @@
 <?import com.jfoenix.controls.JFXRadioButton?>
 <?import com.jfoenix.controls.JFXScrollPane?>
 <?import com.jfoenix.controls.JFXTabPane?>
-<?import com.jfoenix.controls.JFXTabPane?>
 <?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 <?import jfxtras.scene.layout.HBox?>
@@ -25,7 +23,7 @@
             <HBox id="exercise-menu-bar" alignment="CENTER" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
                <children>
                   <JFXHamburger id="exercise-hamburger" fx:id="hamburgerMenu" cache="true" cacheHint="SPEED" onMouseClicked="#handleBackMenu" onMouseEntered="#handleBackMenu" onMouseExited="#handleBackMenu" />
-                  <JFXButton id="exercise-menu-button" fx:id="menuButton" />
+                  <JFXButton id="exercise-menu-button" fx:id="menuButton" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" prefHeight="40.0" prefWidth="40.0" />
                </children>
             </HBox>
          </left>
@@ -50,13 +48,16 @@
             </HBox>
          </center>
          <left>
-            <JFXButton id="done-button" fx:id="doneButton" onAction="#sendDataToConroller" BorderPane.alignment="CENTER">
+            <JFXButton id="done-button" fx:id="doneButton" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#sendDataToConroller" prefHeight="40.0" prefWidth="40.0" BorderPane.alignment="CENTER">
                <padding>
                   <Insets left="10.0" />
                </padding>
                <font>
                   <Font name="System Bold" size="25.0" />
                </font>
+               <BorderPane.margin>
+                  <Insets left="20.0" />
+               </BorderPane.margin>
             </JFXButton>
          </left>
       </BorderPane>

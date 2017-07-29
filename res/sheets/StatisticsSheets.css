@@ -66,4 +66,5 @@
 #webCamButton {
 	-fx-background-radius: 40;
 	-fx-background-color: yellow;
+	-fx-translate-x: 20;
 }

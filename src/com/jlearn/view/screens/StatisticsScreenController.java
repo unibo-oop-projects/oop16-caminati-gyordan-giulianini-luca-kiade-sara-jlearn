@@ -96,7 +96,7 @@ public final class StatisticsScreenController implements UIStatistics {
     // ____________________________________________________LOCAL VAR________________________________________________
     private final FXEnvironment envirolment;
     private final ControllerLogic controller; // NOPMD
-    private PersonController personController;
+    private PersonController personController; // NOPMD
 
     /**
      * The constructor of the controller.
@@ -140,12 +140,20 @@ public final class StatisticsScreenController implements UIStatistics {
         this.initGraphicTab();
         // INIT SCROLLING
         this.initScrollPane();
+        // INIT BUTTONS
+        this.initButtons();
 
     }
 
     private void initPersonScreen() {
         this.personController = new PersonController(this.envirolment, this.controller);
         this.personController.toString();
+    }
+
+    private void initButtons() {
+        JFXDepthManager.setDepth(this.radioButtonDrawer, 10);
+        JFXDepthManager.setDepth(this.hamburgerMenu, 10);
+        JFXDepthManager.setDepth(this.personController.webCamButton, 4);
     }
 
     // CHECKSTYLE:OFF Magicnumber
