@@ -76,21 +76,16 @@ public final class StatisticsScreenController implements UIStatistics {
     private JFXButton menuButton;
     @FXML
     private JFXHamburger hamburgerMenu;
-
     @FXML
     private JFXDrawer drawerLevels; // DRAWER FOR LEVELSF
-
     @FXML
     private JFXRadioButton radioButtonDrawer;
-
     @FXML
     private AreaChart<String, Integer> areaChart;
-
     @FXML
     private LineChart<String, Integer> lineChart;
     @FXML
     private JFXScrollPane scrollo;
-
     @FXML
     private PieChart pieChart;
 

@@ -12,12 +12,14 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
-import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.factories.ExerciseFactory;
+import com.jlearn.view.factories.ExerciseListViewFactory;
 import com.jlearn.view.ui.UITheory;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.ViewUtilities;
@@ -48,7 +50,6 @@ import javafx.scene.web.WebView;
 public final class TheoryScreenController implements UITheory {
 
     private static final int N_LEVELS = 10;
-    private static final int DIM_LIST_VIEW_WIDTH = 100;
 
     // ____________________________________________________FXML VAR________________________________________________
 
@@ -72,15 +73,14 @@ public final class TheoryScreenController implements UITheory {
     private BorderPane borderTheory;
 
     // ____________________________________________________DRAWER VAR________________________________________________
-    private JFXListView<Label> listView; // THE LIST OF LEVELS //NOPMD
-    private BorderPane borderDrawer; // BACKGROUND FOR DRAWER //NOPMD
+    private final JFXListView<Label> listView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
 
     // ____________________________________________________HAMBURGER VAR________________________________________________
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ____________________________________________________POPUP VAR________________________________________________
-    private Label menu1, menu2, menu3; // NOPMD
-    private JFXPopup popup;
+    private final JFXPopup popup = new JFXPopup();
+    private final JFXListView<Label> menuListView = new JFXListView<>();
 
     // ____________________________________________________BROWSER VAR________________________________________________
     private WebEngine engine;
@@ -105,6 +105,7 @@ public final class TheoryScreenController implements UITheory {
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.THEORY, this);
         this.controller = controller;
+        this.controller.toString();
 
     }
 
@@ -118,11 +119,9 @@ public final class TheoryScreenController implements UITheory {
     @FXML
     public void initialize() {
         // INIT THE HAMBURGER TRANSITION
-        this.setHamburgerTransition();
+        this.initHamburgerTransition();
         // INIT LISTVIEW AND DRAWER
-        this.createListView(N_LEVELS);
-        // INIT THE ACTIONS ON LIST VIEW MODULES
-        this.setOnActionDrawerListView();
+        this.initListView();
         // INIT THE BROWSER
         this.initBrowser();
         // INIT POPUP
@@ -140,65 +139,52 @@ public final class TheoryScreenController implements UITheory {
     private void initPopup() {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
-        this.menu1 = new Label("button1");
-        this.menu2 = new Label("button2");
-        this.menu3 = new Label("button3");
-        this.menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
-        this.menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
-        this.menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
-
-        final JFXListView<Label> menuListView = new JFXListView<>();
-        menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
-        menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
-        this.popup = new JFXPopup();
-        this.popup.setPopupContent(menuListView);
-        this.menuButton.setOnMouseClicked((e) -> {
-            this.popup.show(this.menuButton);
-        });
-        menuListView.setOnMouseClicked(e -> {
+        ExerciseFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.envirolment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            }
         });
-        menuListView.setId("popup-list-view");
-        this.popup.setId("popup-list-view");
-        menuListView.getItems().forEach(e -> {
-            e.setId("label-list-view");
-        });
-
     }
 
-    private void setHamburgerTransition() {
+    private void initHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
     }
 
-    private void createListView(final int levels) {
-        this.listView = new JFXListView<>();
-        this.borderDrawer = new BorderPane(this.listView);
-        this.drawerLevels.setSidePane(this.borderDrawer);
+    private void initListView() {
+        ExerciseListViewFactory.createDrawerListView(this.drawerLevels, this.listView, N_LEVELS);
 
-        for (int i = 0; i < levels; i++) {
-            final Label label = new Label("Level: " + i);
-            this.listView.getItems().add(label);
-        }
-        this.listView.setId("list-view");
-
-    }
-
-    /**
-     * Set the {@link JFXTextField} of the modules.
-     */
-    private void setOnActionDrawerListView() {
         this.listView.setOnMouseClicked(t -> {
             final String tmp = this.listView.getSelectionModel().getSelectedItem().getText();
             this.envirolment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
                     null);
             this.loadPdf(null);
             this.radioButtonDrawer.setText(tmp);
-            this.controller.moduleSelected(this.listView.getSelectionModel().getSelectedIndex());
-            this.tabPane.setDisable(false);
         });
 
     }
+
+    private void initBrowser() {
+        Platform.runLater(() -> {
+            this.browser = new WebView();
+            this.engine = this.browser.getEngine();
+            this.borderTheory.setCenter(this.browser);
+            this.engine.getLoadWorker().exceptionProperty().addListener(
+                    (ChangeListener<Throwable>) (observable, oldValue, newValue) -> Platform.runLater(() -> {
+                        if (newValue != null) {
+                            TheoryScreenController.this.envirolment.showNotificationPopup("Exception",
+                                    newValue.getMessage() + '\n' + "Check Internet Connection!", Duration.LONG,
+                                    NotificationType.ERROR, null);
+                        }
+                    }));
+        });
+    }
+
+    // ################################################END INIT###################################################
 
     @FXML
     private void handleBackMenu(final Event event) { // NOPMD
@@ -244,22 +230,6 @@ public final class TheoryScreenController implements UITheory {
             this.mainBorderPanel.setTop(null);
             fade.play();
         }
-    }
-
-    private void initBrowser() {
-        Platform.runLater(() -> {
-            this.browser = new WebView();
-            this.engine = this.browser.getEngine();
-            this.borderTheory.setCenter(this.browser);
-            this.engine.getLoadWorker().exceptionProperty().addListener(
-                    (ChangeListener<Throwable>) (observable, oldValue, newValue) -> Platform.runLater(() -> {
-                        if (newValue != null) {
-                            TheoryScreenController.this.envirolment.showNotificationPopup("Exception",
-                                    newValue.getMessage() + '\n' + "Check Internet Connection!", Duration.LONG,
-                                    NotificationType.ERROR, null);
-                        }
-                    }));
-        });
     }
 
     private void loadPdf(final String uri) {
