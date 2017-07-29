@@ -34,6 +34,8 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
@@ -151,9 +153,8 @@ public final class StatisticsScreenController implements UIStatistics {
     }
 
     private void initButtons() {
-        JFXDepthManager.setDepth(this.radioButtonDrawer, 10);
-        JFXDepthManager.setDepth(this.hamburgerMenu, 10);
         JFXDepthManager.setDepth(this.personController.webCamButton, 4);
+        JFXDepthManager.setDepth(this.personController.imageViewPerson, 4);
     }
 
     // CHECKSTYLE:OFF Magicnumber
@@ -300,6 +301,11 @@ public final class StatisticsScreenController implements UIStatistics {
         private AnchorPane mainPersonPane; // NOPMD
         @FXML
         private JFXButton webCamButton;
+        @FXML
+        private ImageView imageViewPerson; // NOPMD
+
+        @FXML
+        private Label label1, label2, label3, label4, label5, label6; // NOPMD
 
         private final ControllerLogic controller;
         private final FXEnvironment environment;
@@ -321,13 +327,29 @@ public final class StatisticsScreenController implements UIStatistics {
 
         @FXML
         private void initialize() {
+            // INIT WEBCAM
             this.initButtonWebCam();
+            // INIT LABELS
+            this.initLabels();
+        }
+
+        private void initLabels() {
+            this.label1.setGraphic(ViewUtilities.iconSetter(Material.LOCATION_CITY, IconDim.SMALLER));
+            this.label2.setGraphic(ViewUtilities.iconSetter(Material.PHONE, IconDim.SMALLER));
+            this.label3.setGraphic(ViewUtilities.iconSetter(Material.EMAIL, IconDim.SMALLER));
+            this.label4.setGraphic(ViewUtilities.iconSetter(Material.ALARM, IconDim.SMALLER));
+            this.label5.setGraphic(ViewUtilities.iconSetter(Material.CHAT, IconDim.SMALLER));
+            this.label6.setGraphic(ViewUtilities.iconSetter(Material.ALBUM, IconDim.SMALLER));
         }
 
         private void initButtonWebCam() {
             this.webCamButton.setRipplerFill(Color.BLUE);
             this.webCamButton.setGraphic(ViewUtilities.iconSetter(Material.PHOTO_CAMERA, IconDim.SMALL));
+        }
 
+        @FXML
+        private void webCamPhoto() {
+            this.imageViewPerson.setImage(new Image("/images/england-city-wallpaper.jpg"));
         }
 
     }

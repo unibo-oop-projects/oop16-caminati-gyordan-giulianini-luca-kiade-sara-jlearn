@@ -261,8 +261,6 @@ public final class ExerciseScreenController implements UIExercise {
         this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
         JFXDepthManager.setDepth(this.doneButton, 10);
-        JFXDepthManager.setDepth(this.radioButtonDrawer, 10);
-        JFXDepthManager.setDepth(this.hamburgerMenu, 10);
     }
 
     private void setOnActionListViews() {

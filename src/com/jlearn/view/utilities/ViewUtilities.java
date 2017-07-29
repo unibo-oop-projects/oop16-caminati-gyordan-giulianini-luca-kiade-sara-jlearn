@@ -41,7 +41,7 @@ public final class ViewUtilities {
         /**
          * Dims.
          */
-        BIGGEST(80), BIGGER(60), BIG(40), MEDIUM(30), SMALL(20), SMALLER(10), SMALLEST(5);
+        BIGGEST(80), BIGGER(60), BIG(40), MEDIUM(30), SMALL(20), SMALLER(15), SMALLEST(10);
 
         private int dim;
 

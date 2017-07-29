@@ -13,7 +13,6 @@ import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
-import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerExerciseImpl;
@@ -130,13 +129,6 @@ public final class TheoryScreenController implements UITheory {
         this.initPopup();
         // INIT GRAPHIC TAB
         this.initGraphicTab();
-        // INIT BUTTONS
-        this.initButtons();
-    }
-
-    private void initButtons() {
-        JFXDepthManager.setDepth(this.radioButtonDrawer, 10);
-        JFXDepthManager.setDepth(this.hamburgerMenu, 10);
     }
 
     private void initGraphicTab() {
