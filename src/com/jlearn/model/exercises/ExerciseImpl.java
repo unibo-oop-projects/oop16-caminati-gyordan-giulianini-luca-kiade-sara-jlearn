@@ -8,14 +8,14 @@ import java.util.Map;
  * The implementation of Exercise interface.
  *
  */
-public class MultiExerciseImpl implements Exercise {
+public class ExerciseImpl implements Exercise {
 
     private final Map<String, String> questAndAns;
     /**
      * 
      * @param questAndAns a map which has the questions as keys and the answers as values
      */
-    public MultiExerciseImpl(final Map<String, String> questAndAns) {
+    public ExerciseImpl(final Map<String, String> questAndAns) {
        this.questAndAns = questAndAns;
     }
 
