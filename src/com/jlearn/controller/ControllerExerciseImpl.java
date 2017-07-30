@@ -325,7 +325,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         } catch (final Exception e2) {
             LOG.error("Critical error! :" + e2.getMessage(), e2);
         }
-        LOG.error("OK");
     }
 
     @Override
