@@ -4,7 +4,6 @@ import java.io.EOFException;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -139,15 +138,15 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void writeUserFileFromParam(final String name, final String surname, final String nickname, final int age) {
-        try (ObjectOutputStream userWriter = this.fileManager.getUserOutObj()) {
-            userWriter.writeObject(new UserImpl(name, surname, nickname, age));
-
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
+        /*
+         * try (ObjectOutputStream userWriter =
+         * this.fileManager.getUserOutObj()) { userWriter.writeObject(new
+         * UserImpl(name, surname, nickname, age));
+         *
+         * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
+         *
+         * } catch (final IOException e) { this.strangeIOExp(e); }
+         */
 
     }
 
@@ -205,7 +204,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void moduleSelected(final int selectedIndex) {
         LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
 
-        try (final Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
+        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             try {
                 try {
