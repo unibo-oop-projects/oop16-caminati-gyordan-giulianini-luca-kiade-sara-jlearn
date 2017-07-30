@@ -1,4 +1,4 @@
-package com.jlearn.view.utilities;
+package com.jlearn.view.factories;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +17,10 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 
 /**
- * A simil factory class for the creation of gui components.
- *
+ * A simil factory class for the creation of gui components ({@link JFXListView}).
  */
-public final class FactoryView {
-    private FactoryView() {
+public final class ExerciseListViewFactory {
+    private ExerciseListViewFactory() {
     }
 
     /**
@@ -54,7 +53,7 @@ public final class FactoryView {
      * @param elemNumber
      *            the elem number
      */
-    public static void populateTrueFalseListView(final JFXListView<BorderPane> listView, final int elemNumber) {
+    public static void buildTrueFalseListView(final JFXListView<BorderPane> listView, final int elemNumber) {
         final List<BorderPane> border = new ArrayList<>();
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
@@ -81,7 +80,7 @@ public final class FactoryView {
      * @param elemNumber
      *            the elem number
      */
-    public static void populateMultiListView(final JFXListView<BorderPane> listView, final int elemNumber) {
+    public static void buildMultiListView(final JFXListView<BorderPane> listView, final int elemNumber) {
         final List<BorderPane> border = new ArrayList<>();
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
@@ -109,7 +108,7 @@ public final class FactoryView {
      * @param elemNumber
      *            the elem number
      */
-    public static void populateCompListView(final JFXListView<BorderPane> listView, final int elemNumber) {
+    public static void buildCompListView(final JFXListView<BorderPane> listView, final int elemNumber) {
         final List<BorderPane> border = new ArrayList<>();
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
@@ -135,7 +134,7 @@ public final class FactoryView {
      * @param listView
      *            the {@link JFXListView}
      */
-    public static void setOnActionTrueFalse(final JFXListView<BorderPane> listView) {
+    public static void setTrueFalseBehaviour(final JFXListView<BorderPane> listView) {
         listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
             if (t.getText().equals("F")) {
                 t.setText("T");
@@ -187,9 +186,6 @@ public final class FactoryView {
             });
         }
     }
-
-    // __________________________________________________GET
-    // VALUES_________________________________________________________
 
     /**
      * Collect all the trueFalse answers in a {@link List}.

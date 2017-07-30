@@ -22,9 +22,17 @@
 	<classpathentry kind="lib" path="properties"/>
 	<classpathentry kind="lib" path="lib/jfoenix-1.6.0.jar">
 		<attributes>
-			<attribute name="javadoc_location" value="jar:platform:/resource/JLearn/lib/jfoenix-1.6.0-javadoc.jar!/"/>
+			<attribute name="javadoc_location" value="jar:platform:/resource/JLearn/lib/JavaDocs/jfoenix-1.6.0-javadoc.jar!/"/>
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="lib" path="lib/commons-csv-1.4.jar"/>
+	<classpathentry kind="lib" path="lib/bridj-0.6.2.jar"/>
+	<classpathentry kind="lib" path="lib/slf4j-api-1.7.2.jar"/>
+	<classpathentry kind="lib" path="lib/slf4j-nop-1.7.25.jar"/>
+	<classpathentry kind="lib" path="lib/webcam-capture-0.3.10.jar">
+		<attributes>
+			<attribute name="javadoc_location" value="jar:platform:/resource/JLearn/lib/JavaDocs/WebCam-javadoc.zip!/"/>
+		</attributes>
+	</classpathentry>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
