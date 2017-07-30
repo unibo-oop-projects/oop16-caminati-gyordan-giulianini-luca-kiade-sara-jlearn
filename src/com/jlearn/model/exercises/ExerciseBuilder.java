@@ -1,24 +1,17 @@
 package com.jlearn.model.exercises;
 /**
- * 
+ *
  * A Builder for exercises.
  *
  */
+
 public interface ExerciseBuilder {
-    /**
+    /*
+     * List<String> getListQuestions(ExerciseType es);
      * 
-     * @param quest the new question
-     * @param answer the answer related to the new question
-     */
-    void addQuestion(String quest, String answer);
-    /**
+     * void addExercice(ExerciseType es, List<String> lis);
      * 
-     * @param quest the question to remove
+     * List<String> getListAnswers(ExerciseType es);
      */
-    void removeQuestion(String quest);
-    /**
-     * 
-     * @return the built Exercise
-     */
-    Exercise build();
+
 }

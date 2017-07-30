@@ -3,13 +3,12 @@ package com.jlearn.controller.serialize;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.FileAlreadyExistsException;
@@ -25,22 +24,20 @@ public class FileManagerImpl implements FileManager {
 
     private static final String STD_NAME_DIR_UT = "Jlearn";
     private static final String HOME            = "user.home";
-    private static final String SEPARATOR       = "file.separator";
     private static final String USER_F          = "User.txt";
     private static final String EXERCISE_NAME   = "Es";
     private static final String AUD_EXT         = ".wav";
     private static final String EXERCISE_EXT    = ".csv";
     private static final String STATS_F         = "Stats.txt";
-    private static final String STD_DIR_ES_AUD  = "res" + System.getProperty(SEPARATOR) + "file"
-            + System.getProperty(SEPARATOR) + "audio" + System.getProperty(SEPARATOR);
-    private static final String STD_DIR_ES      = "res" + System.getProperty(SEPARATOR) + "file";
+    private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
+    private static final String STD_DIR_ES      = "/file/Es";
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
 
     /**
      * Prepare the file for the first lunch.
      *
-     * @throws {@link
-     *             IOException} an error with the file
+     * @throws IOException
+     *             {@link IOException} an error with the file
      **/
     public FileManagerImpl() throws IOException {
         try {
@@ -81,8 +78,8 @@ public class FileManagerImpl implements FileManager {
      * @return return the {@link Paths} of default directory of csv file.
      *
      */
-    public static java.nio.file.Path getDefPathCsv() {
-        return Paths.get(STD_DIR_ES);
+    public static String getDefPathCsv() {
+        return STD_DIR_ES;
     }
 
     /**
@@ -90,8 +87,8 @@ public class FileManagerImpl implements FileManager {
      * @return return the {@link Paths} of default directory of audio file.
      *
      */
-    public static java.nio.file.Path getDefPathAud() {
-        return Paths.get(STD_DIR_ES_AUD);
+    public static String getDefPathAud() {
+        return STD_DIR_ES_AUD;
     }
 
     /**
@@ -99,8 +96,8 @@ public class FileManagerImpl implements FileManager {
      *            num of the audio file number Es*.wav
      * @return return the {@link Paths} of exercise file.
      */
-    public static java.nio.file.Path getPathAud(final String num) {
-        return Paths.get(FileManagerImpl.getDefPathAud().toString(), EXERCISE_NAME + num + AUD_EXT);
+    public static String getPathAud(final String num) {
+        return STD_DIR_ES_AUD + num + AUD_EXT;
     }
 
     /**
@@ -108,79 +105,68 @@ public class FileManagerImpl implements FileManager {
      *            num of the Es.csv
      * @return return the {@link Paths} of exercise file.
      */
-    public static java.nio.file.Path getPathCsv(final String num) {
-        return Paths.get(FileManagerImpl.getDefPathCsv().toString(), EXERCISE_NAME + num + EXERCISE_EXT);
+    public static String getPathCsv(final String num) {
+        return FileManagerImpl.getDefPathCsv() + EXERCISE_NAME + num + EXERCISE_EXT;
     }
 
     /**
      *
      * @return return the {@link Paths} of unit file.
      */
-    public static java.nio.file.Path getPathStats() {
-        return Paths.get(FileManagerImpl.getDefPath().toString(), STATS_F);
+    public static String getPathStats() {
+        return FileManagerImpl.getDefPath() + STATS_F;
     }
 
     /**
      *
      * @return return the {@link Paths} of user file..
      */
-    public static java.nio.file.Path getPathUser() {
-        return Paths.get(FileManagerImpl.getDefPath().toString(), USER_F);
+    public static String getPathUser() {
+        return FileManagerImpl.getDefPath() + USER_F;
     }
 
-    private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
+    private ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
 
         return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
 
     }
 
-    private static ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
+    private ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
 
         return new ObjectInputStream(new BufferedInputStream(new FileInputStream(path)));
 
     }
 
-    private static BufferedWriter genBufferedsWriter(final String path) throws IOException {
+    private BufferedReader genBufferedReader(final InputStream c) throws FileNotFoundException, IOException {
+        return new BufferedReader(new InputStreamReader(c));
 
-        return new BufferedWriter(new FileWriter(path));
-
-    }
-
-    private static BufferedReader genBufferedReader(final String path) throws FileNotFoundException, IOException {
-
-        return new BufferedReader(new FileReader(path));
-
-    }
-
-    @Override
-    public BufferedWriter getCsvExerciseWriter(final int num) throws FileNotFoundException, IOException {
-        return FileManagerImpl.genBufferedsWriter(FileManagerImpl.getPathCsv(String.valueOf(num)).toString());
     }
 
     @Override
     public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
-        return FileManagerImpl.genBufferedReader(FileManagerImpl.getPathCsv(String.valueOf(num)).toString());
+        return this.genBufferedReader(
+                this.getClass().getResourceAsStream(FileManagerImpl.STD_DIR_ES + num + FileManagerImpl.EXERCISE_EXT));
     }
 
     @Override
     public ObjectInputStream getStatsInpObj() throws FileNotFoundException, IOException {
-        return FileManagerImpl.genImputStream(FileManagerImpl.getPathStats().toString());
+        return this.genImputStream(FileManagerImpl.getPathStats());
     }
 
     @Override
     public ObjectOutputStream getStatsOutObj() throws FileNotFoundException, IOException {
-        return FileManagerImpl.genOutputStream(FileManagerImpl.getPathStats().toString());
+        return this.genOutputStream(FileManagerImpl.getPathStats());
 
     }
 
     @Override
     public ObjectInputStream getUserInpObj() throws FileNotFoundException, IOException {
-        return FileManagerImpl.genImputStream(FileManagerImpl.getPathUser().toString());
+        return this.genImputStream(FileManagerImpl.getPathUser());
     }
 
     @Override
     public ObjectOutputStream getUserOutObj() throws FileNotFoundException, IOException {
-        return FileManagerImpl.genOutputStream(FileManagerImpl.getPathUser().toString());
+        return this.genOutputStream(FileManagerImpl.getPathUser());
 
     }
 

@@ -80,14 +80,6 @@ public interface ControllerExercise {
     void readEsCsv(int num);
 
     /**
-     * Give the BufferedWriter of the selected Es.csv file.
-     *
-     * @param num
-     *            the number of Es*.csv want read
-     */
-    void writeEsCsv(int num);
-
-    /**
      * The module number is selected.
      *
      * @param selectedIndex

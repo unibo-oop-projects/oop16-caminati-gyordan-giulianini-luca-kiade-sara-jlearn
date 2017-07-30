@@ -1,7 +1,6 @@
 package com.jlearn.controller.serialize;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -18,12 +17,12 @@ public interface FileManager {
      *
      * @return the {@link ObjectInputStream} of Stats file
      *
-     * @throws {@link
-     *             IOException} IOException Some error in reading/writing
+     * @throws FileNotFoundException
+     *             {@linkIOException} IOException Some error in reading/writing
      *             {@link File}
-     * @throws {@link
-     *             FileNotFoundException} FileNotFoundException {@link File} not
-     *             found!
+     * @throws IOException
+     *             {@linkFileNotFoundException} FileNotFoundException
+     *             {@link File} not found!
      *
      */
     ObjectInputStream getStatsInpObj() throws FileNotFoundException, IOException;
@@ -31,55 +30,55 @@ public interface FileManager {
     /**
      *
      * @return the {@link ObjectInputStream} of User file
-     * @throws {@link
-     *             IOException} Some error in reading/writing {@link File}
-     * @throws {@link
-     *             FileNotFoundException} {@link File} not found!
+     * @throws FileNotFoundException
+     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link File}
+     * @throws IOException
+     *             {@linkFileNotFoundException} FileNotFoundException
+     *             {@link File} not found!
+     *
      */
     ObjectInputStream getUserInpObj() throws FileNotFoundException, IOException;
 
     /**
      *
      * @return the {@link ObjectOutputStream} of Stats file
-     * @throws {@link
-     *             IOException} Some error in reading/writing {@link File}
-     * @throws {@link
-     *             FileNotFoundException} {@link File} not found!
+     * @throws FileNotFoundException
+     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link File}
+     * @throws IOException
+     *             {@linkFileNotFoundException} FileNotFoundException
+     *             {@link File} not found!
+     *
      */
     ObjectOutputStream getStatsOutObj() throws FileNotFoundException, IOException;
 
     /**
      *
      * @return the {@link ObjectOutputStream} of User file
-     * @throws {@link
-     *             IOException} Some error in reading/writing {@link File}
-     * @throws {@link
-     *             FileNotFoundException} {@link File} not found!
+     * @throws FileNotFoundException
+     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link File}
+     * @throws IOException
+     *             {@linkFileNotFoundException} FileNotFoundException
+     *             {@link File} not found!
+     *
      *
      */
     ObjectOutputStream getUserOutObj() throws FileNotFoundException, IOException;
 
     /**
      *
-     * @return the {@link BufferedWriter}} of the exerciseCSV file
-     * @param selectedIndex
-     *            Es.csv number
-     * @throws {@link
-     *             IOException} Some error in reading/writing {@link File}
-     * @throws {@link
-     *             FileNotFoundException} {@link File} not found!
-     */
-    BufferedWriter getCsvExerciseWriter(int selectedIndex) throws FileNotFoundException, IOException;
-
-    /**
-     *
      * @return the {@link BufferedReader} of the exerciseCSV file
      * @param selectedIndex
      *            Es.csv number
-     * @throws {@link
-     *             IOException} Some error in reading/writing {@link File}
-     * @throws {@link
-     *             FileNotFoundException} {@link File} not found!
+     * @throws FileNotFoundException
+     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link File}
+     * @throws IOException
+     *             {@linkFileNotFoundException} FileNotFoundException
+     *             {@link File} not found!
+     *
      */
     BufferedReader getCsvExerciseReader(int selectedIndex) throws FileNotFoundException, IOException;
 

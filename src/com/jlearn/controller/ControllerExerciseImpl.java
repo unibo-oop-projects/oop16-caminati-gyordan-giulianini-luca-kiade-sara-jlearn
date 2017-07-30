@@ -175,29 +175,20 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     }
 
-    @Override
-    public void writeEsCsv(final int num) {
-        try {
-            this.fileManager.getCsvExerciseWriter(num);
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
-
-    }
-
     private void fileNotFoundExp(final FileNotFoundException e) {
-        this.uiExercise
-                .forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found", Duration.VERY_VERY_LONG,
-                        NotificationType.ERROR, (x) -> LOG.error("Error File not found :" + e.getMessage())));
+        this.uiExercise.forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found",
+                Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                (x) -> ControllerExerciseImpl.LOG.debug("File not present error! :" + e.getMessage(), e)));
+        LOG.error("File not present error! :" + e.getMessage(), e);
         e.printStackTrace();
+
     }
 
     private void strangeIOExp(final IOException e) {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error",
                 "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> LOG.error("Critical error! :" + e.getMessage())));
+                (x) -> ControllerExerciseImpl.LOG.debug("IO Critical error! :" + e.getMessage(), e)));
+        LOG.error("IO Critical error! :" + e.getMessage(), e);
         e.printStackTrace();
 
     }
@@ -205,7 +196,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private void strangeExp(final Exception e) {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error, see log.",
                 "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> LOG.error("Critical error! :" + e.getMessage())));
+                (x) -> ControllerExerciseImpl.LOG.debug("Critical error! :" + e.getMessage(), e)));
+        LOG.error("Critical error! :" + e.getMessage(), e);
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
@@ -213,7 +205,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public void moduleSelected(final int selectedIndex) {
         LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
 
-        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
+        try (final Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             try {
                 try {
@@ -247,8 +239,12 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                                     mapContRisp.put(ExerciseType.COMPLETE, new ArrayList<>(listaRisp));
                                     break;
                                 case 4:
-                                    this.agentAudio.firstTrack(
-                                            FileManagerImpl.getPathAud(Integer.toString(selectedIndex)).toString());
+                                    System.out.println(FileManagerImpl.getPathCsv(Integer.toString(1)));
+
+                                    this.agentAudio.firstTrack(this.getClass()
+                                            .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
+                                            .toURI().toString());
+
                                     mapViewDom.put(ExerciseType.AUDIO, new ArrayList<>(listaDom));
                                     mapContRisp.put(ExerciseType.AUDIO, new ArrayList<>(listaRisp));
                                     break;
@@ -327,8 +323,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             this.fileNotFoundExp(e1);
         } catch (final IOException e1) {
             this.strangeIOExp(e1);
+        } catch (final Exception e2) {
+            LOG.error("Critical error! :" + e2.getMessage(), e2);
         }
-
+        LOG.error("OK");
     }
 
     @Override
