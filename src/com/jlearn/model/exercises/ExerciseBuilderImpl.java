@@ -1,11 +1,12 @@
 package com.jlearn.model.exercises;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
  class ExerciseBuilderImpl implements ExerciseBuilder {
 
-    private final Map<String, String> questAndAns;
+    private final Map<String, List<String>> questAndAns;
     private boolean built;
 
    ExerciseBuilderImpl() {
@@ -14,9 +15,9 @@ import java.util.Map;
    }
 
     @Override
-    public void addQuestion(final String quest, final String answer) {
+    public void addQuestion(final String quest, final List<String> answers) {
 
-        if (answer.isEmpty()) {
+        if (answers.isEmpty()) {
             throw new IllegalArgumentException("A quest must have at least one answer");
             }
 
@@ -24,7 +25,7 @@ import java.util.Map;
             throw new IllegalArgumentException("This question has already been registered");
         }
 
-        questAndAns.put(quest, answer);
+        questAndAns.put(quest, answers);
 
     }
 

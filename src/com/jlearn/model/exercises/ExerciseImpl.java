@@ -10,12 +10,12 @@ import java.util.Map;
  */
 public class ExerciseImpl implements Exercise {
 
-    private final Map<String, String> questAndAns;
+    private final Map<String, List<String>> questAndAns;
     /**
      * 
      * @param questAndAns a map which has the questions as keys and the answers as values
      */
-    public ExerciseImpl(final Map<String, String> questAndAns) {
+    public ExerciseImpl(final Map<String, List<String>> questAndAns) {
        this.questAndAns = questAndAns;
     }
 
@@ -28,7 +28,9 @@ public class ExerciseImpl implements Exercise {
 
     @Override
     public List<String> getAnswers() {
-        return new ArrayList<>(this.questAndAns.values());
+        final List<String> answers = new ArrayList<>();
+        this.questAndAns.values().stream().forEach(x-> answers.addAll(x));
+        return answers;
     }
 
 
@@ -38,7 +40,7 @@ public class ExerciseImpl implements Exercise {
     }
 
     @Override
-    public String getAnswer(final String question) {
+    public List<String> getAnswer(final String question) {
         return this.questAndAns.get(question);
     }
 

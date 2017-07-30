@@ -14,9 +14,9 @@ public interface Exercise {
     /**
      * 
      * @param question the question you want to know the answer to
-     * @return the answer related to the question parameter
+     * @return the answers related to the question parameter
      */
-    String getAnswer(String question);
+    List<String> getAnswer(String question);
     /**
      * 
      * @return a List containing all the answers of this exercise
