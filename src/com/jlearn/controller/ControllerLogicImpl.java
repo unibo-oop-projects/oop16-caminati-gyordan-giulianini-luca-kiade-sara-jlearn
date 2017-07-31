@@ -13,7 +13,7 @@ import com.jlearn.view.ui.UIStatistics;
 public class ControllerLogicImpl implements ControllerLogic {
 
     private final Set<UIStatistics> uisStatistic;
-    private final Set<UIMenu> uisMenu;
+    private final Set<UIMenu>       uisMenu;
 
     /**
      * The constructor.
@@ -44,5 +44,12 @@ public class ControllerLogicImpl implements ControllerLogic {
     public void signUser(final User user) {
         // TODO Auto-generated method stub
         System.out.println(user);
+        System.out.println(user.getName());
+        System.out.println(user.getSurname());
+        System.out.println(user.getNickname());
+        System.out.println(user.getAge());
+        System.out.println(user.getEmail());
+        System.out.println(user.getTel());
+
     }
 }
