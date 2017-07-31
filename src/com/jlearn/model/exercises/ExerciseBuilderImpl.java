@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.jlearn.view.utilities.ExerciseType;
+
 /**
  *
  * ExerciseBuilder implementation.
@@ -12,14 +14,19 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
 
     private final Map<String, List<String>> questAndAns;
     private boolean built;
+    private final ExerciseType type;
 
     /**
      *
      * The constructor.
+     * 
+     * @param type
+     *            the exercise type
      */
-    public ExerciseBuilderImpl() {
+    public ExerciseBuilderImpl(final ExerciseType type) {
         this.built = false;
         this.questAndAns = new HashMap<>();
+        this.type = type;
     }
 
     @Override
@@ -55,7 +62,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
 
         this.built = true;
 
-        return new ExerciseImpl(this.questAndAns);
+        return new ExerciseImpl(this.questAndAns, this.type);
     }
 
     private boolean checkQuestPresence(final String quest) {
