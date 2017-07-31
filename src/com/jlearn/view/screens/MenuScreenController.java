@@ -185,7 +185,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         void signUser(final ActionEvent event) {
             try {
                 final User user = new UserImpl(this.nameTextField.getText(), this.surnameTextField.getText(),
-                        this.ageTextField.getText(), Integer.parseInt(this.ageTextField.getText()),
+                        this.nicknameTextField.getText(), Integer.parseInt(this.ageTextField.getText()),
                         this.emailTextField.getText(), this.telephoneTextField.getText());
                 this.controller.signUser(user);
             } catch (final Exception e) {
