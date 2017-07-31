@@ -3,3 +3,6 @@
 	-fx-border-color: #424242;
     -fx-border-width: 5px;
 }
+#register-button {
+	-fx-background-radius: 40;
+}

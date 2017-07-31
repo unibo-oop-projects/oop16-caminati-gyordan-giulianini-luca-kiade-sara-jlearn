@@ -16,8 +16,9 @@ import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ExerciseFactory;
 import com.jlearn.view.factories.ExerciseListViewFactory;
+import com.jlearn.view.factories.ExerciseScrollPaneFactory;
+import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -134,10 +135,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.initGraphicTab();
 
         // INIT SCROLLING
-        ExerciseFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
-        ExerciseFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
-        ExerciseFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
-        ExerciseFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
+        ExerciseScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
+        ExerciseScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
+        ExerciseScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
+        ExerciseScrollPaneFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
         // BUILDING THE LISTVIEWS
         ExerciseListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
         ExerciseListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
@@ -157,7 +158,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initPopup() {
-        ExerciseFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {

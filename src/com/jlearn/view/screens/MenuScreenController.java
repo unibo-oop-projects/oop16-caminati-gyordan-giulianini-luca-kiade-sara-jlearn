@@ -11,12 +11,13 @@ import com.github.sarxos.webcam.Webcam;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.abstracts.AbstractDrawerScreenController;
+import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -84,11 +85,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
      *
      */
-    public final class DrawerScreenController extends AbstractDrawerScreenController {
+    public final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
         // ############################################# FXML VAR###################################################
         @FXML
-        private ImageView imageViewPerson;
+        private ImageView imageViewLoginPlayer, imageViewRegisterPlayer;
         // ############################################# LOCAL VAR ###################################################
         private final FXEnvironment environment; // NOPMD
         private final ControllerLogic controller;
@@ -128,7 +129,9 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                                 new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
                         final InputStream is = new FileInputStream(
                                 new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
-                        this.imageViewPerson.setImage(new Image(is));
+                        final Image image = new Image(is);
+                        this.imageViewLoginPlayer.setImage(image);
+                        this.imageViewRegisterPlayer.setImage(image);
                         is.close();
                         this.webcam.close();
 
@@ -141,6 +144,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                 }
             }).start();
 
+        }
+
+        @FXML
+        void webCamPhotoRegister(final ActionEvent event) {
+            this.webCamPhoto();
         }
     }
 

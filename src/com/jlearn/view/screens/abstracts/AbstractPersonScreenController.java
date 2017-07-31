@@ -5,6 +5,7 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
@@ -51,7 +52,7 @@ public class AbstractPersonScreenController {
     @FXML
     protected void initialize() {
         // INIT WEBCAM
-        this.initButtonWebCam();
+        this.initButtons();
         // INIT LABELS
         this.initLabels();
     }
@@ -65,8 +66,10 @@ public class AbstractPersonScreenController {
         this.label6.setGraphic(ViewUtilities.iconSetter(Material.ALBUM, IconDim.SMALLER));
     }
 
-    private void initButtonWebCam() {
+    private void initButtons() {
         this.webCamButton.setRipplerFill(Color.BLUE);
         this.webCamButton.setGraphic(ViewUtilities.iconSetter(Material.PHOTO_CAMERA, IconDim.SMALL));
+        JFXDepthManager.setDepth(this.webCamButton, 4);
+        JFXDepthManager.setDepth(this.imageViewPerson, 4);
     }
 }

@@ -9,7 +9,6 @@ import javax.imageio.ImageIO;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
@@ -60,6 +59,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
         this.envirolment.loadScreen(FXMLScreens.STATISTICS, this);
         this.controller.toString();
+        this.personController.toString();
 
     }
 
@@ -74,14 +74,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     @FXML
     protected void initialize() {
         super.initialize();
-        // INIT BUTTONS
-        this.initButtons();
 
-    }
-
-    private void initButtons() {
-        JFXDepthManager.setDepth(this.personController.webCamButton, 4);
-        JFXDepthManager.setDepth(this.personController.imageViewPerson, 4);
     }
 
     // ###################################################___PERSON___################################################à

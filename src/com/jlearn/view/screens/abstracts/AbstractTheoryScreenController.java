@@ -14,7 +14,7 @@ import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ExerciseFactory;
+import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ExerciseListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -137,7 +137,7 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initPopup() {
-        ExerciseFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
