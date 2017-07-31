@@ -84,11 +84,11 @@ public class ControllerLogicImpl implements ControllerLogic {
                         ImageIO.write(this.webcam.getImage(), IMAGE_FORMAT,
                                 new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
                                         + FileManagerImpl.PATH_SEP + PROFILE_NAME));
-                        final InputStream is = new FileInputStream(
+                        final InputStream inps = new FileInputStream(
                                 new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
                                         + FileManagerImpl.PATH_SEP + PROFILE_NAME));
-                        this.im = new Image(is);
-                        is.close();
+                        this.im = new Image(inps);
+                        inps.close();
                         this.webcam.close();
 
                     } catch (final IOException e) {
@@ -96,15 +96,25 @@ public class ControllerLogicImpl implements ControllerLogic {
                         this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
                                 null);
                     }
+
+                    LOG.debug("Immagine fornita correttamente");
+                    Platform.runLater(() -> {
+                        this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
+                    });
+                    Platform.runLater(() -> {
+                        this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
+                    });
+
+                    Platform.runLater(() -> {
+                        this.uisMenu.forEach(
+                                (jfxcontroller) -> jfxcontroller.addPlayerListView(this.actualNickname, this.im));
+                    });
+
                 } else {
                     LOG.error("Nessuna webcam trovata!");
                 }
             }).start();
 
-            LOG.debug("Immagine fornita correttamente");
-            Platform.runLater(() -> {
-                this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-            });
         }
     }
 
@@ -139,18 +149,13 @@ public class ControllerLogicImpl implements ControllerLogic {
         } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
             this.showPopUp("Telefono Errato!", "Solo 10 numeri!", Duration.MEDIUM, NotificationType.ERROR, null);
         } else {
-            user.toString();
-            this.actualNickname = user.getNickname();
-        }
 
-        // TODO Auto-generated method stub
-        System.out.println(user);
-        System.out.println(user.getName());
-        System.out.println(user.getSurname());
-        System.out.println(user.getNickname());
-        System.out.println(user.getAge());
-        System.out.println(user.getEmail());
-        System.out.println(user.getTel());
+            this.actualNickname = user.getNickname();
+            Platform.runLater(() -> {
+                this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
+            });
+
+        }
 
     }
 
