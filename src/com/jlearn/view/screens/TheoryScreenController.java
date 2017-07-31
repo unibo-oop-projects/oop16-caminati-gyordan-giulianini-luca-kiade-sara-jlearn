@@ -55,7 +55,6 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
      * @throws IOException
      *             Expception
      */
-
     @Override
     @FXML
     public void initialize() {

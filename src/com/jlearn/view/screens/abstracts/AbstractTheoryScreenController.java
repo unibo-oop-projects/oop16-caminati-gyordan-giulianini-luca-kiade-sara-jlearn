@@ -180,14 +180,8 @@ public abstract class AbstractTheoryScreenController {
 
     // ################################################ HANDLERS ###################################################
 
-    /**
-     * Handle the back hamburger action.
-     *
-     * @param event
-     *            the mouse clicked event
-     */
     @FXML
-    protected void handleBackMenu(final Event event) { // NOPMD
+    private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
             this.envirolment.displayScreen(FXMLScreens.MENU);
@@ -199,11 +193,8 @@ public abstract class AbstractTheoryScreenController {
         }
     }
 
-    /**
-     * Open the {@link JFXDrawer} that show all the modules.
-     */
     @FXML
-    protected void showDrawerModules() { // NOPMD
+    private void showDrawerModules() { // NOPMD
         if (this.radioButtonDrawer.isSelected()) {
             this.drawerLevels.open();
         } else {
@@ -211,14 +202,8 @@ public abstract class AbstractTheoryScreenController {
         }
     }
 
-    /**
-     * On Tab Clicked.
-     *
-     * @param event
-     *            the event
-     */
     @FXML
-    protected void tabPaneClicked(final MouseEvent event) { // NOPMD
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
         final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
                 this.mainBorderPanel);
         fade.setFromValue(0.5);

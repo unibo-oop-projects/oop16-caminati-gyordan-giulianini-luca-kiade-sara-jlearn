@@ -195,7 +195,6 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         }
     }
 
-    // HANDLE EVENT FROM MENU
     @FXML
     private void handleButtonCredits(final Event event) { // NOPMD
 
