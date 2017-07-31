@@ -83,8 +83,7 @@ public class ExerciseImpl implements Exercise {
             }
         } else if (!this.questAndAns.equals(other.questAndAns)) {
             return false;
-        }
-        if (this.type != other.type) {
+        } else if (this.type != other.type) {
             return false;
         }
         return true;
