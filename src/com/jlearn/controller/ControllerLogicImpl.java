@@ -147,7 +147,8 @@ public class ControllerLogicImpl implements ControllerLogic {
             this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
         } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
-            this.showPopUp("Telefono Errato!", "Solo 10 numeri!", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
+                    null);
         } else {
 
             this.actualNickname = user.getNickname();
