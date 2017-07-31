@@ -2,8 +2,9 @@ package com.jlearn.model.exercises;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
@@ -13,17 +14,17 @@ import com.jlearn.view.utilities.ExerciseType;
  */
 public class ExerciseImpl implements Exercise {
 
-    private final Map<String, List<String>> questAndAns;
+    private final List<Pair<String, List<String>>> questAndAns;
     private final ExerciseType type;
 
     /**
      *
      * @param questAndAns
-     *            a map which has the questions as keys and the answers as values
+     *            a list of Pairs having the question as X value and a list of related answers as Y value
      * @param type
      *            the exercise type
      */
-    public ExerciseImpl(final Map<String, List<String>> questAndAns, final ExerciseType type) {
+    public ExerciseImpl(final List<Pair<String, List<String>>> questAndAns, final ExerciseType type) {
         this.questAndAns = questAndAns;
         this.type = type;
     }
@@ -31,13 +32,14 @@ public class ExerciseImpl implements Exercise {
     @Override
     public List<String> getQuestions() {
 
-        return new ArrayList<>(this.questAndAns.keySet());
+        return this.questAndAns.stream().map(x -> x.getX()).collect(Collectors.toList());
+
     }
 
     @Override
     public List<String> getAnswers() {
         final List<String> answers = new ArrayList<>();
-        this.questAndAns.values().stream().forEach(x -> answers.addAll(x));
+        this.questAndAns.stream().forEach(x -> answers.addAll(x.getY()));
         return answers;
     }
 
@@ -48,7 +50,8 @@ public class ExerciseImpl implements Exercise {
 
     @Override
     public List<String> getAnswer(final String question) {
-        return this.questAndAns.get(question);
+
+        return this.questAndAns.stream().filter(x -> x.getX().equals(question)).findAny().get().getY();
     }
 
     @Override

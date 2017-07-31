@@ -1,9 +1,9 @@
 package com.jlearn.model.exercises;
 
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
@@ -12,7 +12,7 @@ import com.jlearn.view.utilities.ExerciseType;
  */
 public class ExerciseBuilderImpl implements ExerciseBuilder {
 
-    private final Map<String, List<String>> questAndAns;
+    private final List<Pair<String, List<String>>> questAndAns;
     private boolean built;
 
     /**
@@ -23,7 +23,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
      */
     public ExerciseBuilderImpl() {
         this.built = false;
-        this.questAndAns = new HashMap<>();
+        this.questAndAns = new ArrayList<>();
 
     }
 
@@ -38,7 +38,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
             throw new IllegalArgumentException("This question has already been registered");
         }
 
-        this.questAndAns.put(quest, answers);
+        this.questAndAns.add(new Pair<>(quest, answers));
 
     }
 
@@ -47,7 +47,12 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
         if (!this.checkQuestPresence(quest)) {
             throw new IllegalArgumentException("Unknown quest. Can not remove it");
         }
-        this.questAndAns.remove(quest);
+
+        final Pair<String, List<String>> questPair = this.questAndAns.stream()
+                .filter(x -> x.getX().equals(quest))
+                .findAny().orElse(new Pair<>("", new ArrayList<>()));
+
+        this.questAndAns.remove(this.questAndAns.indexOf(questPair));
 
     }
 
@@ -64,7 +69,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
     }
 
     private boolean checkQuestPresence(final String quest) {
-        return this.questAndAns.containsKey(quest);
+        return this.questAndAns.stream().filter(x -> x.getX().equals(quest)).findAny().isPresent();
     }
 
     @Override
