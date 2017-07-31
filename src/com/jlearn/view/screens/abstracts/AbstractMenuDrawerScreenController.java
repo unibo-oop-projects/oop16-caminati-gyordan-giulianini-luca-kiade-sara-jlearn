@@ -1,10 +1,6 @@
 package com.jlearn.view.screens.abstracts;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
 
 import org.kordamp.ikonli.material.Material;
 
@@ -16,7 +12,6 @@ import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
@@ -26,7 +21,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
@@ -134,23 +128,6 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
 
     private void initListView() {
         ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
-        this.addPlayerListView("Luca Giulio");
     }
 
-    /**
-     * ciao .
-     *
-     * @param nickname
-     *            the {@link String} nickname
-     */
-    public void addPlayerListView(final String nickname) {
-        try {
-            InputStream is;
-            is = new FileInputStream(new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
-            final Image image = new Image(is);
-            ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
-        } catch (final FileNotFoundException e) {
-            e.printStackTrace();
-        }
-    }
 }

@@ -3,6 +3,7 @@ package com.jlearn.controller;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
@@ -32,5 +33,16 @@ public class ControllerLogicImpl implements ControllerLogic {
     @Override
     public void attacheMenuUI(final UIMenu observedUI) {
         this.uisMenu.add(observedUI);
+    }
+
+    @Override
+    public void webCamPhoto() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void signUser(final User user) {
+        // TODO Auto-generated method stub
+        System.out.println(user);
     }
 }

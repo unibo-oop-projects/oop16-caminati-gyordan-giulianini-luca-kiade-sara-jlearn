@@ -1,5 +1,7 @@
 package com.jlearn.controller;
 
+import com.github.sarxos.webcam.Webcam;
+import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
@@ -8,7 +10,7 @@ import com.jlearn.view.ui.UIStatistics;
  *
  */
 public interface ControllerLogic {
-    //METODI DEL LOGIC CONTROLLER
+    // METODI DEL LOGIC CONTROLLER
     /**
      * Attache the {@link UIStatistics}.
      *
@@ -24,4 +26,17 @@ public interface ControllerLogic {
      *            the {@link UIMenu} to change
      */
     void attacheMenuUI(UIMenu observedUI);
+
+    /**
+     * Get photo from {@link Webcam}.
+     */
+    void webCamPhoto();
+
+    /**
+     * Sign {@link User}.
+     *
+     * @param user
+     *            the {@link User}
+     */
+    void signUser(User user);
 }

@@ -9,7 +9,11 @@ import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractTheoryScreenController;
 import com.jlearn.view.ui.UITheory;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
+import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 
@@ -26,24 +30,24 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
     // ################################################ FXML VAR ###############################################
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment envirolment; // NOPMD
+    private final FXEnvironment environment; // NOPMD
     private final ControllerExercise controller; // NOPMD
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
      * The constructor of the controller.
      *
-     * @param envirolment
+     * @param environment
      *            the {@link FXEnvironment}
      * @param controller
      *            the {@link ControllerExercise}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public TheoryScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
-        super(envirolment);
-        this.envirolment = envirolment;
-        this.envirolment.loadScreen(FXMLScreens.THEORY, this);
+    public TheoryScreenController(final FXEnvironment environment, final ControllerExercise controller) {
+        super(environment);
+        this.environment = environment;
+        this.environment.loadScreen(FXMLScreens.THEORY, this);
         this.controller = controller;
         this.controller.toString();
 
@@ -67,5 +71,11 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
         final String pdf = "http://www.adobe.com/devnet/acrobat/pdfs/pdf_open_parameters.pdf";
         super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + pdf);
 
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
 }

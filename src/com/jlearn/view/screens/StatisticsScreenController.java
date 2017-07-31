@@ -8,10 +8,15 @@ import com.jlearn.model.users.User;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
+import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 
@@ -27,27 +32,27 @@ import javafx.scene.layout.AnchorPane;
 public final class StatisticsScreenController extends AbstractStatisticsScreenController {
 
     // ____________________________________________________LOCAL VAR________________________________________________
-    private final FXEnvironment envirolment; // NOPMD
+    private final FXEnvironment environment; // NOPMD
     private final ControllerLogic controller; // NOPMD
     private final PersonScreenController personController; // NOPMD
 
     /**
      * The constructor of the controller.
      *
-     * @param envirolment
+     * @param environment
      *            the {@link FXEnvironment}
      * @param controller
      *            the {@link ControllerExercise}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public StatisticsScreenController(final FXEnvironment envirolment, final ControllerLogic controller) {
-        super(envirolment);
+    public StatisticsScreenController(final FXEnvironment environment, final ControllerLogic controller) {
+        super(environment);
         this.controller = controller;
-        this.envirolment = envirolment;
-        this.personController = new PersonScreenController(this.envirolment, this.controller);
+        this.environment = environment;
+        this.personController = new PersonScreenController(this.environment, this.controller);
 
-        this.envirolment.loadScreen(FXMLScreens.STATISTICS, this);
+        this.environment.loadScreen(FXMLScreens.STATISTICS, this);
         this.controller.toString();
         this.personController.toString();
 
@@ -65,6 +70,11 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     protected void initialize() {
         super.initialize();
 
+    }
+
+    @Override
+    public void setPersonStatistics(final User user) {
+        this.personController.setPersonBio(user);
     }
 
     // ###################################################___PERSON___################################################à
@@ -103,11 +113,41 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         protected void initialize() {
             super.initialize();
         }
+
+        /**
+         * Set the Person Bios.
+         *
+         * @param user
+         *            the {@link User}
+         */
+        public void setPersonBio(final User user) {
+            this.labelName.setText(user.getName());
+            this.labelSurname.setText(user.getSurname());
+            this.labelNickname.setText(user.getNickname());
+            this.labelAge.setText(" " + user.getAge());
+            this.labelTelephone.setText(user.getTel());
+        }
+
+        /**
+         * Set the Profile Image.
+         *
+         * @param image
+         *            the {@link Image}
+         */
+        public void setProfileImageView(final Image image) {
+            this.imageViewPerson.setImage(image);
+        }
     }
 
     @Override
-    public void setPersonStatistics(final User user) {
-        // TODO Auto-generated method stub
+    public void setProfileImageView(final Image image) {
+        this.personController.setProfileImageView(image);
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
 
 }

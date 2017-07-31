@@ -1,28 +1,34 @@
 package com.jlearn.view.screens;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 
-import javax.imageio.ImageIO;
-
-import com.github.sarxos.webcam.Webcam;
+import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
+import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
+import com.jlearn.model.users.User;
+import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 
-import javafx.application.Platform;
+import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 /**
@@ -76,6 +82,24 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.environment.displayScreen(FXMLScreens.MENU);
     }
 
+    @Override
+    public void addPlayerListView(final String nickname, final Image image) {
+        this.drawerController.addPlayerListView(nickname, image);
+    }
+
+    @Override
+    public void setProfileImageView(final Image image) {
+        this.drawerController.setProfileImageView(image);
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+
+    }
+
+    // ################################################ DRAWER ###############################################
     /**
      * Drawer controller for the Drawer.
      * <p>
@@ -87,13 +111,40 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     public final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
-        // ############################################# FXML VAR###################################################
+        // ################################################ FXML VAR ###############################################
         @FXML
-        private ImageView imageViewLoginPlayer, imageViewRegisterPlayer;
+        private BorderPane menuDrawerPane; // NOPMD
+        @FXML
+        private JFXTabPane tabPane; // NOPMD
+
+        // ################################################ TAB 1 ###############################################
+        @FXML
+        private AnchorPane playerLoginMainPane, backgroundLoginPlayerPane; // NOPMD
+        @FXML
+        private JFXButton webCamButtonLoginPlayer; // NOPMD
+        @FXML
+        private Label nameLoginPlayer; // NOPMD
+
+        // ################################################ TAB 2 ###############################################
+        @FXML
+        private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
+        @FXML
+        private ImageView imageViewLoginPlayer; // NOPMD
+        @FXML
+        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
+        @FXML
+        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField, // NOPMD
+                telephoneTextField; // NOPMD
+        @FXML
+        private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer; // NOPMD
+        // ################################################ TAB 3 ###############################################
+        @FXML
+        private JFXScrollPane scrollPane; // NOPMD
+        @FXML
+        private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
         // ############################################# LOCAL VAR ###################################################
         private final FXEnvironment environment; // NOPMD
         private final ControllerLogic controller;
-        private Webcam webcam;
 
         /**
          * Constructor that calls the {@link FXEnvironment} to store the {@link Node}. This {@link Node} will be charged
@@ -120,36 +171,49 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
         @FXML
         private void webCamPhoto() {
-            new Thread(() -> {
-                if (Webcam.getDefault() != null) {
-                    this.webcam = Webcam.getDefault();
-                    this.webcam.open();
-                    try {
-                        ImageIO.write(this.webcam.getImage(), "PNG",
-                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
-                        final InputStream is = new FileInputStream(
-                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
-                        final Image image = new Image(is);
-                        this.imageViewLoginPlayer.setImage(image);
-                        this.imageViewRegisterPlayer.setImage(image);
-                        is.close();
-                        this.webcam.close();
-
-                    } catch (final IOException e) {
-                        Platform.runLater(() -> {
-                            this.environment.showNotificationPopup("Webcam Error", "Error opening webcam",
-                                    Duration.MEDIUM, NotificationType.ERROR, null);
-                        });
-                    }
-                }
-            }).start();
-
+            this.controller.webCamPhoto();
         }
 
         @FXML // NOPMD
         void webCamPhotoRegister(final ActionEvent event) {
             this.webCamPhoto();
         }
+
+        @FXML // NOPMD
+        void signUser(final ActionEvent event) {
+            try {
+                final User user = new UserImpl(this.nameTextField.getText(), this.surnameTextField.getText(),
+                        this.ageTextField.getText(), Integer.parseInt(this.ageTextField.getText()),
+                        this.emailTextField.getText(), this.telephoneTextField.getText());
+                this.controller.signUser(user);
+            } catch (final Exception e) {
+                this.environment.showNotificationPopup("Error", "Age wrong", Duration.MEDIUM, NotificationType.WARNING,
+                        null);
+            }
+        }
+
+        /**
+         * Set the profile {@link Image}.
+         *
+         * @param image
+         *            the {@link Image}
+         */
+        public void setProfileImageView(final Image image) {
+            this.imageViewLoginPlayer.setImage(image);
+        }
+
+        /**
+         * ciao .
+         *
+         * @param nickname
+         *            the {@link String} nickname
+         * @param image
+         *            the {@link Image}
+         */
+        public void addPlayerListView(final String nickname, final Image image) {
+            ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
+        }
+
     }
 
 }

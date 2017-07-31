@@ -71,13 +71,13 @@
                         <Label fx:id="labelEmail" layoutX="25.0" layoutY="350.0" text="Email" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="300.0" AnchorPane.topAnchor="390.0" />
                         <Label fx:id="labelTelephone" layoutX="25.0" layoutY="370.0" text="Telephone" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="300.0" AnchorPane.topAnchor="420.0" />
                         <Separator layoutX="25.0" layoutY="390.0" prefWidth="200.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="75.0" AnchorPane.topAnchor="450.0" />
-                        <JFXTextField fx:id="nicknameTextField" layoutX="175.0" layoutY="246.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="235.0" />
+                        <JFXTextField fx:id="nameTextField" layoutX="175.0" layoutY="246.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="235.0" />
                         <JFXTextField fx:id="surnameTextField" layoutX="185.0" layoutY="256.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="265.0" />
                         <JFXTextField fx:id="nicknameTextField" layoutX="195.0" layoutY="266.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="295.0" />
                         <JFXTextField fx:id="ageTextField" layoutX="205.0" layoutY="276.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="345.0" />
                         <JFXTextField fx:id="emailTextField" layoutX="215.0" layoutY="286.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="375.0" />
                         <JFXTextField fx:id="telephoneTextField" layoutX="225.0" layoutY="296.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="405.0" />
-                        <JFXButton id="register-button" fx:id="buttonRegisterPlayer" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" layoutX="171.0" layoutY="459.0" AnchorPane.leftAnchor="170.0" AnchorPane.rightAnchor="170.0" />
+                        <JFXButton id="register-button" fx:id="buttonRegisterPlayer" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" layoutX="171.0" layoutY="459.0" onAction="#signUser" AnchorPane.leftAnchor="170.0" AnchorPane.rightAnchor="170.0" />
                      </children>
                   </AnchorPane>
                </content>
