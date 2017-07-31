@@ -13,6 +13,7 @@ import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
@@ -92,6 +93,17 @@ public class ControllerLogicImpl implements ControllerLogic {
             // this.uisStatistic.forEach(x -> x.updateProfileImage(this.im));
         }
 
+    }
+
+    @Override
+    public void webCamPhoto() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void signUser(final User user) {
+        // TODO Auto-generated method stub
+        System.out.println(user);
     }
 
 }

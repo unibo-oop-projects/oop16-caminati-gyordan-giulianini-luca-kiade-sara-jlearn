@@ -1,11 +1,18 @@
 
 #drawerBackground {
-	-fx-background-image: url('/images/england-flag-wallpaper.jpg');
-	-fx-background-repeat: no-repeat;
-	-fx-background-size: cover;
-	
 	-fx-border-color: #424242;
     -fx-border-width: 5px;
-    -fx-padding: 5;
-    -fx-spacing: 5;
+}
+#register-button {
+	-fx-background-radius: 40;
+	-fx-padding: 0 0 10 0;
+}
+#player-listView-border {
+	-fx-max-width: 300;
+	-fx-max-height: 50;
+	-fx-min-width: 350;
+}
+#player-listView-label {
+	-fx-padding: 20;
+	-fx-font-size: 20;
 }

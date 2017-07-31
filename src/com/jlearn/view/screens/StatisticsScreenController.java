@@ -1,24 +1,18 @@
 package com.jlearn.view.screens;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 
-import javax.imageio.ImageIO;
-
-import com.github.sarxos.webcam.Webcam;
-import com.jfoenix.controls.JFXButton;
-import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
+import com.jlearn.model.users.User;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 
-import javafx.application.Platform;
+import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -38,28 +32,29 @@ import javafx.scene.layout.AnchorPane;
 public final class StatisticsScreenController extends AbstractStatisticsScreenController {
 
     // ____________________________________________________LOCAL VAR________________________________________________
-    private final FXEnvironment envirolment; // NOPMD
+    private final FXEnvironment environment; // NOPMD
     private final ControllerLogic controller; // NOPMD
     private final PersonScreenController personController; // NOPMD
 
     /**
      * The constructor of the controller.
      *
-     * @param envirolment
+     * @param environment
      *            the {@link FXEnvironment}
      * @param controller
      *            the {@link ControllerExercise}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public StatisticsScreenController(final FXEnvironment envirolment, final ControllerLogic controller) {
-        super(envirolment);
+    public StatisticsScreenController(final FXEnvironment environment, final ControllerLogic controller) {
+        super(environment);
         this.controller = controller;
-        this.envirolment = envirolment;
-        this.personController = new PersonScreenController(this.envirolment, this.controller);
+        this.environment = environment;
+        this.personController = new PersonScreenController(this.environment, this.controller);
 
-        this.envirolment.loadScreen(FXMLScreens.STATISTICS, this);
+        this.environment.loadScreen(FXMLScreens.STATISTICS, this);
         this.controller.toString();
+        this.personController.toString();
 
     }
 
@@ -74,14 +69,12 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     @FXML
     protected void initialize() {
         super.initialize();
-        // INIT BUTTONS
-        this.initButtons();
 
     }
 
-    private void initButtons() {
-        JFXDepthManager.setDepth(this.personController.webCamButton, 4);
-        JFXDepthManager.setDepth(this.personController.imageViewPerson, 4);
+    @Override
+    public void setPersonStatistics(final User user) {
+        this.personController.setPersonBio(user);
     }
 
     // ###################################################___PERSON___################################################à
@@ -92,16 +85,12 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         @FXML
         private AnchorPane mainPersonPane; // NOPMD
         @FXML
-        private JFXButton webCamButton;
-        @FXML
         private ImageView imageViewPerson; // NOPMD
-
         @FXML
-        private Label label1, label2, label3, label4, label5, label6; // NOPMD
+        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
 
         private final ControllerLogic controller;
         private final FXEnvironment environment;
-        private Webcam webcam;
 
         /**
          * Constructor.
@@ -125,32 +114,40 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
             super.initialize();
         }
 
-        @FXML
-        private void webCamPhoto() {
-            new Thread(() -> {
-                if (Webcam.getDefault() != null) {
-                    this.webcam = Webcam.getDefault();
-                    this.webcam.open();
-                    try {
-                        ImageIO.write(this.webcam.getImage(), "PNG",
-                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
-                        final InputStream is = new FileInputStream(
-                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
-                        this.imageViewPerson.setImage(new Image(is));
-                        is.close();
-                        this.webcam.close();
-
-                    } catch (final IOException e) {
-                        Platform.runLater(() -> {
-                            this.environment.showNotificationPopup("Webcam Error", "Error opening webcam",
-                                    Duration.MEDIUM, NotificationType.ERROR, null);
-                        });
-                    }
-                }
-            }).start();
-
+        /**
+         * Set the Person Bios.
+         *
+         * @param user
+         *            the {@link User}
+         */
+        public void setPersonBio(final User user) {
+            this.labelName.setText(user.getName());
+            this.labelSurname.setText(user.getSurname());
+            this.labelNickname.setText(user.getNickname());
+            this.labelAge.setText(" " + user.getAge());
+            this.labelTelephone.setText(user.getTel());
         }
 
+        /**
+         * Set the Profile Image.
+         *
+         * @param image
+         *            the {@link Image}
+         */
+        public void setProfileImageView(final Image image) {
+            this.imageViewPerson.setImage(image);
+        }
+    }
+
+    @Override
+    public void setProfileImageView(final Image image) {
+        this.personController.setProfileImageView(image);
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
 
 }

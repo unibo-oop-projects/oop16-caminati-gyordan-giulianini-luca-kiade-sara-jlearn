@@ -1,6 +1,14 @@
 package com.jlearn.view.ui;
 
+import com.jlearn.model.users.User;
 import com.jlearn.view.screens.StatisticsScreenController;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.ViewUtilities;
+
+import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.event.EventHandler;
+import javafx.scene.image.Image;
 
 /**
  * Inteface only for {@link StatisticsScreenController}
@@ -8,5 +16,36 @@ import com.jlearn.view.screens.StatisticsScreenController;
  * The controllers of the {@link ViewUtilities} must implements this interface.
  */
 public interface UIStatistics {
+    /**
+     * Set {@link User} bios.
+     *
+     * @param user
+     *            the {@link User} user
+     */
+    void setPersonStatistics(User user);
 
+    /**
+     * Set the profile{@link Image}.
+     *
+     * @param image
+     *            the {@link Image}
+     */
+    void setProfileImageView(Image image);
+
+    /**
+     * Show a popup message with title and gravity.
+     *
+     * @param title
+     *            the {@link String} title
+     * @param message
+     *            the {@link String} message
+     * @param secondsDuration
+     *            the {@link Duration} duration.
+     * @param notiType
+     *            the {@link NotificationType} duration
+     * @param ev
+     *            the {@link NotificationEvent} event
+     */
+    void showNotificationPopup(String title, String message, NotificationType.Duration secondsDuration,
+            NotificationType notiType, EventHandler<NotificationEvent> ev);
 }

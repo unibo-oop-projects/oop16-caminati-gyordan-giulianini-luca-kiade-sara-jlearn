@@ -33,7 +33,7 @@ public enum FXMLScreens {
     /**
      * Drawer {@link FXMLScreens} and {@link CSS}.
      */
-    DRAWER("/screens/DrawerCredits.fxml", "/sheets/DrawerSheets.css"),
+    DRAWER("/screens/MenuDrawer.fxml", "/sheets/DrawerSheets.css"),
 
     /**
      * Person {@link FXML} and {@link CSS}.

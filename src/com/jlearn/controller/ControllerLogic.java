@@ -1,5 +1,6 @@
 package com.jlearn.controller;
 
+import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
@@ -26,11 +27,23 @@ public interface ControllerLogic {
     void attacheMenuUI(UIMenu observedUI);
 
     /**
-     * Call view and give a new photo to it.
+     * <<<<<<< HEAD Call view and give a new photo to it.
      *
      * @param nickname
      *            the user nickname for select folder
      */
     void webCamPhoto(String nickname);
 
+    /*
+     * Get photo from {@link Webcam}.
+     */
+    void webCamPhoto();
+
+    /**
+     * Sign {@link User}.
+     *
+     * @param user
+     *            the {@link User}
+     */
+    void signUser(User user);
 }
