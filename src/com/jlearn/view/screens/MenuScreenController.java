@@ -82,14 +82,15 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.environment.displayScreen(FXMLScreens.MENU);
     }
 
-    @Override
-    public void addPlayerListView(final String nickname, final Image image) {
-        this.drawerController.addPlayerListView(nickname, image);
-    }
-
+    // ################################################ FROM CONTROLLER ###############################################
     @Override
     public void setProfileImageView(final Image image) {
         this.drawerController.setProfileImageView(image);
+    }
+
+    @Override
+    public void addPlayerListView(final String nickname, final Image image) {
+        this.drawerController.addPlayerListView(nickname, image);
     }
 
     @Override
@@ -169,14 +170,15 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             super.initialize();
         }
 
-        @FXML
-        private void webCamPhoto() {
-            this.controller.webCamPhoto();
-        }
-
+        // ########################################## TO CONTROLLER ###############################################
         @FXML // NOPMD
         void webCamPhotoRegister(final ActionEvent event) {
             this.webCamPhoto();
+        }
+
+        @FXML
+        private void webCamPhoto() {
+            this.controller.webCamPhoto();
         }
 
         @FXML // NOPMD
@@ -192,6 +194,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             }
         }
 
+        // ########################################### FROM VCONTROLLER #############################################
         /**
          * Set the profile {@link Image}.
          *

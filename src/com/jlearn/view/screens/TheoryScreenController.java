@@ -65,6 +65,7 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
         super.initialize();
     }
 
+    // ################################################ FROM CONTROLLER ###############################################
     @Override
     public void loadPdf(final String path) {
         LOG.debug("showing pdf" + path);
@@ -78,4 +79,5 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
             final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
         this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
+    // ################################################ TO CONTROLLER ###############################################
 }

@@ -72,10 +72,23 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
     }
 
+    // ################################################ FROM CONTROLLER ###############################################
     @Override
     public void setPersonStatistics(final User user) {
         this.personController.setPersonBio(user);
     }
+
+    @Override
+    public void setProfileImageView(final Image image) {
+        this.personController.setProfileImageView(image);
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+    }
+    // ################################################ TO CONTROLLER ###############################################
 
     // ###################################################___PERSON___################################################à
     /**
@@ -114,6 +127,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
             super.initialize();
         }
 
+        // ########################################## FROM CONTROLLER #############################################
         /**
          * Set the Person Bios.
          *
@@ -137,17 +151,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         public void setProfileImageView(final Image image) {
             this.imageViewPerson.setImage(image);
         }
-    }
-
-    @Override
-    public void setProfileImageView(final Image image) {
-        this.personController.setProfileImageView(image);
-    }
-
-    @Override
-    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
-            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
-        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+        // ############################################ TO CONTROLLER ############################################
     }
 
 }

@@ -57,7 +57,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     // private static final int N_LEVELS = 10;
     private static final int DIM_LIST_VIEW_WIDTH = 100;
 
-    // ____________________________________________________FXML VAR________________________________________________
+    // ################################################ FXML VAR ###############################################
     @FXML
     private JFXTabPane tabPane;
     @FXML
@@ -77,17 +77,17 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private PieChart pieChart;
 
-    // ____________________________________________________DRAWER VAR________________________________________________
+    // ################################################ DRAWER VAR ###############################################
     private BorderPane borderDrawer; // BACKGROUND FOR DRAWER //NOPMD
 
-    // ____________________________________________________HAMBURGER VAR________________________________________________
+    // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
 
-    // ____________________________________________________POPUP VAR________________________________________________
+    // ################################################ POPUP VAR ###############################################
     private Label menu1, menu2, menu3; // NOPMD
     private JFXPopup popup;
 
-    // ____________________________________________________LOCAL VAR________________________________________________
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment envirolment;
 
     /**

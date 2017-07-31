@@ -31,15 +31,16 @@ import javafx.scene.image.Image;
 public class ControllerLogicImpl implements ControllerLogic {
 
     private final Set<UIStatistics> uisStatistic;
-    private final FileManager       fileManager;
-    private final Set<UIMenu>       uisMenu;
-    private Webcam                  webcam;
-    private static final Logger     LOG          = Logger.getLogger(ControllerLogicImpl.class);
-    private Image                   im;
-    private static final int        MAX_AGE      = 120;
-    private static final String     PROFILE_NAME = "profile.png";
-    private static final String     IMAGE_FORMAT = "PNG";
-    private String                  actualNickname;
+
+    private final FileManager   fileManager;
+    private final Set<UIMenu>   uisMenu;
+    private Webcam              webcam;
+    private static final Logger LOG          = Logger.getLogger(ControllerLogicImpl.class);
+    private Image               im;
+    private static final int    MAX_AGE      = 120;
+    private static final String PROFILE_NAME = "profile.png";
+    private static final String IMAGE_FORMAT = "PNG";
+    private String              actualNickname;
 
     /**
      * The constructor.
@@ -141,6 +142,16 @@ public class ControllerLogicImpl implements ControllerLogic {
             user.toString();
             this.actualNickname = user.getNickname();
         }
+
+        // TODO Auto-generated method stub
+        System.out.println(user);
+        System.out.println(user.getName());
+        System.out.println(user.getSurname());
+        System.out.println(user.getNickname());
+        System.out.println(user.getAge());
+        System.out.println(user.getEmail());
+        System.out.println(user.getTel());
+
     }
 
 }
