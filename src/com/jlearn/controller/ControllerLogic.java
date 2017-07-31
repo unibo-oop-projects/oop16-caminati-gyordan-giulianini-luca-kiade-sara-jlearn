@@ -8,7 +8,7 @@ import com.jlearn.view.ui.UIStatistics;
  *
  */
 public interface ControllerLogic {
-    //METODI DEL LOGIC CONTROLLER
+    // METODI DEL LOGIC CONTROLLER
     /**
      * Attache the {@link UIStatistics}.
      *
@@ -24,4 +24,13 @@ public interface ControllerLogic {
      *            the {@link UIMenu} to change
      */
     void attacheMenuUI(UIMenu observedUI);
+
+    /**
+     * Call view and give a new photo to it.
+     *
+     * @param nickname
+     *            the user nickname for select folder
+     */
+    void webCamPhoto(String nickname);
+
 }
