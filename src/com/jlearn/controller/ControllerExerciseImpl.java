@@ -46,9 +46,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private final FileManager     fileManager;
     private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private static final String ANSWER_REGEX   = "*";
-    private static final String QUESTION_REGEX = "+";
-    private static final char   WORD_REGEX     = '#';
+    private static final String ANSWER_REGEX       = "+";
+    private static final String QUESTION_REGEX     = "*";
+    private static final char   WORD_REGEX         = '#';
+    private static final String EXERCISE_DELIMITER = "----";
 
     /**
      * The constructor.
@@ -81,7 +82,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void pauseTimer() {
-        this.readUserFile();
         this.agentTimer.pauseTimer();
 
     }
@@ -170,41 +170,23 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * }
      */
 
-    @Override
-    public void readEsCsv(final int num) {
-        try {
-            this.fileManager.getCsvExerciseReader(num);
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
-
-    }
-
     private void fileNotFoundExp(final FileNotFoundException e) {
-        this.uiExercise.forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found",
-                Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> ControllerExerciseImpl.LOG.debug("File not present error! :" + e.getMessage(), e)));
+        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("I/O Error",
+                "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR, null));
         LOG.error("File not present error! :" + e.getMessage(), e);
-        e.printStackTrace();
-
     }
 
     private void strangeIOExp(final IOException e) {
-        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error",
-                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> ControllerExerciseImpl.LOG.debug("IO Critical error! :" + e.getMessage(), e)));
-        LOG.error("IO Critical error! :" + e.getMessage(), e);
-        e.printStackTrace();
+        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("Strange I/O Error",
+                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR, null));
+        LOG.error("File not present error! :" + e.getMessage(), e);
 
     }
 
     private void strangeExp(final Exception e) {
-        this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error, see log.",
-                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> ControllerExerciseImpl.LOG.debug("Critical error! :" + e.getMessage(), e)));
-        LOG.error("Critical error! :" + e.getMessage(), e);
+        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("Strange Error, see log.",
+                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR, null));
+        LOG.error("File not present error! :" + e.getMessage(), e);
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
@@ -227,7 +209,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
                 for (final String field : record) {
 
-                    if (field.contains("---")) {
+                    if (field.contains(EXERCISE_DELIMITER)) {
 
                         this.addQuestionModel(dom, exB, listaRisp);
 
@@ -242,7 +224,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                             break;
 
                         case 2:
-                            mapViewDom.put(ExerciseType.COMPLETE, new ArrayList<>(listaDom));
+
                             this.setMapDom(es, mapViewDom, listaDom, exB);
                             break;
 
@@ -278,7 +260,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
             }
             System.out.println(mapViewDom);
-            this.uiExercise.forEach(t -> t.setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo)));
+            this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
+                    .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo)));
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {

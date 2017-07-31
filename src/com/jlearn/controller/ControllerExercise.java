@@ -72,14 +72,6 @@ public interface ControllerExercise {
     void writeUserFileFromParam(String name, String surname, String nickname, int age);
 
     /**
-     * Give the BufferedReader of the selected Es.csv file.
-     *
-     * @param num
-     *            the number of Es*.csv want read
-     */
-    void readEsCsv(int num);
-
-    /**
      * The module number is selected.
      *
      * @param selectedIndex
