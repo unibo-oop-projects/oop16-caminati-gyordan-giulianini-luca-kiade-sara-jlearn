@@ -99,6 +99,7 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
         this.initLabels();
         this.setButtons();
         this.initListView();
+        this.initTab();
     }
 
     private void setButtons() {
@@ -115,18 +116,23 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
 
     }
 
+    private void initTab() {
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_CIRCLE, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_LIST, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PERSON_ADD, IconDim.MEDIUM));
+    }
+
     private void initLabels() {
-        this.labelAge.setGraphic(ViewUtilities.iconSetter(Material.LOCATION_CITY, IconDim.SMALLER));
-        this.labelEmail.setGraphic(ViewUtilities.iconSetter(Material.PHONE, IconDim.SMALLER));
-        this.labelName.setGraphic(ViewUtilities.iconSetter(Material.EMAIL, IconDim.SMALLER));
-        this.labelSurname.setGraphic(ViewUtilities.iconSetter(Material.ALARM, IconDim.SMALLER));
-        this.labelNickname.setGraphic(ViewUtilities.iconSetter(Material.CHAT, IconDim.SMALLER));
-        this.labelTelephone.setGraphic(ViewUtilities.iconSetter(Material.ALBUM, IconDim.SMALLER));
+        this.labelName.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALLER));
+        this.labelSurname.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALLER));
+        this.labelNickname.setGraphic(ViewUtilities.iconSetter(Material.PERM_IDENTITY, IconDim.SMALLER));
+        this.labelEmail.setGraphic(ViewUtilities.iconSetter(Material.EMAIL, IconDim.SMALLER));
+        this.labelAge.setGraphic(ViewUtilities.iconSetter(Material.CAKE, IconDim.SMALLER));
+        this.labelTelephone.setGraphic(ViewUtilities.iconSetter(Material.PHONE, IconDim.SMALLER));
 
     }
 
     private void initListView() {
-        JFXDepthManager.setDepth(this.playersListview, 10);
         ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
         this.addPlayerListView("Luca Giulio");
     }

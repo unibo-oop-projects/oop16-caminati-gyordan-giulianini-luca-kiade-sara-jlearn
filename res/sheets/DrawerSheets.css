@@ -5,6 +5,7 @@
 }
 #register-button {
 	-fx-background-radius: 40;
+	-fx-padding: 0 0 10 0;
 }
 #player-listView-border {
 	-fx-max-width: 300;

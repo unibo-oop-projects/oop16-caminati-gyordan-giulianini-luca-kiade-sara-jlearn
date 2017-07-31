@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import org.kordamp.ikonli.material.Material;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.ViewUtilities;
@@ -14,7 +13,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.paint.Color;
 
 /**
  * Abstract Controller..
@@ -23,12 +21,9 @@ public class AbstractPersonScreenController {
     @FXML
     private AnchorPane mainPersonPane; // NOPMD
     @FXML
-    private JFXButton webCamButton;
-    @FXML
     private ImageView imageViewPerson; // NOPMD
-
     @FXML
-    private Label label1, label2, label3, label4, label5, label6; // NOPMD
+    private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
 
     private final FXEnvironment environment; // NOPMD
 
@@ -58,18 +53,15 @@ public class AbstractPersonScreenController {
     }
 
     private void initLabels() {
-        this.label1.setGraphic(ViewUtilities.iconSetter(Material.LOCATION_CITY, IconDim.SMALLER));
-        this.label2.setGraphic(ViewUtilities.iconSetter(Material.PHONE, IconDim.SMALLER));
-        this.label3.setGraphic(ViewUtilities.iconSetter(Material.EMAIL, IconDim.SMALLER));
-        this.label4.setGraphic(ViewUtilities.iconSetter(Material.ALARM, IconDim.SMALLER));
-        this.label5.setGraphic(ViewUtilities.iconSetter(Material.CHAT, IconDim.SMALLER));
-        this.label6.setGraphic(ViewUtilities.iconSetter(Material.ALBUM, IconDim.SMALLER));
+        this.labelName.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALLER));
+        this.labelSurname.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALLER));
+        this.labelNickname.setGraphic(ViewUtilities.iconSetter(Material.PERM_IDENTITY, IconDim.SMALLER));
+        this.labelEmail.setGraphic(ViewUtilities.iconSetter(Material.EMAIL, IconDim.SMALLER));
+        this.labelAge.setGraphic(ViewUtilities.iconSetter(Material.CAKE, IconDim.SMALLER));
+        this.labelTelephone.setGraphic(ViewUtilities.iconSetter(Material.PHONE, IconDim.SMALLER));
     }
 
     private void initButtons() {
-        this.webCamButton.setRipplerFill(Color.BLUE);
-        this.webCamButton.setGraphic(ViewUtilities.iconSetter(Material.PHOTO_CAMERA, IconDim.SMALL));
-        JFXDepthManager.setDepth(this.webCamButton, 4);
         JFXDepthManager.setDepth(this.imageViewPerson, 4);
     }
 }
