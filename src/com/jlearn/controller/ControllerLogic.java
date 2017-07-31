@@ -1,5 +1,6 @@
 package com.jlearn.controller;
 
+import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
@@ -27,14 +28,6 @@ public interface ControllerLogic {
     void attacheMenuUI(UIMenu observedUI);
 
     /**
-     *
-     *
-     * @param nickname
-     *            the user nickname for select folder
-     */
-    void webCamPhoto(String nickname);
-
-    /*
      * Get photo from {@link Webcam}.
      */
     void webCamPhoto();

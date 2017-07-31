@@ -32,13 +32,12 @@ public class FileManagerImpl implements FileManager {
     private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
     private static final String STD_DIR_ES      = "/file/Es";
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
-
     /**
-     * Prepare the file for the first lunch.
-     *
-     * @throws IOException
-     *             {@link IOException} an error with the file
-     **/
+     * only clean code.
+     */
+    public static final String  PATH_SEP        = System.getProperty("file.separator");
+
+    @Override
     public void constructDirApp() throws IOException {
         try {
 

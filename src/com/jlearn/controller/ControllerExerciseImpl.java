@@ -64,7 +64,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     public ControllerExerciseImpl() throws IOException {
         this.agentAudio = new AudioAgent();
         this.fileManager = new FileManagerImpl();
-
+        this.fileManager.constructDirApp();
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(100, "Timer");

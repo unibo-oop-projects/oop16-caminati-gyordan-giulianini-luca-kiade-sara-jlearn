@@ -13,6 +13,14 @@ import java.io.ObjectOutputStream;
  */
 public interface FileManager {
     /**
+     * Prepare the file for the first lunch.
+     *
+     * @throws IOException
+     *             {@link IOException} an error with the file
+     **/
+    void constructDirApp() throws IOException;
+
+    /**
      *
      * @param nickname
      *            {@link String} the name of the folder

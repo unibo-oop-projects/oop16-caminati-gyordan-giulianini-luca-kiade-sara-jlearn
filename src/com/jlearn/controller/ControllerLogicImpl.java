@@ -12,12 +12,17 @@ import javax.imageio.ImageIO;
 import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
+import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
+import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.scene.image.Image;
 
 /**
@@ -26,18 +31,22 @@ import javafx.scene.image.Image;
 public class ControllerLogicImpl implements ControllerLogic {
 
     private final Set<UIStatistics> uisStatistic;
+    private final FileManager       fileManager;
     private final Set<UIMenu>       uisMenu;
     private Webcam                  webcam;
     private static final Logger     LOG          = Logger.getLogger(ControllerLogicImpl.class);
     private Image                   im;
-    private static final String     PATH_SEP     = System.getProperty("file.separator");
+    private static final int        MAX_AGE      = 120;
     private static final String     PROFILE_NAME = "profile.png";
     private static final String     IMAGE_FORMAT = "PNG";
+    private String                  actualNickname;
 
     /**
      * The constructor.
      */
     public ControllerLogicImpl() {
+        this.fileManager = new FileManagerImpl();
+        this.actualNickname = "";
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
     }
@@ -54,56 +63,84 @@ public class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void webCamPhoto(final String nickname) {
-
-        new Thread(() -> {
-
-            if (Webcam.getDefault() != null) {
-                this.webcam = Webcam.getDefault();
-                this.webcam.open();
-                try {
-                    ImageIO.write(this.webcam.getImage(), IMAGE_FORMAT,
-                            new File(FileManagerImpl.getDefPath() + PATH_SEP + nickname + PATH_SEP + PROFILE_NAME));
-                    final InputStream is = new FileInputStream(
-                            new File(FileManagerImpl.getDefPath() + PATH_SEP + nickname + PATH_SEP + PROFILE_NAME));
-                    this.im = new Image(is);
-                    is.close();
-                    this.webcam.close();
-
-                } catch (final IOException e) {
-                    LOG.error("Webcam Error :", e);
-                    /*
-                     * Platform.runLater(() -> { this.uisStatistic.forEach(x ->
-                     * x.showNotificationPopup("Webcam Error",
-                     * "Error opening webcam", Duration.MEDIUM,
-                     * NotificationType.ERROR, null); });
-                     */
-                }
-            } else {
-                LOG.error("Nessuna webcam trovata!");
-            }
-        }).start();
-        if (this.im == null) {
-            LOG.debug("Nessuna immagine fornita da webcam");
+    public void webCamPhoto() {
+        if (this.actualNickname.isEmpty()) {
+            this.showPopUp("Nessun Utente selezionato", "Selezionare un utente", Duration.MEDIUM,
+                    NotificationType.ERROR, null);
         } else {
+            try {
+                this.fileManager.createFolder(this.actualNickname);
+            } catch (final IOException e1) {
+                this.showPopUp("Error", "Strange Error see log", Duration.MEDIUM, NotificationType.ERROR, null);
+                LOG.error("Stange error", e1);
+            }
+            new Thread(() -> {
+
+                if (Webcam.getDefault() != null) {
+                    this.webcam = Webcam.getDefault();
+                    this.webcam.open();
+                    try {
+                        ImageIO.write(this.webcam.getImage(), IMAGE_FORMAT,
+                                new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
+                                        + FileManagerImpl.PATH_SEP + PROFILE_NAME));
+                        final InputStream is = new FileInputStream(
+                                new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
+                                        + FileManagerImpl.PATH_SEP + PROFILE_NAME));
+                        this.im = new Image(is);
+                        is.close();
+                        this.webcam.close();
+
+                    } catch (final IOException e) {
+                        LOG.error("Webcam Error :", e);
+                        this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
+                                null);
+                    }
+                } else {
+                    LOG.error("Nessuna webcam trovata!");
+                }
+            }).start();
+
             LOG.debug("Immagine fornita correttamente");
             Platform.runLater(() -> {
-
+                this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
             });
-            // this.uisStatistic.forEach(x -> x.updateProfileImage(this.im));
         }
-
     }
 
-    @Override
-    public void webCamPhoto() {
-        // TODO Auto-generated method stub
+    private void showPopUp(final String title, final String message, final NotificationType.Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        Platform.runLater(() -> {
+            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup(title, message,
+                    secondsDuration, notiType, ev));
+        });
+
     }
 
     @Override
     public void signUser(final User user) {
-        // TODO Auto-generated method stub
-        System.out.println(user);
+
+        System.out.println(user.getAge());
+        System.out.println(user.getEmail());
+        System.out.println(user.getName());
+
+        System.out.println(user.getNickname());
+
+        System.out.println(user.getSurname());
+
+        System.out.println(user.getTel());
+        if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
+            this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
+        } else if (user.getName().matches(".*\\d.*")) {
+            this.showPopUp("Nome Errato!", "Nessun numero nel nome!", Duration.MEDIUM, NotificationType.ERROR, null);
+        } else if (user.getSurname().matches(".*\\d.*")) {
+            this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
+                    null);
+        } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
+            this.showPopUp("Telefono Errato!", "Solo 10 numeri!", Duration.MEDIUM, NotificationType.ERROR, null);
+        } else {
+            user.toString();
+            this.actualNickname = user.getNickname();
+        }
     }
 
 }
