@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
+import com.jlearn.model.users.User;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
@@ -102,6 +103,11 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         protected void initialize() {
             super.initialize();
         }
+    }
+
+    @Override
+    public void setPersonStatistics(final User user) {
+        // TODO Auto-generated method stub
     }
 
 }
