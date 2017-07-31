@@ -27,7 +27,7 @@ public interface ControllerLogic {
     void attacheMenuUI(UIMenu observedUI);
 
     /**
-     * <<<<<<< HEAD Call view and give a new photo to it.
+     *
      *
      * @param nickname
      *            the user nickname for select folder

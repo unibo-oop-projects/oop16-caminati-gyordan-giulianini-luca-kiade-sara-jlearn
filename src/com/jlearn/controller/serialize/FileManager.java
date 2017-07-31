@@ -23,6 +23,12 @@ public interface FileManager {
      */
     void createFolder(String nickname) throws IOException;
 
+    /**
+     * Create new stats file for the selected user.
+     *
+     * @throws IOException
+     *             can't create file stats.
+     */
     void createStats() throws IOException;
 
     /**
