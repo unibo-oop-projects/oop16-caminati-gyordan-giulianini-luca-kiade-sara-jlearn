@@ -11,7 +11,7 @@ import java.util.Map;
 public class ExerciseBuilderImpl implements ExerciseBuilder {
 
     private final Map<String, List<String>> questAndAns;
-    private boolean built;
+    private boolean                         built;
 
     /**
      *
@@ -30,7 +30,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
         }
 
         if (this.checkQuestPresence(quest)) {
-            throw new IllegalArgumentException("This question has already been registered");
+            throw new IllegalArgumentException(quest + "This question has already been registered");
         }
 
         this.questAndAns.put(quest, answers);

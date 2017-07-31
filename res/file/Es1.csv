@@ -1,28 +1,26 @@
-Stock Name,Company Name      #  V
-AXP,American Express Co			#  V
-BA,Boeing Co						#  V
-CAT,Caterpillar Inc #  F
-BA,Boeing Co						#  V
---------------------------------------------------
-CXXXC #A#B#C#D # +A
- AVCB #A#B#C#D #+A
-E4TGQE #A#B#C#D # C+
-AFDTRHTY #A#B#C#D #+C 
-E4TGQE #A#B#C#D # C+
-----------------------------------------------------
-CAT,Caterpillar_____Inc #  SDF
-CSC, Cisco Systems______Inc		#  SDF
-CVX,Chevron_____Corp		#  JHGJ
-DD,Dupont E I De Nemours_______& Co		#  HKJ
-CVX,Chevron_____Corp		#  JHGJ
-----------------------------------------------------------
-Stock Name,Company Name 	#V
-Stock Name,Company Name		#F
-Stock Name,Company Name	#	V
-Stock Name,Company Name	#	F
-Stock Name,Company Name	#	V
-----------------------------------------------------------
-
-
+*Stock Name,CompaGny Name      #  V+
+*AXP,American JExpress Co			#  V+
+*BA,Boeing V Co						#  V+
+*CAT,CaterpillNar Inc #  F+
+*BA,Boeing,. Co						#  V+
+-------------------------
+*CDXXXC #A#B#C#D # +A
+*AVCCB #A#B#C#D #+A
+*E4CTGQE #A#B#C#D # C+
+*AMFVDTRHTY #A#B#C#D #+C 
+*E4BTGQE #A#B#C#D # C+
+-------------------------
+*CDAT,Caterpillar_____Inc #  SDF+
+*CSASC, _____ Systems______Inc		#  SDF+ # vgfgf+
+*CAVX,Chevron_____Corp		#  JHGJ+
+*DXD,______ E I De Nemours_______& Co		#  HKJ+ # gdgh+
+*CVXD,Chevron_____Corp		#  JHGJ+
+-------------------------
+*StocGk Name,Company Name 	#V+
+*StocJk Name,Company Name		#F+
+*StoKck Name,Company Name	#	V+
+*Sto,ck Name,Company Name	#	F+
+*StoRck Name,Company Name	#	V+
+-------------------------
 
 

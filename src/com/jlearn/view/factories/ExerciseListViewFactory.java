@@ -17,7 +17,8 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 
 /**
- * A simil factory class for the creation of gui components ({@link JFXListView}).
+ * A simil factory class for the creation of gui components
+ * ({@link JFXListView}).
  */
 public final class ExerciseListViewFactory {
     private ExerciseListViewFactory() {
