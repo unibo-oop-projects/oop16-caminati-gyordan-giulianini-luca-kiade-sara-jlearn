@@ -23,9 +23,10 @@ import javafx.fxml.FXMLLoader;
  *
  */
 public final class TheoryScreenController extends AbstractTheoryScreenController implements UITheory {
+    // ################################################ FXML VAR ###############################################
 
-    // ____________________________________________________LOCAL VAR________________________________________________
-    private final FXEnvironment envirolment;
+    // ################################################ LOCAL VAR ###############################################
+    private final FXEnvironment envirolment; // NOPMD
     private final ControllerExercise controller; // NOPMD
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
@@ -40,7 +41,7 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public TheoryScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
-        super(envirolment, controller);
+        super(envirolment);
         this.envirolment = envirolment;
         this.envirolment.loadScreen(FXMLScreens.THEORY, this);
         this.controller = controller;

@@ -1,5 +1,7 @@
 package com.jlearn.view.screens.abstracts;
 
+import java.io.IOException;
+
 import org.controlsfx.control.Rating;
 
 import com.jlearn.controller.ControllerExercise;
@@ -20,12 +22,12 @@ import javafx.scene.Node;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public abstract class AbstractDrawerScreenController {
+public abstract class AbstractDrawerScreenController { // NOPMD
 
-    // ____________________________________________________FXML VAR________________________________________________
+    // ################################################ FXML VAR ###############################################
     @FXML
     private Rating ratings;
-    // ____________________________________________________LOCAL VAR________________________________________________
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
 
     /**
@@ -40,9 +42,14 @@ public abstract class AbstractDrawerScreenController {
         this.environment.loadScreen(FXMLScreens.DRAWER, this);
     }
 
+    /**
+     * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
+     *
+     * @throws IOException
+     *             Expception
+     */
     @FXML
-    private void initialize() { // NOPMD
-
+    protected void initialize() { // NOPMD
         // SET THE HANDLER
         this.setHandlers();
     }

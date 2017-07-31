@@ -17,12 +17,12 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ExerciseFactory;
 import com.jlearn.view.factories.ExerciseListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
-import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
+import com.sun.xml.internal.ws.api.pipe.Engine;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -46,11 +46,11 @@ import javafx.scene.web.WebView;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public abstract class AbstractTheoryScreenController implements UITheory {
+public abstract class AbstractTheoryScreenController {
 
     private static final int N_LEVELS = 10;
 
-    // ____________________________________________________FXML VAR________________________________________________
+    // ################################################ FXML VAR ###############################################
 
     @FXML
     private JFXButton menuButton;
@@ -71,40 +71,33 @@ public abstract class AbstractTheoryScreenController implements UITheory {
     @FXML
     private BorderPane borderTheory;
 
-    // ____________________________________________________DRAWER VAR________________________________________________
+    // ################################################ DRAWER VAR ###############################################
     private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
 
-    // ____________________________________________________HAMBURGER VAR________________________________________________
+    // ################################################ HAMBUGER VAR ################################################
     private HamburgerBackArrowBasicTransition hambTrans;
 
-    // ____________________________________________________POPUP VAR________________________________________________
+    // ################################################ POPUP VAR ###############################################
     private final JFXPopup popup = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
 
-    // ____________________________________________________BROWSER VAR________________________________________________
+    // ################################################ BROWSER VAR ###############################################
     private WebEngine engine;
     private WebView browser;
 
-    // ____________________________________________________LOCAL VAR________________________________________________
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment envirolment;
-    private final ControllerExercise controller; // NOPMD
 
     /**
      * The constructor of the controller.
      *
      * @param envirolment
      *            the {@link FXEnvironment}
-     * @param controller
-     *            the {@link ControllerExercise}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public AbstractTheoryScreenController(final FXEnvironment envirolment, final ControllerExercise controller) {
+    public AbstractTheoryScreenController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
-        this.envirolment.loadScreen(FXMLScreens.THEORY, this);
-        this.controller = controller;
-        this.controller.toString();
-
     }
 
     /**
@@ -113,7 +106,6 @@ public abstract class AbstractTheoryScreenController implements UITheory {
      * @throws IOException
      *             Expception
      */
-
     @FXML
     public void initialize() {
         // INIT GRAPHICS
@@ -128,6 +120,7 @@ public abstract class AbstractTheoryScreenController implements UITheory {
         this.initBrowser();
     }
 
+    // ################################################ INIT ###################################################
     private void initGraphics() {
         // TABS
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
@@ -185,7 +178,7 @@ public abstract class AbstractTheoryScreenController implements UITheory {
         });
     }
 
-    // ################################################END INIT###################################################
+    // ################################################ HANDLERS ###################################################
 
     /**
      * Handle the back hamburger action.
@@ -245,15 +238,7 @@ public abstract class AbstractTheoryScreenController implements UITheory {
         }
     }
 
-    // ################################################END HANDLERS###################################################
-    /**
-     * Get the Browser.
-     *
-     * @return the {@link WebEngine}
-     */
-    public WebEngine getEngine() {
-        return this.engine;
-    }
+    // ########################################### GETTERS AND ABSTRACT ###########################################
 
     /**
      * Load the Pdf into the browser.
@@ -262,5 +247,14 @@ public abstract class AbstractTheoryScreenController implements UITheory {
      *            the {@link String} path
      */
     public abstract void loadPdf(String path);
+
+    /**
+     * The {@link Engine}.
+     *
+     * @return the {@link Engine}
+     */
+    public WebEngine getEngine() {
+        return this.engine;
+    }
 
 }

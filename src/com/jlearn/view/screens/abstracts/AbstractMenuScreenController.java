@@ -6,7 +6,6 @@ import org.controlsfx.control.ToggleSwitch;
 
 import com.jfoenix.controls.JFXDrawer;
 import com.jlearn.controller.ControllerExercise;
-import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIMenu;
@@ -30,7 +29,6 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
 /**
@@ -46,7 +44,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
 
     private static final double MENU_ITEM_SIZE = 50;
 
-    // ____________________________________________________FXML VAR________________________________________________
+    // ################################################ FXML VAR ###############################################
     @FXML
     private ToggleSwitch buttonCredits;
     @FXML
@@ -55,15 +53,14 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     private VBox vboxCenter;
     @FXML
     private HBox hboxCenter;
-    // ____________________________________________________MENU VAR________________________________________________
+    // ################################################ MENU VAR ###############################################
     private RadialMenu menu;
     private RadialMenuItem menuTheory;
     private RadialMenuItem menuPractice;
     private RadialMenuItem menuSettings;
 
-    // ____________________________________________________LOCAL VAR________________________________________________
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment envirolment;
-    private final ControllerLogic controller;
     private int easterEgg;
 
     /**
@@ -71,36 +68,30 @@ public abstract class AbstractMenuScreenController implements UIMenu {
      *
      * @param envirolment
      *            the {@link FXEnvironment}
-     * @param controller
-     *            the {@link ControllerLogic}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public AbstractMenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller)
-            throws IOException {
-        // SETTING ENVIRONMENT
-
-        this.controller = controller;
+    public AbstractMenuScreenController(final FXEnvironment envirolment) throws IOException {
         this.envirolment = envirolment;
-
-        // LOADING THE MENU SCREEN AND DRAWER
         this.envirolment.loadScreen(FXMLScreens.MENU, this);
 
     }
 
+    /**
+     * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
+     *
+     * @throws IOException
+     *             Expception
+     */
     @FXML
-    private void initialize() throws IOException { // NOPMD
+    protected void initialize() throws IOException { // NOPMD
+        // INIT THE DRAWER
         this.buildDrawer();
+        // INIT THE MENU
         this.createMenu();
-        this.controller.getClass(); // GOAWAYWARNING
     }
 
-    /**
-     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Stage}.
-     */
-    public void show() {
-        this.envirolment.displayScreen(FXMLScreens.MENU);
-    }
+    // ################################################ INIT ###############################################
 
     // SET DRAWER IN WINDOW
     private void buildDrawer() throws IOException {
@@ -141,6 +132,26 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
         this.menuSettings.setOnMouseClicked(this::handleMenuEvent);
 
+    }
+
+    // ################################################ HANDLERS ###############################################
+
+    private void esterEggTransition() {
+        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
+        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
+
+        scale.setCycleCount(Animation.INDEFINITE);
+        rotate.setCycleCount(Animation.INDEFINITE);
+
+        // CHECKSTYLE:OFF Magicnumber
+        scale.setAutoReverse(true);
+        scale.setToX(-2);
+        scale.setToY(-2);
+
+        rotate.setToAngle(360);
+        scale.play();
+        rotate.play();
+        // CHECKSTYLE:ON Magicnumber
     }
 
     private void handleMenuEvent(final Event event) {
@@ -196,23 +207,5 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         } else {
             this.menuDrawer.close();
         }
-    }
-
-    private void esterEggTransition() {
-        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
-        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
-
-        scale.setCycleCount(Animation.INDEFINITE);
-        rotate.setCycleCount(Animation.INDEFINITE);
-
-        // CHECKSTYLE:OFF Magicnumber
-        scale.setAutoReverse(true);
-        scale.setToX(-2);
-        scale.setToY(-2);
-
-        rotate.setToAngle(360);
-        scale.play();
-        rotate.play();
-        // CHECKSTYLE:ON Magicnumber
     }
 }
