@@ -73,7 +73,6 @@ public abstract class AbstractMenuScreenController implements UIMenu {
      */
     public AbstractMenuScreenController(final FXEnvironment envirolment) throws IOException {
         this.envirolment = envirolment;
-        this.envirolment.loadScreen(FXMLScreens.MENU, this);
 
     }
 
