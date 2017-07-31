@@ -1,15 +1,23 @@
 package com.jlearn.view.screens.abstracts;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.factories.ListViewFactory;
+import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
@@ -18,6 +26,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
@@ -37,6 +46,9 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     // ################################################ FXML VAR ###############################################
     @FXML
     private BorderPane menuDrawerPane; // NOPMD
+    @FXML
+    private JFXTabPane tabPane; // NOPMD
+
     // ################################################ TAB 1 ###############################################
     @FXML
     private AnchorPane playerLoginMainPane, backgroundLoginPlayerPane; // NOPMD
@@ -58,7 +70,9 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
     // ################################################ TAB 3 ###############################################
     @FXML
-    private JFXListView<BorderPane> playersListview; // NOPMD
+    private JFXScrollPane scrollPane;
+    @FXML
+    private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
@@ -84,6 +98,7 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     protected void initialize() { // NOPMD
         this.initLabels();
         this.setButtons();
+        this.initListView();
     }
 
     private void setButtons() {
@@ -110,4 +125,26 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
 
     }
 
+    private void initListView() {
+        JFXDepthManager.setDepth(this.playersListview, 10);
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
+        this.addPlayerListView("Luca Giulio");
+    }
+
+    /**
+     * ciao .
+     *
+     * @param nickname
+     *            the {@link String} nickname
+     */
+    public void addPlayerListView(final String nickname) {
+        try {
+            InputStream is;
+            is = new FileInputStream(new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
+            final Image image = new Image(is);
+            ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
+        } catch (final FileNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
 }

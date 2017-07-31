@@ -14,7 +14,7 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ExerciseListViewFactory;
+import com.jlearn.view.factories.ListViewBehaviour;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.ExerciseType;
@@ -124,10 +124,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @FXML
     private void sendDataToConroller(final ActionEvent event) { // NOPMD
         final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
-        mappaOut.put(ExerciseType.TRUE_FALSE, ExerciseListViewFactory.getTrueFalse(this.trueFalseListView));
-        mappaOut.put(ExerciseType.COMPLETE, ExerciseListViewFactory.getTextCompleteAnswer(this.compListView));
-        mappaOut.put(ExerciseType.MULTI, ExerciseListViewFactory.getComboAnswer(this.multiListView));
-        mappaOut.put(ExerciseType.AUDIO, ExerciseListViewFactory.getTrueFalse(this.audioListView));
+        mappaOut.put(ExerciseType.TRUE_FALSE, ListViewBehaviour.getTrueFalse(this.trueFalseListView));
+        mappaOut.put(ExerciseType.COMPLETE, ListViewBehaviour.getTextCompleteAnswer(this.compListView));
+        mappaOut.put(ExerciseType.MULTI, ListViewBehaviour.getComboAnswer(this.multiListView));
+        mappaOut.put(ExerciseType.AUDIO, ListViewBehaviour.getTrueFalse(this.audioListView));
         this.controller.getViewModule(mappaOut);
         this.resetScreen();
         this.environment.showNotificationPopup("COMPLETED", "Exercise completed, data sent", Duration.MEDIUM,
@@ -178,23 +178,23 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @Override
     public void setViewModule(final QuestionToView dataOutToView) {
-        ExerciseListViewFactory.fillQuestionListView(this.trueFalseListView,
+        ListViewBehaviour.fillQuestionListView(this.trueFalseListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.TRUE_FALSE));
-        ExerciseListViewFactory.fillQuestionListView(this.multiListView,
+        ListViewBehaviour.fillQuestionListView(this.multiListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.MULTI));
-        ExerciseListViewFactory.fillQuestionListView(this.compListView,
+        ListViewBehaviour.fillQuestionListView(this.compListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.COMPLETE));
-        ExerciseListViewFactory.fillQuestionListView(this.audioListView,
+        ListViewBehaviour.fillQuestionListView(this.audioListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
-        ExerciseListViewFactory.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
+        ListViewBehaviour.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
     }
 
     @Override
     public void resetScreen() {
-        ExerciseListViewFactory.resetTrueFalseAnswer(this.trueFalseListView);
-        ExerciseListViewFactory.resetTrueFalseAnswer(this.audioListView);
-        ExerciseListViewFactory.resetComboBox(this.multiListView);
-        ExerciseListViewFactory.resetCompleteTextField(this.compListView);
+        ListViewBehaviour.resetTrueFalseAnswer(this.trueFalseListView);
+        ListViewBehaviour.resetTrueFalseAnswer(this.audioListView);
+        ListViewBehaviour.resetComboBox(this.multiListView);
+        ListViewBehaviour.resetCompleteTextField(this.compListView);
         // this.tabPane.setDisable(true);
         this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }

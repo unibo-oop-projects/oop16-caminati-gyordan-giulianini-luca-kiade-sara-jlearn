@@ -146,7 +146,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
         }
 
-        @FXML
+        @FXML // NOPMD
         void webCamPhotoRegister(final ActionEvent event) {
             this.webCamPhoto();
         }

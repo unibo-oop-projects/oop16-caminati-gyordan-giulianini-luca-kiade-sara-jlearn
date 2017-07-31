@@ -6,3 +6,12 @@
 #register-button {
 	-fx-background-radius: 40;
 }
+#player-listView-border {
+	-fx-max-width: 300;
+	-fx-max-height: 50;
+	-fx-min-width: 350;
+}
+#player-listView-label {
+	-fx-padding: 20;
+	-fx-font-size: 20;
+}

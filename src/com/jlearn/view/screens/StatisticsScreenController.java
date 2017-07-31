@@ -85,7 +85,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         @FXML
         private AnchorPane mainPersonPane; // NOPMD
         @FXML
-        private JFXButton webCamButton;
+        private JFXButton webCamButton; // NOPMD
         @FXML
         private ImageView imageViewPerson; // NOPMD
 

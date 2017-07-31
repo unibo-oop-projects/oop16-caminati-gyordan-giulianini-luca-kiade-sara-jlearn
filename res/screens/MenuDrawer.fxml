@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
-<?import com.jfoenix.controls.JFXListView?>
+<?import com.jfoenix.controls.JFXScrollPane?>
 <?import com.jfoenix.controls.JFXTextField?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tab?>
@@ -18,7 +19,7 @@
       <Blend />
    </effect>
    <center>
-      <TabPane BorderPane.alignment="CENTER">
+      <JFXTabPane fx:id="tabPane" BorderPane.alignment="CENTER">
          <tabs>
             <Tab closable="false" text="Player">
               <content>
@@ -43,7 +44,7 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <JFXListView fx:id="playersListview" layoutX="47.0" layoutY="44.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <JFXScrollPane fx:id="scrollPane" layoutX="137.0" layoutY="131.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
                      </children>
                   </AnchorPane>
               </content>
@@ -83,6 +84,6 @@
                </content>
             </Tab>
          </tabs>
-      </TabPane>
+      </JFXTabPane>
    </center>
 </BorderPane>

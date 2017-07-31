@@ -16,9 +16,10 @@ import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ExerciseListViewFactory;
-import com.jlearn.view.factories.ExerciseScrollPaneFactory;
 import com.jlearn.view.factories.GeneralFactory;
+import com.jlearn.view.factories.ListViewBehaviour;
+import com.jlearn.view.factories.ListViewFactory;
+import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -135,18 +136,18 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.initGraphicTab();
 
         // INIT SCROLLING
-        ExerciseScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
-        ExerciseScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
-        ExerciseScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
-        ExerciseScrollPaneFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
+        ScrollPaneFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
         // BUILDING THE LISTVIEWS
-        ExerciseListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
-        ExerciseListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
-        ExerciseListViewFactory.buildCompListView(this.compListView, N_LIST_ITEMS);
-        ExerciseListViewFactory.buildTrueFalseListView(this.audioListView, N_LIST_ITEMS);
+        ListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
+        ListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
+        ListViewFactory.buildCompListView(this.compListView, N_LIST_ITEMS);
+        ListViewFactory.buildTrueFalseListView(this.audioListView, N_LIST_ITEMS);
         // SETTING LISTVIEW BEHAVIOUR
-        ExerciseListViewFactory.setTrueFalseBehaviour(this.trueFalseListView);
-        ExerciseListViewFactory.setTrueFalseBehaviour(this.audioListView);
+        ListViewBehaviour.setTrueFalseBehaviour(this.trueFalseListView);
+        ListViewBehaviour.setTrueFalseBehaviour(this.audioListView);
     }
 
     // ############################################# INIT ###################################################
@@ -170,7 +171,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initListView() {
-        ExerciseListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
 
     }
 

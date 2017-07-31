@@ -13,9 +13,9 @@ import javafx.scene.layout.StackPane;
 /**
  * Static Factory for {@link ExerciseScreenController}.
  */
-public final class ExerciseScrollPaneFactory {
+public final class ScrollPaneFactory {
 
-    private ExerciseScrollPaneFactory() {
+    private ScrollPaneFactory() {
     }
 
     /**
