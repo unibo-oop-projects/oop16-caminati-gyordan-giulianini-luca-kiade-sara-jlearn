@@ -69,6 +69,7 @@ public class ControllerLogicImpl implements ControllerLogic {
             this.showPopUp("Nessun Utente selezionato", "Selezionare un utente", Duration.MEDIUM,
                     NotificationType.ERROR, null);
         } else {
+            this.showPopUp("", "Scatto in corso", Duration.MEDIUM, NotificationType.INFO, null);
             try {
                 this.fileManager.createFolder(this.actualNickname);
             } catch (final IOException e1) {
@@ -90,7 +91,6 @@ public class ControllerLogicImpl implements ControllerLogic {
                         this.im = new Image(inps);
                         inps.close();
                         this.webcam.close();
-
                     } catch (final IOException e) {
                         LOG.error("Webcam Error :", e);
                         this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
@@ -108,6 +108,8 @@ public class ControllerLogicImpl implements ControllerLogic {
                     Platform.runLater(() -> {
                         this.uisMenu.forEach(
                                 (jfxcontroller) -> jfxcontroller.addPlayerListView(this.actualNickname, this.im));
+                        this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS,
+                                null);
                     });
 
                 } else {
@@ -142,14 +144,18 @@ public class ControllerLogicImpl implements ControllerLogic {
         if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
             this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
         } else if (user.getName().matches(".*\\d.*")) {
-            this.showPopUp("Nome Errato!", "Nessun numero nel nome!", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showPopUp("Nome Errato!", "Nessun numero nel nome,E non vuoto.", Duration.MEDIUM,
+                    NotificationType.ERROR, null);
         } else if (user.getSurname().matches(".*\\d.*")) {
             this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
         } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
-            this.showPopUp("Telefono Errato!", "Solo 10 numeri!", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
+                    null);
+        } else if (user.getNickname().isEmpty()) {
+            this.showPopUp("Error Nickname", "Il nickname non può essere vuoto", Duration.MEDIUM,
+                    NotificationType.ERROR, null);
         } else {
-
             this.actualNickname = user.getNickname();
             Platform.runLater(() -> {
                 this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
