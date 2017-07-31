@@ -38,7 +38,7 @@
       </VBox>
    </center>
    <right>
-      <JFXDrawer fx:id="menuDrawer" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" defaultDrawerSize="200.0" direction="RIGHT" resizableOnDrag="true" />
+      <JFXDrawer fx:id="menuDrawer" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" defaultDrawerSize="300.0" direction="RIGHT" resizableOnDrag="true" />
    </right>
    <opaqueInsets>
       <Insets />

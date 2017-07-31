@@ -1,16 +1,27 @@
 package com.jlearn.view.screens;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
+import javax.imageio.ImageIO;
+
+import com.github.sarxos.webcam.Webcam;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
+import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 /**
@@ -76,10 +87,12 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     public final class DrawerScreenController extends AbstractDrawerScreenController {
 
         // ############################################# FXML VAR###################################################
-
+        @FXML
+        private ImageView imageViewPerson;
         // ############################################# LOCAL VAR ###################################################
         private final FXEnvironment environment; // NOPMD
         private final ControllerLogic controller;
+        private Webcam webcam;
 
         /**
          * Constructor that calls the {@link FXEnvironment} to store the {@link Node}. This {@link Node} will be charged
@@ -104,6 +117,31 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             super.initialize();
         }
 
+        @FXML
+        private void webCamPhoto() {
+            new Thread(() -> {
+                if (Webcam.getDefault() != null) {
+                    this.webcam = Webcam.getDefault();
+                    this.webcam.open();
+                    try {
+                        ImageIO.write(this.webcam.getImage(), "PNG",
+                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
+                        final InputStream is = new FileInputStream(
+                                new File(System.getProperty("user.home") + "/Jlearn/hello-world.png"));
+                        this.imageViewPerson.setImage(new Image(is));
+                        is.close();
+                        this.webcam.close();
+
+                    } catch (final IOException e) {
+                        Platform.runLater(() -> {
+                            this.environment.showNotificationPopup("Webcam Error", "Error opening webcam",
+                                    Duration.MEDIUM, NotificationType.ERROR, null);
+                        });
+                    }
+                }
+            }).start();
+
+        }
     }
 
 }
