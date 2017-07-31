@@ -4,56 +4,62 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
- class ExerciseBuilderImpl implements ExerciseBuilder {
+/**
+ *
+ * ExerciseBuilder implementation.
+ */
+public class ExerciseBuilderImpl implements ExerciseBuilder {
 
     private final Map<String, List<String>> questAndAns;
     private boolean built;
 
-   ExerciseBuilderImpl() {
-    built = false;
-    this.questAndAns = new HashMap<>();
-   }
+    /**
+     *
+     * The constructor.
+     */
+    public ExerciseBuilderImpl() {
+        this.built = false;
+        this.questAndAns = new HashMap<>();
+    }
 
     @Override
     public void addQuestion(final String quest, final List<String> answers) {
 
         if (answers.isEmpty()) {
             throw new IllegalArgumentException("A quest must have at least one answer");
-            }
+        }
 
-        if (checkQuestPresence(quest)) {
+        if (this.checkQuestPresence(quest)) {
             throw new IllegalArgumentException("This question has already been registered");
         }
 
-        questAndAns.put(quest, answers);
+        this.questAndAns.put(quest, answers);
 
     }
 
     @Override
-    public
-    void removeQuestion(final String quest) {
-        if (!checkQuestPresence(quest)) {
+    public void removeQuestion(final String quest) {
+        if (!this.checkQuestPresence(quest)) {
             throw new IllegalArgumentException("Unknown quest. Can not remove it");
         }
-        questAndAns.remove(quest);
+        this.questAndAns.remove(quest);
 
     }
 
     @Override
-    public
-     Exercise build() {
+    public Exercise build() {
 
-        if (built) {
+        if (this.built) {
             throw new IllegalStateException("Can only build once");
         }
 
         this.built = true;
 
-        return new ExerciseImpl(questAndAns);
+        return new ExerciseImpl(this.questAndAns);
     }
 
     private boolean checkQuestPresence(final String quest) {
-        return questAndAns.containsKey(quest);
+        return this.questAndAns.containsKey(quest);
     }
 
 }
