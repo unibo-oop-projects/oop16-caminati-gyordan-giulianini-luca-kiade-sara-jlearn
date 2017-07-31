@@ -56,4 +56,43 @@ public class ExerciseImpl implements Exercise {
         return this.type;
     }
 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = (prime * result) + ((this.questAndAns == null) ? 0 : this.questAndAns.hashCode());
+        result = (prime * result) + ((this.type == null) ? 0 : this.type.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (this.getClass() != obj.getClass()) {
+            return false;
+        }
+        final ExerciseImpl other = (ExerciseImpl) obj;
+        if (this.questAndAns == null) {
+            if (other.questAndAns != null) {
+                return false;
+            }
+        } else if (!this.questAndAns.equals(other.questAndAns)) {
+            return false;
+        }
+        if (this.type != other.type) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "ExerciseImpl [questAndAns=" + this.questAndAns + ", type=" + this.type + "]";
+    }
+
 }

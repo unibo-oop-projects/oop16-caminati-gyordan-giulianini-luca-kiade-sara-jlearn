@@ -14,19 +14,17 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
 
     private final Map<String, List<String>> questAndAns;
     private boolean built;
-    private final ExerciseType type;
 
     /**
      *
      * The constructor.
-     * 
-     * @param type
-     *            the exercise type
+     *
+     * the exercise type
      */
-    public ExerciseBuilderImpl(final ExerciseType type) {
+    public ExerciseBuilderImpl() {
         this.built = false;
         this.questAndAns = new HashMap<>();
-        this.type = type;
+
     }
 
     @Override
@@ -54,7 +52,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
     }
 
     @Override
-    public Exercise build() {
+    public Exercise build(final ExerciseType type) {
 
         if (this.built) {
             throw new IllegalStateException("Can only build once");
@@ -62,11 +60,18 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
 
         this.built = true;
 
-        return new ExerciseImpl(this.questAndAns, this.type);
+        return new ExerciseImpl(this.questAndAns, type);
     }
 
     private boolean checkQuestPresence(final String quest) {
         return this.questAndAns.containsKey(quest);
+    }
+
+    @Override
+    public void reset() {
+        this.built = false;
+        this.questAndAns.clear();
+
     }
 
 }
