@@ -34,6 +34,10 @@ import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
 
+import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.application.Platform;
+import javafx.event.EventHandler;
+
 /**
  * Exercises controller,controls timer and other features.
  */
@@ -170,22 +174,30 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * }
      */
 
+    private void showPopUp(final String title, final String message, final NotificationType.Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        Platform.runLater(() -> {
+            this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup(title, message,
+                    secondsDuration, notiType, ev));
+        });
+    }
+
     private void fileNotFoundExp(final FileNotFoundException e) {
-        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("I/O Error",
-                "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR, null));
+        this.showPopUp("I/O Error", "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR, null);
         LOG.error("File not present error! :" + e.getMessage(), e);
     }
 
     private void strangeIOExp(final IOException e) {
-        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("Strange I/O Error",
-                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR, null));
+        this.showPopUp("Strange I/O Error", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, null);
+
         LOG.error("File not present error! :" + e.getMessage(), e);
 
     }
 
     private void strangeExp(final Exception e) {
-        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("Strange Error, see log.",
-                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR, null));
+        this.showPopUp("Strange Error, see log.", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, null);
         LOG.error("File not present error! :" + e.getMessage(), e);
     }
 

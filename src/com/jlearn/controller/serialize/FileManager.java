@@ -12,6 +12,18 @@ import java.io.ObjectOutputStream;
  * Interface for reading and saving exercises and stats file.
  */
 public interface FileManager {
+    /**
+     *
+     * @param nickname
+     *            {@link String} the name of the folder
+     * @throws IOException
+     *             {@link IOException}
+     *
+     *             Error in creation directory.
+     */
+    void createFolder(String nickname) throws IOException;
+
+    void createStats() throws IOException;
 
     /**
      *
