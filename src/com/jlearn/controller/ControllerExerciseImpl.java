@@ -46,6 +46,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private final FileManager     fileManager;
     private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
+    private static final String ANSWER_REGEX   = "*";
+    private static final String QUESTION_REGEX = "+";
+    private static final char   WORD_REGEX     = '#';
+
     /**
      * The constructor.
      *
@@ -219,7 +223,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             final List<List<String>> listaCombo = new ArrayList<>();
             final ExerciseBuilder exB = new ExerciseBuilderImpl();
 
-            for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter('#').parse(reader)) {
+            for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX).parse(reader)) {
 
                 for (final String field : record) {
 
@@ -256,16 +260,16 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                         es++;
 
                     } else {
-                        if (field.contains("*")) {
+                        if (field.contains(QUESTION_REGEX)) {
                             if (!listaRispPoss.isEmpty()) {
                                 listaCombo.add(new ArrayList<>(listaRispPoss));
                                 listaRispPoss.clear();
                             }
                             this.addQuestionModel(dom, exB, listaRisp);
-                            dom = field.replace("*", "").trim();
+                            dom = field.replace(QUESTION_REGEX, "").trim();
                             listaDom.add(dom);
-                        } else if (field.contains("+")) {
-                            listaRisp.add(field.replace("+", "").trim());
+                        } else if (field.contains(ANSWER_REGEX)) {
+                            listaRisp.add(field.replace(ANSWER_REGEX, "").trim());
                         } else {
                             listaRispPoss.add(field.trim());
                         }
@@ -298,24 +302,13 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String> listaDom,
-            ExerciseBuilder exB) {
+            final ExerciseBuilder exB) {
         mapViewDom.put(ExerciseType.values()[es], new ArrayList<>(listaDom));
-        final Exercise ex = exB.build();
+        final Exercise ex = exB.build(ExerciseType.values()[es]);
         System.out.println("----------" + ex.getAnswers());
         System.out.println("----------" + ex.getQuestions());
-        exB = new ExerciseBuilderImpl();
+        exB.reset();
     }
-
-    /*
-     * private void csvParser(final String domregex, final String
-     * questionsregex) { if (field.contains(domregex)) { if
-     * (!listaRispPoss.isEmpty()) { listaCombo.add(new
-     * ArrayList<>(listaRispPoss)); listaRispPoss.clear(); }
-     * this.addQuestionModel(dom, exB, listaRisp); dom = field.replace(domregex,
-     * "").trim(); listaDom.add(dom); } else if (field.contains(questionsregex))
-     * { listaRisp.add(field.replace(questionsregex, "").trim()); } else {
-     * listaRispPoss.add(field.trim()); } }
-     */
 
     @Override
     public void stopAudioExercise() {
