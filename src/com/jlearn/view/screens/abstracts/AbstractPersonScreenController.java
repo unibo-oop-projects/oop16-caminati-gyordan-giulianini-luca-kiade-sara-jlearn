@@ -18,6 +18,7 @@ import javafx.scene.layout.AnchorPane;
  * Abstract Controller..
  */
 public class AbstractPersonScreenController {
+    // ################################################ FXML VAR ###############################################
     @FXML
     private AnchorPane mainPersonPane; // NOPMD
     @FXML
@@ -25,6 +26,7 @@ public class AbstractPersonScreenController {
     @FXML
     private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
 
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
     /**
