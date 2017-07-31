@@ -14,8 +14,10 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 
 /**
+ * 
  * Class for {@link JFXListView} behviour.
  *
+ * src/com/jlearn/view/factories/ListViewBehaviour.java
  */
 public final class ListViewBehaviour {
     private ListViewBehaviour() {

@@ -32,36 +32,47 @@ public class FileManagerImpl implements FileManager {
     private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
     private static final String STD_DIR_ES      = "/file/Es";
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
-
     /**
-     * Prepare the file for the first lunch.
-     *
-     * @throws IOException
-     *             {@link IOException} an error with the file
-     **/
-    public FileManagerImpl() throws IOException {
+     * only clean code.
+     */
+    public static final String  PATH_SEP        = System.getProperty("file.separator");
+
+    @Override
+    public void constructDirApp() throws IOException {
         try {
 
             try {
                 Files.createDirectory(FileManagerImpl.getDefPath());
             } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e, "Alredy exists! ");
+                this.fileExist(e);
             }
 
             try {
                 Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), USER_F));
             } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e, "Alredy exists! ");
-            }
-
-            try {
-                Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), STATS_F));
-            } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e, "Alredy exists! ");
+                this.fileExist(e);
             }
 
         } catch (final Exception e) {
             LOG.error("Strange error occur! : " + e.getMessage());
+        }
+    }
+
+    @Override
+    public void createStats() throws IOException {
+        try {
+            Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), USER_F));
+        } catch (final FileAlreadyExistsException e) {
+            this.fileExist(e);
+        }
+    }
+
+    @Override
+    public void createFolder(final String nickname) throws IOException {
+        try {
+            Files.createDirectory(Paths.get(FileManagerImpl.getDefPath().toString(), nickname));
+        } catch (final FileAlreadyExistsException e) {
+            this.fileExist(e);
         }
     }
 
@@ -75,7 +86,7 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link Paths} of default directory of csv file.
+     * @return return the {@link String} of default directory of csv file.
      *
      */
     public static String getDefPathCsv() {
@@ -84,7 +95,7 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link Paths} of default directory of audio file.
+     * @return return the {@link String} of default directory of audio file.
      *
      */
     public static String getDefPathAud() {
@@ -94,7 +105,7 @@ public class FileManagerImpl implements FileManager {
     /**
      * @param num
      *            num of the audio file number Es*.wav
-     * @return return the {@link Paths} of exercise file.
+     * @return return the {@link String} of exercise file.
      */
     public static String getPathAud(final String num) {
         return STD_DIR_ES_AUD + num + AUD_EXT;
@@ -103,7 +114,7 @@ public class FileManagerImpl implements FileManager {
     /**
      * @param num
      *            num of the Es.csv
-     * @return return the {@link Paths} of exercise file.
+     * @return return the {@link String} of exercise file.
      */
     public static String getPathCsv(final String num) {
         return FileManagerImpl.getDefPathCsv() + EXERCISE_NAME + num + EXERCISE_EXT;
@@ -111,7 +122,7 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link Paths} of unit file.
+     * @return return the {@link String} of unit file.
      */
     public static String getPathStats() {
         return FileManagerImpl.getDefPath() + STATS_F;
@@ -119,7 +130,7 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link Paths} of user file..
+     * @return return the {@link String} of user file..
      */
     public static String getPathUser() {
         return FileManagerImpl.getDefPath() + USER_F;
@@ -170,8 +181,8 @@ public class FileManagerImpl implements FileManager {
 
     }
 
-    private void fileExist(final Exception e, final String str) {
-        LOG.info(e.getMessage() + " " + str);
+    private void fileExist(final Exception e) {
+        LOG.info(e.getMessage() + " " + "Alredy exists! ");
     }
 
 }
