@@ -76,6 +76,10 @@ public class ControllerLogicImpl implements ControllerLogic {
                 this.showPopUp("Error", "Strange Error see log", Duration.MEDIUM, NotificationType.ERROR, null);
                 LOG.error("Stange error", e1);
             }
+            Platform.runLater(() -> {
+                this.uisMenu.forEach(
+                        (jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
+            });
             new Thread(() -> {
 
                 if (Webcam.getDefault() != null) {
