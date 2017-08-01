@@ -1,9 +1,7 @@
 package com.jlearn.controller;
 
-import java.io.EOFException;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.ObjectInputStream;
 import java.io.Reader;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
@@ -25,8 +23,6 @@ import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.ExerciseBuilder;
 import com.jlearn.model.exercises.ExerciseBuilderImpl;
-import com.jlearn.model.users.User;
-import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -45,7 +41,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
     private final Set<UITheory>   uiTheory;
-    private final TimerAgent      agentTimer;
+    private TimerAgent            agentTimer;
     private final AudioAgent      agentAudio;
     private final FileManager     fileManager;
     private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
@@ -121,44 +117,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         } catch (final IOException e) {
             this.strangeIOExp(e);
         }
-
-    }
-
-    @Override
-    public List<User> readUserFile() {
-        final List<User> allUser = new ArrayList<>();
-        try (ObjectInputStream userReader = this.fileManager.getUserInpObj()) {
-
-            try {
-                while (true) {
-                    allUser.add((UserImpl) userReader.readObject());
-                }
-            } catch (final EOFException e) {
-                LOG.debug("Fine del file degli utenti");
-            } catch (final ClassNotFoundException e) {
-                this.strangeExp(e);
-            }
-
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
-        return allUser;
-    }
-
-    @Override
-    public void writeUserFileFromParam(final String name, final String surname, final String nickname, final int age) {
-        /*
-         * try (ObjectOutputStream userWriter =
-         * this.fileManager.getUserOutObj()) { userWriter.writeObject(new
-         * UserImpl(name, surname, nickname, age));
-         *
-         * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
-         *
-         * } catch (final IOException e) { this.strangeIOExp(e); }
-         */
 
     }
 
@@ -308,24 +266,38 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void stopAudioExercise() {
 
-        LOG.info("audio stopped");
+        LOG.info("Audio stopped");
         this.agentAudio.stopPlayer();
     }
 
     @Override
     public void pauseAudioExercise() {
-        LOG.info("audio paused");
+        LOG.info("Audio paused");
         this.agentAudio.pausePlayer();
     }
 
     @Override
     public void playAudioExercise() {
-        LOG.info("audio played");
+        LOG.info("Audio played");
         this.agentAudio.startPlayer();
     }
 
     @Override
     public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         LOG.debug(mappaOut);
+    }
+
+    @Override
+    public void startTimer() {
+        LOG.info("Agent timer created and started");
+        this.agentTimer = new TimerAgent(100, "TimerAgent");
+
+    }
+
+    @Override
+    public void resetTimer() {
+        LOG.info("Agent timer reset");
+        this.pauseTimer();
+        this.agentTimer.resetTimer();
     }
 }

@@ -64,7 +64,7 @@ public interface FileManager {
      *             {@link File} not found!
      *
      */
-    ObjectInputStream getUserInpObj() throws FileNotFoundException, IOException;
+    ObjectInputStream getUserInpObj(String nickname) throws FileNotFoundException, IOException;
 
     /**
      *
@@ -91,7 +91,7 @@ public interface FileManager {
      *
      *
      */
-    ObjectOutputStream getUserOutObj() throws FileNotFoundException, IOException;
+    ObjectOutputStream getUserOutObj(String nickname) throws FileNotFoundException, IOException;
 
     /**
      *

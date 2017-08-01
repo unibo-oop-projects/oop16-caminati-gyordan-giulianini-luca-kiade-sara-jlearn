@@ -1,5 +1,7 @@
 package com.jlearn.controller;
 
+import java.util.List;
+
 import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
@@ -18,6 +20,15 @@ public interface ControllerLogic {
      *            the {@link UIStatistics} to change
      */
     void attacheStatisticsUI(UIStatistics observedUI);
+
+    /**
+     * Give the BufferedReader of the User file.
+     *
+     * @return the list of all user registered.
+     * @param nickname
+     *            the name of the {@link User}
+     */
+    List<User> readUserFile(String nickname);
 
     /**
      * Attache the {@link UIMenu}.

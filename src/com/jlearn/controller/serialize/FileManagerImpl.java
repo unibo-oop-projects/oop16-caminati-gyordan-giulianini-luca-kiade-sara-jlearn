@@ -130,10 +130,12 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of user file..
+     * @return return the {@link String} of user file.
+     * @param nickname
+     *            the neame of the folder
      */
-    public static String getPathUser() {
-        return FileManagerImpl.getDefPath() + USER_F;
+    public static String getPathUser(final String nickname) {
+        return FileManagerImpl.getDefPath() + nickname + USER_F;
     }
 
     private ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
@@ -171,13 +173,13 @@ public class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public ObjectInputStream getUserInpObj() throws FileNotFoundException, IOException {
-        return this.genImputStream(FileManagerImpl.getPathUser());
+    public ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genImputStream(FileManagerImpl.getPathUser(nickname));
     }
 
     @Override
-    public ObjectOutputStream getUserOutObj() throws FileNotFoundException, IOException {
-        return this.genOutputStream(FileManagerImpl.getPathUser());
+    public ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genOutputStream(FileManagerImpl.getPathUser(nickname));
 
     }
 
