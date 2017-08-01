@@ -1,0 +1,263 @@
+package com.jlearn.view.screens.abstracts;
+
+import java.io.IOException;
+
+import org.kordamp.ikonli.material.Material;
+
+import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXDrawer;
+import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXPopup;
+import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
+import com.jfoenix.effects.JFXDepthManager;
+import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
+import com.jlearn.controller.ControllerExercise;
+import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.factories.GeneralFactory;
+import com.jlearn.view.factories.ListViewBehaviour;
+import com.jlearn.view.factories.ListViewFactory;
+import com.jlearn.view.factories.ScrollPaneFactory;
+import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.ui.UIExercise;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.ViewUtilities.IconDim;
+
+import javafx.animation.FadeTransition;
+import javafx.event.Event;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
+
+/**
+ * Exercise controller for the Exercise.
+ * <p>
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * <p>
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
+ *
+ */
+public abstract class AbstractExerciseScreenController implements UIExercise {
+
+    private static final int N_LEVELS = 20;
+
+    /**
+     * Number of question per level.
+     */
+    public static final int N_LIST_ITEMS = 5;
+
+    // ################################################ FXML VAR ###############################################
+
+    @FXML
+    private JFXScrollPane scrollTrueFalse;
+    @FXML
+    private BorderPane audioPanel;
+    @FXML
+    private BorderPane toolbarBorder;
+    @FXML
+    private BorderPane mainBorderPanel;
+    @FXML
+    private JFXButton menuButton;
+    @FXML
+    private JFXTabPane tabPane;
+    @FXML
+    private JFXHamburger hamburgerMenu;
+    @FXML
+    private JFXRadioButton radioButtonDrawer;
+    @FXML
+    private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
+    @FXML
+    private JFXScrollPane scrollMultiple, scrollComplete, scrollAudio;
+    @FXML
+    private JFXButton audioPlayButotn, audioStopButton, doneButton;
+    @FXML
+    private TextField audioTitleTextField; // NOPMD
+    @FXML
+    private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; // NOPMD
+
+    private final Node playGraphic = ViewUtilities.iconSetter(Material.PLAY_CIRCLE_FILLED, IconDim.BIG);
+
+    // ################################################ DRAWER VAR ###############################################
+    @FXML
+    private JFXDrawer drawerLevels; // DRAWER FOR LEVELS
+    private final JFXListView<Label> drawerListView = new JFXListView<>();
+
+    // ################################################ HAMBURGER VAR ###############################################
+    private HamburgerBackArrowBasicTransition hambTrans;
+
+    // ################################################ POPUP VAR ###############################################
+    private final JFXPopup popup = new JFXPopup();
+    private final JFXListView<Label> menuListView = new JFXListView<>();
+
+    // ################################################ LOCAL VAR ###############################################
+    private final FXEnvironment environment;
+
+    /**
+     * The constructor of the controller.
+     *
+     * @param environment
+     *            the {@link FXEnvironment}
+     * @throws IOException
+     *             the exception cause by the loading of the {@link FXMLLoader}
+     */
+    public AbstractExerciseScreenController(final FXEnvironment environment) {
+        this.environment = environment;
+    }
+
+    /**
+     * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
+     *
+     * @throws IOException
+     *             Expception
+     */
+    @FXML
+    protected void initialize() { // NOPMD
+        // INIT THE HAMBURGER TRANSITION
+        this.initHamburgerTransition();
+        // INIT LISTVIEW AND DRAWER
+        this.initListView();
+        // INIT THE LISTENDERS
+        this.initScreensListeners();
+        // AUDIO BUTTON
+        this.setButtons();
+        // INIT POPUP
+        this.initPopup();
+        // INIT GRAPHIC TAB
+        this.initGraphicTab();
+
+        // INIT SCROLLING
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
+        ScrollPaneFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
+        // BUILDING THE LISTVIEWS
+        ListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
+        ListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
+        ListViewFactory.buildCompListView(this.compListView, N_LIST_ITEMS);
+        ListViewFactory.buildTrueFalseListView(this.audioListView, N_LIST_ITEMS);
+        // SETTING LISTVIEW BEHAVIOUR
+        ListViewBehaviour.setTrueFalseBehaviour(this.trueFalseListView);
+        ListViewBehaviour.setTrueFalseBehaviour(this.audioListView);
+    }
+
+    // ############################################# INIT ###################################################
+    private void initGraphicTab() {
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.CHECK_BOX, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.LIST, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.TEXT_FIELDS, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.AUDIOTRACK, IconDim.MEDIUM));
+    }
+
+    private void initPopup() {
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        this.menuListView.setOnMouseClicked(e -> {
+            this.popup.hide();
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.environment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            }
+        });
+    }
+
+    private void initListView() {
+        ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+
+    }
+
+    private void setButtons() {
+        // SET ICONS
+        this.audioPlayButotn.setGraphic(this.playGraphic);
+        this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
+        this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
+        this.menuButton.getGraphic().setId("exercise-menu-button-icon");
+        JFXDepthManager.setDepth(this.doneButton, 10);
+    }
+
+    private void initScreensListeners() {
+        this.trueFalseListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.multiListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.compListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
+        this.audioListView.setOnMouseClicked(t -> this.tabPaneClicked(t));
+    }
+
+    private void initHamburgerTransition() {
+        this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
+        this.hambTrans.setRate(-1);
+    }
+    // ############################################## HANDLERS ###################################################
+
+    @FXML
+    private void handleBackMenu(final Event event) { // NOPMD
+        final Object obj = event.getSource();
+        if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
+            this.environment.displayScreen(FXMLScreens.MENU);
+            this.environment.translateTransition();
+        } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
+                || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            this.hambTrans.setRate(this.hambTrans.getRate() * -1);
+            this.hambTrans.play();
+        }
+    }
+
+    @FXML
+    private void showDrawerModules() { // NOPMD
+        if (this.radioButtonDrawer.isSelected()) {
+            this.drawerLevels.open();
+        } else {
+            this.drawerLevels.close();
+        }
+    }
+
+    @FXML
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
+        final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
+                this.mainBorderPanel);
+        fade.setFromValue(0.5);
+        fade.setToValue(1);
+        fade.setAutoReverse(true);
+        if (this.drawerLevels.isShown()) {
+            this.drawerLevels.close();
+            this.radioButtonDrawer.fire();
+        }
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+        }
+    }
+
+    // ################################################ GETTERS ###################################################
+
+    /**
+     * The drawer {@link JFXListView}.
+     *
+     * @return the {@link JFXListView}
+     */
+    public JFXListView<Label> getDrawerListView() {
+        return this.drawerListView;
+    }
+
+    /**
+     * The {@link Node} play button.
+     *
+     * @return the node
+     */
+    public Node getPlayGraphic() {
+        return this.playGraphic;
+    }
+
+}

@@ -1,131 +1,24 @@
 package com.jlearn.view.factories;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import com.jfoenix.controls.JFXComboBox;
-import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
-import com.jlearn.view.screens.ExerciseScreenController;
+import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
 
-import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 
 /**
- * A simil factory class for the creation of gui components ({@link JFXListView}).
+ * Class for {@link JFXListView} behviour.
+ *
  */
-public final class ExerciseListViewFactory {
-    private ExerciseListViewFactory() {
-    }
-
-    /**
-     * Create the {@link JFXDrawer} and the {@link JFXListView}.
-     *
-     * @param drawer
-     *            the {@link JFXDrawer}
-     * @param levels
-     *            the number of levels
-     * @param listView
-     *            the {@link JFXListView}
-     */
-    public static void createDrawerListView(final JFXDrawer drawer, final JFXListView<Label> listView,
-            final int levels) {
-        final BorderPane borderDrawer = new BorderPane(listView);
-        drawer.setSidePane(borderDrawer);
-
-        for (int i = 0; i < levels; i++) {
-            final Label label = new Label("Level: " + i);
-            listView.getItems().add(label);
-        }
-        listView.setId("list-view");
-    }
-
-    /**
-     * Create a {@link JFXListView} for the true false panel.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     * @param elemNumber
-     *            the elem number
-     */
-    public static void buildTrueFalseListView(final JFXListView<BorderPane> listView, final int elemNumber) {
-        final List<BorderPane> border = new ArrayList<>();
-        for (int i = 0; i < elemNumber; i++) {
-            final BorderPane pane = new BorderPane();
-            final Label label = new Label("Null");
-            final Label labelNumber = new Label(i + ""); // NOPMD
-            final JFXRadioButton radio = new JFXRadioButton("F");
-            radio.setId("true-false-RadioButton");
-            label.setId("exercise-text-field"); // NOPMD
-            labelNumber.setId("exercise-number-label");
-            pane.setCenter(label);
-            pane.setLeft(labelNumber);
-            pane.setRight(radio);
-            BorderPane.setAlignment(labelNumber, Pos.CENTER_LEFT);
-            border.add(pane);
-        }
-        listView.getItems().addAll(border);
-    }
-
-    /**
-     * Create a {@link JFXListView} for the multiple choice panel.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     * @param elemNumber
-     *            the elem number
-     */
-    public static void buildMultiListView(final JFXListView<BorderPane> listView, final int elemNumber) {
-        final List<BorderPane> border = new ArrayList<>();
-        for (int i = 0; i < elemNumber; i++) {
-            final BorderPane pane = new BorderPane();
-            final Label label = new Label("Null");
-            final Label labelNumber = new Label(i + ""); // NOPMD
-            final JFXComboBox<String> combo = new JFXComboBox<>();
-            combo.setId("exercise-combo-box");
-            combo.setPromptText("Choose Value");
-            label.setId("exercise-text-field");
-            labelNumber.setId("exercise-number-label");
-            pane.setLeft(labelNumber);
-            pane.setCenter(label);
-            pane.setRight(combo);
-            BorderPane.setAlignment(labelNumber, Pos.CENTER_LEFT);
-            border.add(pane);
-        }
-        listView.getItems().addAll(border);
-    }
-
-    /**
-     * Create a {@link JFXListView} for the completion panel.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     * @param elemNumber
-     *            the elem number
-     */
-    public static void buildCompListView(final JFXListView<BorderPane> listView, final int elemNumber) {
-        final List<BorderPane> border = new ArrayList<>();
-        for (int i = 0; i < elemNumber; i++) {
-            final BorderPane pane = new BorderPane();
-            final Label label = new Label("Null");
-            final Label labelNumber = new Label(i + ""); // NOPMD
-            final JFXTextField text = new JFXTextField();
-            text.setId("exercise-text-field");
-            text.setPromptText("Insert");
-            label.setId("exercise-text-field");
-            labelNumber.setId("exercise-number-label");
-            pane.setCenter(label);
-            pane.setLeft(labelNumber);
-            pane.setRight(text);
-            BorderPane.setAlignment(labelNumber, Pos.CENTER_LEFT);
-            border.add(pane);
-        }
-        listView.getItems().addAll(border);
+public final class ListViewBehaviour {
+    private ListViewBehaviour() {
     }
 
     /**
@@ -156,7 +49,7 @@ public final class ExerciseListViewFactory {
      */
     public static void fillQuestionListView(final JFXListView<BorderPane> listView, final List<String> list)
             throws IllegalStateException {
-        if (list.size() != ExerciseScreenController.N_LIST_ITEMS) {
+        if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
             throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
         } else {
             listView.getItems().stream().map(t -> (Label) t.getCenter()).forEach(k -> {
@@ -178,7 +71,7 @@ public final class ExerciseListViewFactory {
     @SuppressWarnings("unchecked")
     public static void fillComboBoxListView(final JFXListView<BorderPane> listView, final List<List<String>> list)
             throws IllegalStateException {
-        if (list.size() != ExerciseScreenController.N_LIST_ITEMS) {
+        if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
             throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
         } else {
             listView.getItems().stream().map(t -> (JFXComboBox<String>) t.getRight()).forEach(k -> {
@@ -260,5 +153,4 @@ public final class ExerciseListViewFactory {
     public static void resetCompleteTextField(final JFXListView<BorderPane> listView) {
         listView.getItems().stream().map(t -> (JFXTextField) t.getRight()).forEach(k -> k.setText(""));
     }
-
 }

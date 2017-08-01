@@ -1,7 +1,5 @@
 package com.jlearn.controller.exercise;
 
-import java.io.File;
-
 import org.apache.log4j.Logger;
 
 import javafx.scene.media.Media;
@@ -36,7 +34,7 @@ public class AudioAgent {
         }
 
         Media mediaWav;
-        mediaWav = new Media(new File(filename).toURI().toString());
+        mediaWav = new Media(filename);
         this.mediaPlayer = new MediaPlayer(mediaWav);
     }
 
@@ -76,7 +74,7 @@ public class AudioAgent {
 
     /**
      * Return the starting time,default is 0.
-     * 
+     *
      * @return the start time.
      */
     public double getStartTime() {
@@ -85,7 +83,7 @@ public class AudioAgent {
 
     /**
      * Return the stop time.
-     * 
+     *
      * @return the stop time.
      */
     public double getStopTime() {
@@ -94,7 +92,7 @@ public class AudioAgent {
 
     /**
      * Return the starting time.
-     * 
+     *
      * @return the current media time
      */
     public double getCurrentTime() {
@@ -112,7 +110,7 @@ public class AudioAgent {
 
     /**
      * Retrieves the total playback duration.
-     * 
+     *
      * @return the total playback duration
      */
     public double getAudioDuration() {

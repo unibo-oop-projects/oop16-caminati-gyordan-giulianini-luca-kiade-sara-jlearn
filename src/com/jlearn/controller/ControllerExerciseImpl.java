@@ -1,7 +1,9 @@
 package com.jlearn.controller;
 
+import java.io.EOFException;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,6 +21,8 @@ import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.model.users.User;
+import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -69,6 +73,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void pauseTimer() {
+        this.readUserFile();
         this.agentTimer.pauseTimer();
 
     }
@@ -87,7 +92,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void readStatsFile() {
         try {
-            this.fileManager.getTxtStatsInpObj();
+            this.fileManager.getStatsInpObj();
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
@@ -98,7 +103,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void writeStatsFile() {
         try {
-            this.fileManager.getTxtStatsOutObj();
+            this.fileManager.getStatsOutObj();
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
@@ -108,30 +113,54 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     @Override
-    public void readUserFile() {
-        try {
-            this.fileManager.getTxtUserReader();
+    public List<User> readUserFile() {
+        final List<User> allUser = new ArrayList<>();
+        try (ObjectInputStream userReader = this.fileManager.getUserInpObj()) {
+
+            try {
+                while (true) {
+                    allUser.add((UserImpl) userReader.readObject());
+                }
+            } catch (final EOFException e) {
+                LOG.debug("Fine del file degli utenti");
+            } catch (final ClassNotFoundException e) {
+                this.strangeExp(e);
+            }
+
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
 
         } catch (final IOException e) {
             this.strangeIOExp(e);
         }
-
+        return allUser;
     }
 
     @Override
-    public void writeUserFile() {
-        try {
-            this.fileManager.getTxtUserReader();
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
+    public void writeUserFileFromParam(final String name, final String surname, final String nickname, final int age) {
+        /*
+         * try (ObjectOutputStream userWriter =
+         * this.fileManager.getUserOutObj()) { userWriter.writeObject(new
+         * UserImpl(name, surname, nickname, age));
+         *
+         * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
+         *
+         * } catch (final IOException e) { this.strangeIOExp(e); }
+         */
 
     }
+
+    /*
+     * private void writeUserFileFromObj(final UserImpl user) { try
+     * (ObjectOutputStream userWriter = this.fileManager.getUserOutObj()) {
+     * userWriter.writeObject(user);
+     *
+     * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
+     *
+     * } catch (final IOException e) { this.strangeIOExp(e); }
+     *
+     * }
+     */
 
     @Override
     public void readEsCsv(final int num) {
@@ -145,37 +174,29 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     }
 
-    @Override
-    public void writeEsCsv(final int num) {
-        try {
-            this.fileManager.getCsvExerciseWriter(num);
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
-
-    }
-
     private void fileNotFoundExp(final FileNotFoundException e) {
-        this.uiExercise
-                .forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found", Duration.VERY_VERY_LONG,
-                        NotificationType.ERROR, (x) -> LOG.error("Error File not found" + e.getMessage())));
+        this.uiExercise.forEach(t -> t.showNotificationPopup("I/O Error", "Error File not found",
+                Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                (x) -> ControllerExerciseImpl.LOG.debug("File not present error! :" + e.getMessage(), e)));
+        LOG.error("File not present error! :" + e.getMessage(), e);
         e.printStackTrace();
+
     }
 
     private void strangeIOExp(final IOException e) {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange I/O Error",
                 "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> LOG.error("Critical error! :" + e.getMessage())));
+                (x) -> ControllerExerciseImpl.LOG.debug("IO Critical error! :" + e.getMessage(), e)));
+        LOG.error("IO Critical error! :" + e.getMessage(), e);
         e.printStackTrace();
 
     }
 
     private void strangeExp(final Exception e) {
         this.uiExercise.forEach(t -> t.showNotificationPopup("Strange Error, see log.",
-                "Some Error occured" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                (x) -> LOG.error("Critical error! :" + e.getMessage())));
+                "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                (x) -> ControllerExerciseImpl.LOG.debug("Critical error! :" + e.getMessage(), e)));
+        LOG.error("Critical error! :" + e.getMessage(), e);
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
@@ -217,8 +238,12 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                                     mapContRisp.put(ExerciseType.COMPLETE, new ArrayList<>(listaRisp));
                                     break;
                                 case 4:
-                                    this.agentAudio.firstTrack(
-                                            FileManagerImpl.getPathAud(Integer.toString(selectedIndex)).toString());
+                                    System.out.println(FileManagerImpl.getPathCsv(Integer.toString(1)));
+
+                                    this.agentAudio.firstTrack(this.getClass()
+                                            .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
+                                            .toURI().toString());
+
                                     mapViewDom.put(ExerciseType.AUDIO, new ArrayList<>(listaDom));
                                     mapContRisp.put(ExerciseType.AUDIO, new ArrayList<>(listaRisp));
                                     break;
@@ -297,12 +322,14 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             this.fileNotFoundExp(e1);
         } catch (final IOException e1) {
             this.strangeIOExp(e1);
+        } catch (final Exception e2) {
+            LOG.error("Critical error! :" + e2.getMessage(), e2);
         }
-
     }
 
     @Override
     public void stopAudioExercise() {
+
         LOG.info("audio stopped");
         this.agentAudio.stopPlayer();
     }
