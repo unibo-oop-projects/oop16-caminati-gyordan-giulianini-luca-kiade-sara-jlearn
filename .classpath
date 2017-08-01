@@ -10,6 +10,7 @@
 		</accessrules>
 	</classpathentry>
 	<classpathentry kind="con" path="org.eclipse.fx.ide.jdt.core.JAVAFX_CONTAINER"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/4"/>
 	<classpathentry kind="lib" path="lib/guava-21.0.jar"/>
 	<classpathentry kind="lib" path="lib/jfxtras-all-8.0-r6-20170414.080155-319.jar"/>
 	<classpathentry kind="lib" path="lib/controlsfx-8.40.12.jar"/>
