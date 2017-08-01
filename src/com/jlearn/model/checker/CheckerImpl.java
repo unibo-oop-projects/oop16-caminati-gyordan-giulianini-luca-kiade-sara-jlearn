@@ -30,7 +30,7 @@ public class CheckerImpl implements Checker {
     }
 
     @Override
-    public int getMaxPossibleScore(final Exercise ex) {
+    public int getMaxBasicScore(final Exercise ex) {
 
         return ex.getNumAnswers() * Checker.Points.RIGHT_ANSWER.getScore();
     }

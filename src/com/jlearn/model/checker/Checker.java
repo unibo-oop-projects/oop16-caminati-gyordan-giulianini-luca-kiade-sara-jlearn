@@ -46,5 +46,5 @@ public interface Checker {
      *            the exercise
      * @return the score reached by having all the answers right
      */
-    int getMaxPossibleScore(Exercise ex);
+    int getMaxBasicScore(Exercise ex);
 }
