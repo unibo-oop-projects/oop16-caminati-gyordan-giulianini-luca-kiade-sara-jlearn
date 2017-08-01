@@ -94,6 +94,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     }
 
     @Override
+    public void setProfileLoginNickname(final String loginNickname) {
+        this.drawerController.nameLoginPlayer.setText(loginNickname);
+    }
+
+    @Override
     public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
             final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
         this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
@@ -110,7 +115,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
      *
      */
-    public final class DrawerScreenController extends AbstractMenuDrawerScreenController {
+    final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
         // ################################################ FXML VAR ###############################################
         @FXML
@@ -130,7 +135,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
         @FXML
-        private ImageView imageViewLoginPlayer; // NOPMD
+        private ImageView imageViewLoginPlayer, imageViewRegisterPlayer; // NOPMD
         @FXML
         private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
         @FXML
@@ -156,7 +161,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param controller
          *            the {@link ControllerLogic}.
          */
-        public DrawerScreenController(final FXEnvironment environment, final ControllerLogic controller) {
+        DrawerScreenController(final FXEnvironment environment, final ControllerLogic controller) {
             super(environment);
             this.environment = environment;
             this.controller = controller;
@@ -172,7 +177,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
         // ########################################## TO CONTROLLER ###############################################
         @FXML // NOPMD
-        void webCamPhotoRegister(final ActionEvent event) {
+        private void webCamPhotoRegister(final ActionEvent event) { // NOPMD
             this.webCamPhoto();
         }
 
@@ -192,6 +197,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                 this.environment.showNotificationPopup("Error", "Age wrong", Duration.MEDIUM, NotificationType.WARNING,
                         null);
             }
+            super.flushRegister();
         }
 
         // ########################################### FROM VCONTROLLER #############################################
@@ -201,8 +207,9 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param image
          *            the {@link Image}
          */
-        public void setProfileImageView(final Image image) {
+        protected void setProfileImageView(final Image image) {
             this.imageViewLoginPlayer.setImage(image);
+            this.imageViewRegisterPlayer.setImage(image);
         }
 
         /**
@@ -213,8 +220,18 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param image
          *            the {@link Image}
          */
-        public void addPlayerListView(final String nickname, final Image image) {
+        protected void addPlayerListView(final String nickname, final Image image) {
             ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
+        }
+
+        /**
+         * Set Profile nickname.
+         *
+         * @param loginNickname
+         *            the {@link String} nickname
+         */
+        protected void setProfileLoginNickname(final String loginNickname) {
+            this.nameLoginPlayer.setText(loginNickname);
         }
 
     }

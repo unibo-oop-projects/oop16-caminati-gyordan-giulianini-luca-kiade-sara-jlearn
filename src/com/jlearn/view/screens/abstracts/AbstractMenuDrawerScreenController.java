@@ -130,4 +130,13 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
         ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
     }
 
+    /**
+     * Flush the Labels.
+     */
+    public void flushRegister() {
+        this.registerPlayerMainPane.getChildren().stream().filter(t -> t.getClass().equals(JFXTextField.class))
+                .map(p -> (JFXTextField) p).forEach(j -> j.setText(""));
+        this.imageViewRegisterPlayer.setImage(null);
+    }
+
 }

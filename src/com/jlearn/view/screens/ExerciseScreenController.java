@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
@@ -46,8 +45,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     private JFXTabPane tabPane;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
-    @FXML
-    private JFXButton audioPlayButton;
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
