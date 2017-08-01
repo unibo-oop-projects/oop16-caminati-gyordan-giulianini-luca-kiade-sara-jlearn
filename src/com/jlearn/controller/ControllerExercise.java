@@ -39,6 +39,10 @@ public interface ControllerExercise {
      */
     void resumeTimer();
 
+    void startTimer();
+
+    void resetTimer();
+
     /**
      * Give the InputStream of the stats file.
      */

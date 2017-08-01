@@ -139,24 +139,30 @@ public class ControllerLogicImpl implements ControllerLogic {
         });
     }
 
-    private void checkUserInput(final User user) {
+    private Boolean checkUserInput(final User user) {
+
         if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
             this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
+            return false;
         } else if (user.getName().matches(".*\\d.*")) {
             this.showPopUp("Nome Errato!", "Nessun numero nel nome,E non vuoto.", Duration.MEDIUM,
                     NotificationType.ERROR, null);
+            return false;
         } else if (user.getSurname().matches(".*\\d.*")) {
             this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
+            return false;
         } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
             this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
+            return false;
         } else if (user.getNickname().isEmpty()) {
             this.showPopUp("Error Nickname", "Il nickname non può essere vuoto", Duration.MEDIUM,
                     NotificationType.ERROR, null);
+            return false;
         } else {
-            this.actualNickname = user.getNickname();
-            this.upViewPersonStats(user);
+            return true;
+
         }
     }
 
@@ -166,13 +172,13 @@ public class ControllerLogicImpl implements ControllerLogic {
         System.out.println(user.getAge());
         System.out.println(user.getEmail());
         System.out.println(user.getName());
-
         System.out.println(user.getNickname());
-
         System.out.println(user.getSurname());
-
         System.out.println(user.getTel());
-        this.checkUserInput(user);
+        if (this.checkUserInput(user)) {
+            this.actualNickname = user.getNickname();
+            this.upViewPersonStats(user);
+        }
 
     }
 
