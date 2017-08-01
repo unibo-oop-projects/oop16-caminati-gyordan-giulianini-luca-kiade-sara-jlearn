@@ -35,7 +35,7 @@ public class ExerciseBuilderImpl implements ExerciseBuilder {
         }
 
         if (this.checkQuestPresence(quest)) {
-            throw new IllegalArgumentException("This question has already been registered");
+            throw new IllegalArgumentException(quest + "This question has already been registered");
         }
 
         this.questAndAns.add(new Pair<>(quest, answers));

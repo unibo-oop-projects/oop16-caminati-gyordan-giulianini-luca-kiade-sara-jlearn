@@ -5,7 +5,6 @@ import java.io.IOException;
 import org.apache.log4j.Logger;
 
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.screens.DrawerScreenController;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.screens.MenuScreenController;
 import com.jlearn.view.screens.StatisticsScreenController;
@@ -41,26 +40,17 @@ public final class Main {
 
         final FXEnvironment environment = FXEnvironment.getEnvironment();
 
-        final DrawerScreenController drawerController = new DrawerScreenController(environment);
-        drawerController.getClass();
-
-        // __________________________EXERCISE AND
-        // THEORY___________________________________
+        // ########################################### EXERCISE AND THEORY #######################################
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
-
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
         controllerExercise.attacheExerciseUI(esScreenCtrl);
-
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        // __________________________STATISTICS AND
-        // MENU___________________________________
+        // ############################################ MENU AND STATISTICS #########################################
         final ControllerLogic controllerLogic = new ControllerLogicImpl();
-
         final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
-
         final MenuScreenController menuScreenCtrl = new MenuScreenController(environment, controllerLogic);
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 

@@ -2,35 +2,34 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
-import org.controlsfx.control.ToggleSwitch;
-
-import com.jfoenix.controls.JFXDrawer;
+import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
+import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
+import com.jlearn.model.users.User;
+import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.ui.UIMenu;
-import com.jlearn.view.utilities.DialogsType;
+import com.jlearn.view.factories.ListViewFactory;
+import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
+import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.NotificationType.Duration;
 
-import eu.hansolo.enzo.common.SymbolType;
-import eu.hansolo.enzo.radialmenu.RadialMenu;
-import eu.hansolo.enzo.radialmenu.RadialMenuBuilder;
-import eu.hansolo.enzo.radialmenu.RadialMenuItem;
-import eu.hansolo.enzo.radialmenu.RadialMenuItemBuilder;
-import eu.hansolo.enzo.radialmenu.RadialMenuOptions;
-import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
-import javafx.animation.Animation;
-import javafx.animation.RotateTransition;
-import javafx.animation.ScaleTransition;
-import javafx.event.Event;
+import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
 /**
  * Menu controller for the Menu.
@@ -41,29 +40,13 @@ import javafx.util.Duration;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public final class MenuScreenController implements UIMenu {
+public final class MenuScreenController extends AbstractMenuScreenController {
+    // ################################################ FXML VAR ###############################################
 
-    private static final double MENU_ITEM_SIZE = 50;
-
-    // ____________________________________________________FXML VAR________________________________________________
-    @FXML
-    private ToggleSwitch buttonCredits;
-    @FXML
-    private JFXDrawer menuDrawer;
-    @FXML
-    private VBox vboxCenter;
-    @FXML
-    private HBox hboxCenter;
-    // ____________________________________________________MENU VAR________________________________________________
-    private RadialMenu menu;
-    private RadialMenuItem menuTheory;
-    private RadialMenuItem menuPractice;
-    private RadialMenuItem menuSettings;
-
-    // ____________________________________________________LOCAL VAR________________________________________________
-    private final FXEnvironment envirolment;
-    private final ControllerLogic controller;
-    private int easterEgg;
+    // ################################################ LOCAL VAR ###############################################
+    private final FXEnvironment environment;
+    private final ControllerLogic controller; // NOPMD
+    private final DrawerScreenController drawerController; // NOPMD
 
     /**
      * The constructor of the controller.
@@ -76,141 +59,164 @@ public final class MenuScreenController implements UIMenu {
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public MenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller) throws IOException {
-        // SETTING ENVIRONMENT
-
+        super(envirolment);
         this.controller = controller;
-        this.envirolment = envirolment;
-
-        // LOADING THE MENU SCREEN AND DRAWER
-        this.envirolment.loadScreen(FXMLScreens.MENU, this);
+        this.environment = envirolment;
+        this.drawerController = new DrawerScreenController(this.environment, this.controller);
+        this.environment.loadScreen(FXMLScreens.MENU, this);
+        this.controller.toString();
+        this.drawerController.toString();
 
     }
 
+    @Override
     @FXML
-    private void initialize() throws IOException { // NOPMD
-        this.buildDrawer();
-        this.createMenu();
-        this.controller.getClass(); // GOAWAYWARNING
+    protected void initialize() throws IOException { // NOPMD
+        super.initialize();
     }
 
     /**
      * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Stage}.
      */
     public void show() {
-        this.envirolment.displayScreen(FXMLScreens.MENU);
+        this.environment.displayScreen(FXMLScreens.MENU);
     }
 
-    // SET DRAWER IN WINDOW
-    private void buildDrawer() throws IOException {
-        this.menuDrawer.setSidePane((BorderPane) this.envirolment.getNode(FXMLScreens.DRAWER));
+    // ################################################ FROM CONTROLLER ###############################################
+    @Override
+    public void setProfileImageView(final Image image) {
+        this.drawerController.setProfileImageView(image);
     }
 
-    // CREATE THE MAIN MENU
-    private void createMenu() {
-        // CREATE THE OPTIONS FOR THE MENU
-        final RadialMenuOptions option = RadialMenuOptionsBuilder.create().buttonHideOnClose(false)
-                .buttonSize(MENU_ITEM_SIZE * 2).radius(MENU_ITEM_SIZE * 2).buttonVisible(true).buttonHideOnSelect(false)
-                .build();
+    @Override
+    public void addPlayerListView(final String nickname, final Image image) {
+        this.drawerController.addPlayerListView(nickname, image);
+    }
 
-        // THEORY
-        this.menuTheory = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.TEXT).build();
-
-        // THEORY
-        this.menuPractice = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.PEN).build();
-
-        // OPTION AND STATS
-        this.menuSettings = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.SETTINGS).build();
-
-        // CREATE THE MENU
-        this.menu = RadialMenuBuilder.create().items(this.menuTheory, this.menuPractice, this.menuSettings)
-                .options(option).build();
-
-        // CENTRARE IL MENU
-        this.menu.setId("radial-menu");
-
-        // SETTING THE MENU
-        this.vboxCenter.setAlignment(Pos.CENTER);
-        this.hboxCenter.setAlignment(Pos.CENTER);
-        this.hboxCenter.getChildren().add(this.menu);
-
-        // SETTING THE LISTENERS
-        this.menu.setOnMenuOpenStarted(this::handleMenuEvent);
-        this.menuTheory.setOnMouseClicked(this::handleMenuEvent);
-        this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
-        this.menuSettings.setOnMouseClicked(this::handleMenuEvent);
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
 
     }
 
-    private void handleMenuEvent(final Event event) {
-        final Object obj = event.getSource();
+    // ################################################ DRAWER ###############################################
+    /**
+     * Drawer controller for the Drawer.
+     * <p>
+     * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+     * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+     * <p>
+     * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
+     *
+     */
+    public final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
-        if (obj.equals(this.menu)) {
-            System.out.println("menu");
-        } else if (obj.equals(this.menuTheory)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.SHORTER,
-                    NotificationType.INFO, e -> System.out.println("noti clicked"));
-            this.envirolment.displayScreen(FXMLScreens.THEORY);
-            this.envirolment.fadeTransition();
-        } else if (obj.equals(this.menuPractice)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.SHORTER,
-                    NotificationType.INFO, e -> System.out.println("noti clicked"));
-            this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
-            this.envirolment.fadeTransition();
-        } else if (obj.equals(this.menuSettings)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.SHORTER,
-                    NotificationType.INFO, e -> System.out.println("noti clicked"));
-            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
-            this.envirolment.fadeTransition();
+        // ################################################ FXML VAR ###############################################
+        @FXML
+        private BorderPane menuDrawerPane; // NOPMD
+        @FXML
+        private JFXTabPane tabPane; // NOPMD
+
+        // ################################################ TAB 1 ###############################################
+        @FXML
+        private AnchorPane playerLoginMainPane, backgroundLoginPlayerPane; // NOPMD
+        @FXML
+        private JFXButton webCamButtonLoginPlayer; // NOPMD
+        @FXML
+        private Label nameLoginPlayer; // NOPMD
+
+        // ################################################ TAB 2 ###############################################
+        @FXML
+        private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
+        @FXML
+        private ImageView imageViewLoginPlayer; // NOPMD
+        @FXML
+        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
+        @FXML
+        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField, // NOPMD
+                telephoneTextField; // NOPMD
+        @FXML
+        private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer; // NOPMD
+        // ################################################ TAB 3 ###############################################
+        @FXML
+        private JFXScrollPane scrollPane; // NOPMD
+        @FXML
+        private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
+        // ############################################# LOCAL VAR ###################################################
+        private final FXEnvironment environment; // NOPMD
+        private final ControllerLogic controller;
+
+        /**
+         * Constructor that calls the {@link FXEnvironment} to store the {@link Node}. This {@link Node} will be charged
+         * into the {@link MenuScreenController}.
+         *
+         * @param environment
+         *            the envirolment passed
+         * @param controller
+         *            the {@link ControllerLogic}.
+         */
+        public DrawerScreenController(final FXEnvironment environment, final ControllerLogic controller) {
+            super(environment);
+            this.environment = environment;
+            this.controller = controller;
+            this.environment.loadScreen(FXMLScreens.DRAWER, this);
+            this.controller.toString();
         }
-    }
 
-    @FXML
-    private void handleHelpButton(final Event e) { // NOPMD
-        this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
-                DialogsType.DimDialogs.MEDIUM, null);
-        this.easterEgg++;
-        if (this.easterEgg == 3) {
-            this.esterEggTransition();
+        @Override
+        @FXML
+        protected void initialize() { // NOPMD
+            super.initialize();
         }
-    }
 
-    @FXML
-    private void handleBackground(final Event e) { // NOPMD
-        if (this.menuDrawer.isShown()) {
-            this.menuDrawer.close();
-            this.buttonCredits.fire();
+        // ########################################## TO CONTROLLER ###############################################
+        @FXML // NOPMD
+        void webCamPhotoRegister(final ActionEvent event) {
+            this.webCamPhoto();
         }
-    }
 
-    // HANDLE EVENT FROM MENU
-    @FXML
-    private void handleButtonCredits(final Event event) { // NOPMD
+        @FXML
+        private void webCamPhoto() {
+            this.controller.webCamPhoto();
+        }
 
-        if (this.buttonCredits.isSelected()) {
-            if (this.menu.getState().equals(RadialMenu.State.OPENED)) {
-                this.menu.close();
+        @FXML // NOPMD
+        void signUser(final ActionEvent event) {
+            try {
+                final User user = new UserImpl(this.nameTextField.getText(), this.surnameTextField.getText(),
+                        this.nicknameTextField.getText(), Integer.parseInt(this.ageTextField.getText()),
+                        this.emailTextField.getText(), this.telephoneTextField.getText());
+                this.controller.signUser(user);
+            } catch (final Exception e) {
+                this.environment.showNotificationPopup("Error", "Age wrong", Duration.MEDIUM, NotificationType.WARNING,
+                        null);
             }
-            this.menuDrawer.open();
-        } else {
-            this.menuDrawer.close();
         }
+
+        // ########################################### FROM VCONTROLLER #############################################
+        /**
+         * Set the profile {@link Image}.
+         *
+         * @param image
+         *            the {@link Image}
+         */
+        public void setProfileImageView(final Image image) {
+            this.imageViewLoginPlayer.setImage(image);
+        }
+
+        /**
+         * ciao .
+         *
+         * @param nickname
+         *            the {@link String} nickname
+         * @param image
+         *            the {@link Image}
+         */
+        public void addPlayerListView(final String nickname, final Image image) {
+            ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
+        }
+
     }
 
-    private void esterEggTransition() {
-        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
-        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
-
-        scale.setCycleCount(Animation.INDEFINITE);
-        rotate.setCycleCount(Animation.INDEFINITE);
-
-        // CHECKSTYLE:OFF Magicnumber
-        scale.setAutoReverse(true);
-        scale.setToX(-2);
-        scale.setToY(-2);
-
-        rotate.setToAngle(360);
-        scale.play();
-        rotate.play();
-        // CHECKSTYLE:ON Magicnumber
-    }
 }
