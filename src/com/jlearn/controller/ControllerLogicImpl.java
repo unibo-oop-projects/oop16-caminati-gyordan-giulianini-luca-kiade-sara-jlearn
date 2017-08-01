@@ -38,15 +38,15 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     private final Set<UIStatistics> uisStatistic;
 
-    private final FileManager fileManager;
-    private final Set<UIMenu> uisMenu;
-    private Webcam webcam;
-    private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
-    private Image im;
-    private static final int MAX_AGE = 120;
+    private final FileManager   fileManager;
+    private final Set<UIMenu>   uisMenu;
+    private Webcam              webcam;
+    private static final Logger LOG          = Logger.getLogger(ControllerLogicImpl.class);
+    private Image               im;
+    private static final int    MAX_AGE      = 120;
     private static final String PROFILE_NAME = "profile.png";
     private static final String IMAGE_FORMAT = "PNG";
-    private String actualNickname;
+    private String              actualNickname;
 
     /**
      * The constructor.
@@ -140,9 +140,13 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     }
 
-    private void upViewPersonStats(final User user) {
+    private void upViewPersonStats(final User user, final String nickname) {
         Platform.runLater(() -> {
             this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
+        });
+
+        Platform.runLater(() -> {
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileLoginNickname(nickname));
         });
     }
 
@@ -198,7 +202,7 @@ public class ControllerLogicImpl implements ControllerLogic {
         System.out.println(user.getTel());
         if (this.checkUserInput(user)) {
             this.actualNickname = user.getNickname();
-            this.upViewPersonStats(user);
+            this.upViewPersonStats(user, this.actualNickname);
             this.showPopUp("Accept", "Utente Registrato", Duration.MEDIUM, NotificationType.SUCCESS, null);
         }
 
