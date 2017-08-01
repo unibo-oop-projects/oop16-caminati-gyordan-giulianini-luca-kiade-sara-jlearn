@@ -43,28 +43,4 @@ public final class ScrollPaneFactory {
         // CHECKSTYLE:ON Magicnumber
     }
 
-    /**
-     *
-     * @param pane
-     *            the {@link JFXScrollPane} pane
-     * @param audioPanel
-     *            the {@link BorderPane} audio panel
-     * @param titleString
-     *            the {@link String} title
-     */
-    public static void initScrollPaneAudio(final JFXScrollPane pane, final BorderPane audioPanel,
-            final String titleString) {
-        // CHECKSTYLE:OFF Magicnumber
-        audioPanel.setMaxHeight(3400);
-        System.out.println(pane);
-        pane.setContent(audioPanel);
-        final Label title = new Label(titleString);
-        pane.getBottomBar().getChildren().add(title);
-        title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
-        StackPane.setMargin(title, new Insets(0, 0, 0, 80));
-        StackPane.setAlignment(title, Pos.CENTER_LEFT);
-        pane.getMainHeader().setId("header");
-        // CHECKSTYLE:ON Magicnumber
-    }
-
 }
