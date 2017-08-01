@@ -5,11 +5,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.kordamp.ikonli.material.Material;
-
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXTabPane;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.Timer;
 import com.jlearn.controller.exercise.TimerEvent;
@@ -21,8 +20,6 @@ import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
-import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -31,7 +28,6 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 
 /**
@@ -47,6 +43,8 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     // ################################################ FXML VAR ###############################################
     @FXML
+    private JFXTabPane tabPane;
+    @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
     private JFXButton audioPlayButton;
@@ -54,8 +52,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     private JFXRadioButton radioButtonDrawer;
     @FXML
     private Lcd timer;
-
-    private final Node pauseGraphic = ViewUtilities.iconSetter(Material.PAUSE_CIRCLE_FILLED, IconDim.BIG);
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
@@ -91,9 +87,21 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         super.initialize();
         // INIT ON ACTION
         this.onActionDrawerListView();
+        // INIT TAB LISTENERS
+        this.tabChangedListener();
     }
 
     // ################################################ TO CONTROLLER ###############################################
+
+    private void tabChangedListener() {
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (this.tabPane.getTabs().get(3).equals(newValue) && !oldValue.equals(newValue)) {
+                Platform.runLater(() -> this.controller.playAudioExercise());
+            } else if (this.tabPane.getTabs().get(3).equals(oldValue) && !newValue.equals(oldValue)) {
+                Platform.runLater(() -> this.controller.stopAudioExercise());
+            }
+        });
+    }
 
     private void onActionDrawerListView() {
         this.getDrawerListView().setOnMouseClicked(t -> {
@@ -136,7 +144,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @FXML
     private void stopAudioExercise(final ActionEvent event) { // NOPMD
-        this.audioPlayButton.setGraphic(this.getPlayGraphic());
         this.controller.stopAudioExercise();
         this.environment.showNotificationPopup("STOP", "Audio stopped", Duration.MEDIUM, NotificationType.WARNING,
                 null);
@@ -144,17 +151,8 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @FXML
     private void playPauseAudioExercise(final ActionEvent event) { // NOPMD
-        if (this.audioPlayButton.getGraphic().equals(this.getPlayGraphic())) {
-            this.audioPlayButton.setGraphic(this.pauseGraphic);
-            this.controller.playAudioExercise();
-            this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO,
-                    null);
-        } else {
-            this.audioPlayButton.setGraphic(this.getPlayGraphic());
-            this.controller.pauseAudioExercise();
-            this.environment.showNotificationPopup("PAUSE", "Audio paused", Duration.MEDIUM, NotificationType.INFO,
-                    null);
-        }
+        this.controller.playAudioExercise();
+        this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO, null);
     }
 
     // ############################################## FROM CONTROLLER #############################################

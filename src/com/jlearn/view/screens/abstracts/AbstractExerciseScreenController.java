@@ -31,9 +31,7 @@ import javafx.animation.FadeTransition;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
@@ -61,8 +59,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     @FXML
     private JFXScrollPane scrollTrueFalse;
     @FXML
-    private BorderPane audioPanel;
-    @FXML
     private BorderPane toolbarBorder;
     @FXML
     private BorderPane mainBorderPanel;
@@ -79,13 +75,9 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     @FXML
     private JFXScrollPane scrollMultiple, scrollComplete, scrollAudio;
     @FXML
-    private JFXButton audioPlayButotn, audioStopButton, doneButton;
-    @FXML
-    private TextField audioTitleTextField; // NOPMD
+    private JFXButton doneButton;
     @FXML
     private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; // NOPMD
-
-    private final Node playGraphic = ViewUtilities.iconSetter(Material.PLAY_CIRCLE_FILLED, IconDim.BIG);
 
     // ################################################ DRAWER VAR ###############################################
     @FXML
@@ -128,7 +120,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.initListView();
         // INIT THE LISTENDERS
         this.initScreensListeners();
-        // AUDIO BUTTON
+        // INIT BUTTON
         this.setButtons();
         // INIT POPUP
         this.initPopup();
@@ -139,7 +131,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
-        ScrollPaneFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen");
         // BUILDING THE LISTVIEWS
         ListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
         ListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
@@ -177,8 +169,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     private void setButtons() {
         // SET ICONS
-        this.audioPlayButotn.setGraphic(this.playGraphic);
-        this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
@@ -249,15 +239,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
      */
     public JFXListView<Label> getDrawerListView() {
         return this.drawerListView;
-    }
-
-    /**
-     * The {@link Node} play button.
-     *
-     * @return the node
-     */
-    public Node getPlayGraphic() {
-        return this.playGraphic;
     }
 
 }
