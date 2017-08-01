@@ -63,6 +63,18 @@ public class ControllerLogicImpl implements ControllerLogic {
         this.uisMenu.add(observedUI);
     }
 
+    private Image getImageWebcam(final Webcam webcam) throws IOException {
+        Image img;
+        ImageIO.write(webcam.getImage(), IMAGE_FORMAT, new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP
+                + this.actualNickname + FileManagerImpl.PATH_SEP + PROFILE_NAME));
+        final InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP
+                + this.actualNickname + FileManagerImpl.PATH_SEP + PROFILE_NAME));
+        img = new Image(inps);
+        inps.close();
+        webcam.close();
+        return img;
+    }
+
     @Override
     public void webCamPhoto() {
         if (this.actualNickname.isEmpty()) {
@@ -77,40 +89,18 @@ public class ControllerLogicImpl implements ControllerLogic {
                 LOG.error("Stange error", e1);
             }
             new Thread(() -> {
-
                 if (Webcam.getDefault() != null) {
                     this.webcam = Webcam.getDefault();
                     this.webcam.open();
                     try {
-                        ImageIO.write(this.webcam.getImage(), IMAGE_FORMAT,
-                                new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
-                                        + FileManagerImpl.PATH_SEP + PROFILE_NAME));
-                        final InputStream inps = new FileInputStream(
-                                new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
-                                        + FileManagerImpl.PATH_SEP + PROFILE_NAME));
-                        this.im = new Image(inps);
-                        inps.close();
-                        this.webcam.close();
+                        this.im = this.getImageWebcam(this.webcam);
                     } catch (final IOException e) {
                         LOG.error("Webcam Error :", e);
                         this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
                                 null);
                     }
-
+                    this.changeViewImage();
                     LOG.debug("Immagine fornita correttamente");
-                    Platform.runLater(() -> {
-                        this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-                    });
-                    Platform.runLater(() -> {
-                        this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-                    });
-
-                    Platform.runLater(() -> {
-                        this.uisMenu.forEach(
-                                (jfxcontroller) -> jfxcontroller.addPlayerListView(this.actualNickname, this.im));
-                        this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS,
-                                null);
-                    });
 
                 } else {
                     LOG.error("Nessuna webcam trovata!");
@@ -129,18 +119,27 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     }
 
-    @Override
-    public void signUser(final User user) {
+    private void upViewPersonStats(final User user) {
+        Platform.runLater(() -> {
+            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
+        });
+    }
 
-        System.out.println(user.getAge());
-        System.out.println(user.getEmail());
-        System.out.println(user.getName());
+    private void changeViewImage() {
+        Platform.runLater(() -> {
+            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
+        });
+        Platform.runLater(() -> {
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
+        });
 
-        System.out.println(user.getNickname());
+        Platform.runLater(() -> {
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.addPlayerListView(this.actualNickname, this.im));
+            this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS, null);
+        });
+    }
 
-        System.out.println(user.getSurname());
-
-        System.out.println(user.getTel());
+    private void checkUserInput(final User user) {
         if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
             this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
         } else if (user.getName().matches(".*\\d.*")) {
@@ -157,11 +156,23 @@ public class ControllerLogicImpl implements ControllerLogic {
                     NotificationType.ERROR, null);
         } else {
             this.actualNickname = user.getNickname();
-            Platform.runLater(() -> {
-                this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
-            });
-
+            this.upViewPersonStats(user);
         }
+    }
+
+    @Override
+    public void signUser(final User user) {
+
+        System.out.println(user.getAge());
+        System.out.println(user.getEmail());
+        System.out.println(user.getName());
+
+        System.out.println(user.getNickname());
+
+        System.out.println(user.getSurname());
+
+        System.out.println(user.getTel());
+        this.checkUserInput(user);
 
     }
 
