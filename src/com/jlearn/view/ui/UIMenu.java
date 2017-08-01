@@ -18,6 +18,14 @@ import javafx.scene.image.Image;
  */
 public interface UIMenu {
     /**
+     * Set the login nickname.
+     *
+     * @param loginNickname
+     *            the {@link String} nickname
+     */
+    void setProfileLoginNickname(String loginNickname);
+
+    /**
      * Set the profile{@link Image}.
      *
      * @param image

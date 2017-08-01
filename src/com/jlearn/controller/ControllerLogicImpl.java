@@ -32,15 +32,15 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     private final Set<UIStatistics> uisStatistic;
 
-    private final FileManager   fileManager;
-    private final Set<UIMenu>   uisMenu;
-    private Webcam              webcam;
-    private static final Logger LOG          = Logger.getLogger(ControllerLogicImpl.class);
-    private Image               im;
-    private static final int    MAX_AGE      = 120;
+    private final FileManager fileManager;
+    private final Set<UIMenu> uisMenu;
+    private Webcam webcam;
+    private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
+    private Image im;
+    private static final int MAX_AGE = 120;
     private static final String PROFILE_NAME = "profile.png";
     private static final String IMAGE_FORMAT = "PNG";
-    private String              actualNickname;
+    private String actualNickname;
 
     /**
      * The constructor.
@@ -153,7 +153,7 @@ public class ControllerLogicImpl implements ControllerLogic {
             this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
         } else if (user.getNickname().isEmpty()) {
-            this.showPopUp("Error Nickname", "Il nickname non può essere vuoto", Duration.MEDIUM,
+            this.showPopUp("Error Nickname", "Il nickname non puï¿½ essere vuoto", Duration.MEDIUM,
                     NotificationType.ERROR, null);
         } else {
             this.actualNickname = user.getNickname();
