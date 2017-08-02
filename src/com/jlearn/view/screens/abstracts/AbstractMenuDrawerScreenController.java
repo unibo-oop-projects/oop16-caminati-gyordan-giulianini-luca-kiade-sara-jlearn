@@ -111,9 +111,15 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     }
 
     private void initTab() {
-        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_CIRCLE, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_LIST, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PERSON_ADD, IconDim.MEDIUM));
+        this.tabPane.getTabs()
+                .get(0)
+                .setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_CIRCLE, IconDim.MEDIUM));
+        this.tabPane.getTabs()
+                .get(1)
+                .setGraphic(ViewUtilities.iconSetter(Material.VIEW_LIST, IconDim.MEDIUM));
+        this.tabPane.getTabs()
+                .get(2)
+                .setGraphic(ViewUtilities.iconSetter(Material.PERSON_ADD, IconDim.MEDIUM));
     }
 
     private void initLabels() {
@@ -134,8 +140,12 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
      * Flush the Labels.
      */
     public void flushRegister() {
-        this.registerPlayerMainPane.getChildren().stream().filter(t -> t.getClass().equals(JFXTextField.class))
-                .map(p -> (JFXTextField) p).forEach(j -> j.setText(""));
+        this.registerPlayerMainPane.getChildren()
+                .stream()
+                .filter(t -> t.getClass()
+                        .equals(JFXTextField.class))
+                .map(p -> (JFXTextField) p)
+                .forEach(j -> j.setText(""));
         this.imageViewRegisterPlayer.setImage(null);
     }
 
