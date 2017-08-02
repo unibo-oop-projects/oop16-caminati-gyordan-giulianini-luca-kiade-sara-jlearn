@@ -95,7 +95,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
     @Override
     public void setProfileLoginNickname(final String loginNickname) {
-        this.drawerController.nameLoginPlayer.setText(loginNickname);
+        this.drawerController.setProfileLoginNickname(loginNickname);
     }
 
     @Override
