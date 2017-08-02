@@ -146,9 +146,7 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void readAllUser(final String path) {
-
         final File[] folders = new File(path).listFiles(File::isDirectory);
-
         if (folders != null) {
             for (final File element : folders) {
                 this.uisMenu.forEach((jfxcontroller) -> {
@@ -212,11 +210,11 @@ public class ControllerLogicImpl implements ControllerLogic {
                 this.writeUserFile(user);
                 this.upViewPersonStats(user, this.actualNickname);
                 this.showPopUp("Accept", "Utente Registrato", Duration.MEDIUM, NotificationType.SUCCESS, null);
+
                 LOG.info("User correct singin.");
             } catch (final FileAlreadyExistsException e) {
                 this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.ERROR,
                         null);
-
             } catch (final IOException e) {
                 this.showPopUp("Error", "Strange Error see log", Duration.MEDIUM, NotificationType.ERROR, null);
                 LOG.error("Stange error", e);
@@ -245,6 +243,11 @@ public class ControllerLogicImpl implements ControllerLogic {
             this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
             this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileLoginNickname(nickname));
         });
+    }
+
+    private void setImage() {
+        // Files.copy(source.toPath(), dest.toPath());
+
     }
 
     @Override
