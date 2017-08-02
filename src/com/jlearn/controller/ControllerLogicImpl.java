@@ -122,7 +122,6 @@ public class ControllerLogicImpl implements ControllerLogic {
             return false;
         } else {
             return true;
-
         }
     }
 

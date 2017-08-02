@@ -53,7 +53,7 @@ public interface ControllerLogic {
      *
      * @param path
      *            the folder.
-     * @return return a pair of nickname and image of all user.
+     * 
      */
     void readAllUser(String path);
 
