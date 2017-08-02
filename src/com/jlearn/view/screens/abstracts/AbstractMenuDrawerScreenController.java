@@ -51,6 +51,12 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     @FXML
     private Label nameLoginPlayer; // NOPMD
 
+    // ################################################ TAB 3 ###############################################
+    @FXML
+    private JFXScrollPane scrollPane;
+    @FXML
+    private JFXListView<BorderPane> playersListView;
+
     // ################################################ TAB 2 ###############################################
     @FXML
     private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
@@ -62,11 +68,6 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     private JFXTextField nicknameTextField, surnameTextField, ageTextField, emailTextField, telephoneTextField; // NOPMD
     @FXML
     private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
-    // ################################################ TAB 3 ###############################################
-    @FXML
-    private JFXScrollPane scrollPane;
-    @FXML
-    private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
@@ -111,9 +112,15 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     }
 
     private void initTab() {
-        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_CIRCLE, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_LIST, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PERSON_ADD, IconDim.MEDIUM));
+        this.tabPane.getTabs()
+                .get(0)
+                .setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_CIRCLE, IconDim.MEDIUM));
+        this.tabPane.getTabs()
+                .get(1)
+                .setGraphic(ViewUtilities.iconSetter(Material.VIEW_LIST, IconDim.MEDIUM));
+        this.tabPane.getTabs()
+                .get(2)
+                .setGraphic(ViewUtilities.iconSetter(Material.PERSON_ADD, IconDim.MEDIUM));
     }
 
     private void initLabels() {
@@ -127,15 +134,19 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     }
 
     private void initListView() {
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListView, "Players");
     }
 
     /**
      * Flush the Labels.
      */
     public void flushRegister() {
-        this.registerPlayerMainPane.getChildren().stream().filter(t -> t.getClass().equals(JFXTextField.class))
-                .map(p -> (JFXTextField) p).forEach(j -> j.setText(""));
+        this.registerPlayerMainPane.getChildren()
+                .stream()
+                .filter(t -> t.getClass()
+                        .equals(JFXTextField.class))
+                .map(p -> (JFXTextField) p)
+                .forEach(j -> j.setText(""));
         this.imageViewRegisterPlayer.setImage(null);
     }
 

@@ -2,8 +2,12 @@ package com.jlearn.controller;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.FileAlreadyExistsException;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -30,17 +34,17 @@ import javafx.scene.image.Image;
  */
 public class ControllerLogicImpl implements ControllerLogic {
 
-    private final Set<UIStatistics> uisStatistic;
-
-    private final FileManager fileManager;
-    private final Set<UIMenu> uisMenu;
-    private Webcam webcam;
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
-    private Image im;
-    private static final int MAX_AGE = 120;
-    private static final String PROFILE_NAME = "profile.png";
-    private static final String IMAGE_FORMAT = "PNG";
-    private String actualNickname;
+
+    private static final int        MAX_AGE      = 120;
+    private static final String     PROFILE_NAME = "profile.png";
+    private static final String     IMAGE_FORMAT = "PNG";
+    private final Set<UIStatistics> uisStatistic;
+    private final FileManager       fileManager;
+    private final Set<UIMenu>       uisMenu;
+    private Webcam                  webcam;
+    private Image                   im;
+    private String                  actualNickname;
 
     /**
      * The constructor.
@@ -52,11 +56,20 @@ public class ControllerLogicImpl implements ControllerLogic {
         this.uisMenu = new HashSet<>();
     }
 
-    @Override
-    public void attacheStatisticsUI(final UIStatistics observedUI) {
-        this.uisStatistic.add(observedUI);
+    /*
+     * private void writeUserFileFromParam(final String name, final String
+     * surname, final String nickname, final int age) {
+     *
+     * /* try (ObjectOutputStream userWriter = this.fileManager.getUserOutObj())
+     * { userWriter.writeObject(new UserImpl(name, surname, nickname, age,
+     * nickname, nickname));
+     *
+     * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
+     *
+     * } catch (final IOException e) { this.strangeIOExp(e); }
+     */
 
-    }
+    // }
 
     @Override
     public void attacheMenuUI(final UIMenu observedUI) {
@@ -64,64 +77,117 @@ public class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void webCamPhoto() {
-        if (this.actualNickname.isEmpty()) {
-            this.showPopUp("Nessun Utente selezionato", "Selezionare un utente", Duration.MEDIUM,
+    public void attacheStatisticsUI(final UIStatistics observedUI) {
+        this.uisStatistic.add(observedUI);
+
+    }
+
+    private void changeViewImage() {
+        Platform.runLater(() -> {
+            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
+            // this.uisMenu.forEach((jfxcontroller) ->
+            // jfxcontroller.addPlayerListView(this.actualNickname, this.im));
+            this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS, null);
+
+        });
+    }
+
+    private Boolean checkUserInput(final User user) {
+
+        if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
+            this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
+            return false;
+        } else if (user.getName()
+                .matches(".*\\d.*")) {
+            this.showPopUp("Nome Errato!", "Nessun numero nel nome,E non vuoto.", Duration.MEDIUM,
                     NotificationType.ERROR, null);
+            return false;
+        } else if (user.getSurname()
+                .matches(".*\\d.*")) {
+            this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
+                    null);
+            return false;
+        } else if (!(user.getTel()
+                .matches("[0-9]+"))
+                || (user.getTel()
+                        .length() != 10)) {
+            this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
+                    null);
+            return false;
+        } else if (user.getNickname()
+                .isEmpty()) {
+            this.showPopUp("Error Nickname", "Il nickname non pu� essere vuoto", Duration.MEDIUM,
+                    NotificationType.ERROR, null);
+            return false;
         } else {
-            this.showPopUp("", "Scatto in corso", Duration.MEDIUM, NotificationType.INFO, null);
-            try {
-                this.fileManager.createFolder(this.actualNickname);
-            } catch (final IOException e1) {
-                this.showPopUp("Error", "Strange Error see log", Duration.MEDIUM, NotificationType.ERROR, null);
-                LOG.error("Stange error", e1);
-            }
-            Platform.runLater(() -> {
-                this.uisMenu.forEach(
-                        (jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
-            });
-            new Thread(() -> {
-
-                if (Webcam.getDefault() != null) {
-                    this.webcam = Webcam.getDefault();
-                    this.webcam.open();
-                    try {
-                        ImageIO.write(this.webcam.getImage(), IMAGE_FORMAT,
-                                new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
-                                        + FileManagerImpl.PATH_SEP + PROFILE_NAME));
-                        final InputStream inps = new FileInputStream(
-                                new File(FileManagerImpl.getDefPath() + FileManagerImpl.PATH_SEP + this.actualNickname
-                                        + FileManagerImpl.PATH_SEP + PROFILE_NAME));
-                        this.im = new Image(inps);
-                        inps.close();
-                        this.webcam.close();
-                    } catch (final IOException e) {
-                        LOG.error("Webcam Error :", e);
-                        this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
-                                null);
-                    }
-
-                    LOG.debug("Immagine fornita correttamente");
-                    Platform.runLater(() -> {
-                        this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-                    });
-                    Platform.runLater(() -> {
-                        this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-                    });
-
-                    Platform.runLater(() -> {
-                        this.uisMenu.forEach(
-                                (jfxcontroller) -> jfxcontroller.addPlayerListView(this.actualNickname, this.im));
-                        this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS,
-                                null);
-                    });
-
-                } else {
-                    LOG.error("Nessuna webcam trovata!");
-                }
-            }).start();
-
+            return true;
         }
+    }
+
+    private void fileNotFoundExp(final FileNotFoundException e) {
+        this.showPopUp("I/O Error", "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR, null);
+        LOG.error("File not present error! :" + e.getMessage(), e);
+    }
+
+    private void saveImagefromWebcam(final Webcam webcam) throws IOException {
+
+        ImageIO.write(webcam.getImage(), IMAGE_FORMAT, new File(FileManagerImpl.getDefPathUser()
+                + FileManagerImpl.PATH_SEP + this.actualNickname + FileManagerImpl.PATH_SEP + PROFILE_NAME));
+        webcam.close();
+    }
+
+    private Image readImage(final String nickname) throws FileNotFoundException, IOException {
+        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP
+                + nickname + FileManagerImpl.PATH_SEP + PROFILE_NAME))) {
+            return new Image(inps);
+        }
+    }
+
+    @Override
+    public void readAllUser(final String path) {
+        final File[] folders = new File(path).listFiles(File::isDirectory);
+        if (folders != null) {
+            for (final File element : folders) {
+                this.uisMenu.forEach((jfxcontroller) -> {
+                    try {
+                        if (new File(element.getAbsolutePath() + FileManagerImpl.PATH_SEP + "profile.png").exists()) {
+                            jfxcontroller.addPlayerListView(element.getName(), this.readImage(element.getName()));
+
+                        } else {
+                            jfxcontroller.addPlayerListView(element.getName(), new Image("/images/profile.png"));
+                        }
+
+                    } catch (final FileNotFoundException e) {
+                        this.strangeIOExp(e);
+                    } catch (final IOException e) {
+                        this.strangeIOExp(e);
+                    }
+                });
+            }
+        } else {
+            LOG.error("Warning : no directory found in :" + path);
+        }
+    }
+
+    /**
+     * Give the BufferedReader of the User file.
+     *
+     *
+     * @param nickname
+     *            the name of the user to read.
+     * @return {@link User}
+     */
+    public User readUserFile(final String nickname) {
+        try (ObjectInputStream obj = this.fileManager.getUserInpObj(nickname)) {
+            return (User) obj.readObject();
+        } catch (final IOException e) {
+            this.strangeIOExp(e);
+        } catch (final ClassNotFoundException e) {
+            this.strangeExp(e);
+        }
+        return null;
+
     }
 
     private void showPopUp(final String title, final String message, final NotificationType.Duration secondsDuration,
@@ -139,33 +205,138 @@ public class ControllerLogicImpl implements ControllerLogic {
         System.out.println(user.getAge());
         System.out.println(user.getEmail());
         System.out.println(user.getName());
-
         System.out.println(user.getNickname());
-
         System.out.println(user.getSurname());
-
         System.out.println(user.getTel());
-        if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
-            this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
-        } else if (user.getName().matches(".*\\d.*")) {
-            this.showPopUp("Nome Errato!", "Nessun numero nel nome,E non vuoto.", Duration.MEDIUM,
-                    NotificationType.ERROR, null);
-        } else if (user.getSurname().matches(".*\\d.*")) {
-            this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
-                    null);
-        } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
-            this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
-                    null);
-        } else if (user.getNickname().isEmpty()) {
-            this.showPopUp("Error Nickname", "Il nickname non pu� essere vuoto", Duration.MEDIUM,
+        if (this.checkUserInput(user)) {
+
+            try {
+                this.fileManager.createUserFolder(user.getNickname());
+                this.actualNickname = user.getNickname();
+                this.writeUserFile(user);
+                this.upViewPersonStats(user, this.actualNickname);
+                this.showPopUp("Accept", "Utente Registrato", Duration.MEDIUM, NotificationType.SUCCESS, null);
+
+                LOG.info("User correct singin.");
+            } catch (final FileAlreadyExistsException e) {
+                this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.ERROR,
+                        null);
+            } catch (final IOException e) {
+                this.showPopUp("Error", "Strange Error see log", Duration.MEDIUM, NotificationType.ERROR, null);
+                LOG.error("Stange error", e);
+            }
+        }
+
+    }
+
+    private void strangeExp(final Exception e) {
+
+        this.showPopUp("Strange Error, see log.", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, null);
+        LOG.error("File not present error! :" + e.getMessage(), e);
+    }
+
+    private void strangeIOExp(final IOException e) {
+        this.showPopUp("Strange I/O Error", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
+                NotificationType.ERROR, null);
+
+        LOG.error("File not present error! :" + e.getMessage(), e);
+
+    }
+
+    private void upViewPersonStats(final User user, final String nickname) {
+        Platform.runLater(() -> {
+            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileLoginNickname(nickname));
+        });
+    }
+
+    /*
+     * private void setImage(final String nickname) throws IOException,
+     * URISyntaxException {
+     *
+     * // Files.copy("/images/profile.png", FileManagerImpl.getDefPathUser() +
+     * // FileManagerImpl.PATH_SEP + nickname);
+     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
+     * FileManagerImpl.PATH_SEP); try (FileInputStream inChannel = new
+     * FileInputStream(new File(this.getClass()
+     * .getResource("/images/profile.png") .toURI()));
+     *
+     * FileOutputStream outChannel = new FileOutputStream(
+     * FileManagerImpl.getDefPathUser() + nickname + FileManagerImpl.PATH_SEP))
+     * { inChannel.getChannel() .transferFrom(outChannel.getChannel(), 0,
+     * inChannel.getChannel() .size());
+     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
+     * FileManagerImpl.PATH_SEP); }
+     *
+     * }
+     */
+
+    @Override
+    public synchronized void webCamPhoto() {
+        /*
+         * final Executor executor = Executors.newSingleThreadExecutor();
+         *
+         * executor.execute(new Thread(() -> { if (Webcam.getDefault() != null)
+         * { this.webcam = Webcam.getDefault(); this.webcam.open(); try {
+         * this.im = this.getImageWebcam(this.webcam); } catch (final
+         * IOException e) { LOG.error("Webcam Error :", e);
+         * this.showPopUp("Webcam Error", "Error opening webcam",
+         * Duration.MEDIUM, NotificationType.ERROR, null); }
+         * this.changeViewImage(); LOG.debug("Immagine fornita correttamente");
+         *
+         * } else { LOG.error("Nessuna webcam trovata!"); } }).start());
+         *
+         * ((ExecutorService) executor).submit(() -> { final String threadName =
+         * Thread.currentThread().getName(); System.out.println("Hello " +
+         * threadName); });
+         */
+
+        Platform.runLater(() -> {
+            this.uisMenu
+                    .forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
+        });
+
+        if (this.actualNickname.isEmpty()) {
+            this.showPopUp("Nessun Utente selezionato", "Selezionare un utente", Duration.MEDIUM,
                     NotificationType.ERROR, null);
         } else {
-            this.actualNickname = user.getNickname();
-            Platform.runLater(() -> {
-                this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setPersonStatistics(user));
-            });
+            this.showPopUp("", "Scatto in corso", Duration.MEDIUM, NotificationType.INFO, null);
+            new Thread(() -> {
+                if (Webcam.getDefault() != null) {
+                    this.webcam = Webcam.getDefault();
+                    this.webcam.open();
+                    try {
+                        this.saveImagefromWebcam(this.webcam);
+                        this.im = this.readImage(this.actualNickname);
+                    } catch (final IOException e) {
+                        LOG.error("Webcam Error :", e);
+                        this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
+                                null);
+                    }
+                    this.changeViewImage();
+                    LOG.debug("Immagine fornita correttamente");
+
+                } else {
+                    LOG.error("Nessuna webcam trovata!");
+                }
+            }).start();
 
         }
+    }
+
+    @Override
+    public void writeUserFile(final User user) {
+        try (ObjectOutputStream obj = this.fileManager.getUserOutObj(user.getNickname())) {
+            obj.writeObject(user);
+        } catch (final IOException e) {
+            this.strangeIOExp(e);
+        }
+    }
+
+    @Override
+    public void choosenUser(final String nickname) {
+        LOG.debug(nickname);
 
     }
 

@@ -1,11 +1,13 @@
 package com.jlearn.model.users;
 
+import java.io.Serializable;
+
 /**
  *
  * The user is actually the player.
  *
  */
-public interface User {
+public interface User extends Serializable {
 
     /**
      *

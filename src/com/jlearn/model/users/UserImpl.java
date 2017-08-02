@@ -7,12 +7,16 @@ package com.jlearn.model.users;
  */
 public class UserImpl implements User {
 
-    private final String name;
-    private final String surname;
-    private final String nickname;
-    private final int age;
-    private final String email;
-    private final String tel;
+    /**
+     *
+     */
+    private static final long serialVersionUID = 1L;
+    private final String      name;
+    private final String      surname;
+    private final String      nickname;
+    private final int         age;
+    private final String      email;
+    private final String      tel;
 
     /**
      *

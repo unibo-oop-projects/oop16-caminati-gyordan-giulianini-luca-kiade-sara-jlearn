@@ -29,7 +29,7 @@ public interface FileManager {
      *
      *             Error in creation directory.
      */
-    void createFolder(String nickname) throws IOException;
+    void createUserFolder(String nickname) throws IOException;
 
     /**
      * Create new stats file for the selected user.
@@ -62,9 +62,13 @@ public interface FileManager {
      * @throws IOException
      *             {@linkFileNotFoundException} FileNotFoundException
      *             {@link File} not found!
+     * @param nickname
+     *            the name of the folder
+     *
+     *
      *
      */
-    ObjectInputStream getUserInpObj() throws FileNotFoundException, IOException;
+    ObjectInputStream getUserInpObj(String nickname) throws FileNotFoundException, IOException;
 
     /**
      *
@@ -88,10 +92,11 @@ public interface FileManager {
      * @throws IOException
      *             {@linkFileNotFoundException} FileNotFoundException
      *             {@link File} not found!
-     *
+     * @param nickname
+     *            the name of the folder
      *
      */
-    ObjectOutputStream getUserOutObj() throws FileNotFoundException, IOException;
+    ObjectOutputStream getUserOutObj(String nickname) throws FileNotFoundException, IOException;
 
     /**
      *

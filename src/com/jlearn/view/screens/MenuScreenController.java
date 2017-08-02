@@ -147,7 +147,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         private JFXScrollPane scrollPane; // NOPMD
         @FXML
-        private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
+        private JFXListView<BorderPane> playersListView;
         // ############################################# LOCAL VAR ###################################################
         private final FXEnvironment environment; // NOPMD
         private final ControllerLogic controller;
@@ -173,6 +173,16 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         protected void initialize() { // NOPMD
             super.initialize();
+            this.iniListViewSelection();
+        }
+
+        private void iniListViewSelection() {
+            this.playersListView.setOnMouseClicked(t -> {
+                final Label nickname = (Label) this.playersListView.getSelectionModel()
+                        .getSelectedItem()
+                        .getCenter();
+                this.controller.choosenUser(nickname.getText());
+            });
         }
 
         // ########################################## TO CONTROLLER ###############################################
@@ -221,8 +231,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          *            the {@link Image}
          */
         protected void addPlayerListView(final String nickname, final Image image) {
-            ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
-            this.scrollPane.setContent(this.playersListview);
+            ListViewFactory.addPlayersToListView(this.playersListView, image, nickname);
+            this.scrollPane.setContent(this.playersListView);
         }
 
         /**
