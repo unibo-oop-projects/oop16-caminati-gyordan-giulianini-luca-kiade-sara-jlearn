@@ -22,6 +22,12 @@ public interface FileManager {
 
     /**
      *
+     * @return the path of standard user image
+     */
+    String getDefPathImag();
+
+    /**
+     *
      * @param nickname
      *            {@link String} the name of the folder
      * @throws IOException

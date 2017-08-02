@@ -81,15 +81,18 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     }
 
-    private void changeViewImage() {
+    private void changeViewImage(final Image img) {
         Platform.runLater(() -> {
-            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(this.im));
-            // this.uisMenu.forEach((jfxcontroller) ->
-            // jfxcontroller.addPlayerListView(this.actualNickname, this.im));
-            this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS, null);
-
+            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(img));
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(img));
         });
+    }
+
+    private void changeListUser(final String nickname, final Image im) {
+        Platform.runLater(() -> {
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.addPlayerListView(nickname, im));
+        });
+
     }
 
     private Boolean checkUserInput(final User user) {
@@ -118,10 +121,11 @@ public class ControllerLogicImpl implements ControllerLogic {
         }
     }
 
-    private void fileNotFoundExp(final FileNotFoundException e) {
-        this.showPopUp("I/O Error", "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR, null);
-        LOG.error("File not present error! :" + e.getMessage(), e);
-    }
+    /*
+     * private void fileNotFoundExp(final FileNotFoundException e) {
+     * this.showPopUp("I/O Error", "Error File not found",
+     * Duration.VERY_VERY_LONG, NotificationType.ERROR, null); }
+     */
 
     private void saveImagefromWebcam(final Webcam webcam) throws IOException {
 
@@ -144,17 +148,20 @@ public class ControllerLogicImpl implements ControllerLogic {
             for (final File element : folders) {
                 this.uisMenu.forEach((jfxcontroller) -> {
                     try {
-                        if (new File(element.getAbsolutePath() + FileManagerImpl.PATH_SEP + "profile.png").exists()) {
-                            jfxcontroller.addPlayerListView(element.getName(), this.readImage(element.getName()));
+                        if (new File(element.getAbsolutePath() + FileManagerImpl.PATH_SEP + PROFILE_NAME).exists()) {
+                            this.changeListUser(element.getName(), this.readImage(element.getName()));
 
                         } else {
-                            jfxcontroller.addPlayerListView(element.getName(), new Image("/images/profile.png"));
+                            this.changeListUser(element.getName(),
+                                    new Image(this.fileManager.getDefPathImag() + PROFILE_NAME));
                         }
 
                     } catch (final FileNotFoundException e) {
                         this.strangeIOExp(e);
+                        LOG.error("File not Found!", e);
                     } catch (final IOException e) {
                         this.strangeIOExp(e);
+                        LOG.error("Strange EXP!", e);
                     }
                 });
             }
@@ -176,8 +183,10 @@ public class ControllerLogicImpl implements ControllerLogic {
             return (User) obj.readObject();
         } catch (final IOException e) {
             this.strangeIOExp(e);
+            LOG.error("File not Found!", e);
         } catch (final ClassNotFoundException e) {
             this.strangeExp(e);
+            LOG.error("Can't find calss!", e);
         }
         return null;
 
@@ -209,14 +218,17 @@ public class ControllerLogicImpl implements ControllerLogic {
                 this.writeUserFile(user);
                 this.upViewPersonStats(user, this.actualNickname);
                 this.showPopUp("Accept", "Utente Registrato", Duration.MEDIUM, NotificationType.SUCCESS, null);
+                this.changeListUser(this.actualNickname, new Image(this.fileManager.getDefPathImag() + PROFILE_NAME));
+                this.changeViewImage(new Image(this.fileManager.getDefPathImag() + PROFILE_NAME));
 
                 LOG.info("User correct singin.");
             } catch (final FileAlreadyExistsException e) {
                 this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.ERROR,
                         null);
+                LOG.error("Some file alredy exist!", e);
             } catch (final IOException e) {
-                this.showPopUp("Error", "Strange Error see log", Duration.MEDIUM, NotificationType.ERROR, null);
-                LOG.error("Stange error", e);
+                this.strangeIOExp(e);
+                LOG.error("I/O exeprion", e);
             }
         }
 
@@ -226,15 +238,12 @@ public class ControllerLogicImpl implements ControllerLogic {
 
         this.showPopUp("Strange Error, see log.", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
                 NotificationType.ERROR, null);
-        LOG.error("File not present error! :" + e.getMessage(), e);
+
     }
 
     private void strangeIOExp(final IOException e) {
         this.showPopUp("Strange I/O Error", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
                 NotificationType.ERROR, null);
-
-        LOG.error("File not present error! :" + e.getMessage(), e);
-
     }
 
     private void upViewPersonStats(final User user, final String nickname) {
@@ -259,6 +268,13 @@ public class ControllerLogicImpl implements ControllerLogic {
      * }
      */
 
+    private void activeGif() {
+        Platform.runLater(() -> {
+            this.uisMenu
+                    .forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
+        });
+    }
+
     @Override
     public synchronized void webCamPhoto() {
         /*
@@ -275,15 +291,11 @@ public class ControllerLogicImpl implements ControllerLogic {
          * System.out.println("Hello " + threadName); });
          */
 
-        Platform.runLater(() -> {
-            this.uisMenu
-                    .forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
-        });
-
         if (this.actualNickname.isEmpty()) {
             this.showPopUp("Nessun Utente selezionato", "Selezionare un utente", Duration.MEDIUM,
                     NotificationType.ERROR, null);
         } else {
+            this.activeGif();
             this.showPopUp("", "Scatto in corso", Duration.MEDIUM, NotificationType.INFO, null);
             new Thread(() -> {
                 if (Webcam.getDefault() != null) {
@@ -297,7 +309,13 @@ public class ControllerLogicImpl implements ControllerLogic {
                         this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM, NotificationType.ERROR,
                                 null);
                     }
-                    this.changeViewImage();
+                    this.changeViewImage(this.im);
+                    this.changeListUser(this.actualNickname, this.im);
+                    Platform.runLater(() -> {
+                        this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS,
+                                null);
+                    });
+
                     LOG.debug("Immagine fornita correttamente");
 
                 } else {
@@ -314,12 +332,30 @@ public class ControllerLogicImpl implements ControllerLogic {
             obj.writeObject(user);
         } catch (final IOException e) {
             this.strangeIOExp(e);
+            LOG.error("Error", e);
         }
     }
 
     @Override
     public void choosenUser(final String nickname) {
-        LOG.debug(nickname);
+        LOG.debug("Utente selezionato : " + nickname);
+        final User user = this.readUserFile(nickname);
+        this.actualNickname = user.getNickname();
+
+        if (new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+                + PROFILE_NAME).exists()) {
+            try {
+                this.im = this.readImage(nickname);
+            } catch (final IOException e) {
+                this.strangeIOExp(e);
+                LOG.error("Error load User Image!", e);
+            }
+        } else {
+            this.im = new Image(this.fileManager.getDefPathImag() + PROFILE_NAME);
+        }
+
+        this.changeViewImage(this.im);
+        this.upViewPersonStats(user, nickname);
 
     }
 
