@@ -3,12 +3,17 @@ package com.jlearn.view.factories;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.kordamp.ikonli.material.Material;
+
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -144,6 +149,9 @@ public final class ListViewFactory {
         final BorderPane pane = new BorderPane();
         final Label label = new Label(nickname);
         final ImageView imageView = new ImageView(imageProfile);
+        final JFXButton deletePlayer = new JFXButton();
+        deletePlayer.setGraphic(ViewUtilities.iconSetter(Material.DELETE, IconDim.MEDIUM));
+        JFXDepthManager.setDepth(deletePlayer, 5);
         JFXDepthManager.setDepth(pane, 5);
         label.setId("player-listView-label");
         pane.setId("player-listView-border");
@@ -151,6 +159,8 @@ public final class ListViewFactory {
         imageView.setFitWidth(90);
         BorderPane.setAlignment(imageView, Pos.CENTER_LEFT);
         BorderPane.setAlignment(label, Pos.CENTER_LEFT);
+        BorderPane.setAlignment(deletePlayer, Pos.CENTER_RIGHT);
+        pane.setRight(deletePlayer);
         pane.setLeft(imageView);
         pane.setCenter(label);
         listView.getItems().add(pane);

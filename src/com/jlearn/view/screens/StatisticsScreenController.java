@@ -140,6 +140,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
             this.labelNickname.setText(user.getNickname());
             this.labelAge.setText(" " + user.getAge());
             this.labelTelephone.setText(user.getTel());
+            this.labelEmail.setText(user.getEmail());
             this.nicknamePhotoImage.setText(user.getNickname());
         }
 

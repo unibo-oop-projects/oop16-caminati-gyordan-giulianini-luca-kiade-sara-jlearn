@@ -67,4 +67,12 @@ public interface ControllerLogic {
      */
     void readAllUser(String path);
 
+    /**
+     * Delte the selected player.
+     * 
+     * @param string
+     *            the {@link String} nickname
+     */
+    void deletePlayer(String string);
+
 }

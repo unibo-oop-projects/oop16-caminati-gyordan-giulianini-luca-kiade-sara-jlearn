@@ -17,6 +17,7 @@ import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.Pair;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;
@@ -174,15 +175,30 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         protected void initialize() { // NOPMD
             super.initialize();
             this.iniListViewSelection();
+            this.initPlayerDeleteListViewListeners();
         }
 
         private void iniListViewSelection() {
             this.playersListView.setOnMouseClicked(t -> {
-                final Label nickname = (Label) this.playersListView.getSelectionModel()
-                        .getSelectedItem()
-                        .getCenter();
-                this.controller.choosenUser(nickname.getText());
+                if (this.playersListView.getSelectionModel().getSelectedItem() != null) {
+                    final Label nickname = (Label) this.playersListView.getSelectionModel()
+                            .getSelectedItem()
+                            .getCenter();
+                    this.controller.choosenUser(nickname.getText());
+                }
             });
+
+        }
+
+        private void initPlayerDeleteListViewListeners() {
+            this.playersListView.getItems()
+                    .stream()
+                    .map(t -> new Pair<Label, JFXButton>((Label) t.getCenter(), (JFXButton) t.getRight()))
+                    .forEach(j -> {
+                        j.getY().setOnMouseClicked(k -> {
+                            this.controller.deletePlayer(j.getX().getText());
+                        });
+                    });
         }
 
         // ########################################## TO CONTROLLER ###############################################
@@ -232,6 +248,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          */
         protected void addPlayerListView(final String nickname, final Image image) {
             ListViewFactory.addPlayersToListView(this.playersListView, image, nickname);
+            this.initPlayerDeleteListViewListeners();
             this.scrollPane.setContent(this.playersListView);
         }
 
