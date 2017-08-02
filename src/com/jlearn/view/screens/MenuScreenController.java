@@ -222,6 +222,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          */
         protected void addPlayerListView(final String nickname, final Image image) {
             ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
+            this.scrollPane.setContent(this.playersListview);
         }
 
         /**
