@@ -5,7 +5,6 @@ import java.io.IOException;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXScrollPane;
-import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -28,7 +27,6 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -91,7 +89,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
     @Override
     public void addPlayerListView(final String nickname, final Image image) {
-        this.drawerController.addPlayerListView(nickname, image);
+        this.drawerController.createUserInListView(nickname, image);
     }
 
     @Override
@@ -119,38 +117,25 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
         // ################################################ FXML VAR ###############################################
-        @FXML
-        private BorderPane menuDrawerPane; // NOPMD
-        @FXML
-        private JFXTabPane tabPane; // NOPMD
-
         // ################################################ TAB 1 ###############################################
         @FXML
-        private AnchorPane playerLoginMainPane, backgroundLoginPlayerPane; // NOPMD
-        @FXML
-        private JFXButton webCamButtonLoginPlayer; // NOPMD
-        @FXML
-        private Label nameLoginPlayer; // NOPMD
+        private Label nameLoginPlayer;
 
         // ################################################ TAB 2 ###############################################
         @FXML
-        private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
+        private ImageView imageViewLoginPlayer, imageViewRegisterPlayer;
         @FXML
-        private ImageView imageViewLoginPlayer, imageViewRegisterPlayer; // NOPMD
-        @FXML
-        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
-        @FXML
-        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField, // NOPMD
-                telephoneTextField; // NOPMD
-        @FXML
-        private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer; // NOPMD
+        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField,
+                telephoneTextField;
+
         // ################################################ TAB 3 ###############################################
         @FXML
-        private JFXScrollPane scrollPane; // NOPMD
+        private JFXScrollPane scrollPane;
         @FXML
         private JFXListView<BorderPane> playersListView;
+
         // ############################################# LOCAL VAR ###################################################
-        private final FXEnvironment environment; // NOPMD
+        private final FXEnvironment environment;
         private final ControllerLogic controller;
 
         /**
@@ -174,10 +159,13 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         protected void initialize() { // NOPMD
             super.initialize();
+            // LISTENERS FOR LISTVIEW ITEMS
             this.iniListViewSelection();
+            // LISTENERS FOR BUTTON DELETE IN LISTVIEW
             this.initPlayerDeleteListViewListeners();
         }
 
+        // ########################################## TO CONTROLLER ###############################################
         private void iniListViewSelection() {
             this.playersListView.setOnMouseClicked(t -> {
                 if (this.playersListView.getSelectionModel().getSelectedItem() != null) {
@@ -199,12 +187,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                             this.controller.deletePlayer(j.getX().getText());
                         });
                     });
-        }
-
-        // ########################################## TO CONTROLLER ###############################################
-        @FXML // NOPMD
-        private void webCamPhotoRegister(final ActionEvent event) { // NOPMD
-            this.webCamPhoto();
         }
 
         @FXML
@@ -246,7 +228,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param image
          *            the {@link Image}
          */
-        protected void addPlayerListView(final String nickname, final Image image) {
+        protected void createUserInListView(final String nickname, final Image image) {
             ListViewFactory.addPlayersToListView(this.playersListView, image, nickname);
             this.initPlayerDeleteListViewListeners();
             this.scrollPane.setContent(this.playersListView);
