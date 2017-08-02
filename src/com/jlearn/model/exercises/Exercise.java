@@ -7,8 +7,11 @@ import com.jlearn.view.utilities.ExerciseType;
 /**
  * Exercises interface.
  *
+ * @param <X>
+ *            the answers type
+ *
  */
-public interface Exercise {
+public interface Exercise<X> {
     /**
      *
      * @return a List containing the questions
@@ -21,13 +24,13 @@ public interface Exercise {
      *            the question you want to know the answer to
      * @return the answers related to the question parameter
      */
-    List<String> getAnswer(String question);
+    X getAnswer(String question);
 
     /**
      *
      * @return a List containing all the answers of this exercise
      */
-    List<String> getAnswers();
+    List<X> getAnswers();
 
     /**
      *
