@@ -6,6 +6,9 @@ import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
+import com.jlearn.view.utilities.Pair;
+
+import javafx.scene.image.Image;
 
 /**
  * Interface for Menu, Settings Theory and Statistic Logic.
@@ -24,11 +27,11 @@ public interface ControllerLogic {
     /**
      * Give the BufferedReader of the User file.
      *
-     * @return the list of all user registered.
-     * @param nickname
-     *            the name of the {@link User}
+     *
+     * @param user
+     *            the {@link User} to serialize
      */
-    List<User> readUserFile(String nickname);
+    void writeUserFile(User user);
 
     /**
      * Attache the {@link UIMenu}.
@@ -50,4 +53,13 @@ public interface ControllerLogic {
      *            the {@link User}
      */
     void signUser(User user);
+
+    /**
+     *
+     * @param path
+     *            the folder.
+     * @return return a pair of nickname and image of all user.
+     */
+    List<Pair<String, Image>> readAllUser(String path);
+
 }

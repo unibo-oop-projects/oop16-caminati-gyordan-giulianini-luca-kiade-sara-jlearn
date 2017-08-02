@@ -29,7 +29,7 @@ public interface FileManager {
      *
      *             Error in creation directory.
      */
-    void createFolder(String nickname) throws IOException;
+    void createUserFolder(String nickname) throws IOException;
 
     /**
      * Create new stats file for the selected user.
