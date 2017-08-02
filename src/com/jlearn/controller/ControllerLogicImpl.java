@@ -151,9 +151,15 @@ public class ControllerLogicImpl implements ControllerLogic {
             for (final File element : folders) {
                 this.uisMenu.forEach((jfxcontroller) -> {
                     try {
-                        jfxcontroller.addPlayerListView(element.getName(), this.readImage(element.getName()));
+                        if (new File(element.getAbsolutePath() + FileManagerImpl.PATH_SEP + "profile.png").exists()) {
+                            jfxcontroller.addPlayerListView(element.getName(), this.readImage(element.getName()));
+
+                        } else {
+                            jfxcontroller.addPlayerListView(element.getName(), new Image("/images/profile.png"));
+                        }
+
                     } catch (final FileNotFoundException e) {
-                        this.fileNotFoundExp(e);
+                        this.strangeIOExp(e);
                     } catch (final IOException e) {
                         this.strangeIOExp(e);
                     }
@@ -245,11 +251,26 @@ public class ControllerLogicImpl implements ControllerLogic {
         });
     }
 
-    private void setImage(final String nickname) {
-
-        // Files.copy(source.toPath(),thi.se);
-
-    }
+    /*
+     * private void setImage(final String nickname) throws IOException,
+     * URISyntaxException {
+     *
+     * // Files.copy("/images/profile.png", FileManagerImpl.getDefPathUser() +
+     * // FileManagerImpl.PATH_SEP + nickname);
+     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
+     * FileManagerImpl.PATH_SEP); try (FileInputStream inChannel = new
+     * FileInputStream(new File(this.getClass()
+     * .getResource("/images/profile.png") .toURI()));
+     *
+     * FileOutputStream outChannel = new FileOutputStream(
+     * FileManagerImpl.getDefPathUser() + nickname + FileManagerImpl.PATH_SEP))
+     * { inChannel.getChannel() .transferFrom(outChannel.getChannel(), 0,
+     * inChannel.getChannel() .size());
+     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
+     * FileManagerImpl.PATH_SEP); }
+     *
+     * }
+     */
 
     @Override
     public synchronized void webCamPhoto() {
@@ -270,6 +291,11 @@ public class ControllerLogicImpl implements ControllerLogic {
          * Thread.currentThread().getName(); System.out.println("Hello " +
          * threadName); });
          */
+
+        Platform.runLater(() -> {
+            this.uisMenu
+                    .forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
+        });
 
         if (this.actualNickname.isEmpty()) {
             this.showPopUp("Nessun Utente selezionato", "Selezionare un utente", Duration.MEDIUM,
