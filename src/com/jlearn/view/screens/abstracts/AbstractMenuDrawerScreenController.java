@@ -24,6 +24,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
 /**
@@ -44,7 +45,10 @@ public class AbstractMenuDrawerScreenController {
     // ################################################ TAB 1 ###############################################
     @FXML
     private JFXButton webCamButtonLoginPlayer;
-
+    @FXML
+    private ImageView imageViewHomePlayer;
+    @FXML
+    private Pane imageViewHomePane;
     // ################################################ TAB 2 ###############################################
     @FXML
     private JFXScrollPane scrollPane;
@@ -52,6 +56,8 @@ public class AbstractMenuDrawerScreenController {
     private JFXListView<BorderPane> playersListView;
     @FXML
     private AnchorPane registerPlayerMainPane;
+    @FXML
+    private Pane imageViewSignPane;
 
     // ################################################ TAB 3 ###############################################
     @FXML
@@ -59,7 +65,7 @@ public class AbstractMenuDrawerScreenController {
     @FXML
     private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
     @FXML
-    private ImageView imageViewRegisterPlayer;
+    private ImageView imageViewSignPlayer;
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
@@ -87,6 +93,17 @@ public class AbstractMenuDrawerScreenController {
         this.setButtons();
         this.initListView();
         this.initTab();
+        this.bindImageViews();
+    }
+
+    private void bindImageViews() {
+        this.imageViewHomePlayer.fitWidthProperty().bind(this.imageViewHomePane.widthProperty());
+        this.imageViewSignPlayer.fitWidthProperty().bind(this.imageViewSignPane.widthProperty());
+        this.imageViewHomePlayer.fitHeightProperty().bind(this.imageViewHomePane.heightProperty());
+        this.imageViewSignPlayer.fitHeightProperty().bind(this.imageViewSignPane.heightProperty());
+        JFXDepthManager.setDepth(this.imageViewHomePane, 10);
+        JFXDepthManager.setDepth(this.imageViewSignPlayer, 10);
+        JFXDepthManager.setDepth(this.buttonRegisterPlayer, 10);
     }
 
     private void setButtons() {
@@ -132,7 +149,7 @@ public class AbstractMenuDrawerScreenController {
                 .filter(t -> t.getClass().equals(JFXTextField.class))
                 .map(p -> (JFXTextField) p)
                 .forEach(j -> j.setText(""));
-        this.imageViewRegisterPlayer.setImage(null);
+        this.imageViewSignPlayer.setImage(null);
     }
 
 }

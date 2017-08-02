@@ -12,6 +12,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane id="drawerBackground" fx:id="menuDrawerPane" cache="true" cacheHint="SPEED" minHeight="500.0" minWidth="400.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
@@ -27,11 +28,15 @@
                      <children>
                         <AnchorPane id="personBackgroundImage" fx:id="backgroundLoginPlayerPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <ImageView fx:id="imageViewLoginPlayer" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="150.0" AnchorPane.rightAnchor="150.0" />
+                              <Pane id="imageViewPane" fx:id="imageViewHomePane" layoutX="130.0" layoutY="30.0" maxHeight="140.0" maxWidth="140.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="120.0" AnchorPane.rightAnchor="120.0">
+                                 <children>
+                                    <ImageView fx:id="imageViewHomePlayer" fitHeight="140.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
+                                 </children>
+                              </Pane>
                               <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="15.0" />
                               <Label fx:id="nameLoginPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Alessandro Alessandri" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
-                                    <Font size="20.0" />
+                                    <Font size="25.0" />
                                  </font>
                               </Label>
                            </children>
@@ -58,7 +63,11 @@
                      <children>
                         <AnchorPane id="personBackgroundImage" fx:id="backgroundLoginPlayerRegisterPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <ImageView fx:id="imageViewRegisterPlayer" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="150.0" AnchorPane.rightAnchor="150.0" />
+                              <Pane id="imageViewPane" fx:id="imageViewSignPane" layoutX="150.0" layoutY="70.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="120.0" AnchorPane.rightAnchor="120.0">
+                                 <children>
+                                    <ImageView fx:id="imageViewSignPlayer" fitHeight="140.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
+                                 </children>
+                              </Pane>
                               <JFXButton id="webCamButton" fx:id="webCamButtonRegisterPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="15.0" />
                               <Label fx:id="nameRegisterPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>

@@ -125,19 +125,21 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         // ################################################ TAB 1 ###############################################
         @FXML
         private Label nameLoginPlayer;
+        @FXML
+        private ImageView imageViewSignPlayer;
 
         // ################################################ TAB 2 ###############################################
-        @FXML
-        private ImageView imageViewLoginPlayer, imageViewRegisterPlayer;
-        @FXML
-        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField,
-                telephoneTextField;
-
-        // ################################################ TAB 3 ###############################################
         @FXML
         private JFXScrollPane scrollPane;
         @FXML
         private JFXListView<BorderPane> playersListView;
+
+        // ################################################ TAB 3 ###############################################
+        @FXML
+        private ImageView imageViewHomePlayer;
+        @FXML
+        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField,
+                telephoneTextField;
 
         // ############################################# LOCAL VAR ###################################################
         private final FXEnvironment environment;
@@ -221,8 +223,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          *            the {@link Image}
          */
         protected void setProfileImageView(final Image image) {
-            this.imageViewLoginPlayer.setImage(image);
-            this.imageViewRegisterPlayer.setImage(image);
+            this.imageViewHomePlayer.setImage(image);
+            this.imageViewSignPlayer.setImage(image);
         }
 
         /**

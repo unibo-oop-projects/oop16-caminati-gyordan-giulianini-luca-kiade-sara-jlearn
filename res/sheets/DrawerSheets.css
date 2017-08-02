@@ -16,3 +16,6 @@
 	-fx-padding: 20;
 	-fx-font-size: 20;
 }
+#imageViewProfile {
+	-fx-border-color: black;
+}
