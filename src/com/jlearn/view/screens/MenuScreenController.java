@@ -19,6 +19,7 @@ import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.Pair;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -95,6 +96,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     @Override
     public void setProfileLoginNickname(final String loginNickname) {
         this.drawerController.setProfileLoginNickname(loginNickname);
+    }
+
+    @Override
+    public void clearListOfPlayers() {
+        this.drawerController.clearListOfPlayers();
     }
 
     @Override
@@ -242,6 +248,10 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          */
         protected void setProfileLoginNickname(final String loginNickname) {
             this.nameLoginPlayer.setText(loginNickname);
+        }
+
+        public void clearListOfPlayers() {
+            this.playersListView.getItems().setAll(FXCollections.emptyObservableList());
         }
 
     }

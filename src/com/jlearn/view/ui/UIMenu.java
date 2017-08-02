@@ -59,4 +59,9 @@ public interface UIMenu {
      *            the {@link Image}
      */
     void addPlayerListView(String nickname, Image image);
+
+    /**
+     * Clear the {@link JFXListView}.
+     */
+    void clearListOfPlayers();
 }
