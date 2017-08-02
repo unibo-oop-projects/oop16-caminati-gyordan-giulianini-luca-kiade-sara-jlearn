@@ -194,8 +194,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                         this.emailTextField.getText(), this.telephoneTextField.getText());
                 this.controller.signUser(user);
             } catch (final Exception e) {
-                this.environment.showNotificationPopup("Error", "Age wrong", Duration.MEDIUM, NotificationType.WARNING,
-                        null);
+                this.environment.showNotificationPopup("Error", "Check the form", Duration.MEDIUM,
+                        NotificationType.WARNING, null);
             }
             super.flushRegister();
         }
