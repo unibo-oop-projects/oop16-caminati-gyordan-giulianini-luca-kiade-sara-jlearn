@@ -1,14 +1,9 @@
 package com.jlearn.controller;
 
-import java.util.List;
-
 import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
-import com.jlearn.view.utilities.Pair;
-
-import javafx.scene.image.Image;
 
 /**
  * Interface for Menu, Settings Theory and Statistic Logic.
@@ -60,6 +55,6 @@ public interface ControllerLogic {
      *            the folder.
      * @return return a pair of nickname and image of all user.
      */
-    List<Pair<String, Image>> readAllUser(String path);
+    void readAllUser(String path);
 
 }
