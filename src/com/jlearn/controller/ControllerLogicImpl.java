@@ -245,8 +245,9 @@ public class ControllerLogicImpl implements ControllerLogic {
         });
     }
 
-    private void setImage() {
-        // Files.copy(source.toPath(), dest.toPath());
+    private void setImage(final String nickname) {
+
+        // Files.copy(source.toPath(),thi.se);
 
     }
 
