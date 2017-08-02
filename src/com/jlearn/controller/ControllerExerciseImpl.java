@@ -24,7 +24,7 @@ import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.ExerciseBuilder;
-import com.jlearn.model.exercises.ExerciseBuilderImpl;
+import com.jlearn.model.exercises.AbstractExerciseBuilder;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.ui.UIExercise;
@@ -215,7 +215,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
             final List<String> listaRispPoss = new ArrayList<>();
             final List<List<String>> listaCombo = new ArrayList<>();
-            final ExerciseBuilder exB = new ExerciseBuilderImpl();
+            final ExerciseBuilder exB = new AbstractExerciseBuilder();
 
             for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX).parse(reader)) {
 
