@@ -147,16 +147,22 @@ public class ControllerLogicImpl implements ControllerLogic {
         System.out.println(user.getTel());
         if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
             this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
-        } else if (user.getName().matches(".*\\d.*")) {
+        } else if (user.getName()
+                .matches(".*\\d.*")) {
             this.showPopUp("Nome Errato!", "Nessun numero nel nome,E non vuoto.", Duration.MEDIUM,
                     NotificationType.ERROR, null);
-        } else if (user.getSurname().matches(".*\\d.*")) {
+        } else if (user.getSurname()
+                .matches(".*\\d.*")) {
             this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
-        } else if (user.getTel().matches("[a-zA-Z]+") || (user.getTel().length() != 10)) {
+        } else if (user.getTel()
+                .matches("[a-zA-Z]+")
+                || (user.getTel()
+                        .length() != 10)) {
             this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
-        } else if (user.getNickname().isEmpty()) {
+        } else if (user.getNickname()
+                .isEmpty()) {
             this.showPopUp("Error Nickname", "Il nickname non pu� essere vuoto", Duration.MEDIUM,
                     NotificationType.ERROR, null);
         } else {
@@ -167,6 +173,12 @@ public class ControllerLogicImpl implements ControllerLogic {
 
         }
 
+    }
+
+    @Override
+    public void choosenUser(final String nickname) {
+        // TODO Auto-generated method stub
+        LOG.debug("Selezionato: " + nickname);
     }
 
 }

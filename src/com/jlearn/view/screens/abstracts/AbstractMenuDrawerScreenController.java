@@ -51,6 +51,12 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     @FXML
     private Label nameLoginPlayer; // NOPMD
 
+    // ################################################ TAB 3 ###############################################
+    @FXML
+    private JFXScrollPane scrollPane;
+    @FXML
+    private JFXListView<BorderPane> playersListView;
+
     // ################################################ TAB 2 ###############################################
     @FXML
     private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
@@ -62,11 +68,6 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     private JFXTextField nicknameTextField, surnameTextField, ageTextField, emailTextField, telephoneTextField; // NOPMD
     @FXML
     private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
-    // ################################################ TAB 3 ###############################################
-    @FXML
-    private JFXScrollPane scrollPane;
-    @FXML
-    private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
@@ -133,7 +134,7 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     }
 
     private void initListView() {
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListView, "Players");
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.jlearn.controller;
 
 import com.github.sarxos.webcam.Webcam;
+import com.jfoenix.controls.JFXListView;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
@@ -39,4 +40,12 @@ public interface ControllerLogic {
      *            the {@link User}
      */
     void signUser(User user);
+
+    /**
+     * The {@link User} choosen from the {@link JFXListView}.
+     *
+     * @param nickname
+     *            the {@link String} nickname
+     */
+    void choosenUser(String nickname);
 }
