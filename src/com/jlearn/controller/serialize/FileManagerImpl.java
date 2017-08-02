@@ -31,6 +31,7 @@ public class FileManagerImpl implements FileManager {
     private static final String STATS_F         = "Stats.txt";
     private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
     private static final String STD_DIR_ES      = "/file/Es";
+    private static final String STD_DIR_DEF_IMG = "/images/";
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
     /**
      * only clean code.
@@ -54,7 +55,8 @@ public class FileManagerImpl implements FileManager {
             }
 
             try {
-                Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), USER_F));
+                Files.createFile(Paths.get(FileManagerImpl.getDefPath()
+                        .toString(), USER_F));
             } catch (final FileAlreadyExistsException e) {
                 this.fileExist(e);
             }
@@ -67,7 +69,8 @@ public class FileManagerImpl implements FileManager {
     @Override
     public void createStats() throws IOException {
         try {
-            Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), USER_F));
+            Files.createFile(Paths.get(FileManagerImpl.getDefPath()
+                    .toString(), USER_F));
         } catch (final FileAlreadyExistsException e) {
             this.fileExist(e);
         }
@@ -75,7 +78,8 @@ public class FileManagerImpl implements FileManager {
 
     @Override
     public void createUserFolder(final String nickname) throws IOException {
-        Files.createDirectory(Paths.get(FileManagerImpl.getDefPathUser().toString(), nickname));
+        Files.createDirectory(Paths.get(FileManagerImpl.getDefPathUser()
+                .toString(), nickname));
     }
 
     /**
@@ -92,7 +96,8 @@ public class FileManagerImpl implements FileManager {
      */
     public static java.nio.file.Path getDefPathUser() {
 
-        return Paths.get(FileManagerImpl.getDefPath().toString(), "User");
+        return Paths.get(FileManagerImpl.getDefPath()
+                .toString(), "User");
     }
 
     /**
@@ -168,8 +173,8 @@ public class FileManagerImpl implements FileManager {
 
     @Override
     public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
-        return this.genBufferedReader(
-                this.getClass().getResourceAsStream(FileManagerImpl.STD_DIR_ES + num + FileManagerImpl.EXERCISE_EXT));
+        return this.genBufferedReader(this.getClass()
+                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + num + FileManagerImpl.EXERCISE_EXT));
     }
 
     @Override
@@ -196,6 +201,11 @@ public class FileManagerImpl implements FileManager {
 
     private void fileExist(final FileAlreadyExistsException e) {
         LOG.info(e.getMessage() + " " + "Alredy exists! ");
+    }
+
+    @Override
+    public String getDefPathImag() {
+        return FileManagerImpl.STD_DIR_DEF_IMG;
     }
 
 }
