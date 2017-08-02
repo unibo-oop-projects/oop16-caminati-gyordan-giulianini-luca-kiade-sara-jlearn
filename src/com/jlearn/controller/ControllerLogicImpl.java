@@ -19,6 +19,7 @@ import com.github.sarxos.webcam.Webcam;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
+import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.NotificationType;
@@ -36,15 +37,15 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int MAX_AGE = 120;
-    private static final String PROFILE_NAME = "profile.png";
-    private static final String IMAGE_FORMAT = "PNG";
+    private static final int        MAX_AGE      = 120;
+    private static final String     PROFILE_NAME = "profile.png";
+    private static final String     IMAGE_FORMAT = "PNG";
     private final Set<UIStatistics> uisStatistic;
-    private final FileManager fileManager;
-    private final Set<UIMenu> uisMenu;
-    private Webcam webcam;
-    private Image im;
-    private String actualNickname;
+    private final FileManager       fileManager;
+    private final Set<UIMenu>       uisMenu;
+    private Webcam                  webcam;
+    private Image                   im;
+    private String                  actualNickname;
 
     /**
      * The constructor.
@@ -57,11 +58,12 @@ public class ControllerLogicImpl implements ControllerLogic {
     }
 
     /*
-     * private void writeUserFileFromParam(final String name, final String surname, final String nickname, final int
-     * age) {
+     * private void writeUserFileFromParam(final String name, final String
+     * surname, final String nickname, final int age) {
      *
-     * /* try (ObjectOutputStream userWriter = this.fileManager.getUserOutObj()) { userWriter.writeObject(new
-     * UserImpl(name, surname, nickname, age, nickname, nickname));
+     * /* try (ObjectOutputStream userWriter = this.fileManager.getUserOutObj())
+     * { userWriter.writeObject(new UserImpl(name, surname, nickname, age,
+     * nickname, nickname));
      *
      * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
      *
@@ -100,19 +102,25 @@ public class ControllerLogicImpl implements ControllerLogic {
         if (!((user.getAge() >= 1) && (user.getAge() <= MAX_AGE))) {
             this.showPopUp("ETA ERRATA!", "compresa tra 1 e 120", Duration.MEDIUM, NotificationType.ERROR, null);
             return false;
-        } else if (user.getName().matches(".*\\d.*")) {
+        } else if (user.getName()
+                .matches(".*\\d.*")) {
             this.showPopUp("Nome Errato!", "Nessun numero nel nome,E non vuoto.", Duration.MEDIUM,
                     NotificationType.ERROR, null);
             return false;
-        } else if (user.getSurname().matches(".*\\d.*")) {
+        } else if (user.getSurname()
+                .matches(".*\\d.*")) {
             this.showPopUp("Cognome Errato!", "Nessun numero nel cognome!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
             return false;
-        } else if (!(user.getTel().matches("[0-9]+")) || (user.getTel().length() != 10)) {
+        } else if (!(user.getTel()
+                .matches("[0-9]+"))
+                || (user.getTel()
+                        .length() != 10)) {
             this.showPopUp("Telefono Errato!", "Solo numeri da 10 cifre!", Duration.MEDIUM, NotificationType.ERROR,
                     null);
             return false;
-        } else if (user.getNickname().isEmpty()) {
+        } else if (user.getNickname()
+                .isEmpty()) {
             this.showPopUp("Error Nickname", "Il nickname non pu� essere vuoto", Duration.MEDIUM,
                     NotificationType.ERROR, null);
             return false;
@@ -254,15 +262,21 @@ public class ControllerLogicImpl implements ControllerLogic {
     }
 
     /*
-     * private void setImage(final String nickname) throws IOException, URISyntaxException {
+     * private void setImage(final String nickname) throws IOException,
+     * URISyntaxException {
      *
-     * // Files.copy("/images/profile.png", FileManagerImpl.getDefPathUser() + // FileManagerImpl.PATH_SEP + nickname);
-     * System.out.println(FileManagerImpl.getDefPathUser() + nickname + FileManagerImpl.PATH_SEP); try (FileInputStream
-     * inChannel = new FileInputStream(new File(this.getClass() .getResource("/images/profile.png") .toURI()));
+     * // Files.copy("/images/profile.png", FileManagerImpl.getDefPathUser() +
+     * // FileManagerImpl.PATH_SEP + nickname);
+     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
+     * FileManagerImpl.PATH_SEP); try (FileInputStream inChannel = new
+     * FileInputStream(new File(this.getClass()
+     * .getResource("/images/profile.png") .toURI()));
      *
-     * FileOutputStream outChannel = new FileOutputStream( FileManagerImpl.getDefPathUser() + nickname +
-     * FileManagerImpl.PATH_SEP)) { inChannel.getChannel() .transferFrom(outChannel.getChannel(), 0,
-     * inChannel.getChannel() .size()); System.out.println(FileManagerImpl.getDefPathUser() + nickname +
+     * FileOutputStream outChannel = new FileOutputStream(
+     * FileManagerImpl.getDefPathUser() + nickname + FileManagerImpl.PATH_SEP))
+     * { inChannel.getChannel() .transferFrom(outChannel.getChannel(), 0,
+     * inChannel.getChannel() .size());
+     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
      * FileManagerImpl.PATH_SEP); }
      *
      * }
@@ -280,15 +294,19 @@ public class ControllerLogicImpl implements ControllerLogic {
         /*
          * final Executor executor = Executors.newSingleThreadExecutor();
          *
-         * executor.execute(new Thread(() -> { if (Webcam.getDefault() != null) { this.webcam = Webcam.getDefault();
-         * this.webcam.open(); try { this.im = this.getImageWebcam(this.webcam); } catch (final IOException e) {
-         * LOG.error("Webcam Error :", e); this.showPopUp("Webcam Error", "Error opening webcam", Duration.MEDIUM,
-         * NotificationType.ERROR, null); } this.changeViewImage(); LOG.debug("Immagine fornita correttamente");
+         * executor.execute(new Thread(() -> { if (Webcam.getDefault() != null)
+         * { this.webcam = Webcam.getDefault(); this.webcam.open(); try {
+         * this.im = this.getImageWebcam(this.webcam); } catch (final
+         * IOException e) { LOG.error("Webcam Error :", e);
+         * this.showPopUp("Webcam Error", "Error opening webcam",
+         * Duration.MEDIUM, NotificationType.ERROR, null); }
+         * this.changeViewImage(); LOG.debug("Immagine fornita correttamente");
          *
          * } else { LOG.error("Nessuna webcam trovata!"); } }).start());
          *
-         * ((ExecutorService) executor).submit(() -> { final String threadName = Thread.currentThread().getName();
-         * System.out.println("Hello " + threadName); });
+         * ((ExecutorService) executor).submit(() -> { final String threadName =
+         * Thread.currentThread().getName(); System.out.println("Hello " +
+         * threadName); });
          */
 
         if (this.actualNickname.isEmpty()) {
@@ -310,7 +328,10 @@ public class ControllerLogicImpl implements ControllerLogic {
                                 null);
                     }
                     this.changeViewImage(this.im);
-                    this.changeListUser(this.actualNickname, this.im);
+
+                    this.clearListPlayer();
+                    this.readAllUser(FileManagerImpl.getDefPathUser()
+                            .toString() + FileManagerImpl.PATH_SEP);
                     Platform.runLater(() -> {
                         this.showPopUp("", "Immagine scattata correttamente", Duration.MEDIUM, NotificationType.SUCCESS,
                                 null);
@@ -359,9 +380,38 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     }
 
+    private void clearListPlayer() {
+        Platform.runLater(() -> {
+            this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.clearListOfPlayers());
+        });
+
+    }
+
     @Override
     public void deletePlayer(final String nickname) {
-        // TODO Auto-generated method stub
+        final File dir = new File(FileManagerImpl.getDefPathUser()
+                .toString() + FileManagerImpl.PATH_SEP + nickname);
+
+        final File[] fileInsideDir = dir.listFiles();
+        if (fileInsideDir != null) {
+            for (final File file : fileInsideDir) {
+                if (!file.delete()) {
+                    LOG.warn("Can't deleate try Force");
+                    file.deleteOnExit();
+                }
+            }
+        }
+        if (!dir.delete()) {
+            LOG.warn("Can't deleate try Force");
+            dir.deleteOnExit();
+        }
+        LOG.info("User " + nickname + "deleate");
+        this.showPopUp("", "Utente Cancellato", Duration.MEDIUM, NotificationType.SUCCESS, null);
+        this.clearListPlayer();
+        this.readAllUser(FileManagerImpl.getDefPathUser()
+                .toString() + FileManagerImpl.PATH_SEP);
+        this.changeViewImage(new Image(this.fileManager.getDefPathImag() + "Default_User.png"));
+        this.upViewPersonStats(new UserImpl("", "", "", 0, "", ""), "Default");
 
     }
 
