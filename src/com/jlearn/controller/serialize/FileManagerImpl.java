@@ -48,6 +48,12 @@ public class FileManagerImpl implements FileManager {
             }
 
             try {
+                Files.createDirectory(FileManagerImpl.getDefPathUser());
+            } catch (final FileAlreadyExistsException e) {
+                this.fileExist(e);
+            }
+
+            try {
                 Files.createFile(Paths.get(FileManagerImpl.getDefPath().toString(), USER_F));
             } catch (final FileAlreadyExistsException e) {
                 this.fileExist(e);
@@ -68,12 +74,8 @@ public class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public void createFolder(final String nickname) throws IOException {
-        try {
-            Files.createDirectory(Paths.get(FileManagerImpl.getDefPath().toString(), nickname));
-        } catch (final FileAlreadyExistsException e) {
-            this.fileExist(e);
-        }
+    public void createUserFolder(final String nickname) throws IOException {
+        Files.createDirectory(Paths.get(FileManagerImpl.getDefPathUser().toString(), nickname));
     }
 
     /**
@@ -82,6 +84,15 @@ public class FileManagerImpl implements FileManager {
      */
     public static java.nio.file.Path getDefPath() {
         return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
+    }
+
+    /**
+     * @return return the {@link Paths} of default directory of user and stats
+     *         file.
+     */
+    public static java.nio.file.Path getDefPathUser() {
+
+        return Paths.get(FileManagerImpl.getDefPath().toString(), "User");
     }
 
     /**
@@ -130,14 +141,16 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of user file..
+     * @return return the {@link String} of user file.
+     * @param nickname
+     *            the neame of the folder
      */
-    public static String getPathUser() {
-        return FileManagerImpl.getDefPath() + USER_F;
+    private static String getPathUser(final String nickname) {
+        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+                + USER_F;
     }
 
     private ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
-
         return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
 
     }
@@ -171,17 +184,17 @@ public class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public ObjectInputStream getUserInpObj() throws FileNotFoundException, IOException {
-        return this.genImputStream(FileManagerImpl.getPathUser());
+    public ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genImputStream(FileManagerImpl.getPathUser(nickname));
     }
 
     @Override
-    public ObjectOutputStream getUserOutObj() throws FileNotFoundException, IOException {
-        return this.genOutputStream(FileManagerImpl.getPathUser());
+    public ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genOutputStream(FileManagerImpl.getPathUser(nickname));
 
     }
 
-    private void fileExist(final Exception e) {
+    private void fileExist(final FileAlreadyExistsException e) {
         LOG.info(e.getMessage() + " " + "Alredy exists! ");
     }
 

@@ -21,6 +21,15 @@ public interface ControllerLogic {
     void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
+     * Give the BufferedReader of the User file.
+     *
+     *
+     * @param user
+     *            the {@link User} to serialize
+     */
+    void writeUserFile(User user);
+
+    /**
      * Attache the {@link UIMenu}.
      *
      * @param observedUI
@@ -42,10 +51,20 @@ public interface ControllerLogic {
     void signUser(User user);
 
     /**
+     *
      * The {@link User} choosen from the {@link JFXListView}.
      *
      * @param nickname
      *            the {@link String} nickname
      */
     void choosenUser(String nickname);
+
+    /**
+     *
+     * @param path
+     *            the folder.
+     *
+     */
+    void readAllUser(String path);
+
 }
