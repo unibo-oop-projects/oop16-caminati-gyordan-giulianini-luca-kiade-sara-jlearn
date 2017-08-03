@@ -151,7 +151,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initPopup() {
-        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {

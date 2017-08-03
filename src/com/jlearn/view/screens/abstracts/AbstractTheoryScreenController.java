@@ -137,7 +137,7 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initPopup() {
-        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.THEORY);
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();

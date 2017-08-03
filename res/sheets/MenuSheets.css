@@ -18,3 +18,24 @@
 
 #drawer-button {
 }
+
+#jfx-slider-style > .thumb {
+    -fx-background-color: #03a9f4;
+}
+
+#jfx-slider-style .track {
+    -fx-background-color: #ff5252;
+}
+
+#jfx-slider-style .sliderValue {
+    -fx-stroke: blue;
+    -fx-font-size: 10.0;
+}
+#jfx-slider-style {
+    -fx-background-color: transparent;
+}
+#popup-box {
+    -fx-background-color: transparent ;
+    -fx-padding: -10;
+    -fx-background-radius: 20;
+}

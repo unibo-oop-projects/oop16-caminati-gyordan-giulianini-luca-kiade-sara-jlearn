@@ -5,6 +5,7 @@ import org.kordamp.ikonli.material.Material;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
+import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -28,21 +29,53 @@ public final class GeneralFactory {
      *            the {@link JFXPopup}
      * @param menuListView
      *            the {@link JFXListView}
+     * @param screen
+     *            the {@link FXMLScreens}
      */
     public static void buildPopup(final JFXButton menuButton, final JFXPopup popup,
-            final JFXListView<Label> menuListView) {
+            final JFXListView<Label> menuListView, final FXMLScreens screen) {
+        final String help = "Help";
         final Label menu1;
         final Label menu2;
-        final Label menu3; // NOPMD
+        final Label menu3;
+        final Label menu4;
+        final Label menu5;
+        switch (screen) {
+        case MENU:
+            menu1 = new Label(help);
+            menu2 = new Label("Resize App");
+            menu3 = new Label("Full Screen");
+            menu4 = new Label("Full Screen Off");
+            menu5 = new Label("Exit");
+            menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
+            menu2.setGraphic(ViewUtilities.iconSetter(Material.TRANSFORM, IconDim.SMALL));
+            menu3.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN, IconDim.SMALL));
+            menu4.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN_EXIT, IconDim.SMALL));
+            menu5.setGraphic(ViewUtilities.iconSetter(Material.EXIT_TO_APP, IconDim.SMALL));
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5);
+            break;
+        case THEORY:
+            menu1 = new Label(help);
+            menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
+            menuListView.getItems().addAll(menu1);
+            break;
+        case EXERCISE:
+            menu1 = new Label(help);
+            menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
+            menuListView.getItems().addAll(menu1);
+            break;
+        default:
+            menu1 = new Label(help);
+            menu2 = new Label("button2");
+            menu3 = new Label("button3");
+            menu4 = new Label("");
+            menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
+            menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
+            menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
+            menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4);
 
-        menu1 = new Label("Help");
-        menu2 = new Label("button2");
-        menu3 = new Label("button3");
-        menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
-        menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
-        menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
-
-        menuListView.getItems().addAll(menu1, menu2, menu3);
+        }
         menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
         popup.setPopupContent(menuListView);
         menuButton.setOnMouseClicked((e) -> {

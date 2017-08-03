@@ -67,7 +67,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     public ExerciseScreenController(final FXEnvironment environment, final ControllerExercise controller) {
         super(environment);
         this.environment = environment;
-        this.environment.loadScreen(FXMLScreens.ESERCIZI, this);
+        this.environment.loadScreen(FXMLScreens.EXERCISE, this);
         this.controller = controller;
 
     }

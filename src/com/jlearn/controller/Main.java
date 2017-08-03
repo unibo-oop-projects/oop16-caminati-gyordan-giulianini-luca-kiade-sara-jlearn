@@ -14,6 +14,7 @@ import com.sun.javafx.application.PlatformImpl;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 /**
  * Class main.
@@ -41,16 +42,14 @@ public final class Main {
 
         final FXEnvironment environment = FXEnvironment.getEnvironment();
 
-        // ########################################### EXERCISE AND THEORY
-        // #######################################
+        // ########################################## EXERCISE AND THEORY#######################################
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
         controllerExercise.attacheExerciseUI(esScreenCtrl);
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        // ############################################ MENU AND STATISTICS
-        // #########################################
+        // ########################################## MENU AND STATISTICS #######################################
         final ControllerLogic controllerLogic = new ControllerLogicImpl();
         final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
@@ -60,7 +59,7 @@ public final class Main {
         // NEW TRHEAD FOR JAVAFX
         Platform.runLater(() -> {
             try {
-                final Stage primaryStage = new Stage();
+                final Stage primaryStage = new Stage(StageStyle.UNDECORATED);
                 primaryStage.setTitle("JLearn");
                 environment.start(primaryStage);
             } catch (final Exception e) {
@@ -70,8 +69,7 @@ public final class Main {
             menuScreenCtrl.show();
         });
         LOG.debug("Stage lauched");
-        controllerLogic.readAllUser(FileManagerImpl.getDefPathUser()
-                .toString());
+        controllerLogic.readAllUser(FileManagerImpl.getDefPathUser().toString());
 
     }
 }

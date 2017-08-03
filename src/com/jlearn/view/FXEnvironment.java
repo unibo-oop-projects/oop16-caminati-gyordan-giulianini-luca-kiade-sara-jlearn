@@ -47,6 +47,9 @@ public final class FXEnvironment extends Application {
     private final FadeTransition fade;
     private final TranslateTransition translate;
 
+    private double xOffset;
+    private double yOffset;
+
     private FXEnvironment() {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
@@ -54,11 +57,12 @@ public final class FXEnvironment extends Application {
 
         this.fade = new FadeTransition();
         this.translate = new TranslateTransition();
+        this.setDrag();
 
         // SHEETS
         this.chargeSceneSheets(FXMLScreens.MENU);
         this.chargeSceneSheets(FXMLScreens.DRAWER);
-        this.chargeSceneSheets(FXMLScreens.ESERCIZI);
+        this.chargeSceneSheets(FXMLScreens.EXERCISE);
         this.chargeSceneSheets(FXMLScreens.DIALOG);
         this.chargeSceneSheets(FXMLScreens.RADIAL_MENU);
         this.chargeSceneSheets(FXMLScreens.EXERCISE_TAB);
@@ -80,6 +84,17 @@ public final class FXEnvironment extends Application {
 
     private void chargeSceneSheets(final FXMLScreens screen) {
         this.mainScene.getStylesheets().add(Main.class.getResource(screen.getCssPath()).toString());
+    }
+
+    private void setDrag() {
+        this.mainPane.setOnMousePressed(event -> {
+            FXEnvironment.this.xOffset = event.getSceneX();
+            FXEnvironment.this.yOffset = event.getSceneY();
+        });
+        this.mainPane.setOnMouseDragged(event -> {
+            FXEnvironment.this.primaryStage.setX(event.getScreenX() - FXEnvironment.this.xOffset);
+            FXEnvironment.this.primaryStage.setY(event.getScreenY() - FXEnvironment.this.yOffset);
+        });
     }
 
     /**

@@ -23,7 +23,7 @@ public enum FXMLScreens {
     /**
      * Exercise {@link FXMLScreens} and {@link CSS}.
      */
-    ESERCIZI("/screens/Exercise.fxml", "/sheets/ExerciseSheets.css"),
+    EXERCISE("/screens/Exercise.fxml", "/sheets/ExerciseSheets.css"),
 
     /**
      * Statistics {@link FXMLScreens} adn {@link CSS}.
