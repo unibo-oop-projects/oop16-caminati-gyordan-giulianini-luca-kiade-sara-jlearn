@@ -37,7 +37,7 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
     @Override
     public void addQuestion(final String quest, final X answers) {
 
-        if (this.validAnswer(answers)) {
+        if (!this.validAnswer(answers)) {
             throw new IllegalArgumentException("A quest must have at least one answer");
         }
 
@@ -68,6 +68,10 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
 
         if (this.built) {
             throw new IllegalStateException("Can only build once");
+        }
+
+        if (this.questAndAns.isEmpty()) {
+            throw new IllegalStateException("Can not build an empty exercise");
         }
 
         this.built = true;

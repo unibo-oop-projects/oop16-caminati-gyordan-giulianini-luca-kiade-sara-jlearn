@@ -95,7 +95,7 @@ public class ExerciseImpl<X> implements Exercise<X> {
         /*if (this.type != other.type) {
             return false;
         }
-        return true;*/
+        return true; */
         return this.type == other.type;
     }
 
