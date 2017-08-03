@@ -7,6 +7,10 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
+import com.jlearn.model.users.User;
+
+import javafx.scene.image.Image;
+
 /**
  *
  * Interface for reading and saving exercises and stats file.
@@ -19,6 +23,29 @@ public interface FileManager {
      *             {@link IOException} an error with the file
      **/
     void constructDirApp() throws IOException;
+
+    /**
+     *
+     * @param nickname
+     *            The user nickname for read it image.
+     * @return the {@link User} image.
+     *
+     * @throws FileNotFoundException
+     *             {@link FileNotFoundException} Can't found the file.
+     *
+     * @throws IOException
+     *             {@link IOException} Some error reading writing file.
+     */
+    Image readImage(String nickname) throws FileNotFoundException, IOException;
+
+    /**
+     *
+     * @param dir
+     *            The directory to delete.
+     * @throws IOException
+     *             {@link IOException} if delete fails.
+     */
+    void cancelDirectory(File dir) throws IOException;
 
     /**
      *
@@ -88,6 +115,16 @@ public interface FileManager {
      *
      */
     ObjectOutputStream getStatsOutObj() throws FileNotFoundException, IOException;
+
+    /**
+     *
+     * @param nickName
+     *            The {@link User} nickName for save her photo.
+     * @return True if the {@link Image} is correctly saved.
+     * @throws IOException
+     *             {@link IOException} Some IO error.
+     */
+    Boolean saveImagefromWebcam(String nickName);
 
     /**
      *

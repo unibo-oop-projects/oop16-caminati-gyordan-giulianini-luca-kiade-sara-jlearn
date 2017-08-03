@@ -21,15 +21,6 @@ public interface ControllerLogic {
     void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
-     * Give the BufferedReader of the User file.
-     *
-     *
-     * @param user
-     *            the {@link User} to serialize
-     */
-    void writeUserFile(User user);
-
-    /**
      * Attache the {@link UIMenu}.
      *
      * @param observedUI
@@ -69,7 +60,7 @@ public interface ControllerLogic {
 
     /**
      * Delte the selected player.
-     * 
+     *
      * @param string
      *            the {@link String} nickname
      */
