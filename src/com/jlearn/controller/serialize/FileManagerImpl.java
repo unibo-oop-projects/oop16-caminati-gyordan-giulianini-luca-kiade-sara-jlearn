@@ -3,6 +3,7 @@ package com.jlearn.controller.serialize;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -15,28 +16,43 @@ import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import javax.imageio.ImageIO;
+
 import org.apache.log4j.Logger;
+
+import com.github.sarxos.webcam.Webcam;
+
+import javafx.scene.image.Image;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
 public class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT = "Jlearn";
-    private static final String HOME            = "user.home";
-    private static final String USER_F          = "User.txt";
-    private static final String EXERCISE_NAME   = "Es";
-    private static final String AUD_EXT         = ".wav";
-    private static final String EXERCISE_EXT    = ".csv";
-    private static final String STATS_F         = "Stats.txt";
-    private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
-    private static final String STD_DIR_ES      = "/file/Es";
-    private static final String STD_DIR_DEF_IMG = "/images/";
-    private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
+    private static final String STD_NAME_DIR_UT  = "Jlearn";
+    private static final String HOME             = "user.home";
+    private static final String USER_F           = "User.txt";
+    private static final String EXERCISE_NAME    = "Es";
+    private static final String AUD_EXT          = ".wav";
+    private static final String EXERCISE_EXT     = ".csv";
+    private static final String STATS_F          = "Stats.txt";
+    private static final String STD_DIR_ES_AUD   = "/file/audio/Es";
+    private static final String STD_DIR_ES       = "/file/Es";
+    private static final String STD_DIR_DEF_IMG  = "/images/";
+    private static final String IMAGE_FORMAT     = "PNG";
+    private static final Logger LOG              = Logger.getLogger(FileManagerImpl.class);
     /**
-     * only clean code.
+     * the standard name of user image.
      */
-    public static final String  PATH_SEP        = System.getProperty("file.separator");
+    public static final String  SAVE_IMG_NAME    = "profile.png";
+    /**
+     * the default unselected user image.
+     */
+    public static final String  DEFAULT_IMG_NAME = "Default_User.png";
+    /**
+     * the standard name of user image.
+     */
+    public static final String  PATH_SEP         = System.getProperty("file.separator");
 
     @Override
     public void constructDirApp() throws IOException {
@@ -74,6 +90,28 @@ public class FileManagerImpl implements FileManager {
         } catch (final FileAlreadyExistsException e) {
             this.fileExist(e);
         }
+    }
+
+    @Override
+    public Boolean saveImagefromWebcam(final String nickName) {
+
+        if (Webcam.getDefault() != null) {
+            final Webcam webcam = Webcam.getDefault();
+            webcam.open();
+            Boolean result;
+            try {
+                result = ImageIO.write(webcam.getImage(), IMAGE_FORMAT,
+                        new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickName
+                                + FileManagerImpl.PATH_SEP + FileManagerImpl.SAVE_IMG_NAME));
+            } catch (final IOException e) {
+                result = false;
+            }
+            webcam.close();
+            return result;
+        } else {
+            return false;
+        }
+
     }
 
     @Override
@@ -206,6 +244,30 @@ public class FileManagerImpl implements FileManager {
     @Override
     public String getDefPathImag() {
         return FileManagerImpl.STD_DIR_DEF_IMG;
+    }
+
+    @Override
+    public void cancelDirectory(final File dir) throws IOException {
+        final File[] fileInsideDir = dir.listFiles();
+        if (fileInsideDir != null) {
+            for (final File file : fileInsideDir) {
+                if (!file.delete()) {
+                    throw new IOException();
+                }
+            }
+        }
+        if (!dir.delete()) {
+            throw new IOException();
+        }
+
+    }
+
+    @Override
+    public Image readImage(final String nickname) throws FileNotFoundException, IOException {
+        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP
+                + nickname + FileManagerImpl.PATH_SEP + SAVE_IMG_NAME))) {
+            return new Image(inps);
+        }
     }
 
 }
