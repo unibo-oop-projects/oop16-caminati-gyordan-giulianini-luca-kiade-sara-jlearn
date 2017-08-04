@@ -60,7 +60,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
     private final ControllerExercise controller;
-    private int listViewSize = 0;
+    private int listViewSize;
 
     /**
      * The constructor of the controller.
