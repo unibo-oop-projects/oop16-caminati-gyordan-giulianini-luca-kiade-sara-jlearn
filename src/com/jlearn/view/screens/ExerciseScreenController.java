@@ -161,7 +161,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @FXML
     public void pauseTimer() {
         this.controller.pauseTimer();
-
     }
 
     /**
