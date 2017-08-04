@@ -76,9 +76,10 @@ public final class ListViewFactory {
      */
     public static void addElemToListView(final JFXListView<BorderPane> listView, final int elemNumber,
             final ExerciseType exerciseType) {
+        final int base = listView.getItems().size();
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
-            final Label labelNumber = new Label(i + " ");
+            final Label labelNumber = new Label(i + base + " ");
             final Label label = new Label("Select Exercise");
             switch (exerciseType) {
             case TRUE_FALSE:

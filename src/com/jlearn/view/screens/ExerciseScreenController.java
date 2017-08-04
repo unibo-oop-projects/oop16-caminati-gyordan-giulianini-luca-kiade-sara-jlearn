@@ -120,10 +120,11 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
             this.listViewSize = elemNumber;
             this.refreshListView();
         } else if (this.listViewSize > elemNumber) {
-            this.trueFalseListView.getItems().remove(0, this.trueFalseListView.getItems().size() - elemNumber);
-            this.audioListView.getItems().remove(0, this.audioListView.getItems().size() - elemNumber);
-            this.multiListView.getItems().remove(0, this.multiListView.getItems().size() - elemNumber);
-            this.compListView.getItems().remove(0, this.compListView.getItems().size() - elemNumber);
+            final int base = this.trueFalseListView.getItems().size();
+            this.trueFalseListView.getItems().remove(base - elemNumber, base);
+            this.audioListView.getItems().remove(base - elemNumber, base);
+            this.multiListView.getItems().remove(base - elemNumber, base);
+            this.compListView.getItems().remove(base - elemNumber, base);
             this.listViewSize = elemNumber;
             this.refreshListView();
         }
@@ -160,7 +161,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @FXML
     public void pauseTimer() {
         this.controller.pauseTimer();
-        this.addElemToListView(1);
 
     }
 
