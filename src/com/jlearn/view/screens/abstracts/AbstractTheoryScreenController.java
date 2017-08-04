@@ -148,7 +148,7 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initDrawerListView() {
-        ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
         // ACTION HANDLER
         this.drawerListView.setOnMouseClicked(t -> {
             final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();

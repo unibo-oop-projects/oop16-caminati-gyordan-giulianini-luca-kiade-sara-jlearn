@@ -17,7 +17,6 @@ import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
-import com.jlearn.view.factories.ListViewBehaviour;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
@@ -57,13 +56,9 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ################################################ FXML VAR ###############################################
 
     @FXML
-    private JFXScrollPane scrollTrueFalse;
+    private BorderPane toolbarBorder, mainBorderPanel;
     @FXML
-    private BorderPane toolbarBorder;
-    @FXML
-    private BorderPane mainBorderPanel;
-    @FXML
-    private JFXButton menuButton;
+    private JFXButton menuButton, doneButton;
     @FXML
     private JFXTabPane tabPane;
     @FXML
@@ -73,11 +68,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXScrollPane scrollMultiple, scrollComplete, scrollAudio;
-    @FXML
-    private JFXButton doneButton;
-    @FXML
-    private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; // NOPMD
+    private JFXScrollPane scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
 
     // ################################################ DRAWER VAR ###############################################
     @FXML
@@ -137,14 +128,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen");
-        // BUILDING THE LISTVIEWS
-        ListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
-        ListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
-        ListViewFactory.buildCompListView(this.compListView, N_LIST_ITEMS);
-        ListViewFactory.buildTrueFalseListView(this.audioListView, N_LIST_ITEMS);
-        // SETTING LISTVIEW BEHAVIOUR
-        ListViewBehaviour.setTrueFalseBehaviour(this.trueFalseListView);
-        ListViewBehaviour.setTrueFalseBehaviour(this.audioListView);
+
     }
 
     private void initGraphicTab() {
@@ -167,7 +151,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initListDrawerView() {
-        ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
     }
 
     private void setButtons() {

@@ -33,11 +33,6 @@ public interface UIExercise {
     void setViewModule(QuestionToView dataOutToView);
 
     /**
-     * Reset modules of {@link ExerciseScreenController}.
-     */
-    void resetScreen();
-
-    /**
      * Show a popup message with title and gravity.
      *
      * @param title
