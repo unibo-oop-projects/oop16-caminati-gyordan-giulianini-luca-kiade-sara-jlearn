@@ -77,8 +77,6 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     private HBox hboxCenter;
     @FXML
     private JFXButton menuButton;
-    private JFXPopup sliderPopup;
-    private JFXSlider horRightSlider;
 
     // ################################################ MENU VAR ###############################################
     private RadialMenu menu;
@@ -89,6 +87,8 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     // ################################################ POPUP VAR ###############################################
     private final JFXPopup menuPopup = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
+    private JFXPopup sliderPopup;
+    private JFXSlider horRightSlider;
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment envirolment;

@@ -34,6 +34,21 @@ public interface UIMenu {
     void setProfileImageView(Image image);
 
     /**
+     * Add a {@link User} into the {@link JFXListView}.
+     *
+     * @param nickname
+     *            the {@link String} nickname
+     * @param image
+     *            the {@link Image}
+     */
+    void addPlayerListView(String nickname, Image image);
+
+    /**
+     * Clear the {@link JFXListView}.
+     */
+    void clearListOfPlayers();
+
+    /**
      * Show a popup message with title and gravity.
      *
      * @param title
@@ -49,19 +64,4 @@ public interface UIMenu {
      */
     void showNotificationPopup(String title, String message, NotificationType.Duration secondsDuration,
             NotificationType notiType, EventHandler<NotificationEvent> ev);
-
-    /**
-     * Add a {@link User} into the {@link JFXListView}.
-     *
-     * @param nickname
-     *            the {@link String} nickname
-     * @param image
-     *            the {@link Image}
-     */
-    void addPlayerListView(String nickname, Image image);
-
-    /**
-     * Clear the {@link JFXListView}.
-     */
-    void clearListOfPlayers();
 }

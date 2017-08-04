@@ -59,13 +59,11 @@ public abstract class AbstractTheoryScreenController {
     @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
-    private JFXDrawer drawerLevels; // DRAWER FOR LEVELSF
+    private JFXDrawer drawerLevels;
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
     private JFXTabPane tabPane;
-    @FXML
-    private Label moduleTitle1, moduleTitle2, moduleTitle3, moduleTitle4; // NOPMD
     @FXML
     private BorderPane mainBorderPanel;
     @FXML
