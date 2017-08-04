@@ -117,7 +117,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         // INIT THE HAMBURGER TRANSITION
         this.initHamburgerTransition();
         // INIT LISTVIEW AND DRAWER
-        this.initListView();
+        this.initListDrawerView();
         // INIT THE LISTENDERS
         this.initScreensListeners();
         // INIT BUTTON
@@ -126,7 +126,12 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.initPopup();
         // INIT GRAPHIC TAB
         this.initGraphicTab();
+        // INIT LIST VIEWS
+        this.initListViews();
+    }
 
+    // ############################################# INIT ###################################################
+    private void initListViews() {
         // INIT SCROLLING
         ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
@@ -142,7 +147,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         ListViewBehaviour.setTrueFalseBehaviour(this.audioListView);
     }
 
-    // ############################################# INIT ###################################################
     private void initGraphicTab() {
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.CHECK_BOX, IconDim.MEDIUM));
         this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.LIST, IconDim.MEDIUM));
@@ -162,13 +166,11 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         });
     }
 
-    private void initListView() {
+    private void initListDrawerView() {
         ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
-
     }
 
     private void setButtons() {
-        // SET ICONS
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
@@ -186,8 +188,8 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
     }
-    // ############################################## HANDLERS ###################################################
 
+    // ############################################## HANDLERS ###################################################
     @FXML
     private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();

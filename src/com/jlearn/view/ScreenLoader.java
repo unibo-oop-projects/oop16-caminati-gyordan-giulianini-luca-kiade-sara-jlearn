@@ -49,7 +49,6 @@ public final class ScreenLoader {
      */
     public void loadScreen(final FXMLScreens screen, final Pane mainPane) throws IOException {
         mainPane.getChildren().setAll(this.getLoadedNode(screen));
-        //mainPane.getScene().setRoot((Parent) this.getLoadedNode(screen));
     }
 
     /**
@@ -87,7 +86,6 @@ public final class ScreenLoader {
         } else {
             final Node loadedNode = this.loadFXML(screen, controller);
             this.cache.put(screen, loadedNode);
-            System.out.println(this.cache);
             return loadedNode;
         }
     }

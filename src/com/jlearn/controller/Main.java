@@ -42,7 +42,7 @@ public final class Main {
 
         final FXEnvironment environment = FXEnvironment.getEnvironment();
 
-        // ########################################## EXERCISE AND THEORY#######################################
+        // ########################################## EXERCISE AND THEORY #######################################
         final ControllerExercise controllerExercise = new ControllerExerciseImpl();
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
         controllerExercise.attacheExerciseUI(esScreenCtrl);

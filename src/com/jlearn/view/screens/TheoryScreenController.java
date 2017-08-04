@@ -50,7 +50,6 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
         this.environment.loadScreen(FXMLScreens.THEORY, this);
         this.controller = controller;
         this.controller.toString();
-
     }
 
     /**

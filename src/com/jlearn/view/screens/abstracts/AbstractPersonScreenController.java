@@ -22,9 +22,9 @@ public class AbstractPersonScreenController {
     @FXML
     private AnchorPane mainPersonPane; // NOPMD
     @FXML
-    private ImageView imageViewPerson; // NOPMD
+    private ImageView imageViewPerson;
     @FXML
-    private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
+    private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone;
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
