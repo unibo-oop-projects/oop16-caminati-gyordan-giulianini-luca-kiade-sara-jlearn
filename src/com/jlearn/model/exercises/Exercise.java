@@ -2,6 +2,7 @@ package com.jlearn.model.exercises;
 
 import java.util.List;
 
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
@@ -43,5 +44,11 @@ public interface Exercise<X> {
      * @return the exercise type.
      */
     ExerciseType getType();
+
+    /**
+     *
+     * @return a list containing all the questions and their corresponding answers.
+     */
+    List<Pair<String, X>> getQuestionsAndAnswers();
 
 }

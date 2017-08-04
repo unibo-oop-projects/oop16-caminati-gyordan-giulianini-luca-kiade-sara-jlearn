@@ -99,4 +99,9 @@ public class ExerciseImpl<X> implements Exercise<X> {
         return this.type == other.type;
     }
 
+    @Override
+    public List<Pair<String, X>> getQuestionsAndAnswers() {
+        return this.questAndAns;
+    }
+
 }
