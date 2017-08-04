@@ -2,15 +2,21 @@ package com.jlearn.model.exercises;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import com.jlearn.view.utilities.ExerciseType;
 
 /**
  *
  * Unit interface implementation.
  *
+ * @param <X>
+ *            exercises answers type
+ *
  */
-public class UnitImpl implements Unit {
+public class UnitImpl<X> implements Unit<X> {
 
-    private final List<Exercise> exercises;
+    private final List<Exercise<X>> exercises;
 
     /**
      *
@@ -22,7 +28,7 @@ public class UnitImpl implements Unit {
     }
 
     @Override
-    public List<Exercise> getExercises() {
+    public List<Exercise<X>> getExercises() {
 
         return this.exercises;
     }
@@ -52,7 +58,7 @@ public class UnitImpl implements Unit {
         if (this.getClass() != obj.getClass()) {
             return false;
         }
-        final UnitImpl other = (UnitImpl) obj;
+        final UnitImpl<?> other = (UnitImpl<?>) obj;
         if (this.exercises == null) {
             if (other.exercises != null) {
                 return false;
@@ -66,6 +72,12 @@ public class UnitImpl implements Unit {
     @Override
     public String toString() {
         return "UnitImpl [exercises=" + this.exercises + "]";
+    }
+
+    @Override
+    public List<Exercise<X>> getExercisesByType(final ExerciseType type) {
+
+        return this.exercises.stream().filter(x -> x.getType().equals(type)).collect(Collectors.toList());
     }
 
 }
