@@ -1,15 +1,17 @@
 package com.jlearn.controller;
 
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
 import com.jlearn.controller.exercise.TimerAgent;
+import com.jlearn.model.exercises.Exercise;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
- * The controller for exercise.
+ * Interface for {@link UIExercise}, and {@link UITheory} Logic.
  *
  */
 public interface ControllerExercise {
@@ -50,20 +52,10 @@ public interface ControllerExercise {
     void resetTimer();
 
     /**
-     * Give the InputStream of the stats file.
-     */
-    void readStatsFile();
-
-    /**
-     * Give the OutputStream of the stats file.
-     */
-    void writeStatsFile();
-
-    /**
      * The module number is selected.
      *
      * @param selectedIndex
-     *            the index of the csv file for the exercise
+     *            the index of the csv {@link File} for the {@link Exercise}.
      */
     void moduleSelected(int selectedIndex);
 
@@ -83,7 +75,7 @@ public interface ControllerExercise {
     void playAudioExercise();
 
     /**
-     * Get the answers of the user from view.
+     * Get the answers of the from view.
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.

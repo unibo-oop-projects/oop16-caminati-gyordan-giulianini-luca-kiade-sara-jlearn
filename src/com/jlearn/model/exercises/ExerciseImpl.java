@@ -1,29 +1,32 @@
 package com.jlearn.model.exercises;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
  *
  * The implementation of Exercise interface.
  *
+ * @param <X>
+ *            The answers type.
+ *
  */
-public class ExerciseImpl implements Exercise {
+public class ExerciseImpl<X> implements Exercise<X> {
 
-    private final Map<String, List<String>> questAndAns;
+    private final List<Pair<String, X>> questAndAns;
     private final ExerciseType type;
 
     /**
      *
      * @param questAndAns
-     *            a map which has the questions as keys and the answers as values
+     *            a list of Pairs having the question as X value and a list of related answers as Y value
      * @param type
      *            the exercise type
      */
-    public ExerciseImpl(final Map<String, List<String>> questAndAns, final ExerciseType type) {
+    public ExerciseImpl(final List<Pair<String, X>> questAndAns, final ExerciseType type) {
         this.questAndAns = questAndAns;
         this.type = type;
     }
@@ -31,14 +34,13 @@ public class ExerciseImpl implements Exercise {
     @Override
     public List<String> getQuestions() {
 
-        return new ArrayList<>(this.questAndAns.keySet());
+        return this.questAndAns.stream().map(x -> x.getX()).collect(Collectors.toList());
+
     }
 
     @Override
-    public List<String> getAnswers() {
-        final List<String> answers = new ArrayList<>();
-        this.questAndAns.values().stream().forEach(x -> answers.addAll(x));
-        return answers;
+    public List<X> getAnswers() {
+        return this.questAndAns.stream().map(x -> x.getY()).collect(Collectors.toList());
     }
 
     @Override
@@ -47,8 +49,9 @@ public class ExerciseImpl implements Exercise {
     }
 
     @Override
-    public List<String> getAnswer(final String question) {
-        return this.questAndAns.get(question);
+    public X getAnswer(final String question) {
+
+        return this.questAndAns.stream().filter(x -> x.getX().equals(question)).findAny().get().getY();
     }
 
     @Override
@@ -70,28 +73,30 @@ public class ExerciseImpl implements Exercise {
         if (this == obj) {
             return true;
         }
+
         if (obj == null) {
             return false;
         }
+
         if (this.getClass() != obj.getClass()) {
             return false;
         }
-        final ExerciseImpl other = (ExerciseImpl) obj;
+
+        final ExerciseImpl<?> other = (ExerciseImpl<?>) obj;
+
         if (this.questAndAns == null) {
             if (other.questAndAns != null) {
                 return false;
             }
         } else if (!this.questAndAns.equals(other.questAndAns)) {
             return false;
-        } else if (this.type != other.type) {
+        }
+
+        /*if (this.type != other.type) {
             return false;
         }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "ExerciseImpl [questAndAns=" + this.questAndAns + ", type=" + this.type + "]";
+        return true; */
+        return this.type == other.type;
     }
 
 }
