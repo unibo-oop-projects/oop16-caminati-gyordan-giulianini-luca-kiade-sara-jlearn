@@ -95,26 +95,27 @@ public class ControllerLogicImpl implements ControllerLogic {
     private Boolean checkUserInput(final User user) {
 
         if (!((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE))) {
-            this.showPopUp("Age Error!", "Age between  1 and 120", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showPopUp("Age Error!", "Age between  1 and 120", Duration.MEDIUM, NotificationType.WARNING, null);
             return false;
         } else if (user.getName()
                 .matches(".*\\d.*")) {
-            this.showPopUp("Name Error!", "No number in the name!.", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showPopUp("Name Error!", "No number in the name!.", Duration.MEDIUM, NotificationType.WARNING, null);
             return false;
         } else if (user.getSurname()
                 .matches(".*\\d.*")) {
-            this.showPopUp("Surname Error!", "No number in the Surname!", Duration.MEDIUM, NotificationType.ERROR,
+            this.showPopUp("Surname Error!", "No number in the Surname!", Duration.MEDIUM, NotificationType.WARNING,
                     null);
             return false;
         } else if (!(user.getTel()
                 .matches("[0-9]+"))
                 || (user.getTel()
                         .length() != 10)) {
-            this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.WARNING,
+                    null);
             return false;
         } else if (user.getNickname()
                 .isEmpty()) {
-            this.showPopUp("Error Nickname", "The nickname can not be empty", Duration.MEDIUM, NotificationType.ERROR,
+            this.showPopUp("Error Nickname", "The nickname can not be empty", Duration.MEDIUM, NotificationType.WARNING,
                     null);
             return false;
         } else {
@@ -207,7 +208,7 @@ public class ControllerLogicImpl implements ControllerLogic {
 
                 LOG.info("User correct singin.");
             } catch (final FileAlreadyExistsException e) {
-                this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.ERROR,
+                this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.WARNING,
                         null);
 
             } catch (final IOException e) {
@@ -302,7 +303,6 @@ public class ControllerLogicImpl implements ControllerLogic {
                     } catch (final IOException e) {
                         this.strangeIOExp();
                         LOG.error("I/O exeption image reading", e);
-
                     }
                     this.changeViewImage(this.im);
 
@@ -313,7 +313,6 @@ public class ControllerLogicImpl implements ControllerLogic {
                     this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
 
                     LOG.debug("Photo taken correctly");
-
                 } else {
 
                     this.showPopUp("Webcam error", "Error whit webcam see log.", Duration.MEDIUM,
@@ -385,6 +384,7 @@ public class ControllerLogicImpl implements ControllerLogic {
         this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManagerImpl.DEFAULT_IMG_NAME));
         this.upViewPersonStats(new UserImpl("", "", "", 0, "", ""), "");
         this.actualNickname = "";
+        this.im = null;
 
     }
 

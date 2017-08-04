@@ -50,7 +50,7 @@ public class FileManagerImpl implements FileManager {
      */
     public static final String  DEFAULT_IMG_NAME = "Default_User.png";
     /**
-     * the standard name of user image.
+     * the filesystem separator.
      */
     public static final String  PATH_SEP         = System.getProperty("file.separator");
 
@@ -186,7 +186,7 @@ public class FileManagerImpl implements FileManager {
      *
      * @return return the {@link String} of user file.
      * @param nickname
-     *            the neame of the folder
+     *            the name of the folder
      */
     private static String getPathUser(final String nickname) {
         return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
@@ -238,7 +238,7 @@ public class FileManagerImpl implements FileManager {
     }
 
     private void fileExist(final FileAlreadyExistsException e) {
-        LOG.info(e.getMessage() + " " + "Alredy exists! ");
+        LOG.info(e.getMessage() + " Alredy exists! ");
     }
 
     @Override
@@ -259,7 +259,6 @@ public class FileManagerImpl implements FileManager {
         if (!dir.delete()) {
             throw new IOException();
         }
-
     }
 
     @Override

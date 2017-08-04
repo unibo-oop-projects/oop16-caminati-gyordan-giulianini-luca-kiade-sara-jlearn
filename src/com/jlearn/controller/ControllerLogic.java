@@ -43,7 +43,7 @@ public interface ControllerLogic {
 
     /**
      *
-     * The {@link User} choosen from the {@link JFXListView}.
+     * The {@link User} choose from the {@link JFXListView}.
      *
      * @param nickname
      *            the {@link String} nickname

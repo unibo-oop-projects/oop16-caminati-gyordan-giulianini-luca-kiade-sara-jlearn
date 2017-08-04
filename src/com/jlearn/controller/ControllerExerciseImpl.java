@@ -65,7 +65,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgent(100, "Timer");
         this.agentTimer.attacheController(this);
-
         this.agentTimer.start();
     }
 
@@ -97,29 +96,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     }
 
-    @Override
-    public void readStatsFile() {
-        try {
-            this.fileManager.getStatsInpObj();
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
-    }
-
-    @Override
-    public void writeStatsFile() {
-        try {
-            this.fileManager.getStatsOutObj();
-        } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
-        } catch (final IOException e) {
-            this.strangeIOExp(e);
-        }
-
-    }
-
     /*
      * private void writeUserFileFromObj(final UserImpl user) { try
      * (ObjectOutputStream userWriter = this.fileManager.getUserOutObj()) {
@@ -134,35 +110,34 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private void showPopUp(final String title, final String message, final NotificationType.Duration secondsDuration,
             final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+
         Platform.runLater(() -> {
             this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup(title, message,
                     secondsDuration, notiType, ev));
         });
+
     }
 
-    private void fileNotFoundExp(final FileNotFoundException e) {
+    private void fileNotFoundExp() {
         this.showPopUp("I/O Error", "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR, null);
-        LOG.error("File not present error! :" + e.getMessage(), e);
     }
 
-    private void strangeIOExp(final IOException e) {
-        this.showPopUp("Strange I/O Error", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, null);
-
-        LOG.error("File not present error! :" + e.getMessage(), e);
+    private void strangeIOExp() {
+        this.showPopUp("Strange I/O Error", "Some Error occured :", Duration.VERY_VERY_LONG, NotificationType.ERROR,
+                null);
 
     }
 
-    private void strangeExp(final Exception e) {
-        this.showPopUp("Strange Error, see log.", "Some Error occured :" + e.getMessage(), Duration.VERY_VERY_LONG,
+    private void strangeExp() {
+        this.showPopUp("Strange Error, see log.", "Some Error occured :", Duration.VERY_VERY_LONG,
                 NotificationType.ERROR, null);
-        LOG.error("File not present error! :" + e.getMessage(), e);
+
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public void moduleSelected(final int selectedIndex) {
-        LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
+        LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
 
         try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
@@ -175,7 +150,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             final List<List<String>> listaCombo = new ArrayList<>();
             final ExerciseBuilder exB = new ExerciseBuilderImpl();
 
-            for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX).parse(reader)) {
+            for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX)
+                    .parse(reader)) {
 
                 for (final String field : record) {
 
@@ -204,7 +180,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                             break;
 
                         default:
-                            LOG.warn("Enter in Default case switch MAP for csv WARNING!");
+                            LOG.error("Enter in Default case switch MAP for csv WARNING!");
                             break;
                         }
                         listaDom.clear();
@@ -218,10 +194,12 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                                 listaRispPoss.clear();
                             }
                             this.addQuestionModel(dom, exB, listaRisp);
-                            dom = field.replace(QUESTION_REGEX, "").trim();
+                            dom = field.replace(QUESTION_REGEX, "")
+                                    .trim();
                             listaDom.add(dom);
                         } else if (field.contains(ANSWER_REGEX)) {
-                            listaRisp.add(field.replace(ANSWER_REGEX, "").trim());
+                            listaRisp.add(field.replace(ANSWER_REGEX, "")
+                                    .trim());
                         } else {
                             listaRispPoss.add(field.trim());
                         }
@@ -233,13 +211,12 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                     .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo)));
         } catch (final FileNotFoundException e) {
-            this.fileNotFoundExp(e);
+            this.fileNotFoundExp();
         } catch (final IOException e) {
-            this.strangeIOExp(e);
+            this.strangeIOExp();
         } catch (final Exception e) {
-            this.strangeExp(e);
+            this.strangeExp();
         }
-
     }
 
     private void addQuestionModel(final String dom, final ExerciseBuilder exB, final List<String> listaRisp) {
@@ -251,7 +228,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private void initAudio(final int selectedIndex) throws URISyntaxException {
         this.agentAudio.firstTrack(this.getClass()
-                .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex))).toURI().toString());
+                .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
+                .toURI()
+                .toString());
     }
 
     private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String> listaDom,
@@ -285,6 +264,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         LOG.debug(mappaOut);
+        /// this.uiExercise.forEach(x -> x.resetScreen());
     }
 
     @Override

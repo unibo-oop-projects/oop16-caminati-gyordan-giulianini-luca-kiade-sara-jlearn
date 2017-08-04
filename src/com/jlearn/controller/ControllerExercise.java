@@ -50,16 +50,6 @@ public interface ControllerExercise {
     void resetTimer();
 
     /**
-     * Give the InputStream of the stats file.
-     */
-    void readStatsFile();
-
-    /**
-     * Give the OutputStream of the stats file.
-     */
-    void writeStatsFile();
-
-    /**
      * The module number is selected.
      *
      * @param selectedIndex
