@@ -14,11 +14,13 @@ public final class QuestionToView {
 
     private final Map<ExerciseType, List<String>> mappaTextField;
     private final List<List<String>> listComboBoxFields;
+    private final int elemNumber;
 
     private QuestionToView(final Map<ExerciseType, List<String>> mappaTextField,
-            final List<List<String>> listComboBoxFields) {
+            final List<List<String>> listComboBoxFields, final int elemNumber) {
         this.mappaTextField = mappaTextField;
         this.listComboBoxFields = listComboBoxFields;
+        this.elemNumber = elemNumber;
     }
 
     /**
@@ -28,11 +30,14 @@ public final class QuestionToView {
      *            the {@link Map} where save the {@link List} of {@link String} to pass to the {@link View}.
      * @param listComboBoxFields
      *            the {@link List} list tha fill the {@link JFXComboBox}.
+     * @param elemNumber
+     *            the number of elem in the list
      * @return the {@link QuestionToView}.
+     *
      */
     public static QuestionToView getQuestionToView(final Map<ExerciseType, List<String>> mappaTextField,
-            final List<List<String>> listComboBoxFields) {
-        return new QuestionToView(mappaTextField, listComboBoxFields);
+            final List<List<String>> listComboBoxFields, final int elemNumber) {
+        return new QuestionToView(mappaTextField, listComboBoxFields, elemNumber);
 
     }
 
@@ -50,7 +55,16 @@ public final class QuestionToView {
         return this.listComboBoxFields;
     }
 
-    /* (non-Javadoc)
+    /**
+     * @return the elemNumber
+     */
+    public int getElemNumber() {
+        return elemNumber;
+    }
+
+    /*
+     * (non-Javadoc)
+     *
      * @see java.lang.Object#toString()
      */
     @Override
@@ -59,19 +73,23 @@ public final class QuestionToView {
                 + this.listComboBoxFields + "]";
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     *
      * @see java.lang.Object#hashCode()
      */
     @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + ((this.listComboBoxFields == null) ? 0 : this.listComboBoxFields.hashCode());
-        result = prime * result + ((this.mappaTextField == null) ? 0 : this.mappaTextField.hashCode());
+        result = (prime * result) + ((this.listComboBoxFields == null) ? 0 : this.listComboBoxFields.hashCode());
+        result = (prime * result) + ((this.mappaTextField == null) ? 0 : this.mappaTextField.hashCode());
         return result;
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     *
      * @see java.lang.Object#equals(java.lang.Object)
      */
     @Override

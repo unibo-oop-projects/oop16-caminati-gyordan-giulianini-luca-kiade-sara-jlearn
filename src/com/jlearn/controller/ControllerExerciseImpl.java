@@ -40,15 +40,15 @@ import javafx.event.EventHandler;
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private TimerAgent            agentTimer;
-    private final AudioAgent      agentAudio;
-    private final FileManager     fileManager;
-    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UITheory> uiTheory;
+    private TimerAgent agentTimer;
+    private final AudioAgent agentAudio;
+    private final FileManager fileManager;
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private static final String ANSWER_REGEX       = "+";
-    private static final String QUESTION_REGEX     = "*";
-    private static final char   WORD_REGEX         = '#';
+    private static final String ANSWER_REGEX = "+";
+    private static final String QUESTION_REGEX = "*";
+    private static final char WORD_REGEX = '#';
     private static final String EXERCISE_DELIMITER = "----";
 
     /**
@@ -121,9 +121,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     /*
-     * private void writeUserFileFromObj(final UserImpl user) { try
-     * (ObjectOutputStream userWriter = this.fileManager.getUserOutObj()) {
-     * userWriter.writeObject(user);
+     * private void writeUserFileFromObj(final UserImpl user) { try (ObjectOutputStream userWriter =
+     * this.fileManager.getUserOutObj()) { userWriter.writeObject(user);
      *
      * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
      *
@@ -162,9 +161,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public void moduleSelected(final int selectedIndex) {
-        LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
+        // LOG.debug("Livello: " + selectedIndex + System.getProperty("line.separator") + "CARICO LISTA");
 
-        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
+        try (final Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             String dom = "";
             int es = 0;
@@ -230,8 +229,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
             }
             System.out.println(mapViewDom);
-            this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
-                    .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo)));
+            Platform.runLater(() -> this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
+                    .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo,
+                            mapViewDom.get(ExerciseType.AUDIO).size()))));
+
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp(e);
         } catch (final IOException e) {
@@ -251,15 +252,15 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private void initAudio(final int selectedIndex) throws URISyntaxException {
         this.agentAudio.firstTrack(this.getClass()
-                .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex))).toURI().toString());
+                .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
+                .toURI()
+                .toString());
     }
 
     private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String> listaDom,
             final ExerciseBuilder exB) {
         mapViewDom.put(ExerciseType.values()[es], new ArrayList<>(listaDom));
         final Exercise ex = exB.build(ExerciseType.values()[es]);
-        System.out.println("----------" + ex.getAnswers());
-        System.out.println("----------" + ex.getQuestions());
         exB.reset();
     }
 
