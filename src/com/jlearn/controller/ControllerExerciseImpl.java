@@ -38,15 +38,15 @@ import javafx.event.EventHandler;
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private TimerAgent            agentTimer;
-    private final AudioAgent      agentAudio;
-    private final FileManager     fileManager;
-    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UITheory> uiTheory;
+    private TimerAgent agentTimer;
+    private final AudioAgent agentAudio;
+    private final FileManager fileManager;
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private static final String ANSWER_REGEX   = "+";
+    private static final String ANSWER_REGEX = "+";
     private static final String QUESTION_REGEX = "*";
-    private static final char   WORD_REGEX     = '#';
+    private static final char WORD_REGEX = '#';
 
     private static final String EXERCISE_DELIMITER = "----";
 
@@ -246,9 +246,10 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                     break;
                 }
             }
+            dom.getClass();
             // consegno ha sara
             // System.out.println(ExerciseType.values()[es]);
-            System.out.println(dom);
+            // System.out.println(dom);
             // System.out.println(risp);
             risp.clear();
         }
@@ -258,10 +259,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     }
     /*
-     * private void setMapDom(final int es, final Map<ExerciseType,
-     * List<String>> mapViewDom, final List<String> listaDom, final
-     * ExerciseBuilder exB) { mapViewDom.put(ExerciseType.values()[es], new
-     * ArrayList<>(listaDom));
+     * private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String>
+     * listaDom, final ExerciseBuilder exB) { mapViewDom.put(ExerciseType.values()[es], new ArrayList<>(listaDom));
      *
      * }
      */
