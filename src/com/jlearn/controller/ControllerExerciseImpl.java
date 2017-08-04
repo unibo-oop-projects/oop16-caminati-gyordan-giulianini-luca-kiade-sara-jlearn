@@ -13,7 +13,6 @@ import java.util.Set;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
-import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.exercise.AudioAgent;
@@ -38,17 +37,17 @@ import javafx.event.EventHandler;
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private TimerAgent agentTimer;
-    private final AudioAgent agentAudio;
-    private final FileManager fileManager;
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UITheory>   uiTheory;
+    private TimerAgent            agentTimer;
+    private final AudioAgent      agentAudio;
+    private final FileManager     fileManager;
+    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private static final String ANSWER_REGEX = "+";
+    private static final String ANSWER_REGEX   = "+";
     private static final String QUESTION_REGEX = "*";
-    private static final char WORD_REGEX = '#';
+    private static final char   WORD_REGEX     = '#';
 
-    private static final String EXERCISE_DELIMITER = "----";
+    private static final String EXERCISE_DELIMITER = "-";
 
     /**
      * The constructor.
@@ -57,7 +56,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      *             Input/Output Exception
      */
     public ControllerExerciseImpl() {
-        LOG.setLevel(Level.OFF);
+        // LOG.setLevel(Level.OFF);
         this.agentAudio = new AudioAgent();
         this.fileManager = new FileManagerImpl();
         this.fileManager.constructDirApp();
@@ -130,7 +129,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
         try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
-            int es = 0;
             final List<String> listaRisp = new ArrayList<>();
             final List<String> listaDom = new ArrayList<>();
             final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
@@ -144,37 +142,15 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
                     if (field.contains(EXERCISE_DELIMITER)) {
 
-                        switch (es) {
-
-                        case 0:
-                            this.setMapDom(es, mapViewDom, listaDom, listaRisp);
-                            break;
-
-                        case 1:
-                            this.setMapDom(es, mapViewDom, listaDom, listaRisp);
-
-                            break;
-
-                        case 2:
-
-                            this.setMapDom(es, mapViewDom, listaDom, listaRisp);
-
-                            break;
-
-                        case 3:
+                        if (ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER, "")).equals(ExerciseType.AUDIO)) {
                             this.initAudio(selectedIndex);
-
-                            this.setMapDom(es, mapViewDom, listaDom, listaRisp);
-
-                            break;
-
-                        default:
-                            LOG.error("Enter in Default case switch MAP for csv WARNING!");
-                            break;
                         }
+                        this.setMapDom(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER, "")), mapViewDom,
+                                listaDom,
+                                listaRisp);
+
                         listaDom.clear();
                         listaRisp.clear();
-                        es++;
 
                     } else {
                         if (field.contains(QUESTION_REGEX)) {
@@ -200,7 +176,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             System.out.println(mapViewDom);
             Platform.runLater(() -> this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                     .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo,
-                            mapViewDom.get(ExerciseType.AUDIO).size()))));
+                            mapViewDom.values().iterator().next().size()))));
 
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp();
@@ -224,14 +200,15 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     }
 
-    private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String> listaDom,
+    private void setMapDom(final ExerciseType es, final Map<ExerciseType, List<String>> mapViewDom,
+            final List<String> listaDom,
             final List<String> listaRisp) {
         final List<String> risp = new ArrayList<>();
         listaRisp.remove(listaRisp.lastIndexOf(QUESTION_REGEX));
         listaRisp.remove(0);
 
         listaRisp.indexOf(QUESTION_REGEX);
-        mapViewDom.put(ExerciseType.values()[es], new ArrayList<>(listaDom));
+        mapViewDom.put(es, new ArrayList<>(listaDom));
 
         for (final String dom : listaDom) {
             final int i = 0;
@@ -258,12 +235,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         // System.out.println("----" + listaRisp);
 
     }
-    /*
-     * private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String>
-     * listaDom, final ExerciseBuilder exB) { mapViewDom.put(ExerciseType.values()[es], new ArrayList<>(listaDom));
-     *
-     * }
-     */
 
     @Override
     public void stopAudioExercise() {
@@ -287,6 +258,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     @Override
     public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         LOG.debug(mappaOut);
+        System.out.println(mappaOut);
         /// this.uiExercise.forEach(x -> x.resetScreen());
     }
 
