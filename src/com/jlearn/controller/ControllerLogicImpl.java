@@ -29,13 +29,13 @@ import javafx.scene.image.Image;
 /**
  * Class that manages all the logic of the application.
  */
-public class ControllerLogicImpl implements ControllerLogic {
+public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int MAX_AGE = 120;
-    private static final int MIN_AGE = 1;
-
+    private static final int        MAX_AGE = 120;
+    private static final int        MIN_AGE = 1;
+    private static ControllerLogic  controllerLogicObj;
     private final Set<UIStatistics> uisStatistic;
     private final FileManager       fileManager;
     private final Set<UIMenu>       uisMenu;
@@ -46,12 +46,27 @@ public class ControllerLogicImpl implements ControllerLogic {
     /**
      * The constructor.
      */
-    public ControllerLogicImpl() {
+    private ControllerLogicImpl() {
         LOG.setLevel(Level.OFF);
         this.fileManager = new FileManagerImpl();
         this.actualNickname = "";
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
+    }
+
+    /**
+     *
+     * @return The only instance of {@link ControllerLogicImpl}
+     */
+    public static ControllerLogic getInstance() {
+
+        synchronized (ControllerLogicImpl.class) {
+            if (controllerLogicObj == null) {
+
+                controllerLogicObj = new ControllerLogicImpl();
+            }
+        }
+        return controllerLogicObj;
     }
 
     /*

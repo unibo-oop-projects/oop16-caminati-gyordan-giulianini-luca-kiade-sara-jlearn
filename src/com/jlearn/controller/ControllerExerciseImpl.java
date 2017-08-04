@@ -34,7 +34,7 @@ import javafx.event.EventHandler;
 /**
  * Exercises controller,controls timer and other features.
  */
-public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
+public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
     private final Set<UITheory>   uiTheory;
@@ -43,11 +43,11 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private final FileManager     fileManager;
     private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private static final String ANSWER_REGEX   = "+";
-    private static final String QUESTION_REGEX = "*";
-    private static final char   WORD_REGEX     = '#';
-
-    private static final String EXERCISE_DELIMITER = "-";
+    private static final String       ANSWER_REGEX       = "+";
+    private static final String       QUESTION_REGEX     = "*";
+    private static final char         WORD_REGEX         = '#';
+    private static ControllerExercise controllerExObj;
+    private static final String       EXERCISE_DELIMITER = "-";
 
     /**
      * The constructor.
@@ -55,8 +55,9 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * @throws IOException
      *             Input/Output Exception
      */
-    public ControllerExerciseImpl() {
+    private ControllerExerciseImpl() {
         // LOG.setLevel(Level.OFF);
+
         this.agentAudio = new AudioAgent();
         this.fileManager = new FileManagerImpl();
         this.fileManager.constructDirApp();
@@ -65,6 +66,21 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
         this.agentTimer = new TimerAgent(100, "Timer");
         this.agentTimer.attacheController(this);
         this.agentTimer.start();
+    }
+
+    /**
+     *
+     * @return The only instance of {@link ControllerExercise}
+     */
+    public static ControllerExercise getInstance() {
+
+        synchronized (ControllerExerciseImpl.class) {
+            if (controllerExObj == null) {
+
+                controllerExObj = new ControllerExerciseImpl();
+            }
+        }
+        return controllerExObj;
     }
 
     @Override

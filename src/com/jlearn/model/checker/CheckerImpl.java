@@ -23,6 +23,7 @@ public class CheckerImpl implements Checker {
                 logB.addRightAns();
             } else {
                 logB.addWrongAns();
+
             }
         }
         return logB.build();
