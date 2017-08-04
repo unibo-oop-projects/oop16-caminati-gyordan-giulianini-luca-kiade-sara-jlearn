@@ -54,7 +54,6 @@ import javafx.scene.layout.VBox;
  */
 public abstract class AbstractStatisticsScreenController implements UIStatistics {
 
-    // private static final int N_LEVELS = 10;
     private static final int DIM_LIST_VIEW_WIDTH = 100;
 
     // ################################################ FXML VAR ###############################################
@@ -65,7 +64,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
-    private JFXDrawer drawerLevels; // DRAWER FOR LEVELSF
+    private JFXDrawer drawerLevels;
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML

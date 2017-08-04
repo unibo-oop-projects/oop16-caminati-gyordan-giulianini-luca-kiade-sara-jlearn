@@ -25,6 +25,14 @@ public interface UIExercise {
     void updateTimerView(TimerEvent ev);
 
     /**
+     * Pass to the {@link ExerciseScreenController} all the data.
+     *
+     * @param dataOutToView
+     *            the {@link QuestionToView} data structure.
+     */
+    void setViewModule(QuestionToView dataOutToView);
+
+    /**
      * Show a popup message with title and gravity.
      *
      * @param title
@@ -38,20 +46,7 @@ public interface UIExercise {
      * @param ev
      *            the {@link NotificationEvent} event
      */
-    void showNotificationPopup(String title, String message,
-            NotificationType.Duration secondsDuration, NotificationType notiType,
-            EventHandler<NotificationEvent> ev);
+    void showNotificationPopup(String title, String message, NotificationType.Duration secondsDuration,
+            NotificationType notiType, EventHandler<NotificationEvent> ev);
 
-    /**
-     * Pass to the {@link ExerciseScreenController} all the data.
-     *
-     * @param dataOutToView
-     *            the {@link QuestionToView} data structure.
-     */
-    void setViewModule(QuestionToView dataOutToView);
-
-    /**
-     * Reset modules of {@link ExerciseScreenController}.
-     */
-    void resetScreen();
 }
