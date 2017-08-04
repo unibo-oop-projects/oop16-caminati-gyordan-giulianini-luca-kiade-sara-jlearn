@@ -6,14 +6,14 @@ package com.jlearn.controller.exercise;
 public class OutOfTimeException extends Exception {
 
     /**
-     * First version.
+     * First version 1L.
      */
     private static final long serialVersionUID = 1L;
 
     /**
      *
      * @param message
-     *            the exception message
+     *            the {@link Exception} message
      */
     public OutOfTimeException(final String message) {
         super(message);

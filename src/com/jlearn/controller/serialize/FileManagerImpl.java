@@ -18,44 +18,43 @@ import java.nio.file.Paths;
 
 import javax.imageio.ImageIO;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
+import com.jlearn.model.users.User;
 
 import javafx.scene.image.Image;
+import javafx.scene.media.Media;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
 public class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT  = "Jlearn";
-    private static final String HOME             = "user.home";
-    private static final String USER_F           = "User.txt";
-    private static final String EXERCISE_NAME    = "Es";
-    private static final String AUD_EXT          = ".wav";
-    private static final String EXERCISE_EXT     = ".csv";
-    private static final String STATS_F          = "Stats.txt";
-    private static final String STD_DIR_ES_AUD   = "/file/audio/Es";
-    private static final String STD_DIR_ES       = "/file/Es";
-    private static final String STD_DIR_DEF_IMG  = "/images/";
-    private static final String IMAGE_FORMAT     = "PNG";
-    private static final Logger LOG              = Logger.getLogger(FileManagerImpl.class);
+    private static final String STD_NAME_DIR_UT = "Jlearn";
+    private static final String HOME            = "user.home";
+    private static final String USER_F          = "User.txt";
+    private static final String EXERCISE_NAME   = "Es";
+    private static final String AUD_EXT         = ".wav";
+    private static final String EXERCISE_EXT    = ".csv";
+    private static final String STATS_F         = "Stats.txt";
+    private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
+    private static final String STD_DIR_ES      = "/file/Es";
+    private static final String STD_DIR_DEF_IMG = "/images/";
+    private static final String IMAGE_FORMAT    = "PNG";
+    private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
+
     /**
-     * the standard name of user image.
+     *
      */
-    public static final String  SAVE_IMG_NAME    = "profile.png";
-    /**
-     * the default unselected user image.
-     */
-    public static final String  DEFAULT_IMG_NAME = "Default_User.png";
-    /**
-     * the standard name of user image.
-     */
-    public static final String  PATH_SEP         = System.getProperty("file.separator");
+    public FileManagerImpl() {
+        LOG.setLevel(Level.OFF);
+    }
 
     @Override
-    public void constructDirApp() throws IOException {
+    public void constructDirApp() {
+
         try {
 
             try {
@@ -77,7 +76,7 @@ public class FileManagerImpl implements FileManager {
                 this.fileExist(e);
             }
 
-        } catch (final Exception e) {
+        } catch (final IOException e) {
             LOG.error("Strange error occur! : " + e.getMessage());
         }
     }
@@ -101,8 +100,8 @@ public class FileManagerImpl implements FileManager {
             Boolean result;
             try {
                 result = ImageIO.write(webcam.getImage(), IMAGE_FORMAT,
-                        new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickName
-                                + FileManagerImpl.PATH_SEP + FileManagerImpl.SAVE_IMG_NAME));
+                        new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickName
+                                + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME));
             } catch (final IOException e) {
                 result = false;
             }
@@ -121,16 +120,16 @@ public class FileManagerImpl implements FileManager {
     }
 
     /**
-     * @return return the {@link Paths} of default directory of user and stats
-     *         file.
+     * @return return the {@link Paths} of default {@link File} directory of
+     *         {@link User} and Statistics {@link File}.
      */
     public static java.nio.file.Path getDefPath() {
         return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
     }
 
     /**
-     * @return return the {@link Paths} of default directory of user and stats
-     *         file.
+     * @return return the {@link Paths} of default {@link File} directory of
+     *         user and Statistics {@link File}.
      */
     public static java.nio.file.Path getDefPathUser() {
 
@@ -140,7 +139,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of default directory of csv file.
+     * @return return the {@link String} of default {@link File} directory of
+     *         Es.csv {@link File}.
      *
      */
     public static String getDefPathCsv() {
@@ -149,7 +149,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of default directory of audio file.
+     * @return return the {@link String} of default {@link File} directory of
+     *         audio {@link File}.
      *
      */
     public static String getDefPathAud() {
@@ -158,8 +159,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      * @param num
-     *            num of the audio file number Es*.wav
-     * @return return the {@link String} of exercise file.
+     *            of the {@link Media} {@link File} number Es*.wav
+     * @return return the {@link String} of exercise {@link File}.
      */
     public static String getPathAud(final String num) {
         return STD_DIR_ES_AUD + num + AUD_EXT;
@@ -167,8 +168,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      * @param num
-     *            num of the Es.csv
-     * @return return the {@link String} of exercise file.
+     *            of the Es.csv
+     * @return return the {@link String} of exercise {@link File}.
      */
     public static String getPathCsv(final String num) {
         return FileManagerImpl.getDefPathCsv() + EXERCISE_NAME + num + EXERCISE_EXT;
@@ -176,7 +177,7 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of unit file.
+     * @return return the {@link String} of unit {@link File}.
      */
     public static String getPathStats() {
         return FileManagerImpl.getDefPath() + STATS_F;
@@ -184,12 +185,12 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of user file.
+     * @return return the {@link String} of {@link User} {@link File}.
      * @param nickname
-     *            the neame of the folder
+     *            the name of the {@link File} directory.
      */
     private static String getPathUser(final String nickname) {
-        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+        return FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
                 + USER_F;
     }
 
@@ -238,7 +239,7 @@ public class FileManagerImpl implements FileManager {
     }
 
     private void fileExist(final FileAlreadyExistsException e) {
-        LOG.info(e.getMessage() + " " + "Alredy exists! ");
+        LOG.info(e.getMessage() + " Alredy exists! ");
     }
 
     @Override
@@ -259,13 +260,12 @@ public class FileManagerImpl implements FileManager {
         if (!dir.delete()) {
             throw new IOException();
         }
-
     }
 
     @Override
     public Image readImage(final String nickname) throws FileNotFoundException, IOException {
-        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP
-                + nickname + FileManagerImpl.PATH_SEP + SAVE_IMG_NAME))) {
+        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP
+                + nickname + FileManager.PATH_SEP + SAVE_IMG_NAME))) {
             return new Image(inps);
         }
     }

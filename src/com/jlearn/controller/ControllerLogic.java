@@ -7,16 +7,15 @@ import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
 /**
- * Interface for Menu, Settings Theory and Statistic Logic.
+ * Interface for {@link UIMenu}, and {@link UIStatistics} Logic.
  *
  */
 public interface ControllerLogic {
-    // METODI DEL LOGIC CONTROLLER
     /**
      * Attache the {@link UIStatistics}.
      *
      * @param observedUI
-     *            the {@link UIStatistics} to change
+     *            the {@link UIStatistics} to change.
      */
     void attacheStatisticsUI(UIStatistics observedUI);
 
@@ -24,7 +23,7 @@ public interface ControllerLogic {
      * Attache the {@link UIMenu}.
      *
      * @param observedUI
-     *            the {@link UIMenu} to change
+     *            the {@link UIMenu} to change.
      */
     void attacheMenuUI(UIMenu observedUI);
 
@@ -37,33 +36,43 @@ public interface ControllerLogic {
      * Sign {@link User}.
      *
      * @param user
-     *            the {@link User}
+     *            the {@link User}.
      */
     void signUser(User user);
 
     /**
      *
-     * The {@link User} choosen from the {@link JFXListView}.
+     * The {@link User} choose from the {@link JFXListView}.
      *
      * @param nickname
-     *            the {@link String} nickname
+     *            the {@link String} nickname for choose one {@link User}.
      */
     void choosenUser(String nickname);
 
     /**
      *
      * @param path
-     *            the folder.
+     *            the {@link User} folder.
      *
      */
     void readAllUser(String path);
 
     /**
-     * Delte the selected player.
+     * Delete the selected {@link User}.
      *
      * @param string
-     *            the {@link String} nickname
+     *            the {@link String} nickname for delete selected {@link User}.
      */
     void deletePlayer(String string);
+
+    /**
+     * Give the BufferedReader of the User file.
+     *
+     *
+     * @param nickname
+     *            the name of the user to read.
+     * @return {@link User}
+     */
+    User readUserFile(String nickname);
 
 }
