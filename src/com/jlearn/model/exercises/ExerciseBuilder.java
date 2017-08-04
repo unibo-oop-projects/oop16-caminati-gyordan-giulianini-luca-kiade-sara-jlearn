@@ -1,15 +1,14 @@
 package com.jlearn.model.exercises;
 
-import java.util.List;
-
-import com.jlearn.view.utilities.ExerciseType;
-
 /**
  *
  * A Builder for exercises.
  *
+ * @param <X>
+ *            the answers type
+ *
  */
-public interface ExerciseBuilder {
+public interface ExerciseBuilder<X> {
     /**
      *
      * @param quest
@@ -17,7 +16,7 @@ public interface ExerciseBuilder {
      * @param answers
      *            the answers related to the new question
      */
-    void addQuestion(String quest, List<String> answers);
+    void addQuestion(String quest, X answers);
 
     /**
      *
@@ -27,15 +26,29 @@ public interface ExerciseBuilder {
     void removeQuestion(String quest);
 
     /**
-     * @param type
-     *            the new exercise type
      * @return the built Exercise
      */
-    Exercise build(ExerciseType type);
+    Exercise<X> build();
 
     /**
      *
      * resets the builder.
      */
     void reset();
+
+    /**
+     *
+     * @return true if the exercise has been built, false otherwise
+     */
+    boolean isBuilt();
+
+    /**
+     * checks if the given answer is acceptable.
+     *
+     * @param answers
+     *            answer to check
+     *
+     * @return true if the answer is valid, false otherwise
+     */
+    boolean validAnswer(X answers);
 }
