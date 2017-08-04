@@ -34,7 +34,7 @@ public interface Exercise<X> {
 
     /**
      *
-     * @return the total number of answers related to the whole exercise
+     * @return the number of answers related to the whole exercise
      */
     int getNumAnswers();
 
