@@ -6,6 +6,8 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 import org.junit.Test;
 
@@ -27,12 +29,12 @@ public class TestExercises {
         /*Basic use*/
 
         //Testing the builder
-        final MultiExerciseBuilder multiBuilder = new MultiExerciseBuilder();
+        final ExerciseBuilder<String> multiBuilder = new MultiExerciseBuilder();
 
         multiBuilder.addQuestion("abcd?", "alpha beta");
         multiBuilder.addQuestion("1-2-3?", "one two three");
-        multiBuilder.addQuestion("to remove", "go away");
-        multiBuilder.removeQuestion("to remove");
+        multiBuilder.addQuestion("to Remove", "go away");
+        multiBuilder.removeQuestion("to Remove");
         assertFalse(multiBuilder.isBuilt());
 
         //testing some multiple choice exercise methods
@@ -81,8 +83,8 @@ public class TestExercises {
 
         //can not remove a non-existing question
         try {
-            multiBuilder.removeQuestion("lol");
-            fail("cannot add an existing quest");
+            multiBuilder.removeQuestion("lolol");
+            fail("cannot add an existing quest!");
         } catch (final IllegalArgumentException e) {
             e.printStackTrace();
         } catch (final Exception e) {
@@ -99,32 +101,32 @@ public class TestExercises {
         } catch (final IllegalStateException e) {
             e.printStackTrace();
         } catch (final Exception e) {
-            fail("should throw an IllegalStateException, not a " + e.getClass());
+            fail("should throw an IllegalStateException, instead of a " + e.getClass());
         }
 
     }
 
     /**
      *
-     * true/false builder test.
+     * true/false exercise test.
      */
     @Test
     public void testTrueFalseExercise() {
         /*Basic use*/
 
         //Testing the builder
-        final TrueFalseExerciseBuilder tfBuilder = new TrueFalseExerciseBuilder();
+        final ExerciseBuilder<Boolean> tfBuilder = new TrueFalseExerciseBuilder();
 
         tfBuilder.addQuestion("abc?", true);
-        tfBuilder.addQuestion("123?", false);
-        tfBuilder.addQuestion("toremove", false);
-        tfBuilder.removeQuestion("toremove");
+        tfBuilder.addQuestion("1234?", false);
+        tfBuilder.addQuestion("to remove", false);
+        tfBuilder.removeQuestion("to remove");
         assertFalse(tfBuilder.isBuilt());
 
         //testing some true/false exercise methods
         final Exercise<Boolean> tf = tfBuilder.build();
         assertTrue(tfBuilder.isBuilt());
-        assertEquals(Arrays.asList("abc?", "123?"), tf.getQuestions());
+        assertEquals(Arrays.asList("abc?", "1234?"), tf.getQuestions());
         assertTrue(tf.getAnswer("abc?"));
         assertEquals(Arrays.asList(true, false), tf.getAnswers());
         assertEquals(2, tf.getNumAnswers());
@@ -139,31 +141,31 @@ public class TestExercises {
         } catch (final IllegalStateException e) {
             e.printStackTrace();
         } catch (final Exception e) {
-            fail("should throw an IllegalStateException, not a " + e.getClass());
+            fail("should throw an IllegalStateException, not a  " + e.getClass());
         }
 
         tfBuilder.reset();
-        tfBuilder.addQuestion("higi", true);
+        tfBuilder.addQuestion("higig", true);
         assertFalse(tfBuilder.isBuilt());
 
         //can not add a question having no answer
         try {
-            tfBuilder.addQuestion("lol", null);
+            tfBuilder.addQuestion("l0l", null);
             fail("cannot add quest");
         } catch (final IllegalArgumentException e) {
             e.printStackTrace();
         } catch (final Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("should throw an IllegalArgumentException,not a " + e.getClass());
         }
 
         //can not add a question which has already been registered
         try {
-            tfBuilder.addQuestion("higi", false);
-            fail("cannot add an existing quest");
+            tfBuilder.addQuestion("higig", false);
+            fail("cannot add an existing question");
         } catch (final IllegalArgumentException e) {
             e.printStackTrace();
         } catch (final Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("should throw a IllegalArgumentException, not a " + e.getClass());
         }
 
         //can not remove a non-existing question
@@ -173,7 +175,7 @@ public class TestExercises {
         } catch (final IllegalArgumentException e) {
             e.printStackTrace();
         } catch (final Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("should throw a IllegalArgumentException, not a " + e.getClass());
         }
 
         tfBuilder.reset();
@@ -182,6 +184,94 @@ public class TestExercises {
         //can not build an empty exercise
         try {
             tfBuilder.build();
+            fail("cannot build an empty exercise");
+        } catch (final IllegalStateException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalStateException, not a " + e.getClass());
+        }
+
+    }
+
+    /**
+     *
+     * complete exercise test.
+     */
+    @Test
+    public void testCompleteExercise() {
+        /*Basic use*/
+
+        //Testing the builder
+        final ExerciseBuilder<List<String>> completeBuilder = new CompleteExerciseBuilder();
+
+        completeBuilder.addQuestion("abce?", Arrays.asList("A", "B", "C", "E"));
+        completeBuilder.addQuestion("123?", Arrays.asList("E", "B", "A", "F"));
+        completeBuilder.addQuestion("toremove", Arrays.asList("rem"));
+        completeBuilder.removeQuestion("toremove");
+        assertFalse(completeBuilder.isBuilt());
+
+        //testing some complete exercise methods
+        final Exercise<List<String>> complete = completeBuilder.build();
+        assertTrue(completeBuilder.isBuilt());
+        assertEquals(Arrays.asList("abce?", "123?"), complete.getQuestions());
+        assertEquals(Arrays.asList("A", "B", "C", "E"), complete.getAnswer("abce?"));
+        assertEquals(Arrays.asList(Arrays.asList("A", "B", "C", "E"), Arrays.asList("E", "B", "A", "F")),
+                complete.getAnswers());
+        assertEquals(2, complete.getNumAnswers());
+        assertEquals(ExerciseType.COMPLETE, complete.getType());
+
+        /*Testing builder exceptions*/
+
+        //can not build twice
+        try {
+            completeBuilder.build();
+            fail("can not build twice. Reset first");
+        } catch (final IllegalStateException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalStateException, not a " + e.getClass());
+        }
+
+        completeBuilder.reset();
+        completeBuilder.addQuestion("higi", Arrays.asList("gigi", "bubu", "ufu", "qwer"));
+        assertFalse(completeBuilder.isBuilt());
+
+        //can not add a question having no answer
+        try {
+            completeBuilder.addQuestion("lol", Collections.emptyList());
+            fail("cannot add quest");
+        } catch (final IllegalArgumentException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+        }
+
+        //can not add a question which has already been registered
+        try {
+            completeBuilder.addQuestion("higi", Arrays.asList("bubu"));
+            fail("cannot add an existing quest");
+        } catch (final IllegalArgumentException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+        }
+
+        //can not remove a non-existing question
+        try {
+            completeBuilder.removeQuestion("lol");
+            fail("cannot add an existing quest");
+        } catch (final IllegalArgumentException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+        }
+
+        completeBuilder.reset();
+        assertFalse(completeBuilder.isBuilt());
+
+        //can not build an empty exercise
+        try {
+            completeBuilder.build();
             fail("cannot build an empty exercise");
         } catch (final IllegalStateException e) {
             e.printStackTrace();
