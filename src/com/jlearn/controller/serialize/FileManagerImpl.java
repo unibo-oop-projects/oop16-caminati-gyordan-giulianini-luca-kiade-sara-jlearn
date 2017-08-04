@@ -21,8 +21,10 @@ import javax.imageio.ImageIO;
 import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
+import com.jlearn.model.users.User;
 
 import javafx.scene.image.Image;
+import javafx.scene.media.Media;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
@@ -42,15 +44,15 @@ public class FileManagerImpl implements FileManager {
     private static final String IMAGE_FORMAT     = "PNG";
     private static final Logger LOG              = Logger.getLogger(FileManagerImpl.class);
     /**
-     * the standard name of user image.
+     * the standard name of {@link User} {@link Image}.
      */
     public static final String  SAVE_IMG_NAME    = "profile.png";
     /**
-     * the default unselected user image.
+     * the default unselected {@link User} {@link Image}.
      */
     public static final String  DEFAULT_IMG_NAME = "Default_User.png";
     /**
-     * the filesystem separator.
+     * the {@link File} System separator.
      */
     public static final String  PATH_SEP         = System.getProperty("file.separator");
 
@@ -121,16 +123,16 @@ public class FileManagerImpl implements FileManager {
     }
 
     /**
-     * @return return the {@link Paths} of default directory of user and stats
-     *         file.
+     * @return return the {@link Paths} of default {@link File} directory of
+     *         {@link User} and Statistics {@link File}.
      */
     public static java.nio.file.Path getDefPath() {
         return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
     }
 
     /**
-     * @return return the {@link Paths} of default directory of user and stats
-     *         file.
+     * @return return the {@link Paths} of default {@link File} directory of
+     *         user and Statistics {@link File}.
      */
     public static java.nio.file.Path getDefPathUser() {
 
@@ -140,7 +142,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of default directory of csv file.
+     * @return return the {@link String} of default {@link File} directory of
+     *         Es.csv {@link File}.
      *
      */
     public static String getDefPathCsv() {
@@ -149,7 +152,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of default directory of audio file.
+     * @return return the {@link String} of default {@link File} directory of
+     *         audio {@link File}.
      *
      */
     public static String getDefPathAud() {
@@ -158,8 +162,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      * @param num
-     *            num of the audio file number Es*.wav
-     * @return return the {@link String} of exercise file.
+     *            of the {@link Media} {@link File} number Es*.wav
+     * @return return the {@link String} of exercise {@link File}.
      */
     public static String getPathAud(final String num) {
         return STD_DIR_ES_AUD + num + AUD_EXT;
@@ -167,8 +171,8 @@ public class FileManagerImpl implements FileManager {
 
     /**
      * @param num
-     *            num of the Es.csv
-     * @return return the {@link String} of exercise file.
+     *            of the Es.csv
+     * @return return the {@link String} of exercise {@link File}.
      */
     public static String getPathCsv(final String num) {
         return FileManagerImpl.getDefPathCsv() + EXERCISE_NAME + num + EXERCISE_EXT;
@@ -176,7 +180,7 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of unit file.
+     * @return return the {@link String} of unit {@link File}.
      */
     public static String getPathStats() {
         return FileManagerImpl.getDefPath() + STATS_F;
@@ -184,9 +188,9 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of user file.
+     * @return return the {@link String} of @l{@link User} {@link File}.
      * @param nickname
-     *            the name of the folder
+     *            the name of the {@link File} directory.
      */
     private static String getPathUser(final String nickname) {
         return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP

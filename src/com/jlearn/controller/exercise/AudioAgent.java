@@ -6,50 +6,46 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 /**
- * The thread Timer, agent timer.
+ * The {@link Thread} for the AudioAgent.
  */
 public class AudioAgent {
 
     private MediaPlayer mediaPlayer;
-    // private static final String STD_DIR_ES = "res" +
-    // System.getProperty(SEPARATOR) + "file";
+
     private static final Logger LOG = Logger.getLogger(AudioAgent.class);
 
     /**
-     * The AudioAgent constructor.
+     * The {@link AudioAgent} constructor.
      */
     public AudioAgent() {
         LOG.debug("Create audio thread");
     }
 
     /**
-     * Set the first track to play.
+     * Set the first track to play whit {@link MediaPlayer}.
      *
      * @param filename
-     *            The new File to play.
+     *            The {@link String} for {@link Media} to play.
      */
     public void firstTrack(final String filename) {
         if (this.mediaPlayer != null) {
             this.stopPlayer();
         }
-
-        Media mediaWav;
-        mediaWav = new Media(filename);
-        this.mediaPlayer = new MediaPlayer(mediaWav);
+        this.mediaPlayer = new MediaPlayer(new Media(filename));
     }
 
     /**
-     * Change the file played.
+     * Change the {@link Media} played.
      *
      * @param filename
-     *            The new File to play.
+     *            The {@link String} for {@link Media} to play.
      */
     public void changeTrack(final String filename) {
         this.firstTrack(filename);
     }
 
     /**
-     * Pauses the player.
+     * Pauses the {@link MediaPlayer}.
      *
      */
     public void pausePlayer() {
@@ -57,7 +53,7 @@ public class AudioAgent {
     }
 
     /**
-     * Starts playing the media.
+     * Starts the {@link MediaPlayer}.
      *
      */
     public void startPlayer() {
@@ -66,7 +62,8 @@ public class AudioAgent {
     }
 
     /**
-     * Stops playing the media. This operation resets playback to startTime.
+     * Stops playing the {@link MediaPlayer}. This operation resets
+     * {@link Media} to startTime.
      *
      */
     public void stopPlayer() {
@@ -74,48 +71,52 @@ public class AudioAgent {
     }
 
     /**
-     * Return the starting time,default is 0.
+     * Return the {@link Media} starting time,default is 0.
      *
      * @return the start time.
      */
     public double getStartTime() {
-        return this.mediaPlayer.getStartTime().toSeconds();
+        return this.mediaPlayer.getStartTime()
+                .toSeconds();
     }
 
     /**
-     * Return the stop time.
+     * Return the {@link Media} stop time.
      *
      * @return the stop time.
      */
     public double getStopTime() {
-        return this.mediaPlayer.getStopTime().toSeconds();
+        return this.mediaPlayer.getStopTime()
+                .toSeconds();
     }
 
     /**
-     * Return the starting time.
+     * Return the {@link Media} current time.
      *
      * @return the current media time
      */
     public double getCurrentTime() {
-        return this.mediaPlayer.getCurrentTime().toSeconds();
+        return this.mediaPlayer.getCurrentTime()
+                .toSeconds();
     }
 
     /**
-     * Return the remaining time.
+     * Return the remaining {@link Media} time.
      *
-     * @return the remain playback duration.
+     * @return the remain duration.
      */
     public double getRemainingTime() {
         return this.getAudioDuration() - this.getCurrentTime();
     }
 
     /**
-     * Retrieves the total playback duration.
+     * Retrieves the total {@link Media} duration.
      *
-     * @return the total playback duration
+     * @return the total duration
      */
     public double getAudioDuration() {
-        return this.mediaPlayer.getTotalDuration().toSeconds();
+        return this.mediaPlayer.getTotalDuration()
+                .toSeconds();
     }
 
 }

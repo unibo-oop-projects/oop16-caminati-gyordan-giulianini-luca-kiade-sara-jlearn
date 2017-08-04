@@ -212,9 +212,12 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                     .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo)));
         } catch (final FileNotFoundException e) {
             this.fileNotFoundExp();
+            LOG.error("File csv not found! :", e);
         } catch (final IOException e) {
+            LOG.error("I/O Error! :", e);
             this.strangeIOExp();
         } catch (final Exception e) {
+            LOG.error("Strange Error! :", e);
             this.strangeExp();
         }
     }

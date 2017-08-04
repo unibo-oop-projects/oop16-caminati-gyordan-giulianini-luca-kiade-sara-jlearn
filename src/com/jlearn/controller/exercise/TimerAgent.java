@@ -8,7 +8,7 @@ import org.apache.log4j.Logger;
 import com.jlearn.controller.UpdatableUi;
 
 /**
- * The thread Timer, agent timer.
+ * The {@link Thread} {@link Timer}, called {@link TimerAgent}.
  */
 public class TimerAgent extends Thread {
     // THREAD VARIABLES
@@ -25,7 +25,7 @@ public class TimerAgent extends Thread {
      * Pattern Observer.
      *
      * @param controller
-     *            add the exercise controller to the listener;
+     *            add the {@link UpdatableUi} to the listener;
      */
     public void attacheController(final UpdatableUi controller) {
         this.controller.add(controller);
@@ -34,9 +34,9 @@ public class TimerAgent extends Thread {
     /**
      *
      * @param start
-     *            the Timer reset value.
+     *            the {@link Timer} start value.
      * @param threadName
-     *            the String name of the thread
+     *            the {@link String} name of the {@link Thread}.
      */
 
     public TimerAgent(final int start, final String threadName) {
@@ -51,16 +51,16 @@ public class TimerAgent extends Thread {
     /**
      *
      * @param timer
-     *            the timer to associate to the agent.
+     *            the {@link Timer} to associate to {@link TimerAgent}.
      * @param threadNamez
-     *            the String name of the thread
+     *            the {@link String} name of the {@link Thread}.
      */
     public TimerAgent(final Timer timer, final String threadNamez) {
         this.threadName = threadNamez;
         this.timer = timer;
         this.suspended = false;
         this.controller = new HashSet<>();
-        LOG.debug("CREATED THEAD: " + this.threadName);
+        LOG.debug("CREATED TIMER THREAD: " + this.threadName);
 
     }
 
@@ -92,7 +92,7 @@ public class TimerAgent extends Thread {
     }
 
     /**
-     * Stop timer agent.
+     * Stop {@link TimerAgent}.
      */
     public void killTimer() {
         super.interrupt();
@@ -100,14 +100,14 @@ public class TimerAgent extends Thread {
     }
 
     /**
-     * Pause the thread.
+     * Pause the {@link TimerAgent}.
      */
     public synchronized void pauseTimer() {
         this.suspended = true;
     }
 
     /**
-     * Resume the thread.
+     * Resume the {@link TimerAgent}.
      */
     public synchronized void resumeTimer() {
         this.suspended = false;
@@ -115,7 +115,7 @@ public class TimerAgent extends Thread {
     }
 
     /**
-     * Reset the timer.
+     * Reset the {@link Timer}.
      */
     public void resetTimer() {
         this.timer.reset();

@@ -1,5 +1,6 @@
 package com.jlearn.controller;
 
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -9,7 +10,7 @@ import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
- * The controller for exercise.
+ * Interface for {@link UIExercise}, and {@link UITheory} Logic.
  *
  */
 public interface ControllerExercise {
@@ -53,7 +54,7 @@ public interface ControllerExercise {
      * The module number is selected.
      *
      * @param selectedIndex
-     *            the index of the csv file for the exercise
+     *            the index of the csv {@link File} for the exercise
      */
     void moduleSelected(int selectedIndex);
 
@@ -73,7 +74,7 @@ public interface ControllerExercise {
     void playAudioExercise();
 
     /**
-     * Get the answers of the user from view.
+     * Get the answers of the from view.
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.

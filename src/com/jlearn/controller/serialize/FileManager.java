@@ -12,12 +12,11 @@ import com.jlearn.model.users.User;
 import javafx.scene.image.Image;
 
 /**
- *
- * Interface for reading and saving exercises and stats file.
+ * Interface for reading and saving exercises and Statistics file.
  */
 public interface FileManager {
     /**
-     * Prepare the file for the first lunch.
+     * Prepare the {@link File} directory for the first Application lunch.
      *
      * @throws IOException
      *             {@link IOException} an error with the file
@@ -26,22 +25,22 @@ public interface FileManager {
 
     /**
      *
-     * @param nickname
-     *            The user nickname for read it image.
-     * @return the {@link User} image.
+     * @param nickName
+     *            The {@link User} nickName for read it {@link Image}.
+     * @return the {@link User} {@link Image}.
      *
      * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Can't found the file.
+     *             {@link FileNotFoundException} Can't found the {@link File}.
      *
      * @throws IOException
-     *             {@link IOException} Some error reading writing file.
+     *             {@link IOException} Some error reading writing {@link File}.
      */
-    Image readImage(String nickname) throws FileNotFoundException, IOException;
+    Image readImage(String nickName) throws FileNotFoundException, IOException;
 
     /**
      *
      * @param dir
-     *            The directory to delete.
+     *            The {@link File} directory to delete.
      * @throws IOException
      *             {@link IOException} if delete fails.
      */
@@ -49,69 +48,62 @@ public interface FileManager {
 
     /**
      *
-     * @return the path of standard user image
+     * @return the path of standard {@link User} {@link Image}.
      */
     String getDefPathImag();
 
     /**
      *
-     * @param nickname
-     *            {@link String} the name of the folder
+     * @param nickName
+     *            {@link String} the name of the {@link File} directory.
      * @throws IOException
-     *             {@link IOException}
-     *
-     *             Error in creation directory.
+     *             {@link IOException} Error in creation {@link File} directory.
      */
-    void createUserFolder(String nickname) throws IOException;
+    void createUserFolder(String nickName) throws IOException;
 
     /**
-     * Create new stats file for the selected user.
+     * Create new Statistics {@link File} for the selected {@link User}.
      *
      * @throws IOException
-     *             can't create file stats.
+     *             can't create {@link File} statistics.
      */
     void createStats() throws IOException;
 
     /**
      *
-     * @return the {@link ObjectInputStream} of Stats file
+     * @return the {@link ObjectInputStream} of Statistics {@link File}.
      *
      * @throws FileNotFoundException
-     *             {@linkIOException} IOException Some error in reading/writing
-     *             {@link File}
+     *             {@link FileNotFoundException} Some error in reading/writing
+     *             {@link File}.
      * @throws IOException
-     *             {@linkFileNotFoundException} FileNotFoundException
-     *             {@link File} not found!
+     *             {@link IOException} {@link File} not found!
      *
      */
     ObjectInputStream getStatsInpObj() throws FileNotFoundException, IOException;
 
     /**
      *
-     * @return the {@link ObjectInputStream} of User file
+     * @return the {@link ObjectInputStream} of {@link User} {@link File}.
      * @throws FileNotFoundException
-     *             {@linkIOException} IOException Some error in reading/writing
-     *             {@link File}
+     *             {@link FileNotFoundException}Some error in reading/writing
+     *             {@link File}.
      * @throws IOException
-     *             {@linkFileNotFoundException} FileNotFoundException
-     *             {@link File} not found!
-     * @param nickname
-     *            the name of the folder
-     *
-     *
-     *
+     *             {@link IOException } {@link File} not found!
+     * @param nickName
+     *            the name of {@link File} directory.
      */
-    ObjectInputStream getUserInpObj(String nickname) throws FileNotFoundException, IOException;
+
+    ObjectInputStream getUserInpObj(String nickName) throws FileNotFoundException, IOException;
 
     /**
      *
-     * @return the {@link ObjectOutputStream} of Stats file
+     * @return the {@link ObjectOutputStream} of Statistics {@link File}.
      * @throws FileNotFoundException
-     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link FileNotFoundException} Some error in reading/writing
      *             {@link File}
      * @throws IOException
-     *             {@linkFileNotFoundException} FileNotFoundException
-     *             {@link File} not found!
+     *             {@link IOException} {@link File} not found!
      *
      */
     ObjectOutputStream getStatsOutObj() throws FileNotFoundException, IOException;
@@ -122,7 +114,7 @@ public interface FileManager {
      *            The {@link User} nickName for save her photo.
      * @return True if the {@link Image} is correctly saved.
      * @throws IOException
-     *             {@link IOException} Some IO error.
+     *             {@link IOException} Some I/O error.
      */
     Boolean saveImagefromWebcam(String nickName);
 
@@ -130,28 +122,26 @@ public interface FileManager {
      *
      * @return the {@link ObjectOutputStream} of User file
      * @throws FileNotFoundException
-     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link FileNotFoundException} Some error in reading/writing
      *             {@link File}
      * @throws IOException
-     *             {@linkFileNotFoundException} FileNotFoundException
-     *             {@link File} not found!
-     * @param nickname
-     *            the name of the folder
+     *             {@link IOException} {@link File} not found!
+     * @param nickName
+     *            the name of the {@link File} directory.
      *
      */
-    ObjectOutputStream getUserOutObj(String nickname) throws FileNotFoundException, IOException;
+    ObjectOutputStream getUserOutObj(String nickName) throws FileNotFoundException, IOException;
 
     /**
      *
-     * @return the {@link BufferedReader} of the exerciseCSV file
+     * @return the {@link BufferedReader} of the exerciseCSV {@link File}.
      * @param selectedIndex
-     *            Es.csv number
+     *            Es.csv number.
      * @throws FileNotFoundException
-     *             {@linkIOException} IOException Some error in reading/writing
+     *             {@link FileNotFoundException} Some error in reading/writing
      *             {@link File}
      * @throws IOException
-     *             {@linkFileNotFoundException} FileNotFoundException
-     *             {@link File} not found!
+     *             {@link IOException} {@link File} not found!
      *
      */
     BufferedReader getCsvExerciseReader(int selectedIndex) throws FileNotFoundException, IOException;
