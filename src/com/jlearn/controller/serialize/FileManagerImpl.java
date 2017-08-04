@@ -18,6 +18,7 @@ import java.nio.file.Paths;
 
 import javax.imageio.ImageIO;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
@@ -31,33 +32,29 @@ import javafx.scene.media.Media;
  */
 public class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT  = "Jlearn";
-    private static final String HOME             = "user.home";
-    private static final String USER_F           = "User.txt";
-    private static final String EXERCISE_NAME    = "Es";
-    private static final String AUD_EXT          = ".wav";
-    private static final String EXERCISE_EXT     = ".csv";
-    private static final String STATS_F          = "Stats.txt";
-    private static final String STD_DIR_ES_AUD   = "/file/audio/Es";
-    private static final String STD_DIR_ES       = "/file/Es";
-    private static final String STD_DIR_DEF_IMG  = "/images/";
-    private static final String IMAGE_FORMAT     = "PNG";
-    private static final Logger LOG              = Logger.getLogger(FileManagerImpl.class);
+    private static final String STD_NAME_DIR_UT = "Jlearn";
+    private static final String HOME            = "user.home";
+    private static final String USER_F          = "User.txt";
+    private static final String EXERCISE_NAME   = "Es";
+    private static final String AUD_EXT         = ".wav";
+    private static final String EXERCISE_EXT    = ".csv";
+    private static final String STATS_F         = "Stats.txt";
+    private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
+    private static final String STD_DIR_ES      = "/file/Es";
+    private static final String STD_DIR_DEF_IMG = "/images/";
+    private static final String IMAGE_FORMAT    = "PNG";
+    private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
+
     /**
-     * the standard name of {@link User} {@link Image}.
+     *
      */
-    public static final String  SAVE_IMG_NAME    = "profile.png";
-    /**
-     * the default unselected {@link User} {@link Image}.
-     */
-    public static final String  DEFAULT_IMG_NAME = "Default_User.png";
-    /**
-     * the {@link File} System separator.
-     */
-    public static final String  PATH_SEP         = System.getProperty("file.separator");
+    public FileManagerImpl() {
+        LOG.setLevel(Level.OFF);
+    }
 
     @Override
-    public void constructDirApp() throws IOException {
+    public void constructDirApp() {
+
         try {
 
             try {
@@ -79,7 +76,7 @@ public class FileManagerImpl implements FileManager {
                 this.fileExist(e);
             }
 
-        } catch (final Exception e) {
+        } catch (final IOException e) {
             LOG.error("Strange error occur! : " + e.getMessage());
         }
     }
@@ -103,8 +100,8 @@ public class FileManagerImpl implements FileManager {
             Boolean result;
             try {
                 result = ImageIO.write(webcam.getImage(), IMAGE_FORMAT,
-                        new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickName
-                                + FileManagerImpl.PATH_SEP + FileManagerImpl.SAVE_IMG_NAME));
+                        new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickName
+                                + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME));
             } catch (final IOException e) {
                 result = false;
             }
@@ -188,12 +185,12 @@ public class FileManagerImpl implements FileManager {
 
     /**
      *
-     * @return return the {@link String} of @l{@link User} {@link File}.
+     * @return return the {@link String} of {@link User} {@link File}.
      * @param nickname
      *            the name of the {@link File} directory.
      */
     private static String getPathUser(final String nickname) {
-        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+        return FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
                 + USER_F;
     }
 
@@ -267,8 +264,8 @@ public class FileManagerImpl implements FileManager {
 
     @Override
     public Image readImage(final String nickname) throws FileNotFoundException, IOException {
-        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP
-                + nickname + FileManagerImpl.PATH_SEP + SAVE_IMG_NAME))) {
+        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP
+                + nickname + FileManager.PATH_SEP + SAVE_IMG_NAME))) {
             return new Image(inps);
         }
     }

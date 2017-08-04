@@ -3,6 +3,7 @@ package com.jlearn.controller.exercise;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.UpdatableUi;
@@ -40,6 +41,7 @@ public class TimerAgent extends Thread {
      */
 
     public TimerAgent(final int start, final String threadName) {
+        LOG.setLevel(Level.OFF);
         this.threadName = threadName;
         this.controller = new HashSet<>();
         this.timer = new Timer(start, this.controller);

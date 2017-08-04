@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.jlearn.controller.exercise.TimerAgent;
+import com.jlearn.model.exercises.Exercise;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -54,7 +55,7 @@ public interface ControllerExercise {
      * The module number is selected.
      *
      * @param selectedIndex
-     *            the index of the csv {@link File} for the exercise
+     *            the index of the csv {@link File} for the {@link Exercise}.
      */
     void moduleSelected(int selectedIndex);
 

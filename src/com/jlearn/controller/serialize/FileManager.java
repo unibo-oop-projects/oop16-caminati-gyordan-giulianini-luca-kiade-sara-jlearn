@@ -15,13 +15,27 @@ import javafx.scene.image.Image;
  * Interface for reading and saving exercises and Statistics file.
  */
 public interface FileManager {
+
+    /**
+     * the standard name of {@link User} {@link Image}.
+     */
+    String SAVE_IMG_NAME    = "profile.png";
+    /**
+     * the default unselected {@link User} {@link Image}.
+     */
+    String DEFAULT_IMG_NAME = "Default_User.png";
+    /**
+     * the {@link File} System separator.
+     */
+    String PATH_SEP         = System.getProperty("file.separator");
+
     /**
      * Prepare the {@link File} directory for the first Application lunch.
      *
      * @throws IOException
      *             {@link IOException} an error with the file
      **/
-    void constructDirApp() throws IOException;
+    void constructDirApp();
 
     /**
      *

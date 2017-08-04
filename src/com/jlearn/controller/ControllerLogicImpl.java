@@ -9,6 +9,7 @@ import java.nio.file.FileAlreadyExistsException;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.serialize.FileManager;
@@ -46,6 +47,7 @@ public class ControllerLogicImpl implements ControllerLogic {
      * The constructor.
      */
     public ControllerLogicImpl() {
+        LOG.setLevel(Level.OFF);
         this.fileManager = new FileManagerImpl();
         this.actualNickname = "";
         this.uisStatistic = new HashSet<>();
@@ -136,13 +138,13 @@ public class ControllerLogicImpl implements ControllerLogic {
                 this.uisMenu.forEach((jfxcontroller) -> {
                     try {
                         if (new File(
-                                element.getAbsolutePath() + FileManagerImpl.PATH_SEP + FileManagerImpl.SAVE_IMG_NAME)
+                                element.getAbsolutePath() + FileManagerImpl.PATH_SEP + FileManager.SAVE_IMG_NAME)
                                         .exists()) {
                             this.changeListUser(element.getName(), this.fileManager.readImage(element.getName()));
 
                         } else {
                             this.changeListUser(element.getName(),
-                                    new Image(this.fileManager.getDefPathImag() + FileManagerImpl.SAVE_IMG_NAME));
+                                    new Image(this.fileManager.getDefPathImag() + FileManager.SAVE_IMG_NAME));
                         }
 
                     } catch (final FileNotFoundException e) {
@@ -160,14 +162,7 @@ public class ControllerLogicImpl implements ControllerLogic {
         }
     }
 
-    /**
-     * Give the BufferedReader of the User file.
-     *
-     *
-     * @param nickname
-     *            the name of the user to read.
-     * @return {@link User}
-     */
+    @Override
     public User readUserFile(final String nickname) {
         try (ObjectInputStream obj = this.fileManager.getUserInpObj(nickname)) {
             return (User) obj.readObject();
@@ -203,8 +198,8 @@ public class ControllerLogicImpl implements ControllerLogic {
                 this.upViewPersonStats(user, this.actualNickname);
                 this.showPopUp("Accept", "User registered", Duration.MEDIUM, NotificationType.SUCCESS, null);
                 this.changeListUser(this.actualNickname,
-                        new Image(this.fileManager.getDefPathImag() + FileManagerImpl.SAVE_IMG_NAME));
-                this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManagerImpl.SAVE_IMG_NAME));
+                        new Image(this.fileManager.getDefPathImag() + FileManager.SAVE_IMG_NAME));
+                this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManager.SAVE_IMG_NAME));
 
                 LOG.info("User correct singin.");
             } catch (final FileAlreadyExistsException e) {
@@ -340,7 +335,7 @@ public class ControllerLogicImpl implements ControllerLogic {
         this.actualNickname = user.getNickname();
 
         if (new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
-                + FileManagerImpl.SAVE_IMG_NAME).exists()) {
+                + FileManager.SAVE_IMG_NAME).exists()) {
             try {
                 this.im = this.fileManager.readImage(nickname);
             } catch (final IOException e) {
@@ -348,7 +343,7 @@ public class ControllerLogicImpl implements ControllerLogic {
                 LOG.error("Error load User Image!", e);
             }
         } else {
-            this.im = new Image(this.fileManager.getDefPathImag() + FileManagerImpl.SAVE_IMG_NAME);
+            this.im = new Image(this.fileManager.getDefPathImag() + FileManager.SAVE_IMG_NAME);
         }
 
         this.changeViewImage(this.im);
@@ -381,7 +376,7 @@ public class ControllerLogicImpl implements ControllerLogic {
         this.clearListPlayer();
         this.readAllUser(FileManagerImpl.getDefPathUser()
                 .toString() + FileManagerImpl.PATH_SEP);
-        this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManagerImpl.DEFAULT_IMG_NAME));
+        this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManager.DEFAULT_IMG_NAME));
         this.upViewPersonStats(new UserImpl("", "", "", 0, "", ""), "");
         this.actualNickname = "";
         this.im = null;

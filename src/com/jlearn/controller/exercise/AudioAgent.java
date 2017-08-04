@@ -1,5 +1,6 @@
 package com.jlearn.controller.exercise;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import javafx.scene.media.Media;
@@ -18,6 +19,7 @@ public class AudioAgent {
      * The {@link AudioAgent} constructor.
      */
     public AudioAgent() {
+        LOG.setLevel(Level.OFF);
         LOG.debug("Create audio thread");
     }
 

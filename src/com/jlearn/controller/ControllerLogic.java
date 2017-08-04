@@ -61,8 +61,18 @@ public interface ControllerLogic {
      * Delete the selected {@link User}.
      *
      * @param string
-     *            the {@link String} nickname
+     *            the {@link String} nickname for delete selected {@link User}.
      */
     void deletePlayer(String string);
+
+    /**
+     * Give the BufferedReader of the User file.
+     *
+     *
+     * @param nickname
+     *            the name of the user to read.
+     * @return {@link User}
+     */
+    User readUserFile(String nickname);
 
 }
