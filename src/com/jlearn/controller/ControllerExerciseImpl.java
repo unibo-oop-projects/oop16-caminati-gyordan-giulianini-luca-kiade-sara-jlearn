@@ -22,9 +22,7 @@ import com.jlearn.controller.exercise.TimerAgent;
 import com.jlearn.controller.exercise.TimerEvent;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.ExerciseBuilder;
-import com.jlearn.model.exercises.AbstractExerciseBuilder;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.ui.UIExercise;
@@ -44,15 +42,15 @@ import javafx.event.EventHandler;
 public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private final TimerAgent      agentTimer;
-    private final AudioAgent      agentAudio;
-    private final FileManager     fileManager;
-    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UITheory> uiTheory;
+    private final TimerAgent agentTimer;
+    private final AudioAgent agentAudio;
+    private final FileManager fileManager;
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
-    private static final String ANSWER_REGEX       = "+";
-    private static final String QUESTION_REGEX     = "*";
-    private static final char   WORD_REGEX         = '#';
+    private static final String ANSWER_REGEX = "+";
+    private static final String QUESTION_REGEX = "*";
+    private static final char WORD_REGEX = '#';
     private static final String EXERCISE_DELIMITER = "----";
 
     /**
@@ -215,7 +213,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
             final List<String> listaRispPoss = new ArrayList<>();
             final List<List<String>> listaCombo = new ArrayList<>();
-            final ExerciseBuilder exB = new AbstractExerciseBuilder();
+            //   final ExerciseBuilder exB = new AbstractExerciseBuilder();
 
             for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX).parse(reader)) {
 
@@ -223,26 +221,26 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
                     if (field.contains(EXERCISE_DELIMITER)) {
 
-                        this.addQuestionModel(dom, exB, listaRisp);
+                        //this.addQuestionModel(dom, exB, listaRisp);
 
                         switch (es) {
 
                         case 0:
-                            this.setMapDom(es, mapViewDom, listaDom, exB);
+                            //  this.setMapDom(es, mapViewDom, listaDom, exB);
                             break;
 
                         case 1:
-                            this.setMapDom(es, mapViewDom, listaDom, exB);
+                            //  this.setMapDom(es, mapViewDom, listaDom, exB);
                             break;
 
                         case 2:
 
-                            this.setMapDom(es, mapViewDom, listaDom, exB);
+                            // this.setMapDom(es, mapViewDom, listaDom, exB);
                             break;
 
                         case 3:
                             this.initAudio(selectedIndex);
-                            this.setMapDom(es, mapViewDom, listaDom, exB);
+                            // this.setMapDom(es, mapViewDom, listaDom, exB);
                             break;
 
                         default:
@@ -259,7 +257,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                                 listaCombo.add(new ArrayList<>(listaRispPoss));
                                 listaRispPoss.clear();
                             }
-                            this.addQuestionModel(dom, exB, listaRisp);
+                            //this.addQuestionModel(dom, exB, listaRisp);
                             dom = field.replace(QUESTION_REGEX, "").trim();
                             listaDom.add(dom);
                         } else if (field.contains(ANSWER_REGEX)) {
@@ -299,10 +297,8 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     private void setMapDom(final int es, final Map<ExerciseType, List<String>> mapViewDom, final List<String> listaDom,
             final ExerciseBuilder exB) {
         mapViewDom.put(ExerciseType.values()[es], new ArrayList<>(listaDom));
-        final Exercise ex = exB.build(ExerciseType.values()[es]);
-        System.out.println("----------" + ex.getAnswers());
-        System.out.println("----------" + ex.getQuestions());
-        exB.reset();
+        //  final Exercise ex = exB.build(ExerciseType.values()[es]);
+
     }
 
     @Override
