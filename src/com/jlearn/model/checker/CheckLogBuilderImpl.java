@@ -1,49 +1,24 @@
 package com.jlearn.model.checker;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import com.jlearn.model.checker.Checker.Result;
+
 /**
  * CheckLogBuilder implementation.
  */
 public class CheckLogBuilderImpl implements CheckLogBuilder {
 
-    private int rightAnswers;
-    private int wrongAnswers;
-    private int nullAnswers;
+    private final Map<Integer, Checker.Result> log;
     private boolean built;
 
     /**
      * The constructor.
      */
     public CheckLogBuilderImpl() {
-        this.rightAnswers = 0;
-        this.wrongAnswers = 0;
-        this.nullAnswers = 0;
+        this.log = new HashMap<>();
         this.built = false;
-    }
-
-    @Override
-    public void addRightAns() {
-        this.checkEndCorrection();
-        this.rightAnswers++;
-
-    }
-
-    @Override
-    public void addWrongAns() {
-        this.checkEndCorrection();
-        this.wrongAnswers++;
-    }
-
-    @Override
-    public void addNullAns() {
-        this.checkEndCorrection();
-        this.nullAnswers++;
-
-    }
-
-    private void checkEndCorrection() {
-        if (!this.built) {
-            throw new IllegalStateException("correction in progress, final results aren't available yet");
-        }
     }
 
     @Override
@@ -53,7 +28,37 @@ public class CheckLogBuilderImpl implements CheckLogBuilder {
         }
 
         this.built = true;
-        return new CheckLog(this.rightAnswers, this.wrongAnswers, this.nullAnswers);
+        return new CheckLogImpl(this.log);
+    }
+
+    private boolean presentID(final int id) {
+
+        return this.log.keySet().contains(id);
+    }
+
+    @Override
+    public void registerAnswer(final int id, final Result result) {
+        if (this.presentID(id)) {
+            throw new IllegalArgumentException("this answer id is already registered");
+        }
+        this.log.put(id, result);
+
+    }
+
+    @Override
+    public void removeRegisteredAnswer(final int id) {
+        if (!this.presentID(id)) {
+            throw new IllegalArgumentException("no existing id");
+        }
+        this.log.remove(id);
+
+    }
+
+    @Override
+    public void reset() {
+        this.built = false;
+        this.log.clear();
+
     }
 
 }

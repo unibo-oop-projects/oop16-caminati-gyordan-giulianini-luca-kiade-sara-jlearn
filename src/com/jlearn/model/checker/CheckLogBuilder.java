@@ -6,19 +6,22 @@ package com.jlearn.model.checker;
 public interface CheckLogBuilder {
 
     /**
-     * Increments the right answers counter.
+     * Adds a new answer.
+     *
+     * @param id
+     *            the answer identifier
+     * @param result
+     *            the result of the answer correction
      */
-    void addRightAns();
+    void registerAnswer(int id, Checker.Result result);
 
     /**
-     * Increments the wrong answers counter.
+     * Removes a answer and its result.
+     *
+     * @param id
+     *            the answer identifier
      */
-    void addWrongAns();
-
-    /**
-     * Increments the null answers counter.
-     */
-    void addNullAns();
+    void removeRegisteredAnswer(int id);
 
     /**
      * Builds the CheckLog object.
@@ -26,4 +29,9 @@ public interface CheckLogBuilder {
      * @return the built CheckLog object.
      */
     CheckLog build();
+
+    /**
+     * Resets the builder.
+     */
+    void reset();
 }
