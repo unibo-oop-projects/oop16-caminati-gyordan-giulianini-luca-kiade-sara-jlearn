@@ -1,5 +1,6 @@
 package com.jlearn.model.exercises;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -16,7 +17,7 @@ import com.jlearn.view.utilities.ExerciseType;
  */
 public class ExerciseImpl<X> implements Exercise<X> {
 
-    private final List<Pair<String, X>> questAndAns;
+    private final List<Pair<String, List<X>>> questAndAns;
     private final ExerciseType type;
 
     /**
@@ -26,7 +27,7 @@ public class ExerciseImpl<X> implements Exercise<X> {
      * @param type
      *            the exercise type
      */
-    public ExerciseImpl(final List<Pair<String, X>> questAndAns, final ExerciseType type) {
+    public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type) {
         this.questAndAns = questAndAns;
         this.type = type;
     }
@@ -39,24 +40,40 @@ public class ExerciseImpl<X> implements Exercise<X> {
     }
 
     @Override
-    public List<X> getAnswers() {
+    public List<X> getFlatAnswers() {
+        final List<X> flatAns = new ArrayList<>();
+        this.questAndAns.stream().map(x -> x.getY()).forEach(x -> flatAns.addAll(x));
+        return flatAns;
+    }
+
+    @Override
+    public List<List<X>> getAnswers() {
         return this.questAndAns.stream().map(x -> x.getY()).collect(Collectors.toList());
+
     }
 
     @Override
     public int getNumAnswers() {
-        return this.getAnswers().size();
+        return this.getFlatAnswers().size();
     }
 
     @Override
-    public X getAnswer(final String question) {
-
+    public List<X> getAnswer(final String question) {
+        if (!this.getQuestions().contains(question)) {
+            throw new IllegalArgumentException("The entered question doesn't exist.");
+        }
         return this.questAndAns.stream().filter(x -> x.getX().equals(question)).findAny().get().getY();
+
     }
 
     @Override
     public ExerciseType getType() {
         return this.type;
+    }
+
+    @Override
+    public List<Pair<String, List<X>>> getQuestionsAndAnswers() {
+        return this.questAndAns;
     }
 
     @Override
@@ -97,11 +114,6 @@ public class ExerciseImpl<X> implements Exercise<X> {
         }
         return true; */
         return this.type == other.type;
-    }
-
-    @Override
-    public List<Pair<String, X>> getQuestionsAndAnswers() {
-        return this.questAndAns;
     }
 
 }

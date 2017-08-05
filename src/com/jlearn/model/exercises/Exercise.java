@@ -25,13 +25,22 @@ public interface Exercise<X> {
      *            the question you want to know the answer to
      * @return the answers related to the question parameter
      */
-    X getAnswer(String question);
+    List<X> getAnswer(String question);
 
     /**
      *
-     * @return a List containing all the answers of this exercise
+     * @return a List containing all the answers of this exercise, without giving any information about the questions
+     *         they are referred to.
      */
-    List<X> getAnswers();
+    List<X> getFlatAnswers();
+
+    /**
+     *
+     * @return a List containing all the answers. At each position there's the answer List related to the question which
+     *         has the same index. For example at index 0, there's the answers list related to the question at index 0
+     *         in the questions list (that you can obtain by calling the "getQuestions" method.
+     */
+    List<List<X>> getAnswers();
 
     /**
      *
@@ -49,6 +58,6 @@ public interface Exercise<X> {
      *
      * @return a list containing all the questions and their corresponding answers.
      */
-    List<Pair<String, X>> getQuestionsAndAnswers();
+    List<Pair<String, List<X>>> getQuestionsAndAnswers();
 
 }
