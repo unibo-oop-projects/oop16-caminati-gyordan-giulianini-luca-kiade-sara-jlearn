@@ -1,60 +1,43 @@
 package com.jlearn.model.checker;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.jlearn.model.checker.Checker.Result;
+
 /**
  *
  * A class made to trace exercises checking information.
  *
  */
-public class CheckLog {
-    private final int rightAnswers;
-    private final int wrongAnswers;
-    private final int nullAnswers;
+public class CheckLogImpl implements CheckLog {
+    private final Map<Integer, Checker.Result> log;
 
     /**
      * The constructor.
      *
-     * @param rightAnswers
-     *            number of right given answers
-     * @param wrongAnswers
-     *            number of wrong given answers
-     * @param nullAnswers
-     *            number of null given answers
+     * @param log
+     *            a map having a question ID as key and the related result as value
      */
-    public CheckLog(final int rightAnswers, final int wrongAnswers, final int nullAnswers) {
-        this.rightAnswers = rightAnswers;
-        this.wrongAnswers = wrongAnswers;
-        this.nullAnswers = nullAnswers;
+    public CheckLogImpl(final Map<Integer, Checker.Result> log) {
+        this.log = log;
 
     }
 
-    /**
-     * This method must be called after terminating the correction.
-     *
-     * @return the number of given right answers.
-     */
-    public int getRightAnswers() {
-
-        return this.rightAnswers;
+    @Override
+    public int getAnswersNumberByResult(final Result result) {
+        return this.getAnswersIDsByResult(result).size();
     }
 
-    /**
-     * This method must be called after terminating the correction.
-     *
-     * @return the number of given wrong answers.
-     */
-    public int getWrongAnswers() {
+    @Override
+    public List<Integer> getAnswersIDsByResult(final Result result) {
 
-        return this.wrongAnswers;
-    }
+        return this.log.entrySet().stream()
+                .filter(x -> x.getValue().equals(result))
+                .map(x -> x.getKey())
+                .collect(Collectors.toList());
 
-    /**
-     * This method must be called after terminating the correction.
-     *
-     * @return the number of given null answers.
-     */
-    public int getNullAnswers() {
-
-        return this.nullAnswers;
     }
 
 }
