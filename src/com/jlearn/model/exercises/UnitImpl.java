@@ -32,12 +32,6 @@ public class UnitImpl implements Unit {
     }
 
     @Override
-    public int getTotalPossibleScore() {
-
-        return 0;
-    }
-
-    @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;

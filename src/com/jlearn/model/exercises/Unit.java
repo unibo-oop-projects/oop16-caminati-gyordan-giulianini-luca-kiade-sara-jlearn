@@ -22,9 +22,4 @@ public interface Unit {
      */
     List<Exercise<?>> getExercisesByType(ExerciseType type);
 
-    /**
-     * @return The score which can be obtained by answering all the questions correctly
-     */
-    int getTotalPossibleScore();
-
 }
