@@ -7,10 +7,8 @@ import com.jlearn.model.exercises.Exercise;
 /**
  * An interface for the exercises correction.
  *
- * @param <X>
- *            the exercise and the answers type
  */
-public interface Checker<X> {
+public interface Checker {
     /**
      *
      * An enumeration to define the possible results of a single answers correction and the related score assignment.
@@ -43,7 +41,7 @@ public interface Checker<X> {
      *            the value that has to be considered as a null answer (for example "")
      * @return an instance of CheckLog, containing the correction information.
      */
-    CheckLog check(Exercise<X> ex, List<X> givenAnswers, Object nullValue);
+    CheckLog check(Exercise<?> ex, List<?> givenAnswers, Object nullValue);
 
     /**
      *
@@ -51,5 +49,5 @@ public interface Checker<X> {
      *            the exercise
      * @return the score reached by having all the answers right, without considering the level modifiers (such as time)
      */
-    int getMaxBasicScore(Exercise<X> ex);
+    int getMaxBasicScore(Exercise<?> ex);
 }

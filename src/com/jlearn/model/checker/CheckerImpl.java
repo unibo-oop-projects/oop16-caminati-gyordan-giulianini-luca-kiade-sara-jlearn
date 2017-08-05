@@ -8,13 +8,11 @@ import com.jlearn.model.exercises.Exercise;
  *
  * An implementation of Checker interface.
  *
- * @param <X>
- *            the exercise and the answers type
  */
-public class CheckerImpl<X> implements Checker<X> {
+public class CheckerImpl implements Checker {
 
     @Override
-    public CheckLog check(final Exercise<X> ex, final List<X> givenAnswers, final Object nullValue) {
+    public CheckLog check(final Exercise<?> ex, final List<?> givenAnswers, final Object nullValue) {
 
         final CheckLogBuilder logB = new CheckLogBuilderImpl();
         for (int i = 0; i < ex.getNumAnswers(); i++) {
@@ -32,7 +30,7 @@ public class CheckerImpl<X> implements Checker<X> {
     }
 
     @Override
-    public int getMaxBasicScore(final Exercise<X> ex) {
+    public int getMaxBasicScore(final Exercise<?> ex) {
 
         return ex.getNumAnswers() * Checker.Result.RIGHT_ANSWER.getPoints();
     }
