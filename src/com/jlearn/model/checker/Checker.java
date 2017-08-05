@@ -6,26 +6,29 @@ import com.jlearn.model.exercises.Exercise;
 
 /**
  * An interface for the exercises correction.
+ *
+ * @param <X>
+ *            the exercise and the answers type
  */
-public interface Checker {
+public interface Checker<X> {
     /**
      *
-     * An enum to define score assignment.
+     * An enumeration to define the possible results of a single answers correction and the related score assignment.
      *
      */
-    enum Points {
+    enum Result {
 
         WRONG_ANSWER(0), RIGHT_ANSWER(2), NULL_ANSWER(1);
 
-        private final int score;
+        private final int points;
 
-        public int getScore() {
-            return score;
+        public int getPoints() {
+            return points;
         }
 
-        Points(final int score) {
+        Result(final int points) {
 
-            this.score = score;
+            this.points = points;
 
         }
     }
@@ -36,15 +39,17 @@ public interface Checker {
      *            the exercise
      * @param givenAnswers
      *            the answers to check
-     * @return the score
+     * @param nullValue
+     *            the value that has to be considered as a null answer (for example "")
+     * @return an instance of CheckLog, containing the correction information.
      */
-    CheckLog check(Exercise ex, List<String> givenAnswers);
+    CheckLog check(Exercise<X> ex, List<X> givenAnswers, Object nullValue);
 
     /**
      *
      * @param ex
      *            the exercise
-     * @return the score reached by having all the answers right
+     * @return the score reached by having all the answers right, without considering the level modifiers (such as time)
      */
-    int getMaxBasicScore(Exercise ex);
+    int getMaxBasicScore(Exercise<X> ex);
 }
