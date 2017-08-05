@@ -7,22 +7,20 @@ import com.jlearn.view.utilities.ExerciseType;
 /**
  * Unit interface.
  *
- * @param <X>
- *            Exercises answers type;
  */
-public interface Unit<X> {
+public interface Unit {
     /**
      *
      * @return The exercises contained in this unit
      */
-    List<Exercise<X>> getExercises();
+    List<Exercise<?>> getExercises();
 
     /**
      * @param type
      *            the type of the exercises you want back
      * @return The exercises contained in this unit of the chosen type.
      */
-    List<Exercise<X>> getExercisesByType(ExerciseType type);
+    List<Exercise<?>> getExercisesByType(ExerciseType type);
 
     /**
      * @return The score which can be obtained by answering all the questions correctly

@@ -10,13 +10,11 @@ import com.jlearn.view.utilities.ExerciseType;
  *
  * Unit interface implementation.
  *
- * @param <X>
- *            exercises answers type
  *
  */
-public class UnitImpl<X> implements Unit<X> {
+public class UnitImpl implements Unit {
 
-    private final List<Exercise<X>> exercises;
+    private final List<Exercise<?>> exercises;
 
     /**
      *
@@ -28,7 +26,7 @@ public class UnitImpl<X> implements Unit<X> {
     }
 
     @Override
-    public List<Exercise<X>> getExercises() {
+    public List<Exercise<?>> getExercises() {
 
         return this.exercises;
     }
@@ -58,7 +56,7 @@ public class UnitImpl<X> implements Unit<X> {
         if (this.getClass() != obj.getClass()) {
             return false;
         }
-        final UnitImpl<?> other = (UnitImpl<?>) obj;
+        final UnitImpl other = (UnitImpl) obj;
         if (this.exercises == null) {
             if (other.exercises != null) {
                 return false;
@@ -75,7 +73,7 @@ public class UnitImpl<X> implements Unit<X> {
     }
 
     @Override
-    public List<Exercise<X>> getExercisesByType(final ExerciseType type) {
+    public List<Exercise<?>> getExercisesByType(final ExerciseType type) {
 
         return this.exercises.stream().filter(x -> x.getType().equals(type)).collect(Collectors.toList());
     }
