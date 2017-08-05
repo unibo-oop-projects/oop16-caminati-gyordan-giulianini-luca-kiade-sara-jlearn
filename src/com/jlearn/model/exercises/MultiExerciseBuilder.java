@@ -1,5 +1,7 @@
 package com.jlearn.model.exercises;
 
+import java.util.List;
+
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
@@ -17,9 +19,10 @@ public class MultiExerciseBuilder extends AbstractExerciseBuilder<String> {
     }
 
     @Override
-    public boolean validAnswer(final String answers) {
+    protected boolean validAnswer(final List<String> answers) {
 
-        return !(answers.isEmpty());
+        return answers.size() == 1;
+
     }
 
 }

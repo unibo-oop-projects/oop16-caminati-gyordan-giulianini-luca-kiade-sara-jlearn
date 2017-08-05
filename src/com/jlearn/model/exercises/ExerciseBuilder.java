@@ -1,5 +1,7 @@
 package com.jlearn.model.exercises;
 
+import java.util.List;
+
 /**
  *
  * A Builder for exercises.
@@ -16,7 +18,7 @@ public interface ExerciseBuilder<X> {
      * @param answers
      *            the answers related to the new question
      */
-    void addQuestion(String quest, X answers);
+    void addQuestion(String quest, List<X> answers);
 
     /**
      *
@@ -42,13 +44,4 @@ public interface ExerciseBuilder<X> {
      */
     boolean isBuilt();
 
-    /**
-     * checks if the given answer is acceptable.
-     *
-     * @param answers
-     *            answer to check
-     *
-     * @return true if the answer is valid, false otherwise
-     */
-    boolean validAnswer(X answers);
 }

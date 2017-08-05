@@ -8,7 +8,7 @@ import com.jlearn.view.utilities.ExerciseType;
  *
  * Builds a complete type exercise.
  */
-public class CompleteExerciseBuilder extends AbstractExerciseBuilder<List<String>> {
+public class CompleteExerciseBuilder extends AbstractExerciseBuilder<String> {
     /**
      *
      * The constructor.
@@ -19,8 +19,7 @@ public class CompleteExerciseBuilder extends AbstractExerciseBuilder<List<String
     }
 
     @Override
-    public boolean validAnswer(final List<String> answers) {
-
+    protected boolean validAnswer(final List<String> answers) {
         return !answers.isEmpty();
     }
 

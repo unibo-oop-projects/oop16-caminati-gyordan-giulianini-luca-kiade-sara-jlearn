@@ -2,7 +2,6 @@ package com.jlearn.model.exercises;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.ExerciseType;
@@ -16,7 +15,7 @@ import com.jlearn.view.utilities.ExerciseType;
  */
 public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
 
-    private final List<Pair<String, X>> questAndAns;
+    private final List<Pair<String, List<X>>> questAndAns;
     private boolean built;
     private boolean typeSet;
     private ExerciseType type;
@@ -35,10 +34,10 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
     }
 
     @Override
-    public void addQuestion(final String quest, final X answers) {
+    public void addQuestion(final String quest, final List<X> answers) {
 
         if (!this.validAnswer(answers)) {
-            throw new IllegalArgumentException("A quest must have at least one answer");
+            throw new IllegalArgumentException("Invalid answer");
         }
 
         if (this.checkQuestPresence(quest)) {
@@ -54,18 +53,20 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
         if (!this.checkQuestPresence(quest)) {
             throw new IllegalArgumentException("Unknown quest. Can not remove it");
         }
-
-        final Optional<Pair<String, X>> questPair = this.questAndAns.stream()
+        final Pair<String, List<X>> questPair = this.questAndAns.stream()
                 .filter(x -> x.getX().equals(quest))
-                .findAny();
+                .findAny().get();
 
-        this.questAndAns.remove(this.questAndAns.indexOf(questPair.get()));
+        this.questAndAns.remove(this.questAndAns.indexOf(questPair));
 
     }
 
     @Override
     public Exercise<X> build() {
 
+        if (!this.typeSet) {
+            throw new IllegalStateException("You must set the exercise type first");
+        }
         if (this.built) {
             throw new IllegalStateException("Can only build once");
         }
@@ -108,5 +109,16 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
             throw new IllegalStateException("The exercise type can only be setted once");
         }
         this.type = type;
+        this.typeSet = true;
     }
+
+    /**
+     * checks if the given answer is acceptable.
+     *
+     * @param answers
+     *            answer to check
+     *
+     * @return true if the answer is valid, false otherwise
+     */
+    protected abstract boolean validAnswer(List<X> answers);
 }

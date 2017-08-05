@@ -13,7 +13,7 @@ public class CheckerImpl implements Checker {
 
     @Override
     public CheckLog check(final Exercise ex, final List<String> givenAnswers) {
-        final List<String> answers = ex.getAnswers();
+        final List<String> answers = ex.getFlatAnswers();
         final CheckLogBuilder logB = new CheckLogBuilderImpl();
 
         for (int i = 0; i < ex.getNumAnswers(); i++) {
