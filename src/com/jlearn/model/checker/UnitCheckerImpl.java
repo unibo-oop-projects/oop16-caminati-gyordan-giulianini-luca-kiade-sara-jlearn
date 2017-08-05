@@ -2,10 +2,8 @@ package com.jlearn.model.checker;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
-import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.utilities.Levels;
 
@@ -17,8 +15,8 @@ public class UnitCheckerImpl implements UnitChecker {
     private final Unit unit;
     private final List<CheckLog> logs;
     private final Checker checker;
-    private final Map<Exercise, List<String>> exAns;
-    private final double rightAnsCoefficient;
+    private final List<List<?>> exAns;
+    private final Double rightAnsCoefficient;
 
     /**
      * The constructor.
@@ -32,41 +30,40 @@ public class UnitCheckerImpl implements UnitChecker {
      * @param level
      *            the unit level, from which depends the given time
      */
-    public UnitCheckerImpl(final Unit unit, final Map<Exercise, List<String>> exAns, final int timeLeft,
+    public UnitCheckerImpl(final Unit unit, final List<List<?>> exAns, final int timeLeft,
             final Levels level) {
         this.unit = unit;
         this.logs = new ArrayList<>();
         this.checker = new CheckerImpl();
         this.exAns = exAns;
-        this.rightAnsCoefficient = (timeLeft / level.getSecs()) + 1;
+        this.rightAnsCoefficient = (double) ((timeLeft / level.getSecs()) + 1);
         this.check();
+
     }
 
     private void check() {
-        this.unit.getExercises().forEach(x -> this.logs.add(this.checker.check(x, this.exAns.get(x))));
+        this.unit.getExercises()
+                .forEach(
+                        x -> this.logs.add(this.checker.check(x, this.exAns.get(this.unit.getExercises().indexOf(x)))));
     }
 
     @Override
     public int getUnitTotalScore() {
-
-        final Double correctAnswerVal = this.rightAnsCoefficient * Checker.Points.RIGHT_ANSWER.getScore();
-
-        final Double score = (correctAnswerVal * this.totalRightAnswers())
-                + (Checker.Points.WRONG_ANSWER.getScore() * this.totalWrongAnswers())
-                + (Checker.Points.NULL_ANSWER.getScore() * this.totalNullAnswers());
-
-        return score.intValue();
+        return this.getUnitScores().stream().mapToInt(x -> x).sum();
     }
 
     @Override
     public List<Integer> getUnitScores() {
 
-        return this.logs.stream().map(x -> (x.getRightAnswers() * this.rightAnsCoefficient)
-                + (x.getWrongAnswers() * Checker.Points.WRONG_ANSWER.getScore())
-                + (x.getNullAnswers() * Checker.Points.NULL_ANSWER.getScore()))
-                .map(x -> x.intValue())
+        final List<Double> scores = this.logs.stream()
+                .map(x -> ((x.getAnswersNumberByResult(Checker.Result.RIGHT_ANSWER)
+                        * Checker.Result.RIGHT_ANSWER.getPoints()) * this.rightAnsCoefficient)
+                        + (x.getAnswersNumberByResult(Checker.Result.WRONG_ANSWER)
+                                * Checker.Result.WRONG_ANSWER.getPoints())
+                        + (x.getAnswersNumberByResult(Checker.Result.NULL_ANSWER)
+                                * Checker.Result.NULL_ANSWER.getPoints()))
                 .collect(Collectors.toList());
-
+        return scores.stream().map(x -> x.intValue()).collect(Collectors.toList());
     }
 
     @Override
@@ -75,18 +72,8 @@ public class UnitCheckerImpl implements UnitChecker {
     }
 
     @Override
-    public int totalRightAnswers() {
-        return this.logs.stream().mapToInt(x -> x.getRightAnswers()).sum();
-    }
-
-    @Override
-    public int totalWrongAnswers() {
-        return this.logs.stream().mapToInt(x -> x.getWrongAnswers()).sum();
-    }
-
-    @Override
-    public int totalNullAnswers() {
-        return this.logs.stream().mapToInt(x -> x.getNullAnswers()).sum();
+    public int totalAnswersByResult(final Checker.Result result) {
+        return this.logs.stream().mapToInt(x -> x.getAnswersNumberByResult(result)).sum();
     }
 
 }

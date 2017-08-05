@@ -25,18 +25,10 @@ public interface UnitChecker {
     List<CheckLog> getUnitCheckLogs();
 
     /**
-     * @return the total number of right answers given in this unit
+     * @param result
+     *            the result you want to filter by.
+     * @return the total number of the answer given in this unit which match the given result
      */
-    int totalRightAnswers();
-
-    /**
-     * @return the total number of wrong answers given in this unit
-     */
-    int totalWrongAnswers();
-
-    /**
-     * @return the total number of null answers given in this unit
-     */
-    int totalNullAnswers();
+    int totalAnswersByResult(Checker.Result result);
 
 }

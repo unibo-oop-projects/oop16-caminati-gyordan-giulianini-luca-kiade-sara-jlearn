@@ -13,7 +13,7 @@ import com.jlearn.model.exercises.Exercise;
 public class CheckerImpl implements Checker {
 
     @Override
-    public CheckLog check(final Exercise<?> ex, final List<?> givenAnswers, final Object nullValue) {
+    public CheckLog check(final Exercise<?> ex, final List<?> givenAnswers) {
         final CheckLogBuilder logB = new CheckLogBuilderImpl();
 
         if (givenAnswers.isEmpty()) {
@@ -21,7 +21,7 @@ public class CheckerImpl implements Checker {
         } else {
 
             for (int i = 0; i < ex.getNumAnswers(); i++) {
-                if (givenAnswers.get(i).equals(nullValue)) {
+                if (givenAnswers.get(i).equals(ex.getNullValue())) {
                     logB.registerAnswer(i, Checker.Result.NULL_ANSWER);
                 } else if (givenAnswers.get(i).equals(ex.getFlatAnswers().get(i))) {
                     logB.registerAnswer(i, Checker.Result.RIGHT_ANSWER);

@@ -37,11 +37,9 @@ public interface Checker {
      *            the exercise
      * @param givenAnswers
      *            the answers to check
-     * @param nullValue
-     *            the value that has to be considered as a null answer (for example "")
      * @return an instance of CheckLog, containing the correction information.
      */
-    CheckLog check(Exercise<?> ex, List<?> givenAnswers, Object nullValue);
+    CheckLog check(Exercise<?> ex, List<?> givenAnswers);
 
     /**
      *
