@@ -13,11 +13,12 @@ import java.util.Set;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.TimerAgent;
-import com.jlearn.controller.exercise.TimerEvent;
+import com.jlearn.controller.exercise.AudioAgentImpl;
+import com.jlearn.controller.exercise.TimerAgentImpl;
+import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.ui.UIExercise;
@@ -38,8 +39,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     private final Set<UIExercise> uiExercise;
     private final Set<UITheory>   uiTheory;
-    private TimerAgent            agentTimer;
-    private final AudioAgent      agentAudio;
+    private TimerAgentImpl            agentTimer;
+    private final AudioAgentImpl  agentAudio;
     private final FileManager     fileManager;
     private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
@@ -56,14 +57,14 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
      *             Input/Output Exception
      */
     private ControllerExerciseImpl() {
-        // LOG.setLevel(Level.OFF);
+        LOG.setLevel(Level.OFF);
 
-        this.agentAudio = new AudioAgent();
-        this.fileManager = new FileManagerImpl();
+        this.agentAudio = new AudioAgentImpl();
+        this.fileManager = FileManagerImpl.getInstance();
         this.fileManager.constructDirApp();
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.agentTimer = new TimerAgent(100, "Timer");
+        this.agentTimer = new TimerAgentImpl(100, "Timer");
         this.agentTimer.attacheController(this);
         this.agentTimer.start();
     }
@@ -106,7 +107,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     @Override
-    public void timerChanged(final TimerEvent ev) {
+    public void timerChanged(final TimerEventImpl ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
 
     }
@@ -281,7 +282,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void startTimer() {
         LOG.info("Agent timer created and started");
-        this.agentTimer = new TimerAgent(100, "TimerAgent");
+        this.agentTimer = new TimerAgentImpl(100, "TimerAgent");
 
     }
 

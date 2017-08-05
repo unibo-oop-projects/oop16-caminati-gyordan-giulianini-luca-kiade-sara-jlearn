@@ -30,7 +30,7 @@ import javafx.scene.media.Media;
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
-public class FileManagerImpl implements FileManager {
+public final class FileManagerImpl implements FileManager {
 
     private static final String STD_NAME_DIR_UT = "Jlearn";
     private static final String HOME            = "user.home";
@@ -43,13 +43,27 @@ public class FileManagerImpl implements FileManager {
     private static final String STD_DIR_ES      = "/file/Es";
     private static final String STD_DIR_DEF_IMG = "/images/";
     private static final String IMAGE_FORMAT    = "PNG";
+    private static FileManager  fileManagerObj;
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
+
+    private FileManagerImpl() {
+        LOG.setLevel(Level.OFF);
+    }
 
     /**
      *
+     * @return The only instance of {@link FileManagerImpl}.
      */
-    public FileManagerImpl() {
-        LOG.setLevel(Level.OFF);
+
+    public static FileManager getInstance() {
+
+        synchronized (FileManagerImpl.class) {
+            if (fileManagerObj == null) {
+
+                fileManagerObj = new FileManagerImpl();
+            }
+        }
+        return fileManagerObj;
     }
 
     @Override
