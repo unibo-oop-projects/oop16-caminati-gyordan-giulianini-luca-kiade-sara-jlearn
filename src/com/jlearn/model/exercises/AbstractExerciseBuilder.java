@@ -18,7 +18,9 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
     private final List<Pair<String, List<X>>> questAndAns;
     private boolean built;
     private boolean typeSet;
+    private boolean nullValueSet;
     private ExerciseType type;
+    private X nullValue;
 
     /**
      *
@@ -30,6 +32,8 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
         this.questAndAns = new ArrayList<>();
         this.type = null;
         this.typeSet = false;
+        this.nullValue = null;
+        this.nullValueSet = false;
 
     }
 
@@ -67,6 +71,10 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
         if (!this.typeSet) {
             throw new IllegalStateException("You must set the exercise type first");
         }
+
+        if (!this.nullValueSet) {
+            throw new IllegalStateException("You must set the exercise null value first");
+        }
         if (this.built) {
             throw new IllegalStateException("Can only build once");
         }
@@ -77,7 +85,7 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
 
         this.built = true;
 
-        return new ExerciseImpl<X>(this.questAndAns, this.type);
+        return new ExerciseImpl<X>(this.questAndAns, this.type, this.nullValue);
     }
 
     private boolean checkQuestPresence(final String quest) {
@@ -110,6 +118,21 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
         }
         this.type = type;
         this.typeSet = true;
+    }
+
+    /**
+     *
+     * sets the null value.
+     *
+     * @param nullValue
+     *            the null value you want to set
+     */
+    protected void setNullValue(final X nullValue) {
+        if (this.nullValueSet) {
+            throw new IllegalStateException("The exercise null value can only be setted once");
+        }
+        this.nullValue = nullValue;
+        this.nullValueSet = true;
     }
 
     /**

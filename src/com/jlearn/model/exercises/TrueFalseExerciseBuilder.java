@@ -17,6 +17,7 @@ public class TrueFalseExerciseBuilder extends AbstractExerciseBuilder<Boolean> {
     public TrueFalseExerciseBuilder() {
         super();
         super.setType(ExerciseType.TRUE_FALSE);
+        super.setNullValue(null);
     }
 
     @Override

@@ -19,6 +19,7 @@ public class ExerciseImpl<X> implements Exercise<X> {
 
     private final List<Pair<String, List<X>>> questAndAns;
     private final ExerciseType type;
+    private final X nullValue;
 
     /**
      *
@@ -26,10 +27,14 @@ public class ExerciseImpl<X> implements Exercise<X> {
      *            a list of Pairs having the question as X value and a list of related answers as Y value
      * @param type
      *            the exercise type
+     * @param nullValue
+     *            the value that is considered null, if given as an answer
      */
-    public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type) {
+    public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type,
+            final X nullValue) {
         this.questAndAns = questAndAns;
         this.type = type;
+        this.nullValue = nullValue;
     }
 
     @Override
@@ -114,6 +119,12 @@ public class ExerciseImpl<X> implements Exercise<X> {
         }
         return true; */
         return this.type == other.type;
+    }
+
+    @Override
+    public X getNullValue() {
+
+        return this.nullValue;
     }
 
 }

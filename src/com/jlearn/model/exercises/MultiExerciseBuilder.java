@@ -16,6 +16,7 @@ public class MultiExerciseBuilder extends AbstractExerciseBuilder<String> {
     public MultiExerciseBuilder() {
         super();
         super.setType(ExerciseType.MULTI);
+        super.setNullValue("");
     }
 
     @Override

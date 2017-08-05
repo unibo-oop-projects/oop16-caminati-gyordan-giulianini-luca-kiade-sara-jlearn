@@ -16,6 +16,7 @@ public class CompleteExerciseBuilder extends AbstractExerciseBuilder<String> {
     public CompleteExerciseBuilder() {
         super();
         super.setType(ExerciseType.COMPLETE);
+        super.setNullValue("");
     }
 
     @Override
