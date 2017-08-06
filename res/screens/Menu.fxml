@@ -19,10 +19,9 @@
               <items>
                   <HBox cache="true" cacheHint="SPEED">
                      <children>
-                        <JFXButton id="option-button" fx:id="helpButton" cache="true" cacheHint="SPEED" onAction="#handleHelpButton" text="?" />
                         <ToggleSwitch id="drawer-button" fx:id="buttonCredits" cache="true" cacheHint="SPEED" onMouseClicked="#handleButtonCredits" HBox.hgrow="ALWAYS">
                            <padding>
-                              <Insets top="4.0" />
+                              <Insets top="2.0" />
                            </padding>
                         </ToggleSwitch>
                      </children>
