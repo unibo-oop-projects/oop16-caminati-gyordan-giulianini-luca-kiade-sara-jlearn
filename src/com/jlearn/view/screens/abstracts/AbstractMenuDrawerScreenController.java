@@ -24,6 +24,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
 /**
@@ -35,38 +36,36 @@ import javafx.scene.paint.Color;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public abstract class AbstractMenuDrawerScreenController { // NOPMD
+public class AbstractMenuDrawerScreenController {
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private BorderPane menuDrawerPane; // NOPMD
-    @FXML
-    private JFXTabPane tabPane; // NOPMD
+    private JFXTabPane tabPane;
 
     // ################################################ TAB 1 ###############################################
     @FXML
-    private AnchorPane playerLoginMainPane, backgroundLoginPlayerPane; // NOPMD
-    @FXML
     private JFXButton webCamButtonLoginPlayer;
     @FXML
-    private Label nameLoginPlayer; // NOPMD
-
+    private ImageView imageViewHomePlayer;
+    @FXML
+    private Pane imageViewHomePane;
     // ################################################ TAB 2 ###############################################
-    @FXML
-    private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
-    @FXML
-    private ImageView imageViewLoginPlayer, imageViewRegisterPlayer; // NOPMD
-    @FXML
-    private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
-    @FXML
-    private JFXTextField nicknameTextField, surnameTextField, ageTextField, emailTextField, telephoneTextField; // NOPMD
-    @FXML
-    private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
-    // ################################################ TAB 3 ###############################################
     @FXML
     private JFXScrollPane scrollPane;
     @FXML
-    private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
+    private JFXListView<BorderPane> playersListView;
+    @FXML
+    private AnchorPane registerPlayerMainPane;
+    @FXML
+    private Pane imageViewSignPane;
+
+    // ################################################ TAB 3 ###############################################
+    @FXML
+    private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone;
+    @FXML
+    private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
+    @FXML
+    private ImageView imageViewSignPlayer;
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
@@ -94,6 +93,17 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
         this.setButtons();
         this.initListView();
         this.initTab();
+        this.bindImageViews();
+    }
+
+    private void bindImageViews() {
+        this.imageViewHomePlayer.fitWidthProperty().bind(this.imageViewHomePane.widthProperty());
+        this.imageViewSignPlayer.fitWidthProperty().bind(this.imageViewSignPane.widthProperty());
+        this.imageViewHomePlayer.fitHeightProperty().bind(this.imageViewHomePane.heightProperty());
+        this.imageViewSignPlayer.fitHeightProperty().bind(this.imageViewSignPane.heightProperty());
+        JFXDepthManager.setDepth(this.imageViewHomePane, 10);
+        JFXDepthManager.setDepth(this.imageViewSignPlayer, 10);
+        JFXDepthManager.setDepth(this.buttonRegisterPlayer, 10);
     }
 
     private void setButtons() {
@@ -127,7 +137,19 @@ public abstract class AbstractMenuDrawerScreenController { // NOPMD
     }
 
     private void initListView() {
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListview, "Players");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListView, "Players");
+    }
+
+    /**
+     * Flush the Labels.
+     */
+    public void flushRegister() {
+        this.registerPlayerMainPane.getChildren()
+                .stream()
+                .filter(t -> t.getClass().equals(JFXTextField.class))
+                .map(p -> (JFXTextField) p)
+                .forEach(j -> j.setText(""));
+        this.imageViewSignPlayer.setImage(null);
     }
 
 }

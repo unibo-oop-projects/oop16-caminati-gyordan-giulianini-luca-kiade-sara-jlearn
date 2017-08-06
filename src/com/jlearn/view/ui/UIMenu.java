@@ -18,12 +18,35 @@ import javafx.scene.image.Image;
  */
 public interface UIMenu {
     /**
+     * Set the login nickname.
+     *
+     * @param loginNickname
+     *            the {@link String} nickname
+     */
+    void setProfileLoginNickname(String loginNickname);
+
+    /**
      * Set the profile{@link Image}.
      *
      * @param image
      *            the {@link Image}
      */
     void setProfileImageView(Image image);
+
+    /**
+     * Add a {@link User} into the {@link JFXListView}.
+     *
+     * @param nickname
+     *            the {@link String} nickname
+     * @param image
+     *            the {@link Image}
+     */
+    void addPlayerListView(String nickname, Image image);
+
+    /**
+     * Clear the {@link JFXListView}.
+     */
+    void clearListOfPlayers();
 
     /**
      * Show a popup message with title and gravity.
@@ -41,14 +64,4 @@ public interface UIMenu {
      */
     void showNotificationPopup(String title, String message, NotificationType.Duration secondsDuration,
             NotificationType notiType, EventHandler<NotificationEvent> ev);
-
-    /**
-     * Add a {@link User} into the {@link JFXListView}.
-     *
-     * @param nickname
-     *            the {@link String} nickname
-     * @param image
-     *            the {@link Image}
-     */
-    void addPlayerListView(String nickname, Image image);
 }

@@ -3,24 +3,23 @@
 *BA,Boeing V Co						#  V+
 *CAT,CaterpillNar Inc #  F+
 *BA,Boeing,. Co						#  V+
--------------------------
+----------TRUE_FALSE-----------
 *CDXXXC #A#B#C#D # +A
 *AVCCB #A#B#C#D #+A
 *E4CTGQE #A#B#C#D # C+
 *AMFVDTRHTY #A#B#C#D #+C 
 *E4BTGQE #A#B#C#D # C+
--------------------------
-*CDAT,Caterpillar_____Inc #  SDF+
-*CSASC, _____ Systems______Inc		#  SDF+ # vgfgf+
-*CAVX,Chevron_____Corp		#  JHGJ+
-*DXD,______ E I De Nemours_______& Co		#  HKJ+ # gdgh+
-*CVXD,Chevron_____Corp		#  JHGJ+
--------------------------
+-----------MULTI--------------
+*CDAT,Caterpillar_____Inc #  VVV+
+*CSASC, _____ Systems______Inc		#  CCC+ # XXXX+
+*CAVX,Chevron_____Corp		#  BBBB+
+*DXD,______ E I De Nemours_______& Co		#  GGGG+ # AAAA+
+*CVXD,Chevron_____Corp		#  DDDD+
+-----------COMPLETE--------------
 *StocGk Name,Company Name 	#V+
 *StocJk Name,Company Name		#F+
 *StoKck Name,Company Name	#	V+
 *Sto,ck Name,Company Name	#	F+
 *StoRck Name,Company Name	#	V+
--------------------------
-
+-------------AUDIO------------
 

@@ -1,15 +1,17 @@
 package com.jlearn.controller;
 
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import com.jlearn.model.users.User;
+import com.jlearn.controller.exercise.TimerAgent;
+import com.jlearn.model.exercises.Exercise;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
 
 /**
- * The controller for exercise.
+ * Interface for {@link UIExercise}, and {@link UITheory} Logic.
  *
  */
 public interface ControllerExercise {
@@ -30,52 +32,30 @@ public interface ControllerExercise {
     void attacheTheoryUI(UITheory observedUI);
 
     /**
-     * Pause the timer.
+     * Pause the {@link TimerAgent}.
      */
     void pauseTimer();
 
     /**
-     * Resume the timer.
+     * Resume the {@link TimerAgent}.
      */
     void resumeTimer();
 
     /**
-     * Give the InputStream of the stats file.
+     * Start {@link TimerAgent} and initialize it.
      */
-    void readStatsFile();
+    void startTimer();
 
     /**
-     * Give the OutputStream of the stats file.
+     * Reset the second in {@link TimerAgent}.
      */
-    void writeStatsFile();
-
-    /**
-     * Give the BufferedReader of the User file.
-     *
-     * @return the list of all user registered.
-     */
-    List<User> readUserFile();
-
-    /**
-     * Give the BufferedWriter of the User file.
-     *
-     * @param name
-     *            Name of the User.
-     * @param surname
-     *            Surname of the User.
-     * @param nickname
-     *            The nickname of the User.
-     * @param age
-     *            The age of User.
-     *
-     */
-    void writeUserFileFromParam(String name, String surname, String nickname, int age);
+    void resetTimer();
 
     /**
      * The module number is selected.
      *
      * @param selectedIndex
-     *            the index of the csv file for the exercise
+     *            the index of the csv {@link File} for the {@link Exercise}.
      */
     void moduleSelected(int selectedIndex);
 
@@ -95,7 +75,7 @@ public interface ControllerExercise {
     void playAudioExercise();
 
     /**
-     * Get the answers of the user from view.
+     * Get the answers of the from view.
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.

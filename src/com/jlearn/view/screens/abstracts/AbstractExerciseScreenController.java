@@ -17,7 +17,6 @@ import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
-import com.jlearn.view.factories.ListViewBehaviour;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
@@ -31,9 +30,7 @@ import javafx.animation.FadeTransition;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
@@ -59,15 +56,9 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ################################################ FXML VAR ###############################################
 
     @FXML
-    private JFXScrollPane scrollTrueFalse;
+    private BorderPane toolbarBorder, mainBorderPanel;
     @FXML
-    private BorderPane audioPanel;
-    @FXML
-    private BorderPane toolbarBorder;
-    @FXML
-    private BorderPane mainBorderPanel;
-    @FXML
-    private JFXButton menuButton;
+    private JFXButton menuButton, doneButton;
     @FXML
     private JFXTabPane tabPane;
     @FXML
@@ -77,15 +68,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXScrollPane scrollMultiple, scrollComplete, scrollAudio;
-    @FXML
-    private JFXButton audioPlayButotn, audioStopButton, doneButton;
-    @FXML
-    private TextField audioTitleTextField; // NOPMD
-    @FXML
-    private Label completeModuleTitle, trueFalseModuleTitle, multiModuleTitle; // NOPMD
-
-    private final Node playGraphic = ViewUtilities.iconSetter(Material.PLAY_CIRCLE_FILLED, IconDim.BIG);
+    private JFXScrollPane scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
 
     // ################################################ DRAWER VAR ###############################################
     @FXML
@@ -125,32 +108,29 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         // INIT THE HAMBURGER TRANSITION
         this.initHamburgerTransition();
         // INIT LISTVIEW AND DRAWER
-        this.initListView();
+        this.initListDrawerView();
         // INIT THE LISTENDERS
         this.initScreensListeners();
-        // AUDIO BUTTON
+        // INIT BUTTON
         this.setButtons();
         // INIT POPUP
         this.initPopup();
         // INIT GRAPHIC TAB
         this.initGraphicTab();
+        // INIT LIST VIEWS
+        this.initListViews();
+    }
 
+    // ############################################# INIT ###################################################
+    private void initListViews() {
         // INIT SCROLLING
         ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
-        ScrollPaneFactory.initScrollPaneAudio(this.scrollAudio, this.audioPanel, "Listen");
-        // BUILDING THE LISTVIEWS
-        ListViewFactory.buildTrueFalseListView(this.trueFalseListView, N_LIST_ITEMS);
-        ListViewFactory.buildMultiListView(this.multiListView, N_LIST_ITEMS);
-        ListViewFactory.buildCompListView(this.compListView, N_LIST_ITEMS);
-        ListViewFactory.buildTrueFalseListView(this.audioListView, N_LIST_ITEMS);
-        // SETTING LISTVIEW BEHAVIOUR
-        ListViewBehaviour.setTrueFalseBehaviour(this.trueFalseListView);
-        ListViewBehaviour.setTrueFalseBehaviour(this.audioListView);
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen");
+
     }
 
-    // ############################################# INIT ###################################################
     private void initGraphicTab() {
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.CHECK_BOX, IconDim.MEDIUM));
         this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.LIST, IconDim.MEDIUM));
@@ -159,7 +139,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initPopup() {
-        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
@@ -170,15 +150,11 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         });
     }
 
-    private void initListView() {
-        ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
-
+    private void initListDrawerView() {
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
     }
 
     private void setButtons() {
-        // SET ICONS
-        this.audioPlayButotn.setGraphic(this.playGraphic);
-        this.audioStopButton.setGraphic(ViewUtilities.iconSetter(Material.STOP, IconDim.BIG));
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
@@ -196,8 +172,8 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
     }
-    // ############################################## HANDLERS ###################################################
 
+    // ############################################## HANDLERS ###################################################
     @FXML
     private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
@@ -249,15 +225,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
      */
     public JFXListView<Label> getDrawerListView() {
         return this.drawerListView;
-    }
-
-    /**
-     * The {@link Node} play button.
-     *
-     * @return the node
-     */
-    public Node getPlayGraphic() {
-        return this.playGraphic;
     }
 
 }

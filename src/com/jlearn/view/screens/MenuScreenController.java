@@ -5,7 +5,6 @@ import java.io.IOException;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXScrollPane;
-import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -17,6 +16,7 @@ import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.Pair;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;
@@ -27,7 +27,6 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -90,7 +89,17 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
     @Override
     public void addPlayerListView(final String nickname, final Image image) {
-        this.drawerController.addPlayerListView(nickname, image);
+        this.drawerController.createUserInListView(nickname, image);
+    }
+
+    @Override
+    public void setProfileLoginNickname(final String loginNickname) {
+        this.drawerController.setProfileLoginNickname(loginNickname);
+    }
+
+    @Override
+    public void clearListOfPlayers() {
+        this.drawerController.clearListOfPlayers();
     }
 
     @Override
@@ -110,41 +119,30 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
      *
      */
-    public final class DrawerScreenController extends AbstractMenuDrawerScreenController {
+    final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
         // ################################################ FXML VAR ###############################################
-        @FXML
-        private BorderPane menuDrawerPane; // NOPMD
-        @FXML
-        private JFXTabPane tabPane; // NOPMD
-
         // ################################################ TAB 1 ###############################################
         @FXML
-        private AnchorPane playerLoginMainPane, backgroundLoginPlayerPane; // NOPMD
+        private Label nameLoginPlayer;
         @FXML
-        private JFXButton webCamButtonLoginPlayer; // NOPMD
-        @FXML
-        private Label nameLoginPlayer; // NOPMD
+        private ImageView imageViewSignPlayer;
 
         // ################################################ TAB 2 ###############################################
         @FXML
-        private AnchorPane backgroundLoginPlayerRegisterPane, registerPlayerMainPane; // NOPMD
+        private JFXScrollPane scrollPane;
         @FXML
-        private ImageView imageViewLoginPlayer; // NOPMD
-        @FXML
-        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
-        @FXML
-        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField, // NOPMD
-                telephoneTextField; // NOPMD
-        @FXML
-        private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer; // NOPMD
+        private JFXListView<BorderPane> playersListView;
+
         // ################################################ TAB 3 ###############################################
         @FXML
-        private JFXScrollPane scrollPane; // NOPMD
+        private ImageView imageViewHomePlayer;
         @FXML
-        private final JFXListView<BorderPane> playersListview = new JFXListView<>(); // NOPMD
+        private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField,
+                telephoneTextField;
+
         // ############################################# LOCAL VAR ###################################################
-        private final FXEnvironment environment; // NOPMD
+        private final FXEnvironment environment;
         private final ControllerLogic controller;
 
         /**
@@ -156,7 +154,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param controller
          *            the {@link ControllerLogic}.
          */
-        public DrawerScreenController(final FXEnvironment environment, final ControllerLogic controller) {
+        DrawerScreenController(final FXEnvironment environment, final ControllerLogic controller) {
             super(environment);
             this.environment = environment;
             this.controller = controller;
@@ -168,12 +166,34 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         protected void initialize() { // NOPMD
             super.initialize();
+            // LISTENERS FOR LISTVIEW ITEMS
+            this.iniListViewSelection();
+            // LISTENERS FOR BUTTON DELETE IN LISTVIEW
+            this.initPlayerDeleteListViewListeners();
         }
 
         // ########################################## TO CONTROLLER ###############################################
-        @FXML // NOPMD
-        void webCamPhotoRegister(final ActionEvent event) {
-            this.webCamPhoto();
+        private void iniListViewSelection() {
+            this.playersListView.setOnMouseClicked(t -> {
+                if (this.playersListView.getSelectionModel().getSelectedItem() != null) {
+                    final Label nickname = (Label) this.playersListView.getSelectionModel()
+                            .getSelectedItem()
+                            .getCenter();
+                    this.controller.choosenUser(nickname.getText());
+                }
+            });
+
+        }
+
+        private void initPlayerDeleteListViewListeners() {
+            this.playersListView.getItems()
+                    .stream()
+                    .map(t -> new Pair<Label, JFXButton>((Label) t.getCenter(), (JFXButton) t.getRight()))
+                    .forEach(j -> {
+                        j.getY().setOnMouseClicked(k -> {
+                            this.controller.deletePlayer(j.getX().getText());
+                        });
+                    });
         }
 
         @FXML
@@ -189,9 +209,10 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                         this.emailTextField.getText(), this.telephoneTextField.getText());
                 this.controller.signUser(user);
             } catch (final Exception e) {
-                this.environment.showNotificationPopup("Error", "Age wrong", Duration.MEDIUM, NotificationType.WARNING,
-                        null);
+                this.environment.showNotificationPopup("Error", "Check the form", Duration.MEDIUM,
+                        NotificationType.WARNING, null);
             }
+            super.flushRegister();
         }
 
         // ########################################### FROM VCONTROLLER #############################################
@@ -201,8 +222,9 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param image
          *            the {@link Image}
          */
-        public void setProfileImageView(final Image image) {
-            this.imageViewLoginPlayer.setImage(image);
+        protected void setProfileImageView(final Image image) {
+            this.imageViewHomePlayer.setImage(image);
+            this.imageViewSignPlayer.setImage(image);
         }
 
         /**
@@ -213,8 +235,24 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          * @param image
          *            the {@link Image}
          */
-        public void addPlayerListView(final String nickname, final Image image) {
-            ListViewFactory.addPlayersToListView(this.playersListview, image, nickname);
+        protected void createUserInListView(final String nickname, final Image image) {
+            ListViewFactory.addPlayersToListView(this.playersListView, image, nickname);
+            this.initPlayerDeleteListViewListeners();
+            this.scrollPane.setContent(this.playersListView);
+        }
+
+        /**
+         * Set Profile nickname.
+         *
+         * @param loginNickname
+         *            the {@link String} nickname
+         */
+        protected void setProfileLoginNickname(final String loginNickname) {
+            this.nameLoginPlayer.setText(loginNickname);
+        }
+
+        public void clearListOfPlayers() {
+            this.playersListView.getItems().clear();
         }
 
     }

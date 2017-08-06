@@ -3,14 +3,24 @@ package com.jlearn.view.screens.abstracts;
 import java.io.IOException;
 
 import org.controlsfx.control.ToggleSwitch;
+import org.kordamp.ikonli.material.Material;
 
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
+import com.jfoenix.controls.JFXListView;
+import com.jfoenix.controls.JFXPopup;
+import com.jfoenix.controls.JFXSlider;
+import com.jfoenix.controls.JFXSlider.IndicatorPosition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.DialogsType;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;
@@ -22,13 +32,17 @@ import eu.hansolo.enzo.radialmenu.RadialMenuOptionsBuilder;
 import javafx.animation.Animation;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
+import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 import javafx.util.Duration;
 
 /**
@@ -43,8 +57,16 @@ import javafx.util.Duration;
 public abstract class AbstractMenuScreenController implements UIMenu {
 
     private static final double MENU_ITEM_SIZE = 50;
+    private static final Rectangle2D PRIMARY_SCREEN_BOUNDS = Screen.getPrimary().getVisualBounds();
+    private static final int APP_WIDTH = 500;
+    private static final int APP_HEIGHT = 600;
+    private static final float SCALING_CONSTANT = 1.2f;
+    private static final int DELTA = 50;
+    private static final int FULL_SCREEN_TRIGGER = 50;
 
     // ################################################ FXML VAR ###############################################
+    @FXML
+    private BorderPane nodeBorderMenu;
     @FXML
     private ToggleSwitch buttonCredits;
     @FXML
@@ -53,11 +75,20 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     private VBox vboxCenter;
     @FXML
     private HBox hboxCenter;
+    @FXML
+    private JFXButton menuButton;
+
     // ################################################ MENU VAR ###############################################
     private RadialMenu menu;
     private RadialMenuItem menuTheory;
     private RadialMenuItem menuPractice;
     private RadialMenuItem menuSettings;
+
+    // ################################################ POPUP VAR ###############################################
+    private final JFXPopup menuPopup = new JFXPopup();
+    private final JFXListView<Label> menuListView = new JFXListView<>();
+    private JFXPopup sliderPopup;
+    private JFXSlider horRightSlider;
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment envirolment;
@@ -88,9 +119,51 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.buildDrawer();
         // INIT THE MENU
         this.createMenu();
+        // INIT POPUP SLIDER
+        this.initPopupSlider();
+        // INIT BUTTONS
+        this.initButtons();
+        // INIT POPUP
+        this.initPopup();
     }
 
     // ################################################ INIT ###############################################
+    private void initPopup() {
+        GeneralFactory.buildPopup(this.menuButton, this.menuPopup, this.menuListView, FXMLScreens.MENU);
+        // ACTION HANDLER
+        this.menuListView.setOnMouseClicked(e -> {
+            this.menuPopup.hide();
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.envirolment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
+                this.sliderPopup.show(this.nodeBorderMenu);
+                this.scaleEngine();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
+                this.fullScreenOn();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
+                this.fullScreenOff();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
+                System.exit(0);
+            }
+        });
+    }
+
+    private void initButtons() {
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.MORE_VERT, IconDim.MEDIUM));
+    }
+
+    private void initPopupSlider() {
+        this.horRightSlider = new JFXSlider();
+        this.horRightSlider.setIndicatorPosition(IndicatorPosition.RIGHT);
+        this.horRightSlider.setMin(APP_WIDTH);
+        final HBox box = new HBox(this.horRightSlider);
+        box.setId("popup-box");
+        this.sliderPopup = new JFXPopup(box);
+        this.horRightSlider.setMax(PRIMARY_SCREEN_BOUNDS.getWidth());
+        this.horRightSlider.setId("jfx-slider-style");
+    }
 
     // SET DRAWER IN WINDOW
     private void buildDrawer() throws IOException {
@@ -100,8 +173,12 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     // CREATE THE MAIN MENU
     private void createMenu() {
         // CREATE THE OPTIONS FOR THE MENU
-        final RadialMenuOptions option = RadialMenuOptionsBuilder.create().buttonHideOnClose(false)
-                .buttonSize(MENU_ITEM_SIZE * 2).radius(MENU_ITEM_SIZE * 2).buttonVisible(true).buttonHideOnSelect(false)
+        final RadialMenuOptions option = RadialMenuOptionsBuilder.create()
+                .buttonHideOnClose(false)
+                .buttonSize(MENU_ITEM_SIZE * 2)
+                .radius(MENU_ITEM_SIZE * 2)
+                .buttonVisible(true)
+                .buttonHideOnSelect(false)
                 .build();
 
         // THEORY
@@ -114,8 +191,10 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.menuSettings = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.SETTINGS).build();
 
         // CREATE THE MENU
-        this.menu = RadialMenuBuilder.create().items(this.menuTheory, this.menuPractice, this.menuSettings)
-                .options(option).build();
+        this.menu = RadialMenuBuilder.create()
+                .items(this.menuTheory, this.menuPractice, this.menuSettings)
+                .options(option)
+                .build();
 
         // CENTRARE IL MENU
         this.menu.setId("radial-menu");
@@ -166,7 +245,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         } else if (obj.equals(this.menuPractice)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.SHORTER,
                     NotificationType.INFO, e -> System.out.println("noti clicked"));
-            this.envirolment.displayScreen(FXMLScreens.ESERCIZI);
+            this.envirolment.displayScreen(FXMLScreens.EXERCISE);
             this.envirolment.fadeTransition();
         } else if (obj.equals(this.menuSettings)) {
             this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.SHORTER,
@@ -205,5 +284,50 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         } else {
             this.menuDrawer.close();
         }
+    }
+
+    private void scaleEngine() {
+        Platform.runLater(() -> {
+            this.horRightSlider.setValue((int) this.envirolment.getMainStage().getWidth() + DELTA);
+
+            this.horRightSlider.valueProperty().addListener((observable, newValue, oldValue) -> {
+                if ((newValue.intValue() < (this.horRightSlider.getMax() - FULL_SCREEN_TRIGGER))) {
+                    if ((((int) this.envirolment.getMainStage()
+                            .getHeight()) >= ((int) (PRIMARY_SCREEN_BOUNDS.getHeight() - FULL_SCREEN_TRIGGER)))
+                            && (((int) this.envirolment.getMainStage().getWidth()
+                                    * SCALING_CONSTANT) > (int) PRIMARY_SCREEN_BOUNDS.getHeight())) {
+                        this.envirolment.getMainStage().setWidth(newValue.intValue());
+                    } else {
+                        this.envirolment.getMainStage().setWidth(newValue.intValue());
+                        this.envirolment.getMainStage().setHeight((int) (newValue.intValue() * SCALING_CONSTANT));
+                    }
+                } else {
+                    this.fullScreenOn();
+                }
+                if (newValue.intValue() < (APP_WIDTH + DELTA)) {
+                    this.fullScreenOff();
+                }
+            });
+        });
+    }
+
+    private void fullScreenOff() {
+        this.envirolment.fadeTransition();
+        Platform.runLater(() -> {
+            this.envirolment.getMainStage().setHeight(APP_HEIGHT);
+            this.envirolment.getMainStage().setWidth(APP_WIDTH);
+            this.envirolment.getMainStage().setX((PRIMARY_SCREEN_BOUNDS.getMaxX() / 2) - (APP_WIDTH / 2));
+            this.envirolment.getMainStage().setY((PRIMARY_SCREEN_BOUNDS.getMaxY() / 2) - (APP_HEIGHT / 2));
+        });
+    }
+
+    private void fullScreenOn() {
+        this.envirolment.fadeTransition();
+        Platform.runLater(() -> {
+            this.envirolment.getMainStage().setHeight(PRIMARY_SCREEN_BOUNDS.getHeight());
+            this.envirolment.getMainStage().setWidth(PRIMARY_SCREEN_BOUNDS.getWidth());
+            this.envirolment.getMainStage().setX(0);
+            this.envirolment.getMainStage().setY(0);
+        });
     }
 }

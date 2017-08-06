@@ -100,7 +100,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         @FXML
         private ImageView imageViewPerson; // NOPMD
         @FXML
-        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone; // NOPMD
+        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone, nicknamePhotoImage; // NOPMD
 
         private final ControllerLogic controller;
         private final FXEnvironment environment;
@@ -140,6 +140,8 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
             this.labelNickname.setText(user.getNickname());
             this.labelAge.setText(" " + user.getAge());
             this.labelTelephone.setText(user.getTel());
+            this.labelEmail.setText(user.getEmail());
+            this.nicknamePhotoImage.setText(user.getNickname());
         }
 
         /**

@@ -96,45 +96,7 @@
                <content>
                   <JFXScrollPane fx:id="scrollAudio">
                      <children>
-                        <BorderPane fx:id="audioPanel">
-                           <center>
-                              <JFXListView id="exercise-listView" fx:id="audioListView" />
-                           </center>
-                           <top>
-                              <BorderPane id="exercise-bar">
-                                 <left>
-                                    <HBox alignment="CENTER" BorderPane.alignment="CENTER">
-                                       <children>
-                                          <Label text="Title of audio: ">
-                                             <padding>
-                                                <Insets left="5.0" />
-                                             </padding>
-                                             <font>
-                                                <Font name="Georgia" size="18.0" />
-                                             </font>
-                                          </Label>
-                                          <Label id="exercise-audio-textField" minWidth="200.0" text="Null">
-                                             <padding>
-                                                <Insets left="10.0" />
-                                             </padding>
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                 </left>
-                                 <right>
-                                    <ButtonBar id="exercise-button-bar" buttonMinWidth="20.0" BorderPane.alignment="CENTER">
-                                       <buttons>
-                                          <JFXButton id="exercise-audio-button" fx:id="audioPlayButotn" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" onAction="#playPauseAudioExercise" />
-                                          <JFXButton id="exercise-audio-button" fx:id="audioStopButton" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="0.0" onAction="#stopAudioExercise" />
-                                       </buttons>
-                                    </ButtonBar>
-                                 </right>
-                              </BorderPane>
-                           </top>
-                        </BorderPane>
+                       	<JFXListView id="exercise-listView" fx:id="audioListView" />
                      </children>
                   </JFXScrollPane>
                </content></Tab>

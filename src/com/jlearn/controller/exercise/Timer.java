@@ -5,20 +5,20 @@ import java.util.Set;
 import com.jlearn.controller.UpdatableUi;
 
 /**
- * Timer second countdown.
+ * Timer second count down.
  *
  */
 public class Timer {
-    private int num;
-    private final int startNum;
+    private int                    num;
+    private final int              startNum;
     private final Set<UpdatableUi> controller;
 
     /**
      *
      * @param start
-     *            the timer starting value
+     *            the {@link Timer} starting value.
      * @param controller
-     *            add the exercise controller to the listener
+     *            add the {@link UpdatableUi} to the listener.
      */
 
     public Timer(final int start, final Set<UpdatableUi> controller) {
@@ -31,7 +31,7 @@ public class Timer {
      * Decrease by 1 the timer.
      *
      * @throws OutOfTimeException
-     *             the exception
+     *             the {@link OutOfTimeException}.
      */
     public void dec() throws OutOfTimeException {
 
@@ -44,7 +44,7 @@ public class Timer {
     }
 
     /**
-     * Reset the Timer.
+     * Reset the {@link Timer}.
      */
     public void reset() {
         this.num = this.startNum;

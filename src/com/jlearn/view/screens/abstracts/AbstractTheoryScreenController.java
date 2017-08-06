@@ -59,13 +59,11 @@ public abstract class AbstractTheoryScreenController {
     @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
-    private JFXDrawer drawerLevels; // DRAWER FOR LEVELSF
+    private JFXDrawer drawerLevels;
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
     private JFXTabPane tabPane;
-    @FXML
-    private Label moduleTitle1, moduleTitle2, moduleTitle3, moduleTitle4; // NOPMD
     @FXML
     private BorderPane mainBorderPanel;
     @FXML
@@ -137,7 +135,7 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initPopup() {
-        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.THEORY);
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
@@ -150,7 +148,7 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initDrawerListView() {
-        ListViewFactory.createDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
         // ACTION HANDLER
         this.drawerListView.setOnMouseClicked(t -> {
             final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();
