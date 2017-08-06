@@ -1,6 +1,5 @@
 package com.jlearn.model.exercises;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,9 +19,12 @@ public class UnitImpl implements Unit {
      *
      * The constructor.
      *
+     * @param exercises
+     *            the exercises this unit is composed of
+     *
      */
-    public UnitImpl() {
-        this.exercises = new ArrayList<>();
+    public UnitImpl(final List<Exercise<?>> exercises) {
+        this.exercises = exercises;
     }
 
     @Override
