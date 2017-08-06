@@ -49,6 +49,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private ControllerLogicImpl() {
         LOG.setLevel(Level.OFF);
         this.fileManager = FileManagerImpl.getInstance();
+        this.fileManager.constructDirApp();
         this.actualNickname = "";
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();

@@ -39,9 +39,15 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
         this.listaCombo = new ArrayList<>();
     }
 
+    private void clearData() {
+        this.lisModule.clear();
+        this.listaCombo.clear();
+    }
+
     @Override
     public void inizializeParser(final int selectedIndex) throws IOException {
-
+        this.clearData();
+        this.resetIterator();
         try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             final List<String> listaRisp = new ArrayList<>();

@@ -2,7 +2,6 @@ package com.jlearn.controller;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.Reader;
 import java.net.URISyntaxException;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,7 +16,6 @@ import com.jlearn.controller.exercise.AudioAgentImpl;
 import com.jlearn.controller.exercise.ParserImpl;
 import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
-import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
@@ -39,8 +37,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private final Set<UITheory>   uiTheory;
     private TimerAgentImpl        agentTimer;
     private final AudioAgentImpl  agentAudio;
-    private final FileManager     fileManager;
-    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
+
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
     private final ParserImpl          pars = new ParserImpl();
@@ -55,8 +53,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         // LOG.setLevel(Level.OFF);
 
         this.agentAudio = new AudioAgentImpl();
-        this.fileManager = FileManagerImpl.getInstance();
-        this.fileManager.constructDirApp();
+
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgentImpl(100, "Timer");
@@ -139,7 +136,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
 
-        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
+        try {
             this.initAudio(selectedIndex);
             this.pars.inizializeParser(selectedIndex);
             final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
@@ -183,25 +180,25 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
      * listaRisp) { final List<String> risp = new ArrayList<>();
      * listaRisp.remove(listaRisp.lastIndexOf(QUESTION_REGEX));
      * listaRisp.remove(0);
-     * 
+     *
      * listaRisp.indexOf(QUESTION_REGEX); mapViewDom.put(es, new
      * ArrayList<>(listaDom));
-     * 
+     *
      * for (final String dom : listaDom) { final int i = 0;
-     * 
+     *
      * while (i < listaRisp.size()) {
-     * 
+     *
      * if (!listaRisp.get(i).equals(QUESTION_REGEX)) {
      * risp.add(listaRisp.get(i)); listaRisp.remove(i); } else {
      * listaRisp.remove(i); break; } }
-     * 
+     *
      * dom.getClass(); // consegno ha sara //
      * System.out.println(ExerciseType.values()[es]); //
      * System.out.println(dom); // System.out.println(risp); risp.clear(); } //
      * System.out.println("----" + ExerciseType.values()[es]); //
      * System.out.println("----" + listaDom); // System.out.println("----" +
      * listaRisp);
-     * 
+     *
      * }
      */
 
@@ -227,7 +224,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         LOG.debug(mappaOut);
-        System.out.println(mappaOut);
         /// this.uiExercise.forEach(x -> x.resetScreen());
     }
 
