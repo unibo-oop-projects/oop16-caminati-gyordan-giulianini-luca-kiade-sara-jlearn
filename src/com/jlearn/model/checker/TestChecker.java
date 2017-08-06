@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.Test;
 
@@ -36,10 +37,10 @@ public class TestChecker {
         exercises.add(multiBuilder.build());
 
         //Create and add a trueFalse Exercise
-        final ExerciseBuilder<Boolean> tfBuilder = new TrueFalseExerciseBuilder();
-        tfBuilder.addQuestion("q1", Arrays.asList(true));
-        tfBuilder.addQuestion("q2", Arrays.asList(false));
-        tfBuilder.addQuestion("q3", Arrays.asList(true));
+        final ExerciseBuilder<Optional<Boolean>> tfBuilder = new TrueFalseExerciseBuilder();
+        tfBuilder.addQuestion("q1", Arrays.asList(Optional.of(true)));
+        tfBuilder.addQuestion("q2", Arrays.asList(Optional.of(false)));
+        tfBuilder.addQuestion("q3", Arrays.asList(Optional.of(true)));
 
         exercises.add(tfBuilder.build());
 
@@ -72,7 +73,7 @@ public class TestChecker {
         unitAnswers.add(Arrays.asList("banana", "pilates", "fuffa")); //answer 0 correct, others incorrect
 
         //add Answers to exercise 1 (true/false)
-        unitAnswers.add(Arrays.asList(false, false, true)); //answer 0 incorrect, others correct
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true))); //answer 0 incorrect, others correct
 
         //add Answers to exercise 2 (complete)
         unitAnswers.add(Arrays.asList("Thor", "Hulk", "b", "kiki", "", "zwei", "polizei")); //answers 1,2,4 incorrect, others correct
@@ -102,7 +103,7 @@ public class TestChecker {
         //add fewer answers than requested by the exercise (2 instead of 3)
         unitAnswers.add(Arrays.asList("alpha", "bravo"));
 
-        unitAnswers.add(Arrays.asList(false, false, true));
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true)));
         unitAnswers.add(Arrays.asList("charlie", "echo", "bravo", "delta", "two", "foxtrot", "asdrubale"));
 
         //the given answer mustn't be fewer than the expected answers
@@ -119,7 +120,7 @@ public class TestChecker {
 
         unitAnswers.add(Arrays.asList("banana", "pilates", "fuffa"));
         //add more Answers than expected (4 instead of 3)
-        unitAnswers.add(Arrays.asList(false, false, true, true));
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true), Optional.of(true)));
         unitAnswers.add(Arrays.asList("Thor", "a", "b", "Kamehameha", "zazu", "bubu", "polizei")); //answers 1,2,4 incorrect, others correct
 
         //the given answer mustn't be more than the expected answers
@@ -136,7 +137,7 @@ public class TestChecker {
 
         //add empty Answers list to exercise 0 (multiple choice exercise)
         unitAnswers.add(Collections.emptyList());
-        unitAnswers.add(Arrays.asList(false, false, true));
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true)));
         unitAnswers.add(Arrays.asList("Thortino", "a", "b", "Kurochan", "ein", "ein", "cobra11")); //answers 1,2,4 incorrect, others correct
 
         //the given answer mustn't be empty

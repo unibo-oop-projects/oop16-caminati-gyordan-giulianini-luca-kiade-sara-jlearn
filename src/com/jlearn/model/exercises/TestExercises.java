@@ -8,6 +8,7 @@ import static org.junit.Assert.fail;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Optional;
 
 import org.junit.Test;
 
@@ -126,20 +127,20 @@ public class TestExercises {
         /*Basic use*/
 
         //Testing the builder
-        final ExerciseBuilder<Boolean> tfBuilder = new TrueFalseExerciseBuilder();
+        final ExerciseBuilder<Optional<Boolean>> tfBuilder = new TrueFalseExerciseBuilder();
 
-        tfBuilder.addQuestion("abc?", Arrays.asList(true));
-        tfBuilder.addQuestion("1234?", Arrays.asList(false));
-        tfBuilder.addQuestion("to remove", Arrays.asList(false));
+        tfBuilder.addQuestion("abc?", Arrays.asList(Optional.of(true)));
+        tfBuilder.addQuestion("1234?", Arrays.asList(Optional.of(false)));
+        tfBuilder.addQuestion("to remove", Arrays.asList(Optional.of(false)));
         tfBuilder.removeQuestion("to remove");
         assertFalse(tfBuilder.isBuilt());
 
         //testing some true/false exercise methods
-        final Exercise<Boolean> tf = tfBuilder.build();
+        final Exercise<Optional<Boolean>> tf = tfBuilder.build();
         assertTrue(tfBuilder.isBuilt());
         assertEquals(Arrays.asList("abc?", "1234?"), tf.getQuestions());
-        assertEquals(Arrays.asList(true), tf.getAnswer("abc?"));
-        assertEquals(Arrays.asList(true, false), tf.getFlatAnswers());
+        assertEquals(Arrays.asList(Optional.of(true)), tf.getAnswer("abc?"));
+        assertEquals(Arrays.asList(Optional.of(true), Optional.of(false)), tf.getFlatAnswers());
         assertEquals(2, tf.getNumAnswers());
         assertEquals(ExerciseType.TRUE_FALSE, tf.getType());
 
@@ -156,7 +157,7 @@ public class TestExercises {
         }
 
         tfBuilder.reset();
-        tfBuilder.addQuestion("higig", Arrays.asList(true));
+        tfBuilder.addQuestion("higig", Arrays.asList(Optional.of(true)));
         assertFalse(tfBuilder.isBuilt());
 
         //can not add a question having no answer
@@ -171,7 +172,8 @@ public class TestExercises {
 
         //can not add a question having more than an answer
         try {
-            tfBuilder.addQuestion("l0l", Arrays.asList(true, false, false, true));
+            tfBuilder.addQuestion("l0l",
+                    Arrays.asList(Optional.of(true), Optional.of(false), Optional.of(false), Optional.of(true)));
             fail("cannot add a question having more than an answer");
         } catch (final IllegalArgumentException e) {
             e.printStackTrace();
@@ -181,7 +183,7 @@ public class TestExercises {
 
         //can not add a question which has already been registered
         try {
-            tfBuilder.addQuestion("higig", Arrays.asList(false));
+            tfBuilder.addQuestion("higig", Arrays.asList(Optional.of(false)));
             fail("cannot add an existing question");
         } catch (final IllegalArgumentException e) {
             e.printStackTrace();

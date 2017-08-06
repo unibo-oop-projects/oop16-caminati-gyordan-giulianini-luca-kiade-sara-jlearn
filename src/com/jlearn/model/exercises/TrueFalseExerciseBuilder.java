@@ -1,6 +1,7 @@
 package com.jlearn.model.exercises;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.jlearn.view.utilities.ExerciseType;
 
@@ -8,7 +9,7 @@ import com.jlearn.view.utilities.ExerciseType;
  *
  * Builds a true/false exercise.
  */
-public class TrueFalseExerciseBuilder extends AbstractExerciseBuilder<Boolean> {
+public class TrueFalseExerciseBuilder extends AbstractExerciseBuilder<Optional<Boolean>> {
 
     /**
      *
@@ -17,11 +18,11 @@ public class TrueFalseExerciseBuilder extends AbstractExerciseBuilder<Boolean> {
     public TrueFalseExerciseBuilder() {
         super();
         super.setType(ExerciseType.TRUE_FALSE);
-        super.setNullValue(null);
+        super.setNullValue(Optional.empty());
     }
 
     @Override
-    protected boolean validAnswer(final List<Boolean> answers) {
+    protected boolean validAnswer(final List<Optional<Boolean>> answers) {
 
         return answers.size() == 1;
     }
