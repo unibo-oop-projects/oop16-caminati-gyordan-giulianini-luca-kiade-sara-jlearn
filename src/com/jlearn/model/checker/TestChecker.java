@@ -88,7 +88,7 @@ public class TestChecker {
     }
 
     /**
-     * Basic Tester.
+     * Problems with input Tester.
      */
     @Test
     public void wrongInputTest() {
