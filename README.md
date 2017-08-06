@@ -1,5 +1,5 @@
 # README #
-# JLearn: A Juicy LLA
+# JLearn:  A Juicy Learning app 
 JLearn is an open source Language Learning App made available under the GPLv3 license.
 Copyright (C) 2017 Luca Giulianini Copyright (C) 2017 Gyordan Caminati Copyright (C) 2017 Sara Kiade.
 
@@ -44,5 +44,6 @@ You should have received a copy of the GNU General Public License along with thi
 
 ## Developers
 
-- Papini Leonardo (IT)
-- Grossi Giulio (IT)
+- Luca Giulianini (IT)
+- Sara Kiade (IT)
+- Jordan Caminati (IT)
