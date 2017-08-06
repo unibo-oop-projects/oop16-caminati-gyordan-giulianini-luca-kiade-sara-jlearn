@@ -5,10 +5,10 @@ import java.util.Set;
 import com.jlearn.controller.UpdatableUi;
 
 /**
- * Timer second count down.
+ * Simple Timer second count down.
  *
  */
-public class Timer {
+public class SimpleTimerImpl implements SimpleTimer {
     private int                    num;
     private final int              startNum;
     private final Set<UpdatableUi> controller;
@@ -16,42 +16,35 @@ public class Timer {
     /**
      *
      * @param start
-     *            the {@link Timer} starting value.
+     *            the {@link SimpleTimerImpl} starting value.
      * @param controller
      *            add the {@link UpdatableUi} to the listener.
      */
 
-    public Timer(final int start, final Set<UpdatableUi> controller) {
+    public SimpleTimerImpl(final int start, final Set<UpdatableUi> controller) {
         this.num = start;
         this.startNum = start;
         this.controller = controller;
     }
 
-    /**
-     * Decrease by 1 the timer.
-     *
-     * @throws OutOfTimeException
-     *             the {@link OutOfTimeException}.
-     */
+    @Override
     public void dec() throws OutOfTimeException {
 
         if (this.num == 0) {
             throw new OutOfTimeException("Can't dec again!");
         } else {
             this.num--;
-            this.notifyChange(new TimerEvent(this.num));
+            this.notifyChange(new TimerEventImpl(this.num));
         }
     }
 
-    /**
-     * Reset the {@link Timer}.
-     */
+    @Override
     public void reset() {
         this.num = this.startNum;
-        this.notifyChange(new TimerEvent(this.num));
+        this.notifyChange(new TimerEventImpl(this.num));
     }
 
-    private void notifyChange(final TimerEvent ev) {
+    private void notifyChange(final TimerEventImpl ev) {
         this.controller.forEach((e) -> e.timerChanged(ev));
     }
 

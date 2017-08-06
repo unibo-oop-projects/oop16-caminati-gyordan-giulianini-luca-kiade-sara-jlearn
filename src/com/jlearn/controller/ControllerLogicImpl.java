@@ -29,13 +29,13 @@ import javafx.scene.image.Image;
 /**
  * Class that manages all the logic of the application.
  */
-public class ControllerLogicImpl implements ControllerLogic {
+public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int MAX_AGE = 120;
-    private static final int MIN_AGE = 1;
-
+    private static final int        MAX_AGE = 120;
+    private static final int        MIN_AGE = 1;
+    private static ControllerLogic  controllerLogicObj;
     private final Set<UIStatistics> uisStatistic;
     private final FileManager       fileManager;
     private final Set<UIMenu>       uisMenu;
@@ -46,28 +46,28 @@ public class ControllerLogicImpl implements ControllerLogic {
     /**
      * The constructor.
      */
-    public ControllerLogicImpl() {
+    private ControllerLogicImpl() {
         LOG.setLevel(Level.OFF);
-        this.fileManager = new FileManagerImpl();
+        this.fileManager = FileManagerImpl.getInstance();
+        this.fileManager.constructDirApp();
         this.actualNickname = "";
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
     }
 
-    /*
-     * private void writeUserFileFromParam(final String name, final String
-     * surname, final String nickname, final int age) {
-     *
-     * /* try (ObjectOutputStream userWriter = this.fileManager.getUserOutObj())
-     * { userWriter.writeObject(new UserImpl(name, surname, nickname, age,
-     * nickname, nickname));
-     *
-     * } catch (final FileNotFoundException e) { this.fileNotFoundExp(e);
-     *
-     * } catch (final IOException e) { this.strangeIOExp(e); }
+    /**
+     * @return The only instance of {@link ControllerLogicImpl}
      */
+    public static ControllerLogic getInstance() {
 
-    // }
+        synchronized (ControllerLogicImpl.class) {
+            if (controllerLogicObj == null) {
+
+                controllerLogicObj = new ControllerLogicImpl();
+            }
+        }
+        return controllerLogicObj;
+    }
 
     @Override
     public void attacheMenuUI(final UIMenu observedUI) {
@@ -232,27 +232,6 @@ public class ControllerLogicImpl implements ControllerLogic {
         });
     }
 
-    /*
-     * private void setImage(final String nickname) throws IOException,
-     * URISyntaxException {
-     *
-     * // Files.copy("/images/profile.png", FileManagerImpl.getDefPathUser() +
-     * // FileManagerImpl.PATH_SEP + nickname);
-     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
-     * FileManagerImpl.PATH_SEP); try (FileInputStream inChannel = new
-     * FileInputStream(new File(this.getClass()
-     * .getResource("/images/profile.png") .toURI()));
-     *
-     * FileOutputStream outChannel = new FileOutputStream(
-     * FileManagerImpl.getDefPathUser() + nickname + FileManagerImpl.PATH_SEP))
-     * { inChannel.getChannel() .transferFrom(outChannel.getChannel(), 0,
-     * inChannel.getChannel() .size());
-     * System.out.println(FileManagerImpl.getDefPathUser() + nickname +
-     * FileManagerImpl.PATH_SEP); }
-     *
-     * }
-     */
-
     private void activeLoadGif() {
         Platform.runLater(() -> {
             this.uisMenu
@@ -262,23 +241,6 @@ public class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public synchronized void webCamPhoto() {
-        /*
-         * final Executor executor = Executors.newSingleThreadExecutor();
-         *
-         * executor.execute(new Thread(() -> { if (Webcam.getDefault() != null)
-         * { this.webcam = Webcam.getDefault(); this.webcam.open(); try {
-         * this.im = this.getImageWebcam(this.webcam); } catch (final
-         * IOException e) { LOG.error("Webcam Error :", e);
-         * this.showPopUp("Webcam Error", "Error opening webcam",
-         * Duration.MEDIUM, NotificationType.ERROR, null); }
-         * this.changeViewImage(); LOG.debug("Immagine fornita correttamente");
-         *
-         * } else { LOG.error("Nessuna webcam trovata!"); } }).start());
-         *
-         * ((ExecutorService) executor).submit(() -> { final String threadName =
-         * Thread.currentThread().getName(); System.out.println("Hello " +
-         * threadName); });
-         */
 
         if (this.actualNickname.isEmpty()) {
             this.showPopUp("No User Selected", "Select a user", Duration.MEDIUM, NotificationType.ERROR, null);
@@ -317,6 +279,7 @@ public class ControllerLogicImpl implements ControllerLogic {
             }).start();
 
         }
+
     }
 
     private void writeUserFile(final User user) {
