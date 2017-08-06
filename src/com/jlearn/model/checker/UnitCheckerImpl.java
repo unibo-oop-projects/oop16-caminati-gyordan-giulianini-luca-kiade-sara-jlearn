@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.utilities.Levels;
 
@@ -42,9 +43,11 @@ public class UnitCheckerImpl implements UnitChecker {
     }
 
     private void check() {
-        this.unit.getExercises()
-                .forEach(
-                        x -> this.logs.add(this.checker.check(x, this.exAns.get(this.unit.getExercises().indexOf(x)))));
+
+        final List<Exercise<?>> exercises = this.unit.getExercises();
+
+        exercises.forEach(
+                x -> this.logs.add(this.checker.check(x, this.exAns.get(exercises.indexOf(x)))));
     }
 
     @Override

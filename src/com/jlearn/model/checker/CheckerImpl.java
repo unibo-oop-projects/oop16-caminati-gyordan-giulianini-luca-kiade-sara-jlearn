@@ -1,7 +1,6 @@
 package com.jlearn.model.checker;
 
 import java.util.List;
-import java.util.stream.IntStream;
 
 import com.jlearn.model.exercises.Exercise;
 
@@ -14,23 +13,29 @@ public class CheckerImpl implements Checker {
 
     @Override
     public CheckLog check(final Exercise<?> ex, final List<?> givenAnswers) {
-        final CheckLogBuilder logB = new CheckLogBuilderImpl();
 
-        if (givenAnswers.isEmpty()) {
-            IntStream.range(0, ex.getNumAnswers()).forEach(x -> logB.registerAnswer(x, Checker.Result.NULL_ANSWER));
-        } else {
-
-            for (int i = 0; i < ex.getNumAnswers(); i++) {
-                if (givenAnswers.get(i).equals(ex.getNullValue())) {
-                    logB.registerAnswer(i, Checker.Result.NULL_ANSWER);
-                } else if (givenAnswers.get(i).equals(ex.getFlatAnswers().get(i))) {
-                    logB.registerAnswer(i, Checker.Result.RIGHT_ANSWER);
-                } else {
-                    logB.registerAnswer(i, Checker.Result.WRONG_ANSWER);
-                }
-
-            }
+        if (givenAnswers.size() != ex.getNumAnswers()) {
+            throw new IllegalArgumentException("Ivalid given answers. "
+                    + "The number of given answers must be the same as the Exercise answers. "
+                    + "No matter if they're null, they must be present");
         }
+
+        if (givenAnswers.get(0).getClass() != ex.getFlatAnswers().get(0).getClass()) {
+            throw new IllegalArgumentException("The given answers type doesn't match the exercise answers type");
+        }
+
+        final CheckLogBuilder logB = new CheckLogBuilderImpl();
+        for (int i = 0; i < ex.getNumAnswers(); i++) {
+            if (givenAnswers.get(i).equals(ex.getNullValue())) {
+                logB.registerAnswer(i, Checker.Result.NULL_ANSWER);
+            } else if (givenAnswers.get(i).equals(ex.getFlatAnswers().get(i))) {
+                logB.registerAnswer(i, Checker.Result.RIGHT_ANSWER);
+            } else {
+                logB.registerAnswer(i, Checker.Result.WRONG_ANSWER);
+            }
+
+        }
+
         return logB.build();
 
     }
