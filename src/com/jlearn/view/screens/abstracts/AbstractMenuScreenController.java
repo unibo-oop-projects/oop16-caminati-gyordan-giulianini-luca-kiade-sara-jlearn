@@ -2,7 +2,6 @@ package com.jlearn.view.screens.abstracts;
 
 import java.io.IOException;
 
-import org.controlsfx.control.ToggleSwitch;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
@@ -11,6 +10,7 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXSlider;
 import com.jfoenix.controls.JFXSlider.IndicatorPosition;
+import com.jfoenix.controls.JFXToggleButton;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
@@ -68,7 +68,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     @FXML
     private BorderPane nodeBorderMenu;
     @FXML
-    private ToggleSwitch buttonCredits;
+    private JFXToggleButton buttonCredits;
     @FXML
     private JFXDrawer menuDrawer;
     @FXML
