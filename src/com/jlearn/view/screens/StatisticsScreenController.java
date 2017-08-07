@@ -10,6 +10,7 @@ import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
@@ -154,6 +155,16 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
             this.imageViewPerson.setImage(image);
         }
         // ############################################ TO CONTROLLER ############################################
+
+        @Override
+        public void playAudio(final SoundFX sound) {
+            this.environment.playAudioFX(sound);
+        }
+    }
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
     }
 
 }

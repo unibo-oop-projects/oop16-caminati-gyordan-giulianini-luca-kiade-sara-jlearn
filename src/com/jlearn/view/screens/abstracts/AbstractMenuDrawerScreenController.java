@@ -14,6 +14,7 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -36,7 +37,7 @@ import javafx.scene.paint.Color;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public class AbstractMenuDrawerScreenController {
+public abstract class AbstractMenuDrawerScreenController {
 
     // ################################################ FXML VAR ###############################################
     @FXML
@@ -124,6 +125,9 @@ public class AbstractMenuDrawerScreenController {
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_CIRCLE, IconDim.MEDIUM));
         this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_LIST, IconDim.MEDIUM));
         this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PERSON_ADD, IconDim.MEDIUM));
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
+        });
     }
 
     private void initLabels() {
@@ -151,5 +155,14 @@ public class AbstractMenuDrawerScreenController {
                 .forEach(j -> j.setText(""));
         this.imageViewSignPlayer.setImage(null);
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 
 }

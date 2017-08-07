@@ -20,6 +20,7 @@ import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 import com.sun.xml.internal.ws.api.pipe.Engine;
@@ -112,6 +113,8 @@ public abstract class AbstractTheoryScreenController {
         this.initHamburgerTransition();
         // INIT POPUP
         this.initPopup();
+        //TAB PANE SELECTED
+        this.tabPaneSelected();
         // INIT LISTVIEW AND DRAWER
         this.initDrawerListView();
         // INIT THE BROWSER
@@ -136,6 +139,10 @@ public abstract class AbstractTheoryScreenController {
 
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.THEORY);
+        this.menuButton.setOnMouseClicked(e -> {
+            this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU);
+        });
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
@@ -186,6 +193,9 @@ public abstract class AbstractTheoryScreenController {
             this.envirolment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
@@ -198,6 +208,7 @@ public abstract class AbstractTheoryScreenController {
         } else {
             this.drawerLevels.close();
         }
+        this.playAudio(SoundFX.SWIPE);
     }
 
     @FXML
@@ -221,6 +232,12 @@ public abstract class AbstractTheoryScreenController {
         }
     }
 
+    private void tabPaneSelected() {
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
+        });
+    }
+
     // ########################################### GETTERS AND ABSTRACT ###########################################
 
     /**
@@ -239,5 +256,14 @@ public abstract class AbstractTheoryScreenController {
     public WebEngine getEngine() {
         return this.engine;
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 
 }

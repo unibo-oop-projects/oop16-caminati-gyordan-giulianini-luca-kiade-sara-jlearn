@@ -22,6 +22,7 @@ import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -135,6 +136,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     private void tabChangedListener() {
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
             if (this.tabPane.getTabs().get(3).equals(newValue) && !oldValue.equals(newValue)) {
                 this.playPauseAudioExercise();
             } else if (this.tabPane.getTabs().get(3).equals(oldValue) && !newValue.equals(oldValue)) {
@@ -145,6 +147,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     private void onActionDrawerListView() {
         this.getDrawerListView().setOnMouseClicked(t -> {
+            this.playAudio(SoundFX.SELECT_LVL);
             final String tmp = this.getDrawerListView().getSelectionModel().getSelectedItem().getText();
             this.environment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM, NotificationType.INFO,
                     null);
@@ -173,6 +176,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @FXML
     private void sendDataToConroller(final ActionEvent event) { // NOPMD
+        this.playAudio(SoundFX.SELECT_LVL);
         final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
         mappaOut.put(ExerciseType.TRUE_FALSE,
                 ListViewOperations.readListView(this.trueFalseListView, ExerciseType.TRUE_FALSE));
@@ -237,6 +241,11 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         ListViewOperations.fillQuestionListView(this.audioListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
         ListViewOperations.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
+    }
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
     }
 
 }

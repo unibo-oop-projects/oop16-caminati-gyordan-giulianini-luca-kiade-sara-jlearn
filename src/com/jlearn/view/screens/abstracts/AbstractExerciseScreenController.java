@@ -23,6 +23,7 @@ import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -124,8 +125,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ############################################# INIT ###################################################
     private void initListViews() {
         // INIT SCROLLING
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False", "trueFalseHeader");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer", "multiHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False",
+                "trueFalseHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer",
+                "multiHeader");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete", "completeHeader");
         ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen", "audioHeader");
 
@@ -140,6 +143,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU);
+        });
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
@@ -182,6 +189,9 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             this.environment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
@@ -194,6 +204,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         } else {
             this.drawerLevels.close();
         }
+        this.playAudio(SoundFX.SWIPE);
     }
 
     @FXML
@@ -226,5 +237,14 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     public JFXListView<Label> getDrawerListView() {
         return this.drawerListView;
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 
 }

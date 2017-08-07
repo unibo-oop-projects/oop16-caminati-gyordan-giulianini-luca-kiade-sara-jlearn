@@ -18,7 +18,7 @@ import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.DialogsType;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
-import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -130,6 +130,10 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     // ################################################ INIT ###############################################
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.menuPopup, this.menuListView, FXMLScreens.MENU);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.menuPopup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU);
+        });
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.menuPopup.hide();
@@ -205,7 +209,8 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.hboxCenter.getChildren().add(this.menu);
 
         // SETTING THE LISTENERS
-        this.menu.setOnMenuOpenStarted(this::handleMenuEvent);
+        this.menu.setOnMenuOpenStarted(e -> this.playAudio(SoundFX.OPEN_MENU_R));
+        this.menu.setOnMenuCloseStarted(e -> this.playAudio(SoundFX.CLOSE_MENU));
         this.menuTheory.setOnMouseClicked(this::handleMenuEvent);
         this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
         this.menuSettings.setOnMouseClicked(this::handleMenuEvent);
@@ -235,23 +240,16 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     private void handleMenuEvent(final Event event) {
         final Object obj = event.getSource();
 
-        if (obj.equals(this.menu)) {
-            System.out.println("menu");
-        } else if (obj.equals(this.menuTheory)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab theory", NotificationType.Duration.SHORTER,
-                    NotificationType.INFO, e -> System.out.println("noti clicked"));
+        if (obj.equals(this.menuTheory)) {
             this.envirolment.displayScreen(FXMLScreens.THEORY);
             this.envirolment.fadeTransition();
         } else if (obj.equals(this.menuPractice)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab exercise", NotificationType.Duration.SHORTER,
-                    NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.EXERCISE);
             this.envirolment.fadeTransition();
         } else if (obj.equals(this.menuSettings)) {
-            this.envirolment.showNotificationPopup("INFO", "Opened tab Statistics", NotificationType.Duration.SHORTER,
-                    NotificationType.INFO, e -> System.out.println("noti clicked"));
             this.envirolment.displayScreen(FXMLScreens.STATISTICS);
             this.envirolment.fadeTransition();
+            this.playAudio(SoundFX.STATS_LOAD);
         }
     }
 
@@ -284,6 +282,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         } else {
             this.menuDrawer.close();
         }
+        this.playAudio(SoundFX.SWIPE);
     }
 
     private void scaleEngine() {
@@ -319,6 +318,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             this.envirolment.getMainStage().setX((PRIMARY_SCREEN_BOUNDS.getMaxX() / 2) - (APP_WIDTH / 2));
             this.envirolment.getMainStage().setY((PRIMARY_SCREEN_BOUNDS.getMaxY() / 2) - (APP_HEIGHT / 2));
         });
+        this.playAudio(SoundFX.SWIPE);
     }
 
     private void fullScreenOn() {
@@ -329,5 +329,15 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             this.envirolment.getMainStage().setX(0);
             this.envirolment.getMainStage().setY(0);
         });
+        this.playAudio(SoundFX.SWIPE);
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 }

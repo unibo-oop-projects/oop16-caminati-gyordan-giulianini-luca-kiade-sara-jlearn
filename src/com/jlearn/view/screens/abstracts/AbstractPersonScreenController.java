@@ -6,6 +6,7 @@ import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -17,7 +18,7 @@ import javafx.scene.layout.AnchorPane;
 /**
  * Abstract Controller..
  */
-public class AbstractPersonScreenController {
+public abstract class AbstractPersonScreenController {
     // ################################################ FXML VAR ###############################################
     @FXML
     private AnchorPane mainPersonPane; // NOPMD
@@ -66,4 +67,13 @@ public class AbstractPersonScreenController {
     private void initButtons() {
         JFXDepthManager.setDepth(this.imageViewPerson, 4);
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 }

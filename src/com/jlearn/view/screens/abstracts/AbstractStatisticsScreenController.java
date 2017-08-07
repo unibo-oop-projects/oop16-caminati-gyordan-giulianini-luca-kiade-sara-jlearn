@@ -16,8 +16,11 @@ import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIStatistics;
+import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -54,8 +57,6 @@ import javafx.scene.layout.VBox;
  */
 public abstract class AbstractStatisticsScreenController implements UIStatistics {
 
-    private static final int DIM_LIST_VIEW_WIDTH = 100;
-
     // ################################################ FXML VAR ###############################################
     @FXML
     private JFXTabPane tabPane;
@@ -83,22 +84,21 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ################################################ POPUP VAR ###############################################
-    private Label menu1, menu2, menu3; // NOPMD
-    private JFXPopup popup;
-
+    private final JFXPopup popup = new JFXPopup();
+    private final JFXListView<Label> menuListView = new JFXListView<>();
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment envirolment;
+    private final FXEnvironment environment;
 
     /**
      * The constructor of the controller.
      *
-     * @param envirolment
+     * @param environment
      *            the {@link FXEnvironment}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public AbstractStatisticsScreenController(final FXEnvironment envirolment) {
-        this.envirolment = envirolment;
+    public AbstractStatisticsScreenController(final FXEnvironment environment) {
+        this.environment = environment;
     }
 
     /**
@@ -146,7 +146,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         backPane1.setMinHeight(100d);
 
         // STACK CENTER PERSONA
-        final AnchorPane persona = (AnchorPane) this.envirolment.getNode(FXMLScreens.PERSON);
+        final AnchorPane persona = (AnchorPane) this.environment.getNode(FXMLScreens.PERSON);
         final StackPane stack = new StackPane(persona);
         StackPane.setAlignment(persona, Pos.CENTER);
         persona.setMaxSize(300, 600);
@@ -175,30 +175,18 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     }
 
     private void initPopup() {
-        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
-        this.menuButton.getGraphic().setId("exercise-menu-button-icon");
-        this.menu1 = new Label("button1");
-        this.menu2 = new Label("button2");
-        this.menu3 = new Label("button3");
-        this.menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
-        this.menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
-        this.menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
-
-        final JFXListView<Label> menuListView = new JFXListView<>();
-        menuListView.getItems().addAll(this.menu1, this.menu2, this.menu3);
-        menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
-        this.popup = new JFXPopup();
-        this.popup.setPopupContent(menuListView);
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
         this.menuButton.setOnMouseClicked((e) -> {
             this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU);
         });
-        menuListView.setOnMouseClicked(e -> {
+        this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
-        });
-        menuListView.setId("popup-list-view");
-        this.popup.setId("popup-list-view");
-        menuListView.getItems().forEach(e -> {
-            e.setId("label-list-view");
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.environment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            }
         });
 
     }
@@ -239,10 +227,13 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
-            this.envirolment.displayScreen(FXMLScreens.MENU);
-            this.envirolment.translateTransition();
+            this.environment.displayScreen(FXMLScreens.MENU);
+            this.environment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
@@ -258,5 +249,15 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         } else {
             this.drawerLevels.close();
         }
+        this.playAudio(SoundFX.SWIPE);
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 }

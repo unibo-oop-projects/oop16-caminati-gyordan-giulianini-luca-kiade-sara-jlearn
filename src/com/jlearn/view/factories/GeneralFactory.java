@@ -78,9 +78,6 @@ public final class GeneralFactory {
         }
         menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
         popup.setPopupContent(menuListView);
-        menuButton.setOnMouseClicked((e) -> {
-            popup.show(menuButton);
-        });
         menuListView.setId("popup-list-view");
         popup.setId("popup-list-view");
         menuListView.getItems().forEach(e -> {

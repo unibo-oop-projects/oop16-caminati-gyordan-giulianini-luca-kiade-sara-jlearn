@@ -11,6 +11,7 @@ import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -38,6 +39,7 @@ import javafx.util.Duration;
  */
 public final class FXEnvironment extends Application {
     private final ControllerEnvironment controller;
+    private final boolean muteAudio = false;
 
     private final ScreenLoader loader;
     private final StackPane mainPane;
@@ -89,12 +91,14 @@ public final class FXEnvironment extends Application {
 
     /**
      * Play an audio FX.
-     * 
-     * @param off
-     *            turn the audio off
+     *
+     * @param sound
+     *            the {@link SoundFX}
      */
-    public void playAudioFX(final boolean off) {
-        this.controller.playAudio();
+    public void playAudioFX(final SoundFX sound) {
+        if (!this.muteAudio) {
+            this.controller.playAudio(sound);
+        }
     }
 
     private void setDrag() {
@@ -150,6 +154,7 @@ public final class FXEnvironment extends Application {
         content.setCache(true);
         content.setCacheHint(CacheHint.SPEED);
         dialog.setOnMouseClicked(ev);
+        this.playAudioFX(SoundFX.POP_UP);
     }
 
     /**
@@ -192,6 +197,7 @@ public final class FXEnvironment extends Application {
             no.notify(notification);
             break;
         }
+        this.playAudioFX(SoundFX.POP_UP);
 
     }
 

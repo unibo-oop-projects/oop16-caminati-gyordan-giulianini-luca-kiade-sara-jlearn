@@ -17,6 +17,7 @@ import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.Pair;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;
@@ -199,6 +200,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         private void webCamPhoto() {
             this.controller.webCamPhoto();
+            this.playAudio(SoundFX.OPEN_MENU);
         }
 
         @FXML // NOPMD
@@ -255,6 +257,16 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             this.playersListView.getItems().clear();
         }
 
+        @Override
+        public void playAudio(final SoundFX sound) {
+            this.environment.playAudioFX(sound);
+        }
+
+    }
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
     }
 
 }
