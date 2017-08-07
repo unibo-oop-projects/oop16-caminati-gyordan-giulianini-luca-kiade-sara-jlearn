@@ -138,7 +138,7 @@ public abstract class AbstractTheoryScreenController {
         GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.THEORY);
         this.menuButton.setOnMouseClicked(e -> {
             this.popup.show(this.menuButton);
-            this.playAudio(SoundFX.OPEN_MENU);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
@@ -205,7 +205,7 @@ public abstract class AbstractTheoryScreenController {
         } else {
             this.drawerLevels.close();
         }
-        this.playAudio(SoundFX.SWIPE);
+        this.playAudio(SoundFX.DRAWER);
     }
 
     @FXML

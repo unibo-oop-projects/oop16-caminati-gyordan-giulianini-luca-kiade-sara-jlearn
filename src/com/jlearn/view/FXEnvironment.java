@@ -154,7 +154,7 @@ public final class FXEnvironment extends Application {
         content.setCache(true);
         content.setCacheHint(CacheHint.SPEED);
         dialog.setOnMouseClicked(ev);
-        this.playAudioFX(SoundFX.POP_UP);
+        this.playAudioFX(SoundFX.POP);
     }
 
     /**
@@ -197,7 +197,7 @@ public final class FXEnvironment extends Application {
             no.notify(notification);
             break;
         }
-        this.playAudioFX(SoundFX.POP_UP);
+        this.playAudioFX(SoundFX.POP);
 
     }
 

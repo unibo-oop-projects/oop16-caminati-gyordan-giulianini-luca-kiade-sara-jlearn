@@ -187,7 +187,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
         this.menuButton.setOnMouseClicked((e) -> {
             this.popup.show(this.menuButton);
-            this.playAudio(SoundFX.OPEN_MENU);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
@@ -258,7 +258,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         } else {
             this.drawerLevels.close();
         }
-        this.playAudio(SoundFX.SWIPE);
+        this.playAudio(SoundFX.DRAWER);
     }
 
     /**

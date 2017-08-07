@@ -16,7 +16,11 @@ public enum SoundFX {
     /**
     *
     */
-    CLOSE_MENU("CloseMenuRotateFX.wav"),
+    CLOSE_MENU_ROTATE("CloseMenuRotateFX.wav"),
+    /**
+     *
+     */
+    OPEN_MENU_ROTATE("OpenMenuRotateFX.wav"),
 
     /**
     *
@@ -34,15 +38,11 @@ public enum SoundFX {
     /**
     *
     */
-    OPEN_MENU("OpenMenuFX.wav"),
+    OPEN_MENU_POPUP("OpenMenuPopupFX.wav"),
     /**
     *
     */
-    OPEN_MENU_R("OpenMenuRotateFX.wav"),
-    /**
-    *
-    */
-    POP_UP("PopUpFX.wav"),
+    POP("PopFX.wav"),
     /**
     *
     */
@@ -51,6 +51,26 @@ public enum SoundFX {
     *
     */
     STATS_LOAD("StatisticsLoadingFX.wav"),
+    /**
+     *
+     */
+    CAMERA("Camera.wav"),
+    /**
+     *
+     */
+    AUDIO_SWITCH("AudioSwitch.wav"),
+    /**
+     *
+     */
+    DRAWER("Drawer.wav"),
+    /**
+     *
+     */
+    SELECTION1("Selection1.wav"),
+    /**
+     *
+     */
+    SELECTION2("Selection2.wav"),
     /**
     *
     */

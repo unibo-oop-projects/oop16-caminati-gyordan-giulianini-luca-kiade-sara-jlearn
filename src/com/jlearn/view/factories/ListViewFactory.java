@@ -27,22 +27,6 @@ public final class ListViewFactory {
     }
 
     /**
-     * Set the handlers on the {@link JFXListView}.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     */
-    public static void setTrueFalseBehaviour(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
-            if (t.getText().equals("F")) {
-                t.setText("T");
-            } else {
-                t.setText("F");
-            }
-        }));
-    }
-
-    /**
      * Create the {@link JFXDrawer} and the {@link JFXListView}.
      *
      * @param drawer

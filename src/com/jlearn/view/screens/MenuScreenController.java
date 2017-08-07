@@ -200,7 +200,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         private void webCamPhoto() {
             this.controller.webCamPhoto();
-            this.playAudio(SoundFX.OPEN_MENU);
+            this.playAudio(SoundFX.CAMERA);
         }
 
         @FXML // NOPMD

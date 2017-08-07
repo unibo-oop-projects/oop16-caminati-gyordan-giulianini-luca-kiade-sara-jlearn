@@ -132,8 +132,9 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         GeneralFactory.buildPopup(this.menuButton, this.menuPopup, this.menuListView, FXMLScreens.MENU);
         this.menuButton.setOnMouseClicked((e) -> {
             this.menuPopup.show(this.menuButton);
-            this.playAudio(SoundFX.OPEN_MENU);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
+
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.menuPopup.hide();
@@ -209,8 +210,8 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.hboxCenter.getChildren().add(this.menu);
 
         // SETTING THE LISTENERS
-        this.menu.setOnMenuOpenStarted(e -> this.playAudio(SoundFX.OPEN_MENU_R));
-        this.menu.setOnMenuCloseStarted(e -> this.playAudio(SoundFX.CLOSE_MENU));
+        this.menu.setOnMenuOpenStarted(e -> this.playAudio(SoundFX.OPEN_MENU_ROTATE));
+        this.menu.setOnMenuCloseStarted(e -> this.playAudio(SoundFX.CLOSE_MENU_ROTATE));
         this.menuTheory.setOnMouseClicked(this::handleMenuEvent);
         this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
         this.menuSettings.setOnMouseClicked(this::handleMenuEvent);
@@ -282,7 +283,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         } else {
             this.menuDrawer.close();
         }
-        this.playAudio(SoundFX.SWIPE);
+        this.playAudio(SoundFX.DRAWER);
     }
 
     private void scaleEngine() {
@@ -318,7 +319,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             this.envirolment.getMainStage().setX((PRIMARY_SCREEN_BOUNDS.getMaxX() / 2) - (APP_WIDTH / 2));
             this.envirolment.getMainStage().setY((PRIMARY_SCREEN_BOUNDS.getMaxY() / 2) - (APP_HEIGHT / 2));
         });
-        this.playAudio(SoundFX.SWIPE);
+        this.playAudio(SoundFX.SELECTION2);
     }
 
     private void fullScreenOn() {
@@ -329,7 +330,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             this.envirolment.getMainStage().setX(0);
             this.envirolment.getMainStage().setY(0);
         });
-        this.playAudio(SoundFX.SWIPE);
+        this.playAudio(SoundFX.SELECTION1);
     }
 
     /**

@@ -116,8 +116,11 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
             ListViewFactory.addElemToListView(this.compListView, elemNumber - this.listViewSize, ExerciseType.COMPLETE);
             ListViewFactory.addElemToListView(this.audioListView, elemNumber - this.listViewSize, ExerciseType.AUDIO);
             // SETTING LISTVIEW BEHAVIOUR
-            ListViewFactory.setTrueFalseBehaviour(this.trueFalseListView);
-            ListViewFactory.setTrueFalseBehaviour(this.audioListView);
+            super.setTrueFalseBehaviour(this.trueFalseListView);
+            super.setTrueFalseBehaviour(this.audioListView);
+            super.setComboBehaviour(this.multiListView);
+            super.setTextFieldBehaviour(this.compListView);
+
             this.listViewSize = elemNumber;
             this.refreshListView();
         } else if (this.listViewSize > elemNumber) {
