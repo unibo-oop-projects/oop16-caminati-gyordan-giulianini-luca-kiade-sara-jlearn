@@ -16,6 +16,14 @@ public interface TimerAgent {
     void attacheController(UpdatableUi controller);
 
     /**
+     * change and reset the {@link TimerAgent} timer.
+     * 
+     * @param sec
+     *            the new start timer.
+     */
+    void changeStartTime(int sec);
+
+    /**
      * Stop {@link TimerAgentImpl}.
      */
     void killTimer();

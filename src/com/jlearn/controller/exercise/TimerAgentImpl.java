@@ -17,7 +17,7 @@ public class TimerAgentImpl extends Thread implements TimerAgent {
     private volatile boolean suspended;
     private volatile boolean stopped;
     // VARIABLES
-    private final SimpleTimerImpl  timer;
+    private SimpleTimerImpl        timer;
     private final Set<UpdatableUi> controller;
 
     private static final Logger LOG = Logger.getLogger(TimerAgentImpl.class);
@@ -31,6 +31,14 @@ public class TimerAgentImpl extends Thread implements TimerAgent {
     @Override
     public void attacheController(final UpdatableUi controller) {
         this.controller.add(controller);
+    }
+
+    @Override
+    public void changeStartTime(final int sec) {
+        this.killTimer();
+        this.timer = new SimpleTimerImpl(sec, this.controller);
+        this.suspended = false;
+        this.stopped = false;
     }
 
     /**
