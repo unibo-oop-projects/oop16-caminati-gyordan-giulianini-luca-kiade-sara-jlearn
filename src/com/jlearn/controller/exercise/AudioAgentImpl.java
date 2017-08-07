@@ -1,0 +1,84 @@
+package com.jlearn.controller.exercise;
+
+import org.apache.log4j.Level;
+import org.apache.log4j.Logger;
+
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+
+/**
+ * The {@link Thread} for the AudioAgent.
+ */
+public class AudioAgentImpl implements AudioAgent {
+
+    private MediaPlayer mediaPlayer;
+
+    private static final Logger LOG = Logger.getLogger(AudioAgentImpl.class);
+
+    /**
+     * The {@link AudioAgentImpl} constructor.
+     */
+    public AudioAgentImpl() {
+        LOG.setLevel(Level.OFF);
+        LOG.debug("Create audio thread");
+    }
+
+    @Override
+    public void firstTrack(final String filename) {
+        if (this.mediaPlayer != null) {
+            this.stopPlayer();
+        }
+        this.mediaPlayer = new MediaPlayer(new Media(filename));
+    }
+
+    @Override
+    public void changeTrack(final String filename) {
+        this.firstTrack(filename);
+    }
+
+    @Override
+    public void pausePlayer() {
+        this.mediaPlayer.pause();
+    }
+
+    @Override
+    public void startPlayer() {
+
+        this.mediaPlayer.play();
+    }
+
+    @Override
+    public void stopPlayer() {
+        this.mediaPlayer.stop();
+    }
+
+    @Override
+    public double getStartTime() {
+        return this.mediaPlayer.getStartTime()
+                .toSeconds();
+    }
+
+    @Override
+    public double getStopTime() {
+        return this.mediaPlayer.getStopTime()
+                .toSeconds();
+    }
+
+    @Override
+    public double getCurrentTime() {
+        return this.mediaPlayer.getCurrentTime()
+                .toSeconds();
+    }
+
+    @Override
+    public double getRemainingTime() {
+        return this.getAudioDuration() - this.getCurrentTime();
+    }
+
+    @Override
+    public double getAudioDuration() {
+        return this.mediaPlayer.getTotalDuration()
+                .toSeconds();
+    }
+
+}

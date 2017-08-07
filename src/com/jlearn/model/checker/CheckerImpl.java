@@ -31,7 +31,9 @@ public class CheckerImpl implements Checker {
             } else if (givenAnswers.get(i).equals(ex.getFlatAnswers().get(i))) {
                 logB.registerAnswer(i, Checker.Result.RIGHT_ANSWER);
             } else {
+
                 logB.registerAnswer(i, Checker.Result.WRONG_ANSWER);
+
             }
 
         }

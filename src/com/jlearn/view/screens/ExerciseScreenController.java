@@ -11,8 +11,8 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.controls.JFXTabPane;
 import com.jlearn.controller.ControllerExercise;
-import com.jlearn.controller.exercise.Timer;
-import com.jlearn.controller.exercise.TimerEvent;
+import com.jlearn.controller.exercise.SimpleTimerImpl;
+import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.factories.ListViewOperations;
@@ -156,7 +156,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     /**
-     * Pause the {@link Timer}.
+     * Pause the {@link SimpleTimerImpl}.
      */
     @FXML
     public void pauseTimer() {
@@ -164,7 +164,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     /**
-     * Resume the {@link Timer}.
+     * Resume the {@link SimpleTimerImpl}.
      */
     @FXML
     public void resumeTimer() {
@@ -209,7 +209,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     @Override
-    public void updateTimerView(final TimerEvent ev) {
+    public void updateTimerView(final TimerEventImpl ev) {
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
         if (ev.getValue() == 0) {
             Platform.runLater(() -> {

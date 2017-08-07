@@ -45,7 +45,7 @@ public final class Main {
         // ########################################## EXERCISE AND THEORY
         // #######################################
 
-        final ControllerExercise controllerExercise = new ControllerExerciseImpl();
+        final ControllerExercise controllerExercise = ControllerExerciseImpl.getInstance();
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
         controllerExercise.attacheExerciseUI(esScreenCtrl);
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
@@ -53,7 +53,7 @@ public final class Main {
 
         // ########################################## MENU AND STATISTICS
         // #######################################
-        final ControllerLogic controllerLogic = new ControllerLogicImpl();
+        final ControllerLogic controllerLogic = ControllerLogicImpl.getInstance();
         final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
         final MenuScreenController menuScreenCtrl = new MenuScreenController(environment, controllerLogic);
