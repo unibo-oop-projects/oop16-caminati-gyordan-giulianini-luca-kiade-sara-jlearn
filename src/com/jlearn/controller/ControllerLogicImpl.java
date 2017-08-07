@@ -23,6 +23,7 @@ import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
@@ -42,7 +43,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private final Set<UIStatistics> uisStatistic;
     private final FileManager       fileManager;
     private final Set<UIMenu>       uisMenu;
-    private final AudioAgent        aud;
+    // private final AudioAgent aud;
 
     private Image  im;
     private String actualNickname;
@@ -55,18 +56,23 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.fileManager = FileManagerImpl.getInstance();
         this.fileManager.constructDirApp();
         this.actualNickname = "";
-        this.aud = new AudioAgentImpl();
+        // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
     }
 
-    void stratAudio() {
+    /**
+     *
+     * @param path
+     *            sdsad
+     */
+    public void stratAudio(final SoundFX path) {
         AudioAgent aud1;
         aud1 = new AudioAgentImpl();
         try {
 
             aud1.firstTrack(this.getClass()
-                    .getResource(FileManagerImpl.getPathAud(Integer.toString(0)))
+                    .getResource(FileManagerImpl.getPathAudFx(path))
                     .toURI()
                     .toString());
             aud1.startPlayer();
@@ -316,7 +322,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void choosenUser(final String nickname) {
-        this.stratAudio();
 
         LOG.debug("Utente selezionato : " + nickname);
         final User user = this.readUserFile(nickname);

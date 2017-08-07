@@ -17,6 +17,9 @@ public interface TimerAgent {
 
     /**
      * change and reset the {@link TimerAgent} timer.
+     * 
+     * @param sec
+     *            the new start timer.
      */
     void changeStartTime(int sec);
 
