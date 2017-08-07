@@ -33,7 +33,7 @@
                                     <ImageView fx:id="imageViewHomePlayer" fitHeight="140.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
                                  </children>
                               </Pane>
-                              <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="15.0" />
+                              <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="40.0" />
                               <Label fx:id="nameLoginPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Player" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
                                     <Font size="25.0" />
@@ -69,7 +69,7 @@
                                     <ImageView fx:id="imageViewSignPlayer" fitHeight="140.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
                                  </children>
                               </Pane>
-                              <JFXButton id="webCamButton" fx:id="webCamButtonRegisterPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="15.0" />
+                              <JFXButton id="webCamButton" fx:id="webCamButtonRegisterPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="40.0" />
                               <Label fx:id="nameRegisterPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
                                     <Font size="20.0" />
