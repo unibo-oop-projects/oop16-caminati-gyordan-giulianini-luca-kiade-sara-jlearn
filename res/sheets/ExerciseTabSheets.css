@@ -81,3 +81,23 @@ xercise-number-label {
 	-fx-text-fill: #BDBDBD
 }
 
+#trueFalseHeader {
+	-fx-background-image: url('/images/TrueFalse.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+#multiHeader {
+	-fx-background-image: url('/images/Multi.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+#completeHeader {
+	-fx-background-image: url('/images/Complete.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;	
+}
+#audioHeader {
+	-fx-background-image: url('/images/Audio.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;	
+}

@@ -29,7 +29,7 @@ public final class ScrollPaneFactory {
      */
     public static void buildListViewScrollPane(final JFXScrollPane pane, final JFXListView<BorderPane> list,
             // CHECKSTYLE:OFF Magicnumber
-            final String titleString) {
+            final String titleString, final String cssId) {
         list.setMaxHeight(3400);
         final StackPane container = new StackPane(list);
         container.setPadding(new Insets(-1));
@@ -39,7 +39,7 @@ public final class ScrollPaneFactory {
         title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
         StackPane.setMargin(title, new Insets(0, 0, 0, 80));
         StackPane.setAlignment(title, Pos.CENTER_LEFT);
-        pane.getMainHeader().setId("header");
+        pane.getMainHeader().setId(cssId);
         // CHECKSTYLE:ON Magicnumber
     }
 

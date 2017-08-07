@@ -124,10 +124,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ############################################# INIT ###################################################
     private void initListViews() {
         // INIT SCROLLING
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False", "trueFalseHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer", "multiHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete", "completeHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen", "audioHeader");
 
     }
 

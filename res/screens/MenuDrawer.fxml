@@ -26,7 +26,7 @@
               <content>
                   <AnchorPane id="personBorder" fx:id="playerLoginMainPane" minHeight="500.0" minWidth="400.0">
                      <children>
-                        <AnchorPane id="personBackgroundImage" fx:id="backgroundLoginPlayerPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane id="drawerBackgroundImage" fx:id="backgroundLoginPlayerPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <Pane id="imageViewPane" fx:id="imageViewHomePane" layoutX="130.0" layoutY="30.0" maxHeight="140.0" maxWidth="140.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="120.0" AnchorPane.rightAnchor="120.0">
                                  <children>
@@ -41,6 +41,7 @@
                               </Label>
                            </children>
                         </AnchorPane>
+                        <AnchorPane id="drawerBackgroundBottom" fx:id="ackgroundBottomPane" minHeight="300.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
                      </children>
                   </AnchorPane>
               </content>
@@ -61,7 +62,7 @@
                <content>
                   <AnchorPane id="personBorder" fx:id="registerPlayerMainPane" minHeight="500.0" minWidth="400.0">
                      <children>
-                        <AnchorPane id="personBackgroundImage" fx:id="backgroundLoginPlayerRegisterPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane id="signInBackgroundImage" fx:id="backgroundLoginPlayerRegisterPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <Pane id="imageViewPane" fx:id="imageViewSignPane" layoutX="150.0" layoutY="70.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="120.0" AnchorPane.rightAnchor="120.0">
                                  <children>

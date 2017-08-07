@@ -137,7 +137,7 @@ public class AbstractMenuDrawerScreenController {
     }
 
     private void initListView() {
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListView, "Players");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListView, "Players", "headerPlayers");
     }
 
     /**
