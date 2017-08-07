@@ -40,19 +40,23 @@ public final class GeneralFactory {
         final Label menu3;
         final Label menu4;
         final Label menu5;
+        final Label menu6;
         switch (screen) {
         case MENU:
             menu1 = new Label(help);
             menu2 = new Label("Resize App");
             menu3 = new Label("Full Screen");
             menu4 = new Label("Full Screen Off");
+            menu6 = new Label("Toggle Audio");
             menu5 = new Label("Exit");
             menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
             menu2.setGraphic(ViewUtilities.iconSetter(Material.TRANSFORM, IconDim.SMALL));
             menu3.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN, IconDim.SMALL));
             menu4.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN_EXIT, IconDim.SMALL));
             menu5.setGraphic(ViewUtilities.iconSetter(Material.EXIT_TO_APP, IconDim.SMALL));
-            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5);
+            menu6.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_MUTE, IconDim.SMALL));
+
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu6, menu5);
             break;
         case THEORY:
             menu1 = new Label(help);

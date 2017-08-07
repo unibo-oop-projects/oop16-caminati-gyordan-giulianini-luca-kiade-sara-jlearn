@@ -136,6 +136,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         });
 
         // ACTION HANDLER
+        // CHECKSTYLE:OFF
         this.menuListView.setOnMouseClicked(e -> {
             this.menuPopup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
@@ -150,8 +151,11 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
                 this.fullScreenOff();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
+                this.envirolment.muteAudio();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
                 System.exit(0);
             }
+            // CHECKSTYLE:ON
         });
     }
 

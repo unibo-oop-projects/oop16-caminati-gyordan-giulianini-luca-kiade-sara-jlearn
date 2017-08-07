@@ -39,7 +39,7 @@ import javafx.util.Duration;
  */
 public final class FXEnvironment extends Application {
     private final ControllerEnvironment controller;
-    private final boolean muteAudio = false;
+    private boolean muteAudio = false;
 
     private final ScreenLoader loader;
     private final StackPane mainPane;
@@ -99,6 +99,13 @@ public final class FXEnvironment extends Application {
         if (!this.muteAudio) {
             this.controller.playAudio(sound);
         }
+    }
+
+    /**
+     * Mute/Unmute the audio.
+     */
+    public void muteAudio() {
+        this.muteAudio = !this.muteAudio;
     }
 
     private void setDrag() {
