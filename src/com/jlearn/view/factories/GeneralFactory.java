@@ -9,7 +9,11 @@ import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
+import javafx.collections.ObservableList;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.effect.GaussianBlur;
 
 /**
  * The {@link GeneralFactory} create general components.
@@ -88,5 +92,24 @@ public final class GeneralFactory {
             e.setId("label-list-view");
         });
 
+    }
+
+    /**
+     * Blur in depth.
+     *
+     * @param node
+     *            the root node
+     * @param blur
+     *            the {@link GaussianBlur}
+     */
+    public static void blurDeeply(final Node node, final GaussianBlur blur) {
+        node.setEffect(blur);
+        if (node instanceof Parent) {
+            final Parent parent = (Parent) node;
+            final ObservableList<Node> children = parent.getChildrenUnmodifiable();
+            for (final Node child : children) {
+                blurDeeply(child, blur);
+            }
+        }
     }
 }
