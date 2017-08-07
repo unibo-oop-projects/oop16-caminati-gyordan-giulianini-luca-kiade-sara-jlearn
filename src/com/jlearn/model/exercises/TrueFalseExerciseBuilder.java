@@ -13,7 +13,7 @@ public class TrueFalseExerciseBuilder extends AbstractExerciseBuilder<Optional<B
 
     /**
      *
-     * resets the builder.
+     * The constructor.
      */
     public TrueFalseExerciseBuilder() {
         super();
