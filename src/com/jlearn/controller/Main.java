@@ -39,11 +39,11 @@ public final class Main {
 
         PlatformImpl.startup(() -> {
         });
+        // ####################################### ENVIRONMENT #######################################
+        final ControllerEnvironment environmentCtrl = new ControllerEnvironmentImpl();
+        final FXEnvironment environment = new FXEnvironment(environmentCtrl);
 
-        final FXEnvironment environment = FXEnvironment.getEnvironment();
-
-        // ########################################## EXERCISE AND THEORY
-        // #######################################
+        // ###################################### EXERCISE AND THEORY #######################################
 
         final ControllerExercise controllerExercise = ControllerExerciseImpl.getInstance();
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
@@ -51,8 +51,7 @@ public final class Main {
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        // ########################################## MENU AND STATISTICS
-        // #######################################
+        // ####################################### MENU AND STATISTICS ######################################
         final ControllerLogic controllerLogic = ControllerLogicImpl.getInstance();
         final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);

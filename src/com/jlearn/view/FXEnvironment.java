@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
+import com.jlearn.controller.ControllerEnvironment;
 import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -36,8 +37,7 @@ import javafx.util.Duration;
  *
  */
 public final class FXEnvironment extends Application {
-
-    private static final FXEnvironment SINGLETON = new FXEnvironment();
+    private final ControllerEnvironment controller;
 
     private final ScreenLoader loader;
     private final StackPane mainPane;
@@ -50,7 +50,20 @@ public final class FXEnvironment extends Application {
     private double xOffset;
     private double yOffset;
 
-    private FXEnvironment() {
+    /**
+     * This retur an instance of the environment, it builds so the Stage the Scene, charge all the sheets and set the
+     * main pane.
+     * <p>
+     * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
+     *
+     * @param controller
+     *            the {@link ControllerEnvironment}
+     *
+     */
+
+    public FXEnvironment(final ControllerEnvironment controller) {
+        this.controller = controller;
+
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         this.loader = ScreenLoader.getScreenLoader();
@@ -70,20 +83,18 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
     }
 
-    /**
-     * The getter method for the singleton. This retur an instance of the environment, it builds so the Stage the Scene,
-     * charge all the sheets and set the main pane.
-     * <p>
-     * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
-     *
-     * @return the Fxenviroment
-     */
-    public static FXEnvironment getEnvironment() {
-        return SINGLETON;
-    }
-
     private void chargeSceneSheets(final FXMLScreens screen) {
         this.mainScene.getStylesheets().add(Main.class.getResource(screen.getCssPath()).toString());
+    }
+
+    /**
+     * Play an audio FX.
+     * 
+     * @param off
+     *            turn the audio off
+     */
+    public void playAudioFX(final boolean off) {
+        this.controller.playAudio();
     }
 
     private void setDrag() {
