@@ -132,7 +132,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
         StackPane.setMargin(title, new Insets(0, 0, 0, 80));
         StackPane.setAlignment(title, Pos.CENTER_LEFT);
-        this.scrollo.getMainHeader().setId("header");
+        this.scrollo.getMainHeader().setId("personHeader");
         this.tabPane.getTabs().get(0).setContent(this.scrollo);
         // COOL BACK BOX
         final VBox backBox = new VBox();
