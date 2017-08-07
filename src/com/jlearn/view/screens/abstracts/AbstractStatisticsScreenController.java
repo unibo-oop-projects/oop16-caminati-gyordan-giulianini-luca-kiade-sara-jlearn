@@ -112,6 +112,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     protected void initialize() {
         // INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
+        // INIT BUTTONS
+        this.initButtons();
         // INIT LISTVIEW AND DRAWER
         this.createListView();
         // INIT CHARTS
@@ -123,6 +125,10 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         // INIT SCROLLING
         this.initScrollPane();
 
+    }
+
+    private void initButtons() {
+        this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
     }
 
     // CHECKSTYLE:OFF Magicnumber
@@ -172,6 +178,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.BUBBLE_CHART, IconDim.MEDIUM));
         this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PIE_CHART, IconDim.MEDIUM));
         this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.MULTILINE_CHART, IconDim.MEDIUM));
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
+        });
     }
 
     private void initPopup() {

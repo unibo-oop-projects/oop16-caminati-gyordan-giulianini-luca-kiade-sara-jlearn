@@ -108,13 +108,13 @@ public abstract class AbstractTheoryScreenController {
     @FXML
     public void initialize() {
         // INIT GRAPHICS
-        this.initGraphics();
+        this.initButtons();
         // INIT THE HAMBURGER TRANSITION
         this.initHamburgerTransition();
         // INIT POPUP
         this.initPopup();
-        //TAB PANE SELECTED
-        this.tabPaneSelected();
+        // TAB PANE SELECTED
+        this.initTabPane();
         // INIT LISTVIEW AND DRAWER
         this.initDrawerListView();
         // INIT THE BROWSER
@@ -122,11 +122,8 @@ public abstract class AbstractTheoryScreenController {
     }
 
     // ################################################ INIT ###################################################
-    private void initGraphics() {
-        // TABS
-        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_QUILT, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.HEARING, IconDim.MEDIUM));
+    private void initButtons() {
+
         // MENU BUTTON
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
@@ -232,7 +229,11 @@ public abstract class AbstractTheoryScreenController {
         }
     }
 
-    private void tabPaneSelected() {
+    private void initTabPane() {
+        // TABS
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_QUILT, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.HEARING, IconDim.MEDIUM));
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             this.playAudio(SoundFX.SWIPE);
         });
