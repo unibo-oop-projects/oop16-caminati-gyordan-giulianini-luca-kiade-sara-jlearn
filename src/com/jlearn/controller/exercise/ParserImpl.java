@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
@@ -161,6 +162,11 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
      */
     public List<List<String>> getMultiExRisp() {
         return this.listaCombo;
+    }
+
+    @Override
+    public List<ExerciseType> exerciseSequence() {
+        return this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
     }
 
 }

@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.util.HashSet;
 import java.util.Set;
@@ -12,6 +13,8 @@ import java.util.Set;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
+import com.jlearn.controller.exercise.AudioAgent;
+import com.jlearn.controller.exercise.AudioAgentImpl;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
@@ -39,6 +42,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private final Set<UIStatistics> uisStatistic;
     private final FileManager       fileManager;
     private final Set<UIMenu>       uisMenu;
+    private final AudioAgent        aud;
 
     private Image  im;
     private String actualNickname;
@@ -51,8 +55,27 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.fileManager = FileManagerImpl.getInstance();
         this.fileManager.constructDirApp();
         this.actualNickname = "";
+        this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
+    }
+
+    void stratAudio() {
+        AudioAgent aud1;
+        aud1 = new AudioAgentImpl();
+        try {
+
+            aud1.firstTrack(this.getClass()
+                    .getResource(FileManagerImpl.getPathAud(Integer.toString(0)))
+                    .toURI()
+                    .toString());
+            aud1.startPlayer();
+        } catch (final URISyntaxException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+
+        }
+        aud1.startPlayer();
     }
 
     /**
@@ -293,6 +316,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void choosenUser(final String nickname) {
+        this.stratAudio();
+
         LOG.debug("Utente selezionato : " + nickname);
         final User user = this.readUserFile(nickname);
         this.actualNickname = user.getNickname();
