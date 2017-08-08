@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXListView?>
 <?import com.jfoenix.controls.JFXScrollPane?>
-<?import com.jfoenix.controls.JFXTabPane?>
 <?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.effect.Blend?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
@@ -20,7 +22,7 @@
       <Blend />
    </effect>
    <center>
-      <JFXTabPane fx:id="tabPane" BorderPane.alignment="CENTER">
+      <TabPane fx:id="tabPane" BorderPane.alignment="CENTER">
          <tabs>
             <Tab closable="false" text="">
               <content>
@@ -30,10 +32,11 @@
                            <children>
                               <StackPane layoutX="140.0" layoutY="40.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                  <children>
-                                    <ImageView fx:id="imageViewHomePlayer" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
+                                    <Pane id="paneImageView" fx:id="paneImageView" maxHeight="150.0" maxWidth="150.0" />
+                                    <JFXDrawer fx:id="personPhotoDrawer" defaultDrawerSize="150.0" direction="BOTTOM" maxHeight="125.0" maxWidth="125.0" />
                                  </children>
                               </StackPane>
-                              <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" AnchorPane.bottomAnchor="-20.0" AnchorPane.rightAnchor="40.0" />
+                              <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" onAction="#openDrawerPhoto" prefHeight="40.0" prefWidth="40.0" AnchorPane.bottomAnchor="-20.0" AnchorPane.rightAnchor="40.0" />
                               <Label fx:id="nameLoginPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Player" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
                                     <Font size="25.0" />
@@ -101,6 +104,6 @@
                </content>
             </Tab>
          </tabs>
-      </JFXTabPane>
+      </TabPane>
    </center>
 </BorderPane>
