@@ -38,7 +38,7 @@
 	-fx-background-size: cover;
 }
 #drawerBackgroundBottom {
-		-fx-background-image: url('/images/ProfileLoader.gif');
-	-fx-background-repeat: no-repeat;
-	-fx-background-size: cover;
+	-fx-image: url('/images/ProfileLoader.gif');
+	-fx-scale-x: 1.5;
+	-fx-scale-y: 1.5;
 }

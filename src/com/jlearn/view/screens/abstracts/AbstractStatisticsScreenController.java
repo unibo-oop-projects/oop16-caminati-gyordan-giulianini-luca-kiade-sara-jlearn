@@ -17,6 +17,7 @@ import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
+import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -39,7 +40,6 @@ import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
@@ -78,7 +78,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private PieChart pieChart;
 
     // ################################################ DRAWER VAR ###############################################
-    private BorderPane borderDrawer; // BACKGROUND FOR DRAWER //NOPMD
+    private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
 
     // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
@@ -228,8 +228,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     }
 
     private void createListView() {
-        this.borderDrawer = new BorderPane();
-        this.drawerLevels.setSidePane(this.borderDrawer);
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, 10);
+        JFXDepthManager.setDepth(this.drawerListView, 10);
     }
 
     @FXML

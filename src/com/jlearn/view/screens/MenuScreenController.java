@@ -29,6 +29,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 /**
@@ -110,6 +111,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
     }
 
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
+    }
+
     // ################################################ DRAWER ###############################################
     /**
      * Drawer controller for the Drawer.
@@ -128,6 +134,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         private Label nameLoginPlayer;
         @FXML
         private ImageView imageViewSignPlayer;
+        @FXML
+        private StackPane backgroundBottomPane;
 
         // ################################################ TAB 2 ###############################################
         @FXML
@@ -262,11 +270,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             this.environment.playAudioFX(sound);
         }
 
-    }
-
-    @Override
-    public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
     }
 
 }

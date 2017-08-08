@@ -42,7 +42,7 @@
    <bottom>
       <BorderPane id="exercise-bar" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
          <center>
-            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="40.0" nodeOrientation="LEFT_TO_RIGHT" />
+            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="48.0" nodeOrientation="LEFT_TO_RIGHT" />
          </center>
       </BorderPane>
    </bottom>

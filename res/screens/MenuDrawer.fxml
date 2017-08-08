@@ -12,10 +12,10 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane id="drawerBackground" fx:id="menuDrawerPane" cache="true" cacheHint="SPEED" minHeight="500.0" minWidth="400.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane id="drawerBackground" fx:id="menuDrawerPane" cache="true" cacheHint="SPEED" maxHeight="550.0" minWidth="400.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <effect>
       <Blend />
    </effect>
@@ -28,12 +28,12 @@
                      <children>
                         <AnchorPane id="drawerBackgroundImage" fx:id="backgroundLoginPlayerPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <Pane id="imageViewPane" fx:id="imageViewHomePane" layoutX="130.0" layoutY="30.0" maxHeight="140.0" maxWidth="140.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="120.0" AnchorPane.rightAnchor="120.0">
+                              <StackPane layoutX="140.0" layoutY="40.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                  <children>
-                                    <ImageView fx:id="imageViewHomePlayer" fitHeight="140.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
+                                    <ImageView fx:id="imageViewHomePlayer" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
                                  </children>
-                              </Pane>
-                              <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="40.0" />
+                              </StackPane>
+                              <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" AnchorPane.bottomAnchor="-20.0" AnchorPane.rightAnchor="40.0" />
                               <Label fx:id="nameLoginPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Player" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
                                     <Font size="25.0" />
@@ -41,7 +41,11 @@
                               </Label>
                            </children>
                         </AnchorPane>
-                        <AnchorPane id="drawerBackgroundBottom" fx:id="ackgroundBottomPane" minHeight="300.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+                        <StackPane fx:id="backgroundBottomPane" layoutY="200.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="230.0">
+                           <children>
+                              <ImageView id="drawerBackgroundBottom" fitHeight="225.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </StackPane>
                      </children>
                   </AnchorPane>
               </content>
@@ -64,12 +68,12 @@
                      <children>
                         <AnchorPane id="signInBackgroundImage" fx:id="backgroundLoginPlayerRegisterPane" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <Pane id="imageViewPane" fx:id="imageViewSignPane" layoutX="150.0" layoutY="70.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="120.0" AnchorPane.rightAnchor="120.0">
+                              <StackPane layoutX="120.0" layoutY="30.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                  <children>
-                                    <ImageView fx:id="imageViewSignPlayer" fitHeight="140.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
+                                    <ImageView fx:id="imageViewSignPlayer" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
                                  </children>
-                              </Pane>
-                              <JFXButton id="webCamButton" fx:id="webCamButtonRegisterPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-25.0" AnchorPane.rightAnchor="40.0" />
+                              </StackPane>
+                              <JFXButton id="webCamButton" fx:id="webCamButtonRegisterPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-20.0" AnchorPane.rightAnchor="40.0" />
                               <Label fx:id="nameRegisterPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
                                     <Font size="20.0" />

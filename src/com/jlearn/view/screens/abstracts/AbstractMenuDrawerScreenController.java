@@ -25,7 +25,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 
 /**
@@ -47,9 +47,7 @@ public abstract class AbstractMenuDrawerScreenController {
     @FXML
     private JFXButton webCamButtonLoginPlayer;
     @FXML
-    private ImageView imageViewHomePlayer;
-    @FXML
-    private Pane imageViewHomePane;
+    private StackPane backgroundBottomPane;
     // ################################################ TAB 2 ###############################################
     @FXML
     private JFXScrollPane scrollPane;
@@ -57,8 +55,6 @@ public abstract class AbstractMenuDrawerScreenController {
     private JFXListView<BorderPane> playersListView;
     @FXML
     private AnchorPane registerPlayerMainPane;
-    @FXML
-    private Pane imageViewSignPane;
 
     // ################################################ TAB 3 ###############################################
     @FXML
@@ -98,11 +94,6 @@ public abstract class AbstractMenuDrawerScreenController {
     }
 
     private void bindImageViews() {
-        this.imageViewHomePlayer.fitWidthProperty().bind(this.imageViewHomePane.widthProperty());
-        this.imageViewSignPlayer.fitWidthProperty().bind(this.imageViewSignPane.widthProperty());
-        this.imageViewHomePlayer.fitHeightProperty().bind(this.imageViewHomePane.heightProperty());
-        this.imageViewSignPlayer.fitHeightProperty().bind(this.imageViewSignPane.heightProperty());
-        JFXDepthManager.setDepth(this.imageViewHomePane, 10);
         JFXDepthManager.setDepth(this.imageViewSignPlayer, 10);
         JFXDepthManager.setDepth(this.buttonRegisterPlayer, 10);
     }
