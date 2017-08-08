@@ -21,7 +21,6 @@
 }
 
 
-
 #headerPlayers {
 	-fx-background-image: url('/images/Player.png');
 	-fx-background-repeat: no-repeat;
@@ -39,6 +38,4 @@
 }
 #drawerBackgroundBottom {
 	-fx-image: url('/images/ProfileLoader.gif');
-	-fx-scale-x: 1.5;
-	-fx-scale-y: 1.5;
 }

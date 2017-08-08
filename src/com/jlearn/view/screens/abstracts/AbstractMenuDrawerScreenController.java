@@ -25,7 +25,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 
 /**
@@ -46,8 +45,6 @@ public abstract class AbstractMenuDrawerScreenController {
     // ################################################ TAB 1 ###############################################
     @FXML
     private JFXButton webCamButtonLoginPlayer;
-    @FXML
-    private StackPane backgroundBottomPane;
     // ################################################ TAB 2 ###############################################
     @FXML
     private JFXScrollPane scrollPane;
