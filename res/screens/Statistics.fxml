@@ -47,7 +47,7 @@
       </BorderPane>
    </bottom>
    <center>
-      <JFXTabPane fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane fx:id="tabPane" onMouseClicked="#tabPaneClicked" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>

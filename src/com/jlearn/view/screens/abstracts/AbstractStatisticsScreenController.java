@@ -21,10 +21,12 @@ import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
+import javafx.animation.FadeTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.Event;
@@ -38,8 +40,10 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
@@ -58,6 +62,8 @@ import javafx.scene.layout.VBox;
 public abstract class AbstractStatisticsScreenController implements UIStatistics {
 
     // ################################################ FXML VAR ###############################################
+    @FXML
+    private BorderPane mainBorderPanel, toolbarBorder;
     @FXML
     private JFXTabPane tabPane;
     @FXML
@@ -133,7 +139,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
     // CHECKSTYLE:OFF Magicnumber
     private void initScrollPane() {
-        final Label title = new Label("Title");
+        final Label title = new Label("Statistics");
         this.scrollo.getBottomBar().getChildren().add(title);
         title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
         StackPane.setMargin(title, new Insets(0, 0, 0, 80));
@@ -245,6 +251,29 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
             }
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
+        }
+    }
+
+    @FXML
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
+        final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
+                this.mainBorderPanel);
+        fade.setFromValue(0.5);
+        fade.setToValue(1);
+        fade.setAutoReverse(true);
+
+        if (this.drawerLevels.isShown()) {
+            this.drawerLevels.close();
+            this.radioButtonDrawer.fire();
+        }
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION1);
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION2);
         }
     }
 

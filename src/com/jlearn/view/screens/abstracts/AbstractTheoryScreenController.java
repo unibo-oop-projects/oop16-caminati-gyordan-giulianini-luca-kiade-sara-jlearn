@@ -223,9 +223,11 @@ public abstract class AbstractTheoryScreenController {
         if (event.getButton().equals(MouseButton.SECONDARY)) {
             this.mainBorderPanel.setTop(this.toolbarBorder);
             fade.play();
+            this.playAudio(SoundFX.SELECTION1);
         } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
             this.mainBorderPanel.setTop(null);
             fade.play();
+            this.playAudio(SoundFX.SELECTION2);
         }
     }
 
