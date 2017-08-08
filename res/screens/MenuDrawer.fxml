@@ -5,6 +5,7 @@
 <?import com.jfoenix.controls.JFXListView?>
 <?import com.jfoenix.controls.JFXScrollPane?>
 <?import com.jfoenix.controls.JFXTextField?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tab?>
@@ -22,7 +23,7 @@
       <Blend />
    </effect>
    <center>
-      <TabPane fx:id="tabPane" BorderPane.alignment="CENTER">
+      <JFXTabPane fx:id="tabPane" BorderPane.alignment="CENTER">
          <tabs>
             <Tab closable="false" text="">
               <content>
@@ -103,6 +104,6 @@
                </content>
             </Tab>
          </tabs>
-      </TabPane>
+      </JFXTabPane>
    </center>
 </BorderPane>
