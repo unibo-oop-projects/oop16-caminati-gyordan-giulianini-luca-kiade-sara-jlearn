@@ -23,7 +23,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
@@ -65,9 +64,7 @@ public abstract class AbstractMenuDrawerScreenController {
     @FXML
     private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone;
     @FXML
-    private JFXButton webCamButtonRegisterPlayer, buttonRegisterPlayer;
-    @FXML
-    private ImageView imageViewSignPlayer;
+    private JFXButton buttonRegisterPlayer;
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
 
@@ -100,8 +97,8 @@ public abstract class AbstractMenuDrawerScreenController {
     }
 
     private void bindImageViews() {
-        JFXDepthManager.setDepth(this.imageViewSignPlayer, 10);
         JFXDepthManager.setDepth(this.buttonRegisterPlayer, 10);
+        JFXDepthManager.setDepth(this.paneImageView, 10);
     }
 
     private void setDrawerPhoto() {
@@ -112,14 +109,11 @@ public abstract class AbstractMenuDrawerScreenController {
     private void setButtons() {
         JFXDepthManager.setDepth(this.buttonRegisterPlayer, 10);
         JFXDepthManager.setDepth(this.webCamButtonLoginPlayer, 10);
-        JFXDepthManager.setDepth(this.webCamButtonRegisterPlayer, 10);
         this.buttonRegisterPlayer.setRipplerFill(Color.BLUE);
         this.webCamButtonLoginPlayer.setRipplerFill(Color.BLUE);
-        this.webCamButtonRegisterPlayer.setRipplerFill(Color.BLUE);
 
         this.buttonRegisterPlayer.setGraphic(ViewUtilities.iconSetter(Material.CREATE, IconDim.MEDIUM));
         this.webCamButtonLoginPlayer.setGraphic(ViewUtilities.iconSetter(Material.IMAGE, IconDim.SMALL));
-        this.webCamButtonRegisterPlayer.setGraphic(ViewUtilities.iconSetter(Material.PHOTO_CAMERA, IconDim.SMALL));
 
     }
 
@@ -155,7 +149,6 @@ public abstract class AbstractMenuDrawerScreenController {
                 .filter(t -> t.getClass().equals(JFXTextField.class))
                 .map(p -> (JFXTextField) p)
                 .forEach(j -> j.setText(""));
-        this.imageViewSignPlayer.setImage(null);
     }
 
     /**

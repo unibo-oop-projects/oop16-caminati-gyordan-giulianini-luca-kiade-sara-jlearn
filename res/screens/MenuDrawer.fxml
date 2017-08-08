@@ -32,8 +32,8 @@
                            <children>
                               <StackPane layoutX="140.0" layoutY="40.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                  <children>
-                                    <Pane id="paneImageView" fx:id="paneImageView" maxHeight="150.0" maxWidth="150.0" />
-                                    <JFXDrawer fx:id="personPhotoDrawer" defaultDrawerSize="150.0" direction="BOTTOM" maxHeight="125.0" maxWidth="125.0" />
+                                    <Pane id="paneImageView" fx:id="paneImageView" maxHeight="130.0" maxWidth="150.0" />
+                                    <JFXDrawer fx:id="personPhotoDrawer" defaultDrawerSize="150.0" direction="BOTTOM" maxHeight="130.0" maxWidth="150.0" />
                                  </children>
                               </StackPane>
                               <JFXButton id="webCamButton" fx:id="webCamButtonLoginPlayer" contentDisplay="CENTER" ellipsisString="" onAction="#openDrawerPhoto" prefHeight="40.0" prefWidth="40.0" AnchorPane.bottomAnchor="-20.0" AnchorPane.rightAnchor="40.0" />
@@ -76,7 +76,6 @@
                                     <ImageView fx:id="imageViewSignPlayer" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
                                  </children>
                               </StackPane>
-                              <JFXButton id="webCamButton" fx:id="webCamButtonRegisterPlayer" contentDisplay="CENTER" ellipsisString="" layoutX="193.0" layoutY="111.0" onAction="#webCamPhoto" prefHeight="40.0" prefWidth="40.0" text="Button" textOverrun="CENTER_ELLIPSIS" AnchorPane.bottomAnchor="-20.0" AnchorPane.rightAnchor="40.0" />
                               <Label fx:id="nameRegisterPlayer" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
                                  <font>
                                     <Font size="20.0" />

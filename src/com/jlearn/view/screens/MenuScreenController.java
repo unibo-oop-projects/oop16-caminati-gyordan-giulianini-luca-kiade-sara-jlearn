@@ -29,7 +29,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
@@ -49,7 +48,7 @@ import javafx.stage.Stage;
  *
  */
 public final class MenuScreenController extends AbstractMenuScreenController {
-    private static final long SNACKBAR_DURATION = 5000;
+    private static final long SNACKBAR_DURATION = 3000;
     // ################################################ FXML VAR ###############################################
 
     // ################################################ LOCAL VAR ###############################################
@@ -136,6 +135,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
+        private static final double IMAGE_WIDTH = 150;
+        private static final double IMAGE_HEIGHT = 130;
         // ################################################ FXML VAR ###############################################
         // ################################################ TAB 1 ###############################################
         @FXML
@@ -154,8 +155,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         private JFXListView<BorderPane> playersListView;
 
         // ################################################ TAB 3 ###############################################
-        @FXML
-        private ImageView imageViewSignPlayer;
         @FXML
         private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField,
                 telephoneTextField;
@@ -222,7 +221,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                     });
         }
 
-        @FXML
         private void webCamPhoto() {
             this.controller.webCamPhoto();
             this.playAudio(SoundFX.CAMERA);
@@ -263,8 +261,9 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         protected void setProfileImageView(final Image image) {
             this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                    new BackgroundSize(this.paneImageView.getMaxWidth(), this.paneImageView.getHeight(), false, false,
-                            true, true))));
+                    new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,
+                            false, false))));
+
         }
 
         /**

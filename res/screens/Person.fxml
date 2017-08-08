@@ -13,8 +13,8 @@
    <children>
       <StackPane fx:id="personBackgroundImage" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Pane id="paneImageView" fx:id="paneImageView" maxHeight="150.0" maxWidth="150.0" />
-            <JFXDrawer fx:id="personPhotoDrawer" defaultDrawerSize="150.0" direction="BOTTOM" maxHeight="125.0" maxWidth="125.0" />
+            <Pane id="paneImageView" fx:id="paneImageView" maxHeight="130.0" maxWidth="150.0" />
+            <JFXDrawer fx:id="personPhotoDrawer" defaultDrawerSize="150.0" direction="BOTTOM" maxHeight="130.0" maxWidth="150.0" />
             <Label fx:id="nicknamePhotoImage" alignment="CENTER" contentDisplay="CENTER" text="Luca Giulianini" textFill="WHITE" translateY="80.0">
                <font>
                   <Font size="20.0" />

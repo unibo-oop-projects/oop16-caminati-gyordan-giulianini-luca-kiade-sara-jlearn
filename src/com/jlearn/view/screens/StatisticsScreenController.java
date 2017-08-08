@@ -100,6 +100,8 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
      * Person Controller for {@link FXML}.
      */
     public class PersonScreenController extends AbstractPersonScreenController {
+        private static final double IMAGE_WIDTH = 150;
+        private static final double IMAGE_HEIGHT = 130;
         @FXML
         private Pane paneImageView;
         @FXML
@@ -156,8 +158,8 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         public void setProfileImageView(final Image image) {
             this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                    new BackgroundSize(this.paneImageView.getWidth(), this.paneImageView.getHeight(), false, false,
-                            true, true))));
+                    new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,
+                            false, false))));
         }
         // ############################################ TO CONTROLLER ############################################
 
