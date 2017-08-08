@@ -18,8 +18,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Pane;
 
 /**
  * Theory controller for the Theory.
@@ -97,9 +101,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
      */
     public class PersonScreenController extends AbstractPersonScreenController {
         @FXML
-        private AnchorPane mainPersonPane; // NOPMD
-        @FXML
-        private ImageView imageViewPerson; // NOPMD
+        private Pane paneImageView;
         @FXML
         private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone, nicknamePhotoImage; // NOPMD
 
@@ -152,7 +154,8 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
          *            the {@link Image}
          */
         public void setProfileImageView(final Image image) {
-            this.imageViewPerson.setImage(image);
+            this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
         }
         // ############################################ TO CONTROLLER ############################################
 

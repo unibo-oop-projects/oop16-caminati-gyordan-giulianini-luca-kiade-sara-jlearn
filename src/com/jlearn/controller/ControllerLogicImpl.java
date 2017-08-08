@@ -248,7 +248,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.showPopUp("No User Selected", "Select a user", Duration.MEDIUM, NotificationType.ERROR, null);
         } else {
             this.activeLoadGif();
-            this.showPopUp("", "Photo is in progress", Duration.MEDIUM, NotificationType.INFO, null);
             new Thread(() -> {
 
                 if (this.fileManager.saveImagefromWebcam(this.actualNickname)) {
@@ -270,8 +269,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
                             .toString() + FileManager.PATH_SEP);
 
                     this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
-
-                    LOG.debug("Photo taken correctly");
                 } else {
 
                     this.showPopUp("Webcam error", "Error whit webcam see log.", Duration.MEDIUM,

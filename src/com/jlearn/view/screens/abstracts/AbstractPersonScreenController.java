@@ -4,16 +4,18 @@ import java.io.IOException;
 
 import org.kordamp.ikonli.material.Material;
 
+import com.jfoenix.controls.JFXDrawer;
+import com.jfoenix.controls.JFXToggleButton;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
 
 /**
  * Abstract Controller..
@@ -21,11 +23,13 @@ import javafx.scene.layout.AnchorPane;
 public abstract class AbstractPersonScreenController {
     // ################################################ FXML VAR ###############################################
     @FXML
-    private AnchorPane mainPersonPane; // NOPMD
-    @FXML
-    private ImageView imageViewPerson;
-    @FXML
     private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone;
+    @FXML
+    private JFXToggleButton showPhotoButton;
+    @FXML
+    private JFXDrawer personPhotoDrawer;
+    @FXML
+    private Pane paneImageView;
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
@@ -65,7 +69,18 @@ public abstract class AbstractPersonScreenController {
     }
 
     private void initButtons() {
-        JFXDepthManager.setDepth(this.imageViewPerson, 4);
+        JFXDepthManager.setDepth(this.personPhotoDrawer, 4);
+        this.personPhotoDrawer.setSidePane(this.paneImageView);
+    }
+
+    @FXML
+    void showPhoto(final ActionEvent event) { // NOPMD
+        if (this.showPhotoButton.isSelected()) {
+            this.personPhotoDrawer.open();
+        } else {
+            this.personPhotoDrawer.close();
+        }
+        this.playAudio(SoundFX.DRAWER);
     }
 
     /**
