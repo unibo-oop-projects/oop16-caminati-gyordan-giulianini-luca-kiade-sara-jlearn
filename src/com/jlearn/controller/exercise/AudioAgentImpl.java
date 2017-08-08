@@ -29,6 +29,7 @@ public class AudioAgentImpl implements AudioAgent {
             this.stopPlayer();
         }
         this.mediaPlayer = new MediaPlayer(new Media(filename));
+
     }
 
     @Override
