@@ -16,6 +16,7 @@ import com.jlearn.model.utilities.Levels;
  */
 public class StatisticsImpl implements Statistics {
 
+    private static final long serialVersionUID = 6267518254046669453L;
     private final int unitID;
     private final Map<Levels, List<CheckLog>> lastLogs;
     private final Map<Levels, Integer> maxScores;

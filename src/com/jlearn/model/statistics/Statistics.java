@@ -1,5 +1,6 @@
 package com.jlearn.model.statistics;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -10,7 +11,7 @@ import com.jlearn.model.utilities.Levels;
 /**
  * The statistics interface.
  */
-public interface Statistics {
+public interface Statistics extends Serializable {
 
     /**
      * A method to register a new score.
