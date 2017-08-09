@@ -11,7 +11,7 @@ public interface UserStatistics extends Serializable {
 
     User getUser();
 
-    Map<Checker.Result, Integer> getUnitRates(int UnitID);
+    Map<Checker.Result, Integer> getUnitRates(int UnitID, Levels level);
 
     Map<Integer, Integer> getUnitsTopScore(Levels level);
 

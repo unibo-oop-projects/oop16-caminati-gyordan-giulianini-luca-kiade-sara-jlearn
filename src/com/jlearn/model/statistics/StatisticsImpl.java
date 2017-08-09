@@ -1,12 +1,13 @@
-package com.jlearn.model.checker;
+package com.jlearn.model.statistics;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.jlearn.model.checker.CheckLog;
+import com.jlearn.model.checker.Checker;
 import com.jlearn.model.checker.Checker.Result;
-import com.jlearn.model.statistics.Statistics;
 import com.jlearn.model.utilities.Levels;
 
 /**
