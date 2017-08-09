@@ -40,7 +40,9 @@ public final class FileManagerImpl implements FileManager {
     private static final String AUD_EXT         = ".wav";
     private static final String EXERCISE_EXT    = ".csv";
     private static final String STATS_F         = "Stats.txt";
-    private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
+
+    private static final String STD_DIR_ES_AUD = "/file/audio/Es";
+
     private static final String STD_DIR_AUD_FX  = "/audioFX/";
     private static final String STD_DIR_ES      = "/file/Es";
     private static final String STD_DIR_DEF_IMG = "/images/";
@@ -154,26 +156,6 @@ public final class FileManagerImpl implements FileManager {
     }
 
     /**
-     *
-     * @return return the {@link String} of default {@link File} directory of
-     *         Es.csv {@link File}.
-     *
-     */
-    public static String getDefPathCsv() {
-        return STD_DIR_ES;
-    }
-
-    /**
-     *
-     * @return return the {@link String} of default {@link File} directory of
-     *         audio {@link File}.
-     *
-     */
-    public static String getDefPathAud() {
-        return STD_DIR_ES_AUD;
-    }
-
-    /**
      * @param num
      *            of the {@link Media} {@link File} number Es*.wav
      * @return return the {@link String} of exercise {@link File}.
@@ -197,23 +179,13 @@ public final class FileManagerImpl implements FileManager {
      * @return return the {@link String} of exercise {@link File}.
      */
     public static String getPathCsv(final String num) {
-        return FileManagerImpl.getDefPathCsv() + EXERCISE_NAME + num + EXERCISE_EXT;
+        return FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + EXERCISE_EXT;
     }
 
-    /**
-     *
-     * @return return the {@link String} of unit {@link File}.
-     */
-    public static String getPathStats() {
+    private static String getPathStats() {
         return FileManagerImpl.getDefPath() + STATS_F;
     }
 
-    /**
-     *
-     * @return return the {@link String} of {@link User} {@link File}.
-     * @param nickname
-     *            the name of the {@link File} directory.
-     */
     private static String getPathUser(final String nickname) {
         return FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
                 + USER_F;
@@ -230,15 +202,10 @@ public final class FileManagerImpl implements FileManager {
 
     }
 
-    private BufferedReader genBufferedReader(final InputStream c) throws FileNotFoundException, IOException {
-        return new BufferedReader(new InputStreamReader(c));
-
-    }
-
     @Override
     public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
-        return this.genBufferedReader(this.getClass()
-                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + num + FileManagerImpl.EXERCISE_EXT));
+        return new BufferedReader(new InputStreamReader(this.getClass()
+                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + num + FileManagerImpl.EXERCISE_EXT)));
     }
 
     @Override

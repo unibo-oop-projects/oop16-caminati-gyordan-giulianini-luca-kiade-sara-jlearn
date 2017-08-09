@@ -19,15 +19,12 @@ import com.jlearn.controller.exercise.ParserImpl;
 import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.model.checker.UnitChecker;
-import com.jlearn.model.checker.UnitCheckerImpl;
 import com.jlearn.model.exercises.CompleteExerciseBuilder;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.MultiExerciseBuilder;
 import com.jlearn.model.exercises.TrueFalseExerciseBuilder;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.exercises.UnitImpl;
-import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -49,6 +46,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private final TimerAgentImpl  agentTimer;
     private final AudioAgentImpl  agentAudio;
 
+    private static final String COMPLETE_QUESTION_REGEX = ",";
+
     private Unit unit;
 
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
@@ -69,7 +68,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.agentTimer = new TimerAgentImpl(0, "AudioAgent");
+        this.agentTimer = new TimerAgentImpl(10, "AudioAgent");
+        this.startTimer();
+        this.pauseTimer();
         this.agentTimer.attacheController(this);
 
     }
@@ -181,7 +182,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             this.strangeExp();
         }
         this.agentTimer.changeStartTime(100);
-        this.startTimer();
+
+        this.resumeTimer();
+
     }
 
     private UnitImpl initUnit(final ParserImpl pars) {
@@ -281,69 +284,87 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         // LOG.debug(mappaOut);
+
         this.pauseTimer();
-        final UnitChecker checker;
 
-        final List<List<?>> listAns1 = new ArrayList<>();
-        this.pars.exerciseSequence().forEach(exTipe -> {
+        // final UnitChecker checker;
 
-            switch (exTipe) {
-            case AUDIO:
-                listAns1.add(mappaOut.get(exTipe)
-                        .stream()
-                        .map(x -> Optional.of((Boolean) x))
-                        .collect(Collectors.toList()));
-                break;
+        final List<List<?>> listAns = new ArrayList<>();
 
-            case TRUE_FALSE:
-                listAns1.add(
-                        mappaOut.get(exTipe)
-                                .stream()
-                                .map(x -> Optional.of((Boolean) x))
-                                .collect(Collectors.toList()));
-                break;
+        try {
 
-            case MULTI:
-                listAns1.add(
-                        mappaOut.get(exTipe)
-                                .stream()
-                                .map(v -> v == null
-                                        ? this.unit.getExercisesByType(exTipe).get(0).getNullValue()
-                                        : v)
-                                .collect(Collectors.toList()));
-                break;
+            this.pars.exerciseSequence().forEach(exTipe -> {
 
-            case COMPLETE:
+                switch (exTipe) {
+                case AUDIO:
+                    listAns.add(mappaOut.get(exTipe)
+                            .stream()
+                            .map(answ -> Optional.of((Boolean) answ))
+                            .collect(Collectors.toList()));
+                    break;
 
-                final List<String[]> v = mappaOut.get(exTipe)
-                        .stream()
-                        .map(x -> ((String) x).split(","))
-                        .collect(Collectors.toList());
+                case TRUE_FALSE:
+                    listAns.add(
+                            mappaOut.get(exTipe)
+                                    .stream()
+                                    .map(answ -> Optional.of((Boolean) answ))
+                                    .collect(Collectors.toList()));
+                    break;
 
-                final List<String> lis = new ArrayList<>();
-                for (final String[] arr : v) {
-                    for (final String str : arr) {
-                        lis.add(str);
+                case MULTI:
+                    listAns.add(
+                            mappaOut.get(exTipe)
+                                    .stream()
+                                    .map(answ -> answ == null
+                                            ? this.unit.getExercisesByType(exTipe).get(0).getNullValue()
+                                            : answ)
+                                    .collect(Collectors.toList()));
+                    break;
+
+                case COMPLETE:
+
+                    final List<String[]> listUserAnsw = mappaOut.get(exTipe)
+                            .stream()
+                            .map(answ -> ((String) answ).split(COMPLETE_QUESTION_REGEX))
+                            .collect(Collectors.toList());
+
+                    final List<?> listAnsw = this.unit.getExercisesByType(exTipe).get(0).getAnswers();
+
+                    for (int i = 0; i < listAnsw.size(); i++) {
+                        final int x = ((List<?>) listAnsw.get(i)).size();
+                        final int v = listUserAnsw.get(i).length;
+                        if (((List<?>) listAnsw.get(i)).size() != listUserAnsw.get(i).length) {
+                            throw new IllegalArgumentException("Invalid input from view");
+                        }
                     }
 
+                    final List<String> lisSplittedAnsw = new ArrayList<>();
+                    for (final String[] arrAnsw : listUserAnsw) {
+                        for (final String splittedAnsw : arrAnsw) {
+                            lisSplittedAnsw.add(splittedAnsw);
+                        }
+
+                    }
+
+                    listAns.add(lisSplittedAnsw);
+                    break;
+
+                default:
+                    LOG.warn("Enter in switch defaul case Possible Error");
+                    break;
                 }
 
-                listAns1.add(lis);
-                break;
+            });
 
-            default:
-                break;
-            }
+        } catch (final IllegalArgumentException e) {
+            LOG.debug("Wrong input exercice form user");
+            this.showPopUp("Complete section error", "Enter the correct number of answers", Duration.LONG,
+                    NotificationType.WARNING, null);
+        }
 
-        });
-
-        checker = new UnitCheckerImpl(this.unit, listAns1, 10,
-                Levels.EASY);
-
-        System.out.println(checker.totalAnswersByResult(
-                com.jlearn.model.checker.Checker.Result.RIGHT_ANSWER));
-        System.out.println(checker.totalAnswersByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
-        System.out.println(checker.totalAnswersByResult(com.jlearn.model.checker.Checker.Result.NULL_ANSWER));
+        // checker = new UnitCheckerImpl(this.unit, listAns,
+        // this.agentTimer.getTimerRemainingTime(),
+        // Levels.EASY);
 
     }
 

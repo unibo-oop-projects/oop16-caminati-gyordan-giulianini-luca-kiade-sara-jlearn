@@ -10,10 +10,10 @@
 *AMFVDTRHTY #A#B#C#D #+C 
 *E4BTGQE #A#B#C#D # C+
 -----------MULTI--------------
-*CDAT,Caterpillar_____Inc #  VVV+
-*CSASC, _____ Systems______Inc		#  CCC+ 
+*CDAT,Caterpillar_____Inc #  VVV+ 
+*CSASC, _____ Systems______Inc		#  CCC+  #  VsVV+
 *CAVX,Chevron_____Corp		#  BBBB+
-*DXD,______ E I De Nemours_______& Co		#  GGGG+  
+*DXD,______ E I De Nemours_______& Co		#  GGGG+  #  sVsVV+
 *CVXD,Chevron_____Corp		#  DDDD+
 -----------COMPLETE--------------
 *StocGk Name,Company Name 	#V+
