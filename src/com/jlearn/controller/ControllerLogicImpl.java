@@ -37,10 +37,10 @@ public class ControllerLogicImpl implements ControllerLogic {
     private static final int MIN_AGE = 1;
 
     private final Set<UIStatistics> uisStatistic;
-    private final FileManager       fileManager;
-    private final Set<UIMenu>       uisMenu;
+    private final FileManager fileManager;
+    private final Set<UIMenu> uisMenu;
 
-    private Image  im;
+    private Image im;
     private String actualNickname;
 
     /**
@@ -138,7 +138,7 @@ public class ControllerLogicImpl implements ControllerLogic {
                 this.uisMenu.forEach((jfxcontroller) -> {
                     try {
                         if (new File(
-                                element.getAbsolutePath() + FileManagerImpl.PATH_SEP + FileManager.SAVE_IMG_NAME)
+                                element.getAbsolutePath() + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME)
                                         .exists()) {
                             this.changeListUser(element.getName(), this.fileManager.readImage(element.getName()));
 
@@ -303,7 +303,7 @@ public class ControllerLogicImpl implements ControllerLogic {
 
                     this.clearListPlayer();
                     this.readAllUser(FileManagerImpl.getDefPathUser()
-                            .toString() + FileManagerImpl.PATH_SEP);
+                            .toString() + FileManager.PATH_SEP);
 
                     this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
 
@@ -334,7 +334,7 @@ public class ControllerLogicImpl implements ControllerLogic {
         final User user = this.readUserFile(nickname);
         this.actualNickname = user.getNickname();
 
-        if (new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+        if (new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
                 + FileManager.SAVE_IMG_NAME).exists()) {
             try {
                 this.im = this.fileManager.readImage(nickname);
@@ -362,7 +362,7 @@ public class ControllerLogicImpl implements ControllerLogic {
     @Override
     public void deletePlayer(final String nickname) {
         final File dir = new File(FileManagerImpl.getDefPathUser()
-                .toString() + FileManagerImpl.PATH_SEP + nickname);
+                .toString() + FileManager.PATH_SEP + nickname);
 
         try {
             this.fileManager.cancelDirectory(dir);
@@ -375,7 +375,7 @@ public class ControllerLogicImpl implements ControllerLogic {
 
         this.clearListPlayer();
         this.readAllUser(FileManagerImpl.getDefPathUser()
-                .toString() + FileManagerImpl.PATH_SEP);
+                .toString() + FileManager.PATH_SEP);
         this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManager.DEFAULT_IMG_NAME));
         this.upViewPersonStats(new UserImpl("", "", "", 0, "", ""), "");
         this.actualNickname = "";
