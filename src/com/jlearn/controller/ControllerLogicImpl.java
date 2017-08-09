@@ -39,8 +39,9 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private static final int        NUMBER_LENGTH    = 10;
     private static ControllerLogic  controllerLogicObj;
     private final Set<UIStatistics> uisStatistic;
-    private final FileManager       fileManager;
-    private final Set<UIMenu>       uisMenu;
+
+    private final FileManager fileManager;
+    private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
     private Image      im;

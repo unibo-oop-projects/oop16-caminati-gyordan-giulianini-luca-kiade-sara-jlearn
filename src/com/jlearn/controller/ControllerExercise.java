@@ -43,7 +43,7 @@ public interface ControllerExercise {
 
     /**
      * Start {@link TimerAgentImpl} and initialize it.
-     * 
+     *
      */
     void startTimer();
 
@@ -80,6 +80,7 @@ public interface ControllerExercise {
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.
+     * @return the index of wrong answer.
      */
-    void getViewModule(Map<ExerciseType, List<?>> mappaOut);
+    List<Integer> getViewModule(Map<ExerciseType, List<?>> mappaOut);
 }

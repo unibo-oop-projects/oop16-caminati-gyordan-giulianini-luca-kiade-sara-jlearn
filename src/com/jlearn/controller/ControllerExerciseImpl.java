@@ -282,8 +282,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     @Override
-    public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
+    public List<Integer> getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         // LOG.debug(mappaOut);
+
+        final List<Integer> answerErrorPos = new ArrayList<>();
 
         this.pauseTimer();
 
@@ -333,9 +335,13 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     for (int i = 0; i < listAnsw.size(); i++) {
                         final int x = ((List<?>) listAnsw.get(i)).size();
                         final int v = listUserAnsw.get(i).length;
+
                         if (((List<?>) listAnsw.get(i)).size() != listUserAnsw.get(i).length) {
-                            throw new IllegalArgumentException("Invalid input from view");
+                            answerErrorPos.add(i);
                         }
+                    }
+                    if (!answerErrorPos.isEmpty()) {
+                        throw new IllegalArgumentException("Invalid input from view");
                     }
 
                     final List<String> lisSplittedAnsw = new ArrayList<>();
@@ -356,16 +362,21 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             });
 
+            this.uiExercise.forEach((jfxcontroller) -> {
+                jfxcontroller.resetScreen();
+            });
+
         } catch (final IllegalArgumentException e) {
             LOG.debug("Wrong input exercice form user");
             this.showPopUp("Complete section error", "Enter the correct number of answers", Duration.LONG,
                     NotificationType.WARNING, null);
+
         }
 
         // checker = new UnitCheckerImpl(this.unit, listAns,
         // this.agentTimer.getTimerRemainingTime(),
         // Levels.EASY);
-
+        return answerErrorPos;
     }
 
     @Override
