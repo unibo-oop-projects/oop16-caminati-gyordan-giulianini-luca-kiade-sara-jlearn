@@ -39,7 +39,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private final Set<UIStatistics> uisStatistic;
     private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
-    // private final AudioAgent aud;
 
     private Image im;
     private String actualNickname;

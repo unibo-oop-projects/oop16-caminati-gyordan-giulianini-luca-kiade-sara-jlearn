@@ -1,5 +1,11 @@
 package com.jlearn.model.users;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.jlearn.model.utilities.Levels;
+
 /**
  *
  * This class stores user's information.
@@ -7,16 +13,14 @@ package com.jlearn.model.users;
  */
 public class UserImpl implements User {
 
-    /**
-     *
-     */
     private static final long serialVersionUID = 1L;
-    private final String      name;
-    private final String      surname;
-    private final String      nickname;
-    private final int         age;
-    private final String      email;
-    private final String      tel;
+    private final String name;
+    private final String surname;
+    private final String nickname;
+    private final int age;
+    private final String email;
+    private final String tel;
+    private final Map<Levels, Integer> reachedUnit;
 
     /**
      *
@@ -41,6 +45,8 @@ public class UserImpl implements User {
         this.age = age;
         this.tel = tel;
         this.email = email;
+        this.reachedUnit = new HashMap<>();
+        Arrays.asList(Levels.values()).stream().forEach(x -> this.reachedUnit.put(x, 0));
     }
 
     @Override
@@ -77,6 +83,18 @@ public class UserImpl implements User {
     public String getTel() {
 
         return this.tel;
+    }
+
+    @Override
+    public int getReachedUnitID(final Levels level) {
+
+        return this.reachedUnit.get(level);
+    }
+
+    @Override
+    public void incrementReachedUnit(final Levels level) {
+        final int currentUnit = this.getReachedUnitID(level);
+        this.reachedUnit.put(level, currentUnit + 1);
     }
 
 }

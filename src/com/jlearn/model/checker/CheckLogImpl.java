@@ -12,6 +12,10 @@ import com.jlearn.model.checker.Checker.Result;
  *
  */
 public class CheckLogImpl implements CheckLog {
+    /**
+     *
+     */
+    private static final long serialVersionUID = 5781585993112827730L;
     private final Map<Integer, Checker.Result> log;
 
     /**
