@@ -11,6 +11,7 @@ import com.jlearn.view.screens.abstracts.AbstractTheoryScreenController;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
@@ -79,4 +80,9 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
         this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
     // ################################################ TO CONTROLLER ###############################################
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
+    }
 }

@@ -25,22 +25,6 @@ public final class ListViewOperations {
     }
 
     /**
-     * Set the handlers on the {@link JFXListView}.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     */
-    public static void setTrueFalseBehaviour(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
-            if (t.getText().equals("F")) {
-                t.setText("T");
-            } else {
-                t.setText("F");
-            }
-        }));
-    }
-
-    /**
      * Takes a {@link List} and fills the {@link JFXListView} consuming it.
      *
      * @param listView
@@ -55,9 +39,12 @@ public final class ListViewOperations {
         if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
             throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
         } else {
-            listView.getItems().stream().map(t -> (Label) t.getCenter()).forEach(k -> {
-                k.setText(list.remove(0));
-            });
+            listView.getItems()
+                    .stream()
+                    .map(t -> (Label) t.getCenter())
+                    .forEach(k -> {
+                        k.setText(list.remove(0));
+                    });
         }
     }
 
@@ -77,9 +64,12 @@ public final class ListViewOperations {
         if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
             throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
         } else {
-            listView.getItems().stream().map(t -> (JFXComboBox<String>) t.getRight()).forEach(k -> {
-                k.getItems().setAll(list.remove(0));
-            });
+            listView.getItems()
+                    .stream()
+                    .map(t -> (JFXComboBox<String>) t.getRight())
+                    .forEach(k -> {
+                        k.getItems().setAll(list.remove(0));
+                    });
         }
     }
 

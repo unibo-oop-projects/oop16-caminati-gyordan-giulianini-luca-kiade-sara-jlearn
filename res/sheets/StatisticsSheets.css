@@ -60,9 +60,6 @@
 	-fx-background-image: url('/images/Person.png');
 	-fx-background-repeat: no-repeat;
 	-fx-background-size: cover;
-	-fx-border-color: #424242;
-    -fx-padding: 5 20 5 5;
-    -fx-spacing: 5;
 }
 #webCamButton {
 	-fx-background-radius: 40;
@@ -70,9 +67,14 @@
 	-fx-translate-x: 20;
 }
 
-
 #personHeader{
 	-fx-background-image: url('/images/stats.png');
 	-fx-background-repeat: no-repeat;
 	-fx-background-size: cover;
+}
+
+#paneImageView{
+	-fx-border-color: #424242;
+	-fx-border-width: 5;
+	-fx-padding: 5;
 }

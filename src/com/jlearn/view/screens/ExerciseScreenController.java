@@ -8,13 +8,11 @@ import java.util.Map;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
-import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.controls.JFXTabPane;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.SimpleTimerImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.factories.ListViewOperations;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -22,6 +20,7 @@ import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -51,8 +50,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXScrollPane scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
-    @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
     private Lcd timer;
@@ -60,7 +57,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
     private final ControllerExercise controller;
-    private int listViewSize;
 
     /**
      * The constructor of the controller.
@@ -96,45 +92,11 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.tabChangedListener();
     }
 
-    private void resetScreen() {
-        ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
-        ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
-        ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
-        ListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
-
-        // this.tabPane.setDisable(true);
-        this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
-    }
-
-    private void addElemToListView(final int elemNumber) {
-        if (this.listViewSize < elemNumber) {
-            // BUILDING THE LISTVIEWS
-            ListViewFactory.addElemToListView(this.trueFalseListView, elemNumber - this.listViewSize,
-                    ExerciseType.TRUE_FALSE);
-            ListViewFactory.addElemToListView(this.multiListView, elemNumber - this.listViewSize, ExerciseType.MULTI);
-            ListViewFactory.addElemToListView(this.compListView, elemNumber - this.listViewSize, ExerciseType.COMPLETE);
-            ListViewFactory.addElemToListView(this.audioListView, elemNumber - this.listViewSize, ExerciseType.AUDIO);
-            // SETTING LISTVIEW BEHAVIOUR
-            ListViewFactory.setTrueFalseBehaviour(this.trueFalseListView);
-            ListViewFactory.setTrueFalseBehaviour(this.audioListView);
-            this.listViewSize = elemNumber;
-            this.refreshListView();
-        } else if (this.listViewSize > elemNumber) {
-            final int base = this.trueFalseListView.getItems().size();
-            this.trueFalseListView.getItems().remove(base - elemNumber, base);
-            this.audioListView.getItems().remove(base - elemNumber, base);
-            this.multiListView.getItems().remove(base - elemNumber, base);
-            this.compListView.getItems().remove(base - elemNumber, base);
-            this.listViewSize = elemNumber;
-            this.refreshListView();
-        }
-
-    }
-
     // ################################################ TO CONTROLLER ###############################################
 
     private void tabChangedListener() {
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
             if (this.tabPane.getTabs().get(3).equals(newValue) && !oldValue.equals(newValue)) {
                 this.playPauseAudioExercise();
             } else if (this.tabPane.getTabs().get(3).equals(oldValue) && !newValue.equals(oldValue)) {
@@ -145,6 +107,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     private void onActionDrawerListView() {
         this.getDrawerListView().setOnMouseClicked(t -> {
+            this.playAudio(SoundFX.SELECT_LVL);
             final String tmp = this.getDrawerListView().getSelectionModel().getSelectedItem().getText();
             this.environment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM, NotificationType.INFO,
                     null);
@@ -173,6 +136,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @FXML
     private void sendDataToConroller(final ActionEvent event) { // NOPMD
+        this.playAudio(SoundFX.SELECT_LVL);
         final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
         mappaOut.put(ExerciseType.TRUE_FALSE,
                 ListViewOperations.readListView(this.trueFalseListView, ExerciseType.TRUE_FALSE));
@@ -200,13 +164,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     // ############################################## FROM CONTROLLER #############################################
-
-    private void refreshListView() {
-        this.scrollTrueFalse.setContent(this.trueFalseListView);
-        this.scrollMultiple.setContent(this.multiListView);
-        this.scrollComplete.setContent(this.compListView);
-        this.scrollAudio.setContent(this.audioListView);
-    }
 
     @Override
     public void updateTimerView(final TimerEventImpl ev) {
@@ -237,6 +194,20 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         ListViewOperations.fillQuestionListView(this.audioListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
         ListViewOperations.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
+    }
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
+    }
+
+    @Override
+    public void resetScreen() {
+        ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
+        ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
+        ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
+        ListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
+        this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }
 
 }

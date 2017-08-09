@@ -1,5 +1,6 @@
 package com.jlearn.view.ui;
 
+import com.jfoenix.controls.JFXListView;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.utilities.NotificationType;
@@ -31,6 +32,11 @@ public interface UIExercise {
      *            the {@link QuestionToView} data structure.
      */
     void setViewModule(QuestionToView dataOutToView);
+
+    /**
+     * Reset the {@link JFXListView}.
+     */
+    void resetScreen();
 
     /**
      * Show a popup message with title and gravity.

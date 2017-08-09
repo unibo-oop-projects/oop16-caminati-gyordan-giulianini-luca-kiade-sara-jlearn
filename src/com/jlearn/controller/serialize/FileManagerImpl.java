@@ -41,7 +41,7 @@ public final class FileManagerImpl implements FileManager {
     private static final String EXERCISE_EXT    = ".csv";
     private static final String STATS_F         = "Stats.txt";
     private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
-    private static final String STD_DIR_AUD_FX  = "/audioFX";
+    private static final String STD_DIR_AUD_FX  = "/audioFX/";
     private static final String STD_DIR_ES      = "/file/Es";
     private static final String STD_DIR_DEF_IMG = "/images/";
     private static final String IMAGE_FORMAT    = "PNG";
@@ -188,7 +188,7 @@ public final class FileManagerImpl implements FileManager {
      * @return return the {@link String} of media for view..
      */
     public static String getPathAudFx(final SoundFX path) {
-        return STD_DIR_AUD_FX;
+        return STD_DIR_AUD_FX + path.getPath();
     }
 
     /**

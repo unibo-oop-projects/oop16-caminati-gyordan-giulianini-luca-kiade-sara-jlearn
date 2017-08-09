@@ -5,7 +5,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.util.HashSet;
 import java.util.Set;
@@ -13,8 +12,6 @@ import java.util.Set;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.AudioAgentImpl;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
@@ -23,7 +20,6 @@ import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
@@ -37,15 +33,15 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int        MAX_AGE = 120;
-    private static final int        MIN_AGE = 1;
-    private static ControllerLogic  controllerLogicObj;
+    private static final int MAX_AGE = 120;
+    private static final int MIN_AGE = 1;
+    private static ControllerLogic controllerLogicObj;
     private final Set<UIStatistics> uisStatistic;
-    private final FileManager       fileManager;
-    private final Set<UIMenu>       uisMenu;
+    private final FileManager fileManager;
+    private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
 
-    private Image  im;
+    private Image im;
     private String actualNickname;
 
     /**
@@ -59,29 +55,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
-    }
-
-    /**
-     *
-     * @param path
-     *            sdsad
-     */
-    public void stratAudio(final SoundFX path) {
-        AudioAgent aud1;
-        aud1 = new AudioAgentImpl();
-        try {
-
-            aud1.firstTrack(this.getClass()
-                    .getResource(FileManagerImpl.getPathAudFx(path))
-                    .toURI()
-                    .toString());
-            aud1.startPlayer();
-        } catch (final URISyntaxException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-
-        }
-        aud1.startPlayer();
     }
 
     /**
@@ -167,7 +140,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 this.uisMenu.forEach((jfxcontroller) -> {
                     try {
                         if (new File(
-                                element.getAbsolutePath() + FileManagerImpl.PATH_SEP + FileManager.SAVE_IMG_NAME)
+                                element.getAbsolutePath() + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME)
                                         .exists()) {
                             this.changeListUser(element.getName(), this.fileManager.readImage(element.getName()));
 
@@ -275,7 +248,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.showPopUp("No User Selected", "Select a user", Duration.MEDIUM, NotificationType.ERROR, null);
         } else {
             this.activeLoadGif();
-            this.showPopUp("", "Photo is in progress", Duration.MEDIUM, NotificationType.INFO, null);
             new Thread(() -> {
 
                 if (this.fileManager.saveImagefromWebcam(this.actualNickname)) {
@@ -294,11 +266,9 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
                     this.clearListPlayer();
                     this.readAllUser(FileManagerImpl.getDefPathUser()
-                            .toString() + FileManagerImpl.PATH_SEP);
+                            .toString() + FileManager.PATH_SEP);
 
                     this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
-
-                    LOG.debug("Photo taken correctly");
                 } else {
 
                     this.showPopUp("Webcam error", "Error whit webcam see log.", Duration.MEDIUM,
@@ -327,7 +297,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
         final User user = this.readUserFile(nickname);
         this.actualNickname = user.getNickname();
 
-        if (new File(FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+        if (new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
                 + FileManager.SAVE_IMG_NAME).exists()) {
             try {
                 this.im = this.fileManager.readImage(nickname);
@@ -355,7 +325,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     @Override
     public void deletePlayer(final String nickname) {
         final File dir = new File(FileManagerImpl.getDefPathUser()
-                .toString() + FileManagerImpl.PATH_SEP + nickname);
+                .toString() + FileManager.PATH_SEP + nickname);
 
         try {
             this.fileManager.cancelDirectory(dir);
@@ -368,7 +338,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
         this.clearListPlayer();
         this.readAllUser(FileManagerImpl.getDefPathUser()
-                .toString() + FileManagerImpl.PATH_SEP);
+                .toString() + FileManager.PATH_SEP);
         this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManager.DEFAULT_IMG_NAME));
         this.upViewPersonStats(new UserImpl("", "", "", 0, "", ""), "");
         this.actualNickname = "";

@@ -3,8 +3,10 @@ package com.jlearn.view.screens;
 import java.io.IOException;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXSnackbar;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -17,6 +19,7 @@ import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.Pair;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;
@@ -26,8 +29,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 /**
@@ -40,6 +48,7 @@ import javafx.stage.Stage;
  *
  */
 public final class MenuScreenController extends AbstractMenuScreenController {
+    private static final long SNACKBAR_DURATION = 3000;
     // ################################################ FXML VAR ###############################################
 
     // ################################################ LOCAL VAR ###############################################
@@ -109,6 +118,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
     }
 
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
+    }
+
     // ################################################ DRAWER ###############################################
     /**
      * Drawer controller for the Drawer.
@@ -121,12 +135,18 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
+        private static final double IMAGE_WIDTH = 150;
+        private static final double IMAGE_HEIGHT = 130;
         // ################################################ FXML VAR ###############################################
         // ################################################ TAB 1 ###############################################
         @FXML
         private Label nameLoginPlayer;
         @FXML
-        private ImageView imageViewSignPlayer;
+        private Pane paneImageView;
+
+        private JFXSnackbar snackBar;
+        @FXML
+        private JFXDrawer personPhotoDrawer;
 
         // ################################################ TAB 2 ###############################################
         @FXML
@@ -135,8 +155,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         private JFXListView<BorderPane> playersListView;
 
         // ################################################ TAB 3 ###############################################
-        @FXML
-        private ImageView imageViewHomePlayer;
         @FXML
         private JFXTextField nameTextField, nicknameTextField, surnameTextField, ageTextField, emailTextField,
                 telephoneTextField;
@@ -170,9 +188,16 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             this.iniListViewSelection();
             // LISTENERS FOR BUTTON DELETE IN LISTVIEW
             this.initPlayerDeleteListViewListeners();
+            // INIT SNACKBAR
+            this.initSnackBar();
         }
 
         // ########################################## TO CONTROLLER ###############################################
+        private void initSnackBar() {
+            this.snackBar = new JFXSnackbar(this.paneImageView);
+            this.paneImageView.setOnMouseClicked(e -> this.webCamPhoto());
+        }
+
         private void iniListViewSelection() {
             this.playersListView.setOnMouseClicked(t -> {
                 if (this.playersListView.getSelectionModel().getSelectedItem() != null) {
@@ -196,9 +221,20 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                     });
         }
 
-        @FXML
         private void webCamPhoto() {
             this.controller.webCamPhoto();
+            this.playAudio(SoundFX.CAMERA);
+        }
+
+        @FXML
+        private void openDrawerPhoto() {
+            this.playAudio(SoundFX.DRAWER);
+            if (this.personPhotoDrawer.isShown()) {
+                this.personPhotoDrawer.close();
+            } else {
+                this.personPhotoDrawer.open();
+                this.snackBar.show("Take Photo", SNACKBAR_DURATION);
+            }
         }
 
         @FXML // NOPMD
@@ -223,8 +259,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
          *            the {@link Image}
          */
         protected void setProfileImageView(final Image image) {
-            this.imageViewHomePlayer.setImage(image);
-            this.imageViewSignPlayer.setImage(image);
+            this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                    new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,
+                            false, false))));
+
         }
 
         /**
@@ -253,6 +292,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
         public void clearListOfPlayers() {
             this.playersListView.getItems().clear();
+        }
+
+        @Override
+        public void playAudio(final SoundFX sound) {
+            this.environment.playAudioFX(sound);
         }
 
     }
