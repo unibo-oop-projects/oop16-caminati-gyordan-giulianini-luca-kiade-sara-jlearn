@@ -24,6 +24,7 @@ import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
@@ -87,6 +88,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
+    private int listViewSize;
 
     /**
      * The constructor of the controller.
@@ -230,6 +232,47 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
                 .forEach(k -> {
                     k.setOnMouseClicked(e -> this.playAudio(SoundFX.SELECTION1));
                 });
+    }
+
+    /**
+     * Add {@link BorderPane} cell to {@link JFXListView}.
+     *
+     * @param elemNumber
+     *            the elem number
+     */
+    protected void addElemToListView(final int elemNumber) {
+        if (this.listViewSize < elemNumber) {
+            // BUILDING THE LISTVIEWS
+            ListViewFactory.addElemToListView(this.trueFalseListView, elemNumber - this.listViewSize,
+                    ExerciseType.TRUE_FALSE);
+            ListViewFactory.addElemToListView(this.multiListView, elemNumber - this.listViewSize, ExerciseType.MULTI);
+            ListViewFactory.addElemToListView(this.compListView, elemNumber - this.listViewSize, ExerciseType.COMPLETE);
+            ListViewFactory.addElemToListView(this.audioListView, elemNumber - this.listViewSize, ExerciseType.AUDIO);
+            // SETTING LISTVIEW BEHAVIOUR
+            this.setTrueFalseBehaviour(this.trueFalseListView);
+            this.setTrueFalseBehaviour(this.audioListView);
+            this.setComboBehaviour(this.multiListView);
+            this.setTextFieldBehaviour(this.compListView);
+
+            this.listViewSize = elemNumber;
+            this.refreshListView();
+        } else if (this.listViewSize > elemNumber) {
+            final int base = this.trueFalseListView.getItems().size();
+            this.trueFalseListView.getItems().remove(base - elemNumber, base);
+            this.audioListView.getItems().remove(base - elemNumber, base);
+            this.multiListView.getItems().remove(base - elemNumber, base);
+            this.compListView.getItems().remove(base - elemNumber, base);
+            this.listViewSize = elemNumber;
+            this.refreshListView();
+        }
+
+    }
+
+    private void refreshListView() {
+        this.scrollTrueFalse.setContent(this.trueFalseListView);
+        this.scrollMultiple.setContent(this.multiListView);
+        this.scrollComplete.setContent(this.compListView);
+        this.scrollAudio.setContent(this.audioListView);
     }
 
     // ############################################## HANDLERS ###################################################
