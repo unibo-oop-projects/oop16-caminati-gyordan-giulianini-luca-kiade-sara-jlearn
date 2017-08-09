@@ -27,6 +27,5 @@ public class ControllerEnvironmentImpl implements ControllerEnvironment {
             e.printStackTrace();
         }
         aud1.startPlayer();
-        aud1.startPlayer();
     }
 }
