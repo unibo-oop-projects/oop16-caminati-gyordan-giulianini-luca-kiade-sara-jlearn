@@ -6,10 +6,12 @@ import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
+import com.jlearn.controller.ControllerEnvironment;
 import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -36,8 +38,8 @@ import javafx.util.Duration;
  *
  */
 public final class FXEnvironment extends Application {
-
-    private static final FXEnvironment SINGLETON = new FXEnvironment();
+    private final ControllerEnvironment controller;
+    private boolean isMuted;
 
     private final ScreenLoader loader;
     private final StackPane mainPane;
@@ -50,7 +52,20 @@ public final class FXEnvironment extends Application {
     private double xOffset;
     private double yOffset;
 
-    private FXEnvironment() {
+    /**
+     * This retur an instance of the environment, it builds so the Stage the Scene, charge all the sheets and set the
+     * main pane.
+     * <p>
+     * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
+     *
+     * @param controller
+     *            the {@link ControllerEnvironment}
+     *
+     */
+
+    public FXEnvironment(final ControllerEnvironment controller) {
+        this.controller = controller;
+
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         this.loader = ScreenLoader.getScreenLoader();
@@ -70,20 +85,27 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
     }
 
-    /**
-     * The getter method for the singleton. This retur an instance of the environment, it builds so the Stage the Scene,
-     * charge all the sheets and set the main pane.
-     * <p>
-     * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
-     *
-     * @return the Fxenviroment
-     */
-    public static FXEnvironment getEnvironment() {
-        return SINGLETON;
-    }
-
     private void chargeSceneSheets(final FXMLScreens screen) {
         this.mainScene.getStylesheets().add(Main.class.getResource(screen.getCssPath()).toString());
+    }
+
+    /**
+     * Play an audio FX.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     */
+    public void playAudioFX(final SoundFX sound) {
+        if (!this.isMuted) {
+            this.controller.playAudio(sound);
+        }
+    }
+
+    /**
+     * Mute/Unmute the audio.
+     */
+    public void muteAudio() {
+        this.isMuted = !this.isMuted;
     }
 
     private void setDrag() {
@@ -139,6 +161,7 @@ public final class FXEnvironment extends Application {
         content.setCache(true);
         content.setCacheHint(CacheHint.SPEED);
         dialog.setOnMouseClicked(ev);
+        this.playAudioFX(SoundFX.POP);
     }
 
     /**
@@ -181,6 +204,7 @@ public final class FXEnvironment extends Application {
             no.notify(notification);
             break;
         }
+        this.playAudioFX(SoundFX.POP);
 
     }
 

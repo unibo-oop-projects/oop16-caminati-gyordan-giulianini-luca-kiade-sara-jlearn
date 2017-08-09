@@ -2,6 +2,7 @@
 
 <?import com.jfoenix.controls.JFXButton?>
 <?import com.jfoenix.controls.JFXDrawer?>
+<?import com.jfoenix.controls.JFXToggleButton?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.ToolBar?>
@@ -9,7 +10,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import org.controlsfx.control.ToggleSwitch?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -17,16 +17,8 @@
          <top>
             <ToolBar cache="true" cacheHint="SPEED" focusTraversable="false" nodeOrientation="RIGHT_TO_LEFT" opacity="0.5" BorderPane.alignment="CENTER">
               <items>
-                  <HBox cache="true" cacheHint="SPEED">
-                     <children>
-                        <JFXButton id="option-button" fx:id="helpButton" cache="true" cacheHint="SPEED" onAction="#handleHelpButton" text="?" />
-                        <ToggleSwitch id="drawer-button" fx:id="buttonCredits" cache="true" cacheHint="SPEED" onMouseClicked="#handleButtonCredits" HBox.hgrow="ALWAYS">
-                           <padding>
-                              <Insets top="4.0" />
-                           </padding>
-                        </ToggleSwitch>
-                     </children>
-                  </HBox>
+                  <JFXToggleButton fx:id="buttonCredits" maxHeight="30.0" onAction="#handleButtonCredits" prefHeight="30.0" />
+                  <HBox cache="true" cacheHint="SPEED" />
               </items>
             </ToolBar>
          </top>
@@ -41,7 +33,7 @@
             </VBox>
          </center>
          <right>
-            <JFXDrawer fx:id="menuDrawer" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" defaultDrawerSize="400.0" direction="RIGHT" resizableOnDrag="true" />
+            <JFXDrawer fx:id="menuDrawer" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" defaultDrawerSize="400.0" direction="RIGHT" maxHeight="550.0" resizableOnDrag="true" />
          </right>
          <opaqueInsets>
             <Insets />

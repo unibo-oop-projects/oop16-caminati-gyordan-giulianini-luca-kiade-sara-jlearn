@@ -42,12 +42,12 @@
    <bottom>
       <BorderPane id="exercise-bar" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
          <center>
-            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="40.0" nodeOrientation="LEFT_TO_RIGHT" />
+            <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" minHeight="48.0" nodeOrientation="LEFT_TO_RIGHT" />
          </center>
       </BorderPane>
    </bottom>
    <center>
-      <JFXTabPane fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane fx:id="tabPane" onMouseClicked="#tabPaneClicked" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>

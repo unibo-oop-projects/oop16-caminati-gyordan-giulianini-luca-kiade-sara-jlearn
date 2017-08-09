@@ -42,7 +42,8 @@
 
 
 #backPane1 {
-	-fx-background-color: rgb(0, 170, 207);
+	/*-fx-background-color: rgb(0, 170, 207);*/
+	-fx-background-color: #1097FF;
 }
 #backPane2 {
 	-fx-background-color: white;
@@ -56,15 +57,24 @@
 }
 
 #personBackgroundImage {
-	-fx-background-image: url('/images/bg4.jpg');
+	-fx-background-image: url('/images/Person.png');
 	-fx-background-repeat: no-repeat;
 	-fx-background-size: cover;
-	-fx-border-color: #424242;
-    -fx-padding: 5 20 5 5;
-    -fx-spacing: 5;
 }
 #webCamButton {
 	-fx-background-radius: 40;
 	-fx-background-color: yellow;
 	-fx-translate-x: 20;
+}
+
+#personHeader{
+	-fx-background-image: url('/images/stats.png');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+
+#paneImageView{
+	-fx-border-color: #424242;
+	-fx-border-width: 5;
+	-fx-padding: 5;
 }

@@ -4,19 +4,11 @@
 	-fx-background-size: cover;
 	-fx-border-color: #424242;
     -fx-border-width: 5px;
-    -fx-padding: 5 20 5 5;
+    -fx-padding: 5 5 5 5;
     -fx-spacing: 5;
 }
 #shadowMenu {
 	-fx-background-color: rgba(0,0,0,0.5); 
-}
-
-#option-button:hover {
-	-fx-rotate: 45;
-	-fx-text-fill: #FF5722;
-}
-
-#drawer-button {
 }
 
 #jfx-slider-style > .thumb {
@@ -31,11 +23,25 @@
     -fx-stroke: blue;
     -fx-font-size: 10.0;
 }
+
 #jfx-slider-style {
     -fx-background-color: transparent;
 }
+
 #popup-box {
     -fx-background-color: transparent ;
     -fx-padding: -10;
     -fx-background-radius: 20;
+}
+.jfx-snackbar-content {
+    -fx-background-color: rgba(0,0,0,0.5);
+    -fx-background-radius: 10;
+}
+
+.jfx-snackbar-toast {
+    -fx-text-fill: WHITE;
+}
+
+.jfx-snackbar-action {
+    -fx-text-fill: #ff4081;
 }

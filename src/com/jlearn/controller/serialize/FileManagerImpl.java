@@ -23,6 +23,7 @@ import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.users.User;
+import com.jlearn.view.utilities.SoundFX;
 
 import javafx.scene.image.Image;
 import javafx.scene.media.Media;
@@ -30,7 +31,7 @@ import javafx.scene.media.Media;
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
-public class FileManagerImpl implements FileManager {
+public final class FileManagerImpl implements FileManager {
 
     private static final String STD_NAME_DIR_UT = "Jlearn";
     private static final String HOME            = "user.home";
@@ -40,16 +41,31 @@ public class FileManagerImpl implements FileManager {
     private static final String EXERCISE_EXT    = ".csv";
     private static final String STATS_F         = "Stats.txt";
     private static final String STD_DIR_ES_AUD  = "/file/audio/Es";
+    private static final String STD_DIR_AUD_FX  = "/audioFX/";
     private static final String STD_DIR_ES      = "/file/Es";
     private static final String STD_DIR_DEF_IMG = "/images/";
     private static final String IMAGE_FORMAT    = "PNG";
+    private static FileManager  fileManagerObj;
     private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
+
+    private FileManagerImpl() {
+        LOG.setLevel(Level.OFF);
+    }
 
     /**
      *
+     * @return The only instance of {@link FileManagerImpl}.
      */
-    public FileManagerImpl() {
-        LOG.setLevel(Level.OFF);
+
+    public static FileManager getInstance() {
+
+        synchronized (FileManagerImpl.class) {
+            if (fileManagerObj == null) {
+
+                fileManagerObj = new FileManagerImpl();
+            }
+        }
+        return fileManagerObj;
     }
 
     @Override
@@ -164,6 +180,15 @@ public class FileManagerImpl implements FileManager {
      */
     public static String getPathAud(final String num) {
         return STD_DIR_ES_AUD + num + AUD_EXT;
+    }
+
+    /**
+     * @param path
+     *            the media name.
+     * @return return the {@link String} of media for view..
+     */
+    public static String getPathAudFx(final SoundFX path) {
+        return STD_DIR_AUD_FX + path.getPath();
     }
 
     /**

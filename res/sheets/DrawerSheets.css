@@ -19,3 +19,23 @@
 #imageViewProfile {
 	-fx-border-color: black;
 }
+
+
+#headerPlayers {
+	-fx-background-image: url('/images/Player.png');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+#drawerBackgroundImage {
+	-fx-background-image: url('/images/shooter.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+#signInBackgroundImage {
+	-fx-background-image: url('/images/SignIn-background.jpg');
+	-fx-background-repeat: no-repeat;
+	-fx-background-size: cover;
+}
+#drawerBackgroundBottom {
+	-fx-image: url('/images/ProfileLoader.gif');
+}

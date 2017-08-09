@@ -10,6 +10,7 @@ import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
@@ -17,8 +18,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Pane;
 
 /**
  * Theory controller for the Theory.
@@ -95,10 +100,10 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
      * Person Controller for {@link FXML}.
      */
     public class PersonScreenController extends AbstractPersonScreenController {
+        private static final double IMAGE_WIDTH = 150;
+        private static final double IMAGE_HEIGHT = 130;
         @FXML
-        private AnchorPane mainPersonPane; // NOPMD
-        @FXML
-        private ImageView imageViewPerson; // NOPMD
+        private Pane paneImageView;
         @FXML
         private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone, nicknamePhotoImage; // NOPMD
 
@@ -151,9 +156,22 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
          *            the {@link Image}
          */
         public void setProfileImageView(final Image image) {
-            this.imageViewPerson.setImage(image);
+            this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                    new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,
+                            false, false))));
         }
         // ############################################ TO CONTROLLER ############################################
+
+        @Override
+        public void playAudio(final SoundFX sound) {
+            this.environment.playAudioFX(sound);
+        }
+    }
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
     }
 
 }

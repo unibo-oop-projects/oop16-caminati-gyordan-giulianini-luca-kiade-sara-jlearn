@@ -1,10 +1,10 @@
 package com.jlearn.controller;
 
-import com.jlearn.controller.exercise.TimerAgent;
-import com.jlearn.controller.exercise.TimerEvent;
+import com.jlearn.controller.exercise.TimerAgentImpl;
+import com.jlearn.controller.exercise.TimerEventImpl;
 
 /**
- * Pattern Observer for the {@link TimerAgent}.
+ * Pattern Observer for the {@link TimerAgentImpl}.
  *
  */
 public interface UpdatableUi {
@@ -12,7 +12,7 @@ public interface UpdatableUi {
      * Notify changed time.
      *
      * @param ev
-     *            the {@link TimerEvent}.
+     *            the {@link TimerEventImpl}.
      */
-    void timerChanged(TimerEvent ev);
+    void timerChanged(TimerEventImpl ev);
 }

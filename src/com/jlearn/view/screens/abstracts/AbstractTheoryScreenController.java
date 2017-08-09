@@ -20,6 +20,7 @@ import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 import com.sun.xml.internal.ws.api.pipe.Engine;
@@ -107,11 +108,13 @@ public abstract class AbstractTheoryScreenController {
     @FXML
     public void initialize() {
         // INIT GRAPHICS
-        this.initGraphics();
+        this.initButtons();
         // INIT THE HAMBURGER TRANSITION
         this.initHamburgerTransition();
         // INIT POPUP
         this.initPopup();
+        // TAB PANE SELECTED
+        this.initTabPane();
         // INIT LISTVIEW AND DRAWER
         this.initDrawerListView();
         // INIT THE BROWSER
@@ -119,11 +122,8 @@ public abstract class AbstractTheoryScreenController {
     }
 
     // ################################################ INIT ###################################################
-    private void initGraphics() {
-        // TABS
-        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_QUILT, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.HEARING, IconDim.MEDIUM));
+    private void initButtons() {
+
         // MENU BUTTON
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
@@ -136,6 +136,10 @@ public abstract class AbstractTheoryScreenController {
 
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.THEORY);
+        this.menuButton.setOnMouseClicked(e -> {
+            this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
+        });
         // ACTION HANDLER
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
@@ -186,6 +190,9 @@ public abstract class AbstractTheoryScreenController {
             this.envirolment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
@@ -198,6 +205,7 @@ public abstract class AbstractTheoryScreenController {
         } else {
             this.drawerLevels.close();
         }
+        this.playAudio(SoundFX.DRAWER);
     }
 
     @FXML
@@ -215,10 +223,22 @@ public abstract class AbstractTheoryScreenController {
         if (event.getButton().equals(MouseButton.SECONDARY)) {
             this.mainBorderPanel.setTop(this.toolbarBorder);
             fade.play();
+            this.playAudio(SoundFX.SELECTION1);
         } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
             this.mainBorderPanel.setTop(null);
             fade.play();
+            this.playAudio(SoundFX.SELECTION2);
         }
+    }
+
+    private void initTabPane() {
+        // TABS
+        this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_QUILT, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.HEARING, IconDim.MEDIUM));
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
+        });
     }
 
     // ########################################### GETTERS AND ABSTRACT ###########################################
@@ -239,5 +259,14 @@ public abstract class AbstractTheoryScreenController {
     public WebEngine getEngine() {
         return this.engine;
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 
 }

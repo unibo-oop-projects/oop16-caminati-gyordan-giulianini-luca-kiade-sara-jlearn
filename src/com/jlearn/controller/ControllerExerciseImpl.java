@@ -2,24 +2,32 @@ package com.jlearn.controller;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.Reader;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
-import org.apache.commons.csv.CSVFormat;
-import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.TimerAgent;
-import com.jlearn.controller.exercise.TimerEvent;
-import com.jlearn.controller.serialize.FileManager;
+import com.jlearn.controller.exercise.AudioAgentImpl;
+import com.jlearn.controller.exercise.ParserImpl;
+import com.jlearn.controller.exercise.TimerAgentImpl;
+import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.model.checker.UnitChecker;
+import com.jlearn.model.checker.UnitCheckerImpl;
+import com.jlearn.model.exercises.CompleteExerciseBuilder;
+import com.jlearn.model.exercises.Exercise;
+import com.jlearn.model.exercises.MultiExerciseBuilder;
+import com.jlearn.model.exercises.TrueFalseExerciseBuilder;
+import com.jlearn.model.exercises.Unit;
+import com.jlearn.model.exercises.UnitImpl;
+import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -34,20 +42,19 @@ import javafx.event.EventHandler;
 /**
  * Exercises controller,controls timer and other features.
  */
-public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
+public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
     private final Set<UITheory>   uiTheory;
-    private TimerAgent            agentTimer;
-    private final AudioAgent      agentAudio;
-    private final FileManager     fileManager;
-    private static final Logger   LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final TimerAgentImpl  agentTimer;
+    private final AudioAgentImpl  agentAudio;
 
-    private static final String ANSWER_REGEX   = "+";
-    private static final String QUESTION_REGEX = "*";
-    private static final char   WORD_REGEX     = '#';
+    private Unit unit;
 
-    private static final String EXERCISE_DELIMITER = "-";
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+
+    private static ControllerExercise controllerExObj;
+    private final ParserImpl          pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -55,16 +62,31 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
      * @throws IOException
      *             Input/Output Exception
      */
-    public ControllerExerciseImpl() {
+    private ControllerExerciseImpl() {
         // LOG.setLevel(Level.OFF);
-        this.agentAudio = new AudioAgent();
-        this.fileManager = new FileManagerImpl();
-        this.fileManager.constructDirApp();
+
+        this.agentAudio = new AudioAgentImpl();
+
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.agentTimer = new TimerAgent(100, "Timer");
+        this.agentTimer = new TimerAgentImpl(0, "AudioAgent");
         this.agentTimer.attacheController(this);
-        this.agentTimer.start();
+
+    }
+
+    /**
+     *
+     * @return The only instance of {@link ControllerExercise}
+     */
+    public static ControllerExercise getInstance() {
+
+        synchronized (ControllerExerciseImpl.class) {
+            if (controllerExObj == null) {
+
+                controllerExObj = new ControllerExerciseImpl();
+            }
+        }
+        return controllerExObj;
     }
 
     @Override
@@ -90,7 +112,7 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
     }
 
     @Override
-    public void timerChanged(final TimerEvent ev) {
+    public void timerChanged(final TimerEventImpl ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
 
     }
@@ -127,58 +149,27 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
         LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
 
-        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
-
-            final List<String> listaRisp = new ArrayList<>();
-            final List<String> listaDom = new ArrayList<>();
+        try {
+            this.initAudio(selectedIndex);
+            this.pars.inizializeParser(selectedIndex);
             final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
-            final List<String> listaRispPoss = new ArrayList<>();
-            final List<List<String>> listaCombo = new ArrayList<>();
 
-            for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX)
-                    .parse(reader)) {
-                listaRisp.add(QUESTION_REGEX);
-                for (final String field : record) {
+            // PREPARO MAPPA PER NINI
+            this.pars.forEachRemaining(exercise -> {
+                mapViewDom.put(exercise.getX(),
+                        exercise.getY().stream().map(pair -> pair.getX()).collect(Collectors.toList()));
+            });
 
-                    if (field.contains(EXERCISE_DELIMITER)) {
+            this.unit = this.initUnit(this.pars);
 
-                        if (ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER, "")).equals(ExerciseType.AUDIO)) {
-                            this.initAudio(selectedIndex);
-                        }
-                        this.setMapDom(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER, "")), mapViewDom,
-                                listaDom,
-                                listaRisp);
-
-                        listaDom.clear();
-                        listaRisp.clear();
-
-                    } else {
-                        if (field.contains(QUESTION_REGEX)) {
-                            if (!listaRispPoss.isEmpty()) {
-                                listaCombo.add(new ArrayList<>(listaRispPoss));
-                                listaRispPoss.clear();
-                            }
-
-                            listaDom.add(field.replace(QUESTION_REGEX, "")
-                                    .trim());
-
-                        } else if (field.contains(ANSWER_REGEX)) {
-                            listaRisp.add(field.replace(ANSWER_REGEX, "")
-                                    .trim());
-                        } else {
-                            listaRispPoss.add(field.trim());
-                        }
-                    }
-                }
-
-            }
-
-            System.out.println(mapViewDom);
             Platform.runLater(() -> this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
-                    .setViewModule(QuestionToView.getQuestionToView(mapViewDom, listaCombo,
+                    .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
+                            this.pars.getMultiExRisp(),
                             mapViewDom.values().iterator().next().size()))));
 
-        } catch (final FileNotFoundException e) {
+        } catch (
+
+        final FileNotFoundException e) {
             this.fileNotFoundExp();
             LOG.error("File csv not found! :", e);
         } catch (final IOException e) {
@@ -189,6 +180,74 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
             LOG.error("Strange Error! :", e);
             this.strangeExp();
         }
+        this.agentTimer.changeStartTime(100);
+        this.startTimer();
+    }
+
+    private UnitImpl initUnit(final ParserImpl pars) {
+
+        final CompleteExerciseBuilder complBuilder = new CompleteExerciseBuilder();
+        final MultiExerciseBuilder multiBuilder = new MultiExerciseBuilder();
+
+        final TrueFalseExerciseBuilder trufalBuilder = new TrueFalseExerciseBuilder();
+        final TrueFalseExerciseBuilder audBuilder = new TrueFalseExerciseBuilder();
+        final List<Exercise<?>> listEs = new ArrayList<>();
+
+        pars.resetIterator();
+        // Pair<ExerciseType, List<Pair<String, List<String>>>>)
+
+        pars.forEachRemaining(exercise -> {
+
+            final ExerciseType ex = exercise.getX();
+
+            switch (ex) {
+            case AUDIO:
+                // RIGUARDA ORA NON ESISTE TIPO AUDIO
+                exercise.getY().forEach(pair -> {
+                    audBuilder.addQuestion(pair.getX(),
+                            pair.getY()
+                                    .stream()
+                                    .map(answer -> answer.equals("F") ? Optional.of(false) : Optional.of(true))
+                                    .collect(Collectors.toList()));
+                });
+                listEs.add(audBuilder.build());
+                break;
+
+            case COMPLETE:
+
+                exercise.getY().forEach(pair -> {
+                    complBuilder.addQuestion(pair.getX(), pair.getY());
+                });
+
+                listEs.add(complBuilder.build());
+                break;
+
+            case MULTI:
+
+                exercise.getY().forEach(pair -> {
+                    multiBuilder.addQuestion(pair.getX(), pair.getY());
+                });
+
+                listEs.add(multiBuilder.build());
+                break;
+            case TRUE_FALSE:
+
+                exercise.getY().forEach(pair -> {
+                    trufalBuilder.addQuestion(pair.getX(),
+                            pair.getY()
+                                    .stream()
+                                    .map(answer -> answer.equals("F") ? Optional.of(false) : Optional.of(true))
+                                    .collect(Collectors.toList()));
+                });
+                listEs.add(trufalBuilder.build());
+                break;
+            default:
+                LOG.warn("Enter in switch defaul case Possible Error");
+                break;
+            }
+
+        });
+        return new UnitImpl(listEs);
 
     }
 
@@ -197,42 +256,6 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
                 .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
                 .toURI()
                 .toString());
-
-    }
-
-    private void setMapDom(final ExerciseType es, final Map<ExerciseType, List<String>> mapViewDom,
-            final List<String> listaDom,
-            final List<String> listaRisp) {
-        final List<String> risp = new ArrayList<>();
-        listaRisp.remove(listaRisp.lastIndexOf(QUESTION_REGEX));
-        listaRisp.remove(0);
-
-        listaRisp.indexOf(QUESTION_REGEX);
-        mapViewDom.put(es, new ArrayList<>(listaDom));
-
-        for (final String dom : listaDom) {
-            final int i = 0;
-
-            while (i < listaRisp.size()) {
-
-                if (!listaRisp.get(i).equals(QUESTION_REGEX)) {
-                    risp.add(listaRisp.get(i));
-                    listaRisp.remove(i);
-                } else {
-                    listaRisp.remove(i);
-                    break;
-                }
-            }
-            dom.getClass();
-            // consegno ha sara
-            // System.out.println(ExerciseType.values()[es]);
-            // System.out.println(dom);
-            // System.out.println(risp);
-            risp.clear();
-        }
-        // System.out.println("----" + ExerciseType.values()[es]);
-        // System.out.println("----" + listaDom);
-        // System.out.println("----" + listaRisp);
 
     }
 
@@ -257,15 +280,77 @@ public class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     @Override
     public void getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
-        LOG.debug(mappaOut);
-        System.out.println(mappaOut);
-        /// this.uiExercise.forEach(x -> x.resetScreen());
+        // LOG.debug(mappaOut);
+        this.pauseTimer();
+        final UnitChecker checker;
+
+        final List<List<?>> listAns1 = new ArrayList<>();
+        this.pars.exerciseSequence().forEach(exTipe -> {
+
+            switch (exTipe) {
+            case AUDIO:
+                listAns1.add(mappaOut.get(exTipe)
+                        .stream()
+                        .map(x -> Optional.of((Boolean) x))
+                        .collect(Collectors.toList()));
+                break;
+
+            case TRUE_FALSE:
+                listAns1.add(
+                        mappaOut.get(exTipe)
+                                .stream()
+                                .map(x -> Optional.of((Boolean) x))
+                                .collect(Collectors.toList()));
+                break;
+
+            case MULTI:
+                listAns1.add(
+                        mappaOut.get(exTipe)
+                                .stream()
+                                .map(v -> v == null
+                                        ? this.unit.getExercisesByType(exTipe).get(0).getNullValue()
+                                        : v)
+                                .collect(Collectors.toList()));
+                break;
+
+            case COMPLETE:
+
+                final List<String[]> v = mappaOut.get(exTipe)
+                        .stream()
+                        .map(x -> ((String) x).split(","))
+                        .collect(Collectors.toList());
+
+                final List<String> lis = new ArrayList<>();
+                for (final String[] arr : v) {
+                    for (final String str : arr) {
+                        lis.add(str);
+                    }
+
+                }
+
+                listAns1.add(lis);
+                break;
+
+            default:
+                break;
+            }
+
+        });
+
+        checker = new UnitCheckerImpl(this.unit, listAns1, 10,
+                Levels.EASY);
+
+        System.out.println(checker.totalAnswersByResult(
+                com.jlearn.model.checker.Checker.Result.RIGHT_ANSWER));
+        System.out.println(checker.totalAnswersByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
+        System.out.println(checker.totalAnswersByResult(com.jlearn.model.checker.Checker.Result.NULL_ANSWER));
+
     }
 
     @Override
     public void startTimer() {
         LOG.info("Agent timer created and started");
-        this.agentTimer = new TimerAgent(100, "TimerAgent");
+        this.agentTimer.start();
 
     }
 

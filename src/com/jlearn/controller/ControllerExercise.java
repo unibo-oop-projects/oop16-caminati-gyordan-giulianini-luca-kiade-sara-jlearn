@@ -4,7 +4,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import com.jlearn.controller.exercise.TimerAgent;
+import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
@@ -32,22 +32,23 @@ public interface ControllerExercise {
     void attacheTheoryUI(UITheory observedUI);
 
     /**
-     * Pause the {@link TimerAgent}.
+     * Pause the {@link TimerAgentImpl}.
      */
     void pauseTimer();
 
     /**
-     * Resume the {@link TimerAgent}.
+     * Resume the {@link TimerAgentImpl}.
      */
     void resumeTimer();
 
     /**
-     * Start {@link TimerAgent} and initialize it.
+     * Start {@link TimerAgentImpl} and initialize it.
+     * 
      */
     void startTimer();
 
     /**
-     * Reset the second in {@link TimerAgent}.
+     * Reset the second in {@link TimerAgentImpl}.
      */
     void resetTimer();
 

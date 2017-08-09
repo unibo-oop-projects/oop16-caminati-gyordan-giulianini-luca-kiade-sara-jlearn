@@ -5,6 +5,7 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -12,6 +13,7 @@ import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.controls.JFXTabPane;
+import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -22,7 +24,9 @@ import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.ExerciseType;
 import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
 
@@ -84,6 +88,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
+    private int listViewSize;
 
     /**
      * The constructor of the controller.
@@ -124,10 +129,12 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ############################################# INIT ###################################################
     private void initListViews() {
         // INIT SCROLLING
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False",
+                "trueFalseHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer",
+                "multiHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete", "completeHeader");
+        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen", "audioHeader");
 
     }
 
@@ -140,6 +147,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
+        });
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
@@ -152,6 +163,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     private void initListDrawerView() {
         ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        JFXDepthManager.setDepth(this.drawerListView, 10);
     }
 
     private void setButtons() {
@@ -173,6 +185,96 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.hambTrans.setRate(-1);
     }
 
+    /**
+     * Set the handlers on the {@link JFXListView}.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     */
+    public void setTrueFalseBehaviour(final JFXListView<BorderPane> listView) {
+        listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
+            if (t.getText().equals("F")) {
+                t.setText("T");
+                this.playAudio(SoundFX.SELECTION1);
+            } else {
+                t.setText("F");
+                this.playAudio(SoundFX.SELECTION1);
+            }
+        }));
+    }
+
+    /**
+     * Set the {@link JFXComboBox} behaviour.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     */
+    @SuppressWarnings("unchecked")
+    protected void setComboBehaviour(final JFXListView<BorderPane> listView) {
+        listView.getItems()
+                .stream()
+                .map(t -> (JFXComboBox<String>) t.getRight())
+                .forEach(k -> {
+                    k.setOnMouseClicked(e -> this.playAudio(SoundFX.SELECTION1));
+                });
+    }
+
+    /**
+     * Set the {@link JFXComboBox} behaviour.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     */
+    protected void setTextFieldBehaviour(final JFXListView<BorderPane> listView) {
+        listView.getItems()
+                .stream()
+                .map(t -> (JFXTextField) t.getRight())
+                .forEach(k -> {
+                    k.setOnMouseClicked(e -> this.playAudio(SoundFX.SELECTION1));
+                });
+    }
+
+    /**
+     * Add {@link BorderPane} cell to {@link JFXListView}.
+     *
+     * @param elemNumber
+     *            the elem number
+     */
+    protected void addElemToListView(final int elemNumber) {
+        if (this.listViewSize < elemNumber) {
+            // BUILDING THE LISTVIEWS
+            ListViewFactory.addElemToListView(this.trueFalseListView, elemNumber - this.listViewSize,
+                    ExerciseType.TRUE_FALSE);
+            ListViewFactory.addElemToListView(this.multiListView, elemNumber - this.listViewSize, ExerciseType.MULTI);
+            ListViewFactory.addElemToListView(this.compListView, elemNumber - this.listViewSize, ExerciseType.COMPLETE);
+            ListViewFactory.addElemToListView(this.audioListView, elemNumber - this.listViewSize, ExerciseType.AUDIO);
+            // SETTING LISTVIEW BEHAVIOUR
+            this.setTrueFalseBehaviour(this.trueFalseListView);
+            this.setTrueFalseBehaviour(this.audioListView);
+            this.setComboBehaviour(this.multiListView);
+            this.setTextFieldBehaviour(this.compListView);
+
+            this.listViewSize = elemNumber;
+            this.refreshListView();
+        } else if (this.listViewSize > elemNumber) {
+            final int base = this.trueFalseListView.getItems().size();
+            this.trueFalseListView.getItems().remove(base - elemNumber, base);
+            this.audioListView.getItems().remove(base - elemNumber, base);
+            this.multiListView.getItems().remove(base - elemNumber, base);
+            this.compListView.getItems().remove(base - elemNumber, base);
+            this.listViewSize = elemNumber;
+            this.refreshListView();
+        }
+
+    }
+
+    private void refreshListView() {
+        this.scrollTrueFalse.setContent(this.trueFalseListView);
+        this.scrollMultiple.setContent(this.multiListView);
+        this.scrollComplete.setContent(this.compListView);
+        this.scrollAudio.setContent(this.audioListView);
+    }
+
     // ############################################## HANDLERS ###################################################
     @FXML
     private void handleBackMenu(final Event event) { // NOPMD
@@ -182,6 +284,9 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             this.environment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
             this.hambTrans.setRate(this.hambTrans.getRate() * -1);
             this.hambTrans.play();
         }
@@ -194,6 +299,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         } else {
             this.drawerLevels.close();
         }
+        this.playAudio(SoundFX.DRAWER);
     }
 
     @FXML
@@ -210,9 +316,11 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         if (event.getButton().equals(MouseButton.SECONDARY)) {
             this.mainBorderPanel.setTop(this.toolbarBorder);
             fade.play();
+            this.playAudio(SoundFX.SELECTION1);
         } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
             this.mainBorderPanel.setTop(null);
             fade.play();
+            this.playAudio(SoundFX.SELECTION2);
         }
     }
 
@@ -226,5 +334,14 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     public JFXListView<Label> getDrawerListView() {
         return this.drawerListView;
     }
+
+    /**
+     * Play the sound.
+     *
+     * @param sound
+     *            the {@link SoundFX}
+     *
+     */
+    public abstract void playAudio(SoundFX sound);
 
 }

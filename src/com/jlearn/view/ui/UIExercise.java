@@ -1,6 +1,7 @@
 package com.jlearn.view.ui;
 
-import com.jlearn.controller.exercise.TimerEvent;
+import com.jfoenix.controls.JFXListView;
+import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.utilities.NotificationType;
 import com.jlearn.view.utilities.NotificationType.Duration;
@@ -20,9 +21,9 @@ public interface UIExercise {
      * The method to implement the reaction for the change.
      *
      * @param ev
-     *            the {@link TimerEvent} changed
+     *            the {@link TimerEventImpl} changed
      */
-    void updateTimerView(TimerEvent ev);
+    void updateTimerView(TimerEventImpl ev);
 
     /**
      * Pass to the {@link ExerciseScreenController} all the data.
@@ -31,6 +32,11 @@ public interface UIExercise {
      *            the {@link QuestionToView} data structure.
      */
     void setViewModule(QuestionToView dataOutToView);
+
+    /**
+     * Reset the {@link JFXListView}.
+     */
+    void resetScreen();
 
     /**
      * Show a popup message with title and gravity.

@@ -1,22 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.jfoenix.controls.JFXDrawer?>
+<?import com.jfoenix.controls.JFXToggleButton?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="personBorder" fx:id="mainPersonPane" maxHeight="500.0" maxWidth="300.0" minHeight="500.0" minWidth="300.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane id="personBorder" fx:id="mainPersonPane" minHeight="500.0" minWidth="300.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <AnchorPane id="personBackgroundImage" fx:id="backgroundImagePerson" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <StackPane fx:id="personBackgroundImage" minHeight="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <ImageView fx:id="imageViewPerson" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" />
-            <Label fx:id="nicknamePhotoImage" alignment="CENTER" contentDisplay="CENTER" layoutX="98.0" layoutY="128.0" prefHeight="20.0" prefWidth="100.0" text="Luca Giulianini" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0">
+            <Pane id="paneImageView" fx:id="paneImageView" maxHeight="130.0" maxWidth="150.0" />
+            <JFXDrawer fx:id="personPhotoDrawer" defaultDrawerSize="150.0" direction="BOTTOM" maxHeight="130.0" maxWidth="150.0" />
+            <Label fx:id="nicknamePhotoImage" alignment="CENTER" contentDisplay="CENTER" text="Luca Giulianini" textFill="WHITE" translateY="80.0">
                <font>
                   <Font size="20.0" />
-               </font></Label>
+               </font>
+            </Label>
          </children>
-      </AnchorPane>
+      </StackPane>
       <Label fx:id="labelName" layoutX="25.0" layoutY="250.0" text="Luca " AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="250.0" />
       <Label fx:id="labelSurname" layoutX="25.0" layoutY="270.0" text="Giulianini" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="270.0" />
       <Label fx:id="labelNickname" layoutX="25.0" layoutY="290.0" text="Nini" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="290.0" />
@@ -31,5 +36,6 @@
       <Label layoutX="45.0" layoutY="460.0" text="Errori" AnchorPane.leftAnchor="45.0" AnchorPane.rightAnchor="155.0" AnchorPane.topAnchor="460.0" />
       <Label alignment="CENTER_RIGHT" layoutX="145.0" layoutY="440.0" text="300" AnchorPane.leftAnchor="145.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="440.0" />
       <Label alignment="CENTER_RIGHT" layoutX="145.0" layoutY="460.0" text="2340" AnchorPane.leftAnchor="145.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="460.0" />
+      <JFXToggleButton fx:id="showPhotoButton" layoutX="171.0" layoutY="230.0" onAction="#showPhoto" prefHeight="50.0" prefWidth="110.0" text="Photo" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="230.0" />
    </children>
 </AnchorPane>
