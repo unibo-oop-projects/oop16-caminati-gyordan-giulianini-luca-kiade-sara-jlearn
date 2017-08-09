@@ -73,8 +73,8 @@ public abstract class AbstractPersonScreenController {
         this.personPhotoDrawer.setSidePane(this.paneImageView);
     }
 
-    @FXML
-    void showPhoto(final ActionEvent event) { // NOPMD
+    @FXML // NOPMD
+    void showPhoto(final ActionEvent event) {
         if (this.showPhotoButton.isSelected()) {
             this.personPhotoDrawer.open();
         } else {

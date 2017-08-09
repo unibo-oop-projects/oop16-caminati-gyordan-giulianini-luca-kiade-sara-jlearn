@@ -97,16 +97,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.tabChangedListener();
     }
 
-    private void resetScreen() {
-        ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
-        ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
-        ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
-        ListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
-
-        // this.tabPane.setDisable(true);
-        this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
-    }
-
     private void addElemToListView(final int elemNumber) {
         if (this.listViewSize < elemNumber) {
             // BUILDING THE LISTVIEWS
@@ -133,6 +123,13 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
             this.refreshListView();
         }
 
+    }
+
+    private void refreshListView() {
+        this.scrollTrueFalse.setContent(this.trueFalseListView);
+        this.scrollMultiple.setContent(this.multiListView);
+        this.scrollComplete.setContent(this.compListView);
+        this.scrollAudio.setContent(this.audioListView);
     }
 
     // ################################################ TO CONTROLLER ###############################################
@@ -208,13 +205,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     // ############################################## FROM CONTROLLER #############################################
 
-    private void refreshListView() {
-        this.scrollTrueFalse.setContent(this.trueFalseListView);
-        this.scrollMultiple.setContent(this.multiListView);
-        this.scrollComplete.setContent(this.compListView);
-        this.scrollAudio.setContent(this.audioListView);
-    }
-
     @Override
     public void updateTimerView(final TimerEventImpl ev) {
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
@@ -249,6 +239,15 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @Override
     public void playAudio(final SoundFX sound) {
         this.environment.playAudioFX(sound);
+    }
+
+    @Override
+    public void resetScreen() {
+        ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
+        ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
+        ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
+        ListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
+        this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }
 
 }
