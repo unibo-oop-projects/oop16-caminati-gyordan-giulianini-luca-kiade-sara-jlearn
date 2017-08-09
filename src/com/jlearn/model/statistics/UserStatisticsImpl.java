@@ -10,10 +10,21 @@ import com.jlearn.model.checker.Checker.Result;
 import com.jlearn.model.users.User;
 import com.jlearn.model.utilities.Levels;
 
+/**
+ * All the statistics related to a user, for each unit.
+ */
 public class UserStatisticsImpl implements UserStatistics {
+
+    private static final long serialVersionUID = 6525975195158473509L;
     private final User user;
     private final List<Statistics> unitsStatistics;
 
+    /**
+     * @param user
+     *            the user the statistics are referred to
+     * @param unitsStatistics
+     *            a list of statistics. Each element of this list is a statistic related to a unit
+     */
     public UserStatisticsImpl(final User user, final List<Statistics> unitsStatistics) {
         this.user = user;
         this.unitsStatistics = unitsStatistics;
