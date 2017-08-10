@@ -74,4 +74,12 @@ public class UnitImpl implements Unit {
         return this.exercises.stream().filter(x -> x.getType().equals(type)).collect(Collectors.toList());
     }
 
+    @Override
+    public List<List<Integer>> getDetailedNumAnswers() {
+
+        return this.exercises.stream()
+                .map(x -> x.getNumAnswersForEachQuestion())
+                .collect(Collectors.toList());
+    }
+
 }
