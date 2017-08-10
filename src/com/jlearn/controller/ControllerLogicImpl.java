@@ -42,7 +42,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private static final int        INPUT_MAX_LENGTH = 20;
     private static final int        NUMBER_LENGTH    = 10;
     private static ControllerLogic  controllerLogicObj;
-    private UserStatistics          ActualStats;
+    private UserStatistics          actualStats;
     private final Set<UIStatistics> uisStatistic;
 
     private final FileManager fileManager;
@@ -85,6 +85,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.uisMenu.add(observedUI);
         this.readAllUser(FileManagerImpl.getDefPathUser()
                 .toString());
+    }
+
+    @Override
+    public void addStats(final Statistics stat) {
+        this.actualStats.addStatistic(stat);
     }
 
     @Override
@@ -333,7 +338,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
         LOG.debug("Utente selezionato : " + nickname);
         final User user = this.readUserFile(nickname);
-        this.ActualStats = this.readStatsFile(nickname);
+        this.actualStats = this.readStatsFile(nickname);
         this.actualNickname = user.getNickname();
 
         if (new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
