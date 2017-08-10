@@ -30,7 +30,11 @@ public class AudioAgentImpl implements AudioAgent {
             this.stopPlayer();
         }
         this.mediaPlayer = new MediaPlayer(new Media(filename));
+    }
 
+    @Override
+    public void setCycleCount() {
+        this.mediaPlayer.setCycleCount(Integer.MAX_VALUE);
     }
 
     @Override
@@ -45,7 +49,6 @@ public class AudioAgentImpl implements AudioAgent {
 
     @Override
     public void startPlayer() {
-
         this.mediaPlayer.play();
     }
 

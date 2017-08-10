@@ -12,9 +12,11 @@ import com.jlearn.view.utilities.SoundFX;
 public interface ControllerEnvironment {
     /**
      * Play the audio.
-     * 
+     *
      * @param path
      *            the audio {@link Path}
+     * @param volume
+     *            the double volume
      */
-    void playAudio(SoundFX path);
+    void playAudio(SoundFX path, double volume);
 }

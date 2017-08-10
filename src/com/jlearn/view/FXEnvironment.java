@@ -40,6 +40,7 @@ import javafx.util.Duration;
 public final class FXEnvironment extends Application {
     private final ControllerEnvironment controller;
     private boolean isMuted;
+    private double volume = 1;
 
     private final ScreenLoader loader;
     private final StackPane mainPane;
@@ -97,7 +98,7 @@ public final class FXEnvironment extends Application {
      */
     public void playAudioFX(final SoundFX sound) {
         if (!this.isMuted) {
-            this.controller.playAudio(sound);
+            this.controller.playAudio(sound, this.volume);
         }
     }
 
@@ -106,6 +107,16 @@ public final class FXEnvironment extends Application {
      */
     public void muteAudio() {
         this.isMuted = !this.isMuted;
+    }
+
+    /**
+     * Set the volume.
+     *
+     * @param volume
+     *            the double volume
+     */
+    public void setAudioVolume(final double volume) {
+        this.volume = volume;
     }
 
     private void setDrag() {

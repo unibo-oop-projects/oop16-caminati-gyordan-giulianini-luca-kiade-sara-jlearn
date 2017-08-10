@@ -78,6 +78,22 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     }
 
     // ################################################ FROM CONTROLLER ###############################################
+    /**
+     * Set the achivemetns labels.
+     *
+     * @param easy
+     *            the easy level
+     * @param medium
+     *            the medium level
+     * @param hard
+     *            the hard level
+     */
+    @Override
+    public void setAchivements(final int easy, final int medium, final int hard) {
+        this.personController.setAchivements(easy, medium, hard);
+
+    }
+
     @Override
     public void setPersonStatistics(final User user) {
         this.personController.setPersonBio(user);
@@ -106,6 +122,8 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         private Pane paneImageView;
         @FXML
         private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone, nicknamePhotoImage; // NOPMD
+        @FXML
+        private Label easyLabel, mediumLabel, hardLabel;
 
         private final ControllerLogic controller;
         private final FXEnvironment environment;
@@ -133,13 +151,21 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         }
 
         // ########################################## FROM CONTROLLER #############################################
+
+        private void setAchivements(final int easy, final int medium, final int hard) {
+            this.easyLabel.setText(" " + easy);
+            this.mediumLabel.setText(" " + medium);
+            this.hardLabel.setText(" " + hard);
+
+        }
+
         /**
          * Set the Person Bios.
          *
          * @param user
          *            the {@link User}
          */
-        public void setPersonBio(final User user) {
+        private void setPersonBio(final User user) {
             this.labelName.setText(user.getName());
             this.labelSurname.setText(user.getSurname());
             this.labelNickname.setText(user.getNickname());
@@ -155,7 +181,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
          * @param image
          *            the {@link Image}
          */
-        public void setProfileImageView(final Image image) {
+        private void setProfileImageView(final Image image) {
             this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                     new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,

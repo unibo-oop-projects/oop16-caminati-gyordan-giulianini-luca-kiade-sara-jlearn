@@ -17,6 +17,19 @@ import javafx.scene.image.Image;
  */
 public interface UIStatistics {
     /**
+     * Set the achivemetns labels.
+     *
+     * @param easy
+     *            the easy level*
+     * @param medium
+     *            the medium level*
+     * @param hard
+     *            the hard level
+     */
+
+    void setAchivements(int easy, int medium, int hard);
+
+    /**
      * Set {@link User} bios.
      *
      * @param user

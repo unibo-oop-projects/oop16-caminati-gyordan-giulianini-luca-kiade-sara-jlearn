@@ -37,8 +37,7 @@ public interface AudioAgent {
     void startPlayer();
 
     /**
-     * Stops playing the {@link MediaPlayer}. This operation resets
-     * {@link Media} to startTime.
+     * Stops playing the {@link MediaPlayer}. This operation resets {@link Media} to startTime.
      *
      */
     void stopPlayer();
@@ -77,5 +76,10 @@ public interface AudioAgent {
      * @return the total duration
      */
     double getAudioDuration();
+
+    /**
+     * Set the cycle count.
+     */
+    void setCycleCount();
 
 }

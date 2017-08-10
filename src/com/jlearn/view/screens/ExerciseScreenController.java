@@ -9,6 +9,7 @@ import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
+import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.exercise.SimpleTimerImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
@@ -29,17 +30,18 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.paint.Color;
 
 /**
  * Exercise controller for the Exercise.
  * <p>
- * This class represent a symple controller for a {@link FXMLScreens}. The fxml
- * is atached to the controller by the {@link FXEnvironment} and chached by the
- * {@link FXMLLoader}.
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
+ * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
  * <p>
- * This controller is connected to a {@link ControllerExercise} to implement a
- * MVC design.
+ * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
 public final class ExerciseScreenController extends AbstractExerciseScreenController {
@@ -47,19 +49,19 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     // ################################################ FXML VAR
     // ###############################################
     @FXML
-    private JFXButton               doneButton;
+    private JFXButton doneButton;
     @FXML
-    private JFXTabPane              tabPane;
+    private JFXTabPane tabPane;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXRadioButton          radioButtonDrawer;
+    private JFXRadioButton radioButtonDrawer;
     @FXML
-    private Lcd                     timer;
+    private Lcd timer;
 
     // ################################################ LOCAL VAR
     // ###############################################
-    private final FXEnvironment      environment;
+    private final FXEnvironment environment;
     private final ControllerExercise controller;
 
     /**
@@ -81,8 +83,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     /**
-     * Init method to be called after the constructor. This is a symple method
-     * of the {@link FXML}.
+     * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
      *
      * @throws IOException
      *             Expception
@@ -97,8 +98,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.tabChangedListener();
     }
 
-    // ################################################ TO CONTROLLER
-    // ###############################################
+    // ################################################ TO CONTROLLER ###############################################
 
     private void tabChangedListener() {
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -153,8 +153,17 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         mappaOut.put(ExerciseType.COMPLETE, ListViewOperations.readListView(this.compListView, ExerciseType.COMPLETE));
         mappaOut.put(ExerciseType.MULTI, ListViewOperations.readListView(this.multiListView, ExerciseType.MULTI));
         mappaOut.put(ExerciseType.AUDIO, ListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
-        this.controller.getViewModule(mappaOut);
 
+        this.colorError(this.controller.getViewModule(mappaOut));
+
+    }
+
+    private void colorError(final List<Integer> errorList) {
+        errorList.stream()
+                .forEach(t -> {
+                    final JFXTextField text = (JFXTextField) this.compListView.getItems().get(t.intValue()).getRight();
+                    text.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
+                });
     }
 
     private void stopAudioExercise() {
@@ -168,8 +177,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO, null);
     }
 
-    // ############################################## FROM CONTROLLER
-    // #############################################
+    // ########################################## FROM CONTROLLER #############################################
 
     @Override
     public void updateTimerView(final TimerEventImpl ev) {

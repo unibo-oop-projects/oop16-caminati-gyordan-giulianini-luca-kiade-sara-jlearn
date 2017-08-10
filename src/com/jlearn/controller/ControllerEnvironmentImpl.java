@@ -2,13 +2,11 @@ package com.jlearn.controller;
 
 import java.net.URISyntaxException;
 
-import org.apache.log4j.Logger;
-
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.AudioAgentImpl;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.SoundFX;
+
+import javafx.scene.media.AudioClip;
 
 /**
  * {@link ControllerEnvironment} for {@link FXEnvironment}.
@@ -17,7 +15,6 @@ import com.jlearn.view.utilities.SoundFX;
 public final class ControllerEnvironmentImpl implements ControllerEnvironment {
 
     private static ControllerEnvironment controllerEnv;
-    private static final Logger          LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private ControllerEnvironmentImpl() {
     }
@@ -30,7 +27,6 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
 
         synchronized (ControllerEnvironmentImpl.class) {
             if (controllerEnv == null) {
-
                 controllerEnv = new ControllerEnvironmentImpl();
             }
         }
@@ -38,19 +34,18 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
     }
 
     @Override
-    public void playAudio(final SoundFX path) {
-        AudioAgent aud1;
-        aud1 = new AudioAgentImpl();
-
+    public void playAudio(final SoundFX path, final double volume) {
+        AudioClip aud1;
         try {
-            aud1.firstTrack(this.getClass()
+            aud1 = new AudioClip(this.getClass()
                     .getResource(FileManagerImpl.getPathAudFx(path))
                     .toURI()
                     .toString());
+            aud1.setVolume(volume);
+            aud1.play();
         } catch (final URISyntaxException e) {
-            LOG.error("Error uri syntax", e);
+            e.printStackTrace();
         }
-        aud1.startPlayer();
 
     }
 }
