@@ -10,10 +10,20 @@ public enum Levels {
     /**
      *
      */
-    EASY(15), MEDIUM(10), HARD(5);
+    EASY("Easy", 15), MEDIUM("Medium", 10), HARD("Hard", 5);
 
     private static final int SECS_IN_MINUTE = 60;
     private final int minutes;
+    private final String name;
+
+    /**
+     *
+     * @return the given name.
+     *
+     */
+    public String getName() {
+        return this.name;
+    }
 
     /**
      *
@@ -33,8 +43,8 @@ public enum Levels {
         return this.minutes * Levels.SECS_IN_MINUTE;
     }
 
-    Levels(final int minutes) {
-
+    Levels(final String name, final int minutes) {
+        this.name = name;
         this.minutes = minutes;
 
     }
