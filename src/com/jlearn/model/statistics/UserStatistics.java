@@ -1,10 +1,11 @@
 package com.jlearn.model.statistics;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Map;
 
+import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.Checker;
-import com.jlearn.model.users.User;
 import com.jlearn.model.utilities.Levels;
 
 /**
@@ -15,7 +16,7 @@ public interface UserStatistics extends Serializable {
     /**
      * @return the user this statistics are referred to
      */
-    User getUser();
+    String getUser();
 
     /**
      * @param unitID
@@ -39,5 +40,31 @@ public interface UserStatistics extends Serializable {
      * @return the max reached score for each level, in the given unit
      */
     Map<Levels, Integer> getLevelsTopScore(int unitID);
+
+    /**
+     * @param unitID
+     *            the unit you want to register the score of
+     * @param level
+     *            the played level
+     * @param score
+     *            the new score
+     */
+    void registerNewScore(int unitID, Levels level, int score);
+
+    /**
+     * @param unitID
+     *            the unit you want to register the score of
+     * @param level
+     *            the played level
+     * @param logs
+     *            the new logs
+     */
+    void registerNewUnitCheckLogs(int unitID, Levels level, List<CheckLog> logs);
+
+    /**
+     * @param stat
+     *            the statistics you want to add
+     */
+    void addStatistic(Statistics stat);
 
 }

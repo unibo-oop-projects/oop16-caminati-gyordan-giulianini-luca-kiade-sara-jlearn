@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.Checker.Result;
-import com.jlearn.model.users.User;
 import com.jlearn.model.utilities.Levels;
 
 /**
@@ -16,29 +16,31 @@ import com.jlearn.model.utilities.Levels;
 public class UserStatisticsImpl implements UserStatistics {
 
     private static final long serialVersionUID = 6525975195158473509L;
-    private final User user;
+    private final String userNickname;
     private final List<Statistics> unitsStatistics;
 
     /**
-     * @param user
+     * @param userNickname
      *            the user the statistics are referred to
      * @param unitsStatistics
      *            a list of statistics. Each element of this list is a statistic related to a unit
      */
-    public UserStatisticsImpl(final User user, final List<Statistics> unitsStatistics) {
-        this.user = user;
+    public UserStatisticsImpl(final String userNickname, final List<Statistics> unitsStatistics) {
+        this.userNickname = userNickname;
         this.unitsStatistics = unitsStatistics;
     }
 
     @Override
-    public User getUser() {
+    public String getUser() {
 
-        return this.user;
+        return this.userNickname;
     }
 
     @Override
     public Map<Result, Integer> getUnitRates(final int unitID, final Levels level) {
-        this.checkUnitID(unitID);
+        if (!this.isUnitIDPresent(unitID)) {
+            throw new IllegalArgumentException("Invalid unit ID");
+        }
         return this.findStats(unitID).getLastRatesByLevel(level);
 
     }
@@ -52,7 +54,9 @@ public class UserStatisticsImpl implements UserStatistics {
 
     @Override
     public Map<Levels, Integer> getLevelsTopScore(final int unitID) {
-        this.checkUnitID(unitID);
+        if (!this.isUnitIDPresent(unitID)) {
+            throw new IllegalArgumentException("Invalid unit ID");
+        }
         final Statistics stats = this.findStats(unitID);
         final Map<Levels, Integer> levelsTopScore = new HashMap<>();
         Arrays.asList(Levels.values()).stream()
@@ -60,10 +64,8 @@ public class UserStatisticsImpl implements UserStatistics {
         return levelsTopScore;
     }
 
-    private void checkUnitID(final int unitID) {
-        if (!this.unitsStatistics.stream().filter(x -> x.getUnitID() == unitID).findAny().isPresent()) {
-            throw new IllegalArgumentException("Invalid user ID");
-        }
+    private boolean isUnitIDPresent(final int unitID) {
+        return this.unitsStatistics.stream().filter(x -> x.getUnitID() == unitID).findAny().isPresent();
 
     }
 
@@ -72,4 +74,24 @@ public class UserStatisticsImpl implements UserStatistics {
                 .filter(x -> x.getUnitID() == unitID)
                 .findAny().get();
     }
+
+    @Override
+    public void registerNewScore(final int unitID, final Levels level, final int score) {
+        this.findStats(unitID).updateScores(level, score);
+    }
+
+    @Override
+    public void registerNewUnitCheckLogs(final int unitID, final Levels level, final List<CheckLog> logs) {
+        this.findStats(unitID).updateCheckLogs(level, logs);
+    }
+
+    @Override
+    public void addStatistic(final Statistics stat) {
+        if (this.isUnitIDPresent(stat.getUnitID())) {
+            throw new IllegalArgumentException("Statistics for this unit already exist. Update them instead.");
+        }
+        this.unitsStatistics.add(stat);
+
+    }
+
 }
