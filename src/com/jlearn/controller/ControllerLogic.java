@@ -2,6 +2,7 @@ package com.jlearn.controller;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jfoenix.controls.JFXListView;
+import com.jlearn.model.statistics.Statistics;
 import com.jlearn.model.users.User;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
@@ -18,6 +19,13 @@ public interface ControllerLogic {
      *            the {@link UIStatistics} to change.
      */
     void attacheStatisticsUI(UIStatistics observedUI);
+
+    /**
+     *
+     * @param stat
+     *            the stats to add.
+     */
+    void addStats(Statistics stat);
 
     /**
      * Attache the {@link UIMenu}.

@@ -24,6 +24,13 @@ public interface ControllerExercise {
     void attacheExerciseUI(UIExercise observedUI);
 
     /**
+     * Return all position of the wrong answer.
+     * 
+     * @return the position of wrong answer.
+     */
+    List<List<Integer>> getWrongAnswerPosition();
+
+    /**
      * Attache the Theory UI.
      *
      * @param observedUI
@@ -43,7 +50,7 @@ public interface ControllerExercise {
 
     /**
      * Start {@link TimerAgentImpl} and initialize it.
-     * 
+     *
      */
     void startTimer();
 
@@ -80,6 +87,7 @@ public interface ControllerExercise {
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.
+     * @return the index of wrong answer.
      */
-    void getViewModule(Map<ExerciseType, List<?>> mappaOut);
+    List<Integer> getViewModule(Map<ExerciseType, List<?>> mappaOut);
 }

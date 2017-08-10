@@ -22,4 +22,14 @@ public interface Unit {
      */
     List<Exercise<?>> getExercisesByType(ExerciseType type);
 
+    /**
+     * @return for each exercise a list that for each question containes the number of related answers.
+     */
+    List<List<Integer>> getDetailedNumAnswers();
+
+    /**
+     * @return the unit identifier.
+     */
+    int getUnitID();
+
 }

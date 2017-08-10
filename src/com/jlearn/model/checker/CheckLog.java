@@ -1,5 +1,6 @@
 package com.jlearn.model.checker;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -7,7 +8,7 @@ import java.util.List;
  * Exercises checking information tracer.
  *
  */
-public interface CheckLog {
+public interface CheckLog extends Serializable {
     /**
      * @param result
      *            the result you want to filter by.
@@ -18,7 +19,7 @@ public interface CheckLog {
     /**
      * @param result
      *            the result you want to filter by.
-     * @return the given right answers IDs.
+     * @return the given answers IDs, matching the result parameter.
      */
     List<Integer> getAnswersIDsByResult(Checker.Result result);
 

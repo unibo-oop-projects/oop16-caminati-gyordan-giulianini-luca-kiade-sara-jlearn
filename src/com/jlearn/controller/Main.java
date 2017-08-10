@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.screens.MenuScreenController;
@@ -39,11 +38,13 @@ public final class Main {
 
         PlatformImpl.startup(() -> {
         });
-        // ####################################### ENVIRONMENT #######################################
-        final ControllerEnvironment environmentCtrl = new ControllerEnvironmentImpl();
+        // ####################################### ENVIRONMENT
+        // #######################################
+        final ControllerEnvironment environmentCtrl = ControllerEnvironmentImpl.getInstance();
         final FXEnvironment environment = new FXEnvironment(environmentCtrl);
 
-        // ###################################### EXERCISE AND THEORY #######################################
+        // ###################################### EXERCISE AND THEORY
+        // #######################################
 
         final ControllerExercise controllerExercise = ControllerExerciseImpl.getInstance();
         final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
@@ -51,7 +52,8 @@ public final class Main {
         final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        // ####################################### MENU AND STATISTICS ######################################
+        // ####################################### MENU AND STATISTICS
+        // ######################################
         final ControllerLogic controllerLogic = ControllerLogicImpl.getInstance();
         final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
@@ -71,8 +73,6 @@ public final class Main {
             menuScreenCtrl.show();
         });
         LOG.debug("Stage lauched");
-        controllerLogic.readAllUser(FileManagerImpl.getDefPathUser()
-                .toString());
 
     }
 }

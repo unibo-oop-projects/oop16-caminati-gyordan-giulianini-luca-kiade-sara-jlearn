@@ -17,7 +17,7 @@ public interface TimerAgent {
 
     /**
      * change and reset the {@link TimerAgent} timer.
-     * 
+     *
      * @param sec
      *            the new start timer.
      */
@@ -42,5 +42,10 @@ public interface TimerAgent {
      * Reset the {@link SimpleTimerImpl}.
      */
     void resetTimer();
+
+    /**
+     * @return the {@link SimpleTimer} remaining Time.
+     */
+    int getTimerRemainingTime();
 
 }

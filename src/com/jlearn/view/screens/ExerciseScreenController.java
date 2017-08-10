@@ -34,28 +34,32 @@ import javafx.scene.layout.BorderPane;
 /**
  * Exercise controller for the Exercise.
  * <p>
- * This class represent a symple controller for a {@link FXMLScreens}. The fxml is atached to the controller by the
- * {@link FXEnvironment} and chached by the {@link FXMLLoader}.
+ * This class represent a symple controller for a {@link FXMLScreens}. The fxml
+ * is atached to the controller by the {@link FXEnvironment} and chached by the
+ * {@link FXMLLoader}.
  * <p>
- * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
+ * This controller is connected to a {@link ControllerExercise} to implement a
+ * MVC design.
  *
  */
 public final class ExerciseScreenController extends AbstractExerciseScreenController {
 
-    // ################################################ FXML VAR ###############################################
+    // ################################################ FXML VAR
+    // ###############################################
     @FXML
-    private JFXButton doneButton;
+    private JFXButton               doneButton;
     @FXML
-    private JFXTabPane tabPane;
+    private JFXTabPane              tabPane;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXRadioButton radioButtonDrawer;
+    private JFXRadioButton          radioButtonDrawer;
     @FXML
-    private Lcd timer;
+    private Lcd                     timer;
 
-    // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment environment;
+    // ################################################ LOCAL VAR
+    // ###############################################
+    private final FXEnvironment      environment;
     private final ControllerExercise controller;
 
     /**
@@ -77,7 +81,8 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     /**
-     * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
+     * Init method to be called after the constructor. This is a symple method
+     * of the {@link FXML}.
      *
      * @throws IOException
      *             Expception
@@ -92,7 +97,8 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.tabChangedListener();
     }
 
-    // ################################################ TO CONTROLLER ###############################################
+    // ################################################ TO CONTROLLER
+    // ###############################################
 
     private void tabChangedListener() {
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -144,12 +150,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         mappaOut.put(ExerciseType.MULTI, ListViewOperations.readListView(this.multiListView, ExerciseType.MULTI));
         mappaOut.put(ExerciseType.AUDIO, ListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
         this.controller.getViewModule(mappaOut);
-        this.resetScreen();
 
-        this.environment.showNotificationPopup("COMPLETED", "Exercise completed, data sent", Duration.MEDIUM,
-                NotificationType.SUCCESS, null);
-        this.getDrawerListView().setDisable(false);
-        this.doneButton.setDisable(true);
     }
 
     private void stopAudioExercise() {
@@ -163,7 +164,8 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO, null);
     }
 
-    // ############################################## FROM CONTROLLER #############################################
+    // ############################################## FROM CONTROLLER
+    // #############################################
 
     @Override
     public void updateTimerView(final TimerEventImpl ev) {
@@ -203,6 +205,9 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @Override
     public void resetScreen() {
+
+        this.getDrawerListView().setDisable(false);
+        this.doneButton.setDisable(true);
         ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
         ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
         ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);

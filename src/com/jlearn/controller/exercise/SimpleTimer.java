@@ -19,4 +19,11 @@ public interface SimpleTimer {
      */
     void reset();
 
+    /**
+     * Return the {@link SimpleTimerImpl} remaining time.
+     * 
+     * @return the {@link SimpleTimerImpl} remaining time.
+     */
+    int remainingTime();
+
 }

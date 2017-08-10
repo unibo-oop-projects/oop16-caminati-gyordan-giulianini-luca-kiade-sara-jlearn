@@ -48,4 +48,9 @@ public class SimpleTimerImpl implements SimpleTimer {
         this.controller.forEach((e) -> e.timerChanged(ev));
     }
 
+    @Override
+    public int remainingTime() {
+        return this.num;
+    }
+
 }
