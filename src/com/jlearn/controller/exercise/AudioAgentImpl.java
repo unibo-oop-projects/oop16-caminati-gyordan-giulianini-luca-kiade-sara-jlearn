@@ -44,11 +44,7 @@ public class AudioAgentImpl implements AudioAgent {
 
     @Override
     public void startPlayer() {
-
         this.mediaPlayer.play();
-        this.mediaPlayer.setOnEndOfMedia(() -> {
-            this.mediaPlayer.dispose();
-        });
     }
 
     @Override

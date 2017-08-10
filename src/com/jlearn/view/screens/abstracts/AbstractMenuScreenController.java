@@ -88,7 +88,9 @@ public abstract class AbstractMenuScreenController implements UIMenu {
     private final JFXPopup menuPopup = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
     private JFXPopup sliderPopup;
+    private JFXPopup sliderVolumePopup;
     private JFXSlider horRightSlider;
+    private JFXSlider volumeSlider;
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment envirolment;
@@ -125,6 +127,8 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.initButtons();
         // INIT POPUP
         this.initPopup();
+        // INIT CHANGE VOLUME
+        this.changeVolume();
     }
 
     // ################################################ INIT ###############################################
@@ -153,9 +157,18 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
                 this.envirolment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
+                this.sliderVolumePopup.show(this.nodeBorderMenu);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 System.exit(0);
             }
             // CHECKSTYLE:ON
+        });
+    }
+
+    private void changeVolume() {
+        this.volumeSlider.setValue(100);
+        this.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            this.envirolment.setAudioVolume(newValue.doubleValue() / 100);
         });
     }
 
@@ -172,6 +185,14 @@ public abstract class AbstractMenuScreenController implements UIMenu {
         this.sliderPopup = new JFXPopup(box);
         this.horRightSlider.setMax(PRIMARY_SCREEN_BOUNDS.getWidth());
         this.horRightSlider.setId("jfx-slider-style");
+
+        this.volumeSlider = new JFXSlider();
+        this.volumeSlider.setIndicatorPosition(IndicatorPosition.RIGHT);
+        final HBox box1 = new HBox(this.volumeSlider);
+        box1.setId("popup-box");
+        this.sliderVolumePopup = new JFXPopup(box1);
+        this.volumeSlider.setMax(100);
+        this.volumeSlider.setId("jfx-slider-style");
     }
 
     // SET DRAWER IN WINDOW

@@ -81,6 +81,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     @FXML
     protected void initialize() throws IOException { // NOPMD
         super.initialize();
+
     }
 
     /**
