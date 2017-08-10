@@ -19,6 +19,7 @@ public class AudioAgentImpl implements AudioAgent {
      * The {@link AudioAgentImpl} constructor.
      */
     public AudioAgentImpl() {
+
         LOG.setLevel(Level.OFF);
         LOG.debug("Create audio thread");
     }

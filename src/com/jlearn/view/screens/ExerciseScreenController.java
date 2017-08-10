@@ -115,12 +115,16 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.getDrawerListView().setOnMouseClicked(t -> {
             this.playAudio(SoundFX.SELECT_LVL);
             final String tmp = this.getDrawerListView().getSelectionModel().getSelectedItem().getText();
-            this.environment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM, NotificationType.INFO,
-                    null);
-            this.radioButtonDrawer.setText(tmp);
-            this.controller.moduleSelected(this.getDrawerListView().getSelectionModel().getSelectedIndex());
-            this.getDrawerListView().setDisable(true);
-            this.doneButton.setDisable(false);
+
+            if (this.controller.moduleSelected(this.getDrawerListView().getSelectionModel().getSelectedIndex())) {
+                this.environment.showNotificationPopup("Level", "Selected: " + tmp, Duration.MEDIUM,
+                        NotificationType.INFO,
+                        null);
+                this.radioButtonDrawer.setText(tmp);
+                this.getDrawerListView().setDisable(true);
+                this.doneButton.setDisable(false);
+            }
+
         });
     }
 

@@ -11,10 +11,10 @@
 *E4BTGQE #A#B#C#D # C+
 -----------MULTI--------------
 *CDAT,Caterpillar_____Inc #  VVV+ 
-*CSASC, _____ Systems______Inc		#  CCC+  #  VsVV+ #  VsVV+ #  VsVV+ #  VsVV+ #  VsVV+ 
+*CSASC, _____ Systems______Inc		#  CCC+  #  VsVV+
 *CAVX,Chevron_____Corp		#  BBBB+
-*DXD,______ E I De Nemours_______& Co		#  GGGG+  #  sVsVV+ #  VsVV+ #  VsVV+ #  VsVV+ 
-*CVXD,Chevron_____Corp		#  DDDD+ #  VsVV+ #  VsVV+ #  VsVV+ #  VsVV+
+*DXD,______ E I De Nemours_______& Co		#  GGGG+  #  sVsVV+
+*CVXD,Chevron_____Corp		#  DDDD+
 -----------COMPLETE--------------
 *StocGk Name,Company Name 	#V+
 *StocJk Name,Company Name		#F+
@@ -22,4 +22,6 @@
 *Sto,ck Name,Company Name	#	F+
 *StoRck Name,Company Name	#	V+
 -------------AUDIO------------
+
+
 

@@ -51,5 +51,6 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
             LOG.error("Error uri syntax", e);
         }
         aud1.startPlayer();
+
     }
 }

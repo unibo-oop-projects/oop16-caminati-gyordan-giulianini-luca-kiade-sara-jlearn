@@ -150,46 +150,53 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
-    public void moduleSelected(final int selectedIndex) {
+    public boolean moduleSelected(final int selectedIndex) {
 
-        LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
+        if (ControllerLogicImpl.getInstance().checkUser()) {
 
-        try {
-            this.initAudio(selectedIndex);
-            this.pars.inizializeParser(selectedIndex);
-            final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
+            LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
 
-            // PREPARO MAPPA PER NINI
-            this.pars.forEachRemaining(exercise -> {
-                mapViewDom.put(exercise.getX(),
-                        exercise.getY().stream().map(pair -> pair.getX()).collect(Collectors.toList()));
-            });
+            try {
+                this.initAudio(selectedIndex);
+                this.pars.inizializeParser(selectedIndex);
+                final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
 
-            this.unit = this.initUnit(this.pars);
+                // PREPARO MAPPA PER NINI
+                this.pars.forEachRemaining(exercise -> {
+                    mapViewDom.put(exercise.getX(),
+                            exercise.getY().stream().map(pair -> pair.getX()).collect(Collectors.toList()));
+                });
 
-            Platform.runLater(() -> {
-                this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
-                        .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
-                                this.pars.getMultiExRisp(),
-                                mapViewDom.values().iterator().next().size())));
-            });
-            this.actualUnit = selectedIndex;
-        } catch (
+                this.unit = this.initUnit(this.pars);
 
-        final FileNotFoundException e) {
-            this.fileNotFoundExp();
-            LOG.error("File csv not found! :", e);
-        } catch (final IOException e) {
-            LOG.error("I/O Error! :", e);
-            this.strangeIOExp();
-        } catch (final Exception e) {
+                Platform.runLater(() -> {
+                    this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
+                            .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
+                                    this.pars.getMultiExRisp(),
+                                    mapViewDom.values().iterator().next().size())));
+                });
+                this.actualUnit = selectedIndex;
+            } catch (
 
-            LOG.error("Strange Error! :", e);
-            this.strangeExp();
+            final FileNotFoundException e) {
+                this.fileNotFoundExp();
+                LOG.error("File csv not found! :", e);
+            } catch (final IOException e) {
+                LOG.error("I/O Error! :", e);
+                this.strangeIOExp();
+            } catch (final Exception e) {
+
+                LOG.error("Strange Error! :", e);
+                this.strangeExp();
+            }
+            this.agentTimer.changeStartTime(100);
+
+            this.resumeTimer();
+            return true;
+        } else {
+            this.showPopUp("Errore Utente", "Seleziona un Utente", Duration.MEDIUM, NotificationType.WARNING, null);
+            return false;
         }
-        this.agentTimer.changeStartTime(100);
-
-        this.resumeTimer();
 
     }
 
@@ -341,7 +348,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                         if (((List<?>) listAnsw.get(i)).size() != listUserAnsw.get(i).length) {
                             answerErrorPos.add(i);
                         }
+
                     }
+
                     if (!answerErrorPos.isEmpty()) {
                         throw new IllegalArgumentException("Invalid input from view");
                     }
@@ -371,6 +380,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     this.agentTimer.getTimerRemainingTime(),
                     Levels.EASY);
 
+            ControllerLogicImpl.getInstance().updateStats(this.actualUnit, Levels.EASY, this.checker);
+            ControllerLogicImpl.getInstance().saveChanges();
             this.getWrongAnswerPosition();
 
             Platform.runLater(() -> {
@@ -380,6 +391,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             });
 
         } catch (final IllegalArgumentException e) {
+            e.printStackTrace();
+
             LOG.debug("Wrong input exercice form user");
             this.showPopUp("Complete section error", "Enter the correct number of answers", Duration.LONG,
                     NotificationType.WARNING, null);

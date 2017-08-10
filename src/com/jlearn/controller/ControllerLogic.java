@@ -2,8 +2,10 @@ package com.jlearn.controller;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jfoenix.controls.JFXListView;
-import com.jlearn.model.statistics.Statistics;
+import com.jlearn.model.checker.UnitChecker;
+import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.users.User;
+import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
@@ -21,11 +23,31 @@ public interface ControllerLogic {
     void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
+     * This method return if {@link User} is selected.
      *
-     * @param stat
-     *            the stats to add.
+     * @return return true if one {@link User} is selected.
      */
-    void addStats(Statistics stat);
+    boolean checkUser();
+
+    /**
+     *
+     * @param check
+     *            the {@link UnitChecker}.
+     *
+     * @param unitID
+     *            the {@link Unit} represent unit.
+     *
+     * @param diff
+     *            the {@link Levels} of difficult.
+     *
+     *
+     */
+    void updateStats(int unitID, Levels diff, UnitChecker check);
+
+    /**
+     * Save the actual user Stats.
+     */
+    void saveChanges();
 
     /**
      * Attache the {@link UIMenu}.

@@ -25,7 +25,7 @@ public interface ControllerExercise {
 
     /**
      * Return all position of the wrong answer.
-     * 
+     *
      * @return the position of wrong answer.
      */
     List<List<Integer>> getWrongAnswerPosition();
@@ -64,8 +64,9 @@ public interface ControllerExercise {
      *
      * @param selectedIndex
      *            the index of the csv {@link File} for the {@link Exercise}.
+     * @return true if is possible select module.
      */
-    void moduleSelected(int selectedIndex);
+    boolean moduleSelected(int selectedIndex);
 
     /**
      * Stop playing audio {@link ExerciseType} audio.
