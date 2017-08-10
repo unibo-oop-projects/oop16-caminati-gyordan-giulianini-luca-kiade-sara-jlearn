@@ -50,6 +50,12 @@ public interface Exercise<X> {
 
     /**
      *
+     * @return the number of answers related to each question
+     */
+    List<Integer> getNumAnswersForEachQuestion();
+
+    /**
+     *
      * @return the exercise type.
      */
     ExerciseType getType();

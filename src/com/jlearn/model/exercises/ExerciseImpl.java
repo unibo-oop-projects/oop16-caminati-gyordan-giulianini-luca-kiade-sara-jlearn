@@ -114,10 +114,6 @@ public class ExerciseImpl<X> implements Exercise<X> {
             return false;
         }
 
-        /*if (this.type != other.type) {
-            return false;
-        }
-        return true; */
         return this.type == other.type;
     }
 
@@ -125,6 +121,12 @@ public class ExerciseImpl<X> implements Exercise<X> {
     public X getNullValue() {
 
         return this.nullValue;
+    }
+
+    @Override
+    public List<Integer> getNumAnswersForEachQuestion() {
+        return this.getAnswers().stream().map(x -> x.size()).collect(Collectors.toList());
+
     }
 
 }

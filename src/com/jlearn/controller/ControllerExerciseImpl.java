@@ -45,9 +45,9 @@ import javafx.event.EventHandler;
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private final TimerAgentImpl  agentTimer;
-    private final AudioAgentImpl  agentAudio;
+    private final Set<UITheory> uiTheory;
+    private final TimerAgentImpl agentTimer;
+    private final AudioAgentImpl agentAudio;
 
     private static final String COMPLETE_QUESTION_REGEX = ",";
 
@@ -56,7 +56,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
-    private final ParserImpl          pars = new ParserImpl();
+    private final ParserImpl pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -255,7 +255,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             }
 
         });
-        return new UnitImpl(listEs);
+        return new UnitImpl(listEs, 1);
 
     }
 
