@@ -391,7 +391,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             });
 
         } catch (final IllegalArgumentException e) {
-            e.printStackTrace();
 
             LOG.debug("Wrong input exercice form user");
             this.showPopUp("Complete section error", "Enter the correct number of answers", Duration.LONG,
