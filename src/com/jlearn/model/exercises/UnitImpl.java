@@ -14,6 +14,7 @@ import com.jlearn.view.utilities.ExerciseType;
 public class UnitImpl implements Unit {
 
     private final List<Exercise<?>> exercises;
+    private final int unitID;
 
     /**
      *
@@ -21,10 +22,13 @@ public class UnitImpl implements Unit {
      *
      * @param exercises
      *            the exercises this unit is composed of
+     * @param unitID
+     *            the unit identifier
      *
      */
-    public UnitImpl(final List<Exercise<?>> exercises) {
+    public UnitImpl(final List<Exercise<?>> exercises, final int unitID) {
         this.exercises = exercises;
+        this.unitID = unitID;
     }
 
     @Override
@@ -80,6 +84,12 @@ public class UnitImpl implements Unit {
         return this.exercises.stream()
                 .map(x -> x.getNumAnswersForEachQuestion())
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public int getUnitID() {
+
+        return this.unitID;
     }
 
 }

@@ -54,7 +54,7 @@ public class TestChecker {
         exercises.add(completeBuilder.build());
 
         //Create unit
-        return new UnitImpl(exercises);
+        return new UnitImpl(exercises, 1);
 
     }
 

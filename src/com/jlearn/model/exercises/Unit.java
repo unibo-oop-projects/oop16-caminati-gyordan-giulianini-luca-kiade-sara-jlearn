@@ -27,4 +27,9 @@ public interface Unit {
      */
     List<List<Integer>> getDetailedNumAnswers();
 
+    /**
+     * @return the unit identifier.
+     */
+    int getUnitID();
+
 }
