@@ -24,6 +24,13 @@ public interface ControllerExercise {
     void attacheExerciseUI(UIExercise observedUI);
 
     /**
+     * Return all position of the wrong answer.
+     * 
+     * @return the position of wrong answer.
+     */
+    List<List<Integer>> getWrongAnswerPosition();
+
+    /**
      * Attache the Theory UI.
      *
      * @param observedUI

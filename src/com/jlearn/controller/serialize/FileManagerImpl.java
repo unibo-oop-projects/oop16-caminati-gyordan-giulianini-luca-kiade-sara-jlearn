@@ -183,7 +183,8 @@ public final class FileManagerImpl implements FileManager {
     }
 
     private static String getPathStats(final String nickname) {
-        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + STATS_F;
+        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+                + STATS_F;
     }
 
     private static String getPathUser(final String nickname) {

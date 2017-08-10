@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.FileAlreadyExistsException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -14,6 +15,7 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.model.statistics.Statistics;
 import com.jlearn.model.statistics.UserStatistics;
 import com.jlearn.model.statistics.UserStatisticsImpl;
 import com.jlearn.model.users.User;
@@ -40,7 +42,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private static final int        INPUT_MAX_LENGTH = 20;
     private static final int        NUMBER_LENGTH    = 10;
     private static ControllerLogic  controllerLogicObj;
-    private UserStatisticsImpl      ActualStats;
+    private UserStatistics          ActualStats;
     private final Set<UIStatistics> uisStatistic;
 
     private final FileManager fileManager;
@@ -239,6 +241,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 this.fileManager.createUserFolder(user.getNickname());
                 this.actualNickname = user.getNickname();
                 this.writeUserFile(user);
+
+                this.writeStatsFile(new UserStatisticsImpl(this.actualNickname, new ArrayList<Statistics>()));
                 this.upViewPersonStats(user, this.actualNickname);
 
                 this.changeListUser(this.actualNickname,
@@ -246,6 +250,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 this.changeViewImage(new Image(this.fileManager.getDefPathImag() + FileManager.SAVE_IMG_NAME));
                 this.showPopUp("Accept", "User registered", Duration.MEDIUM, NotificationType.SUCCESS, null);
                 LOG.info("User correct singin.");
+
             } catch (final FileAlreadyExistsException e) {
                 this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.WARNING,
                         null);
@@ -328,6 +333,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
         LOG.debug("Utente selezionato : " + nickname);
         final User user = this.readUserFile(nickname);
+        this.ActualStats = this.readStatsFile(nickname);
         this.actualNickname = user.getNickname();
 
         if (new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP

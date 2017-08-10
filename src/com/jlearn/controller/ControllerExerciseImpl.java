@@ -44,19 +44,20 @@ import javafx.event.EventHandler;
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
-    private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final TimerAgentImpl agentTimer;
-    private final AudioAgentImpl agentAudio;
-
-    private static final String COMPLETE_QUESTION_REGEX = ",";
+    private final Set<UIExercise>    uiExercise;
+    private final Set<UITheory>      uiTheory;
+    private final TimerAgentImpl     agentTimer;
+    private final AudioAgentImpl     agentAudio;
+    private int                      actualUnit;
+    private final List<ExerciseType> exerciseSequence;
+    private static final String      COMPLETE_QUESTION_REGEX = ",";
 
     private Unit                unit;
     private UnitChecker         checker;
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
-    private final ParserImpl pars = new ParserImpl();
+    private final ParserImpl          pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -66,9 +67,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
      */
     private ControllerExerciseImpl() {
         // LOG.setLevel(Level.OFF);
-
+        this.exerciseSequence = new ArrayList<>();
         this.agentAudio = new AudioAgentImpl();
-
+        this.actualUnit = 0;
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
         this.agentTimer = new TimerAgentImpl(10, "AudioAgent");
@@ -172,7 +173,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                                 this.pars.getMultiExRisp(),
                                 mapViewDom.values().iterator().next().size())));
             });
-
+            this.actualUnit = selectedIndex;
         } catch (
 
         final FileNotFoundException e) {
@@ -200,7 +201,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         final TrueFalseExerciseBuilder trufalBuilder = new TrueFalseExerciseBuilder();
         final TrueFalseExerciseBuilder audBuilder = new TrueFalseExerciseBuilder();
         final List<Exercise<?>> listEs = new ArrayList<>();
-
+        this.exerciseSequence.clear();
         pars.resetIterator();
         // Pair<ExerciseType, List<Pair<String, List<String>>>>)
 
@@ -208,6 +209,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             final ExerciseType ex = exercise.getX();
 
+            this.exerciseSequence.add(ex);
             switch (ex) {
             case AUDIO:
                 // RIGUARDA ORA NON ESISTE TIPO AUDIO
@@ -255,7 +257,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             }
 
         });
-        return new UnitImpl(listEs, 1);
+        return new UnitImpl(listEs, this.actualUnit);
 
     }
 
@@ -387,18 +389,42 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         return answerErrorPos;
     }
 
-    public void getWrongAnswerPosition() {
+    @Override
+    public List<List<Integer>> getWrongAnswerPosition() {
 
-        final List<?> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE).get(0).getAnswers();
+        final List<Integer> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE)
+                .get(0)
+                .getNumAnswersForEachQuestion();
 
-        for (final Object x : listAnsw) {
+        final List<List<Integer>> listExercisePositionError = new ArrayList<>();
 
-        }
+        this.checker.getUnitCheckLogs().forEach(listWrongWord -> {
+            listExercisePositionError
+                    .add(listWrongWord.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
 
-        this.checker.getUnitCheckLogs().forEach(x -> {
-            final List<Integer> b = x.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER);
-            System.out.println(b);
         });
+
+        final List<Integer> lis = new ArrayList<>();
+        listExercisePositionError.get(this.exerciseSequence.indexOf(ExerciseType.COMPLETE)).forEach(wrongWord -> {
+            int pos = 0;
+            int val = 0;
+            while (pos < listAnsw.size()) {
+                val += listAnsw.get(pos);
+                if ((val > wrongWord) && !lis.contains(pos)) {
+
+                    lis.add(pos);
+                    break;
+
+                }
+                pos++;
+            }
+        });
+
+        listExercisePositionError.set(this.exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
+        System.out.println(lis);
+
+        return listExercisePositionError;
+
     }
 
     @Override
