@@ -27,7 +27,6 @@ import com.jlearn.model.exercises.MultiExerciseBuilder;
 import com.jlearn.model.exercises.TrueFalseExerciseBuilder;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.exercises.UnitImpl;
-import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -378,9 +377,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             this.checker = new UnitCheckerImpl(this.unit, listAns,
                     this.agentTimer.getTimerRemainingTime(),
-                    Levels.EASY);
+                    ControllerLogicImpl.getInstance().getActualDiff());
 
-            ControllerLogicImpl.getInstance().updateStats(this.actualUnit, Levels.EASY, this.checker);
+            ControllerLogicImpl.getInstance().updateStats(this.actualUnit, this.checker);
             ControllerLogicImpl.getInstance().saveChanges();
             this.getWrongAnswerPosition();
 
