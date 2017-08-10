@@ -14,6 +14,8 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.model.statistics.UserStatistics;
+import com.jlearn.model.statistics.UserStatisticsImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.ui.UIMenu;
@@ -38,6 +40,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private static final int        INPUT_MAX_LENGTH = 20;
     private static final int        NUMBER_LENGTH    = 10;
     private static ControllerLogic  controllerLogicObj;
+    private UserStatisticsImpl      ActualStats;
     private final Set<UIStatistics> uisStatistic;
 
     private final FileManager fileManager;
@@ -187,6 +190,37 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     }
 
+    private void writeUserFile(final User user) {
+        try (ObjectOutputStream obj = this.fileManager.getUserOutObj(user.getNickname())) {
+            obj.writeObject(user);
+        } catch (final IOException e) {
+            this.strangeIOExp();
+            LOG.error("Error I/O serialize User ", e);
+        }
+    }
+
+    private UserStatistics readStatsFile(final String nickname) {
+        try (ObjectInputStream obj = this.fileManager.getStatsInpObj(nickname)) {
+            return (UserStatistics) obj.readObject();
+        } catch (final IOException e) {
+            this.strangeIOExp();
+            LOG.error("File not Found!", e);
+        } catch (final ClassNotFoundException e) {
+            this.strangeExp();
+            LOG.error("Class not found Error!", e);
+        }
+        return null;
+    }
+
+    private void writeStatsFile(final UserStatistics stats) {
+        try (ObjectOutputStream obj = this.fileManager.getStatsOutObj(this.actualNickname)) {
+            obj.writeObject(stats);
+        } catch (final IOException e) {
+            this.strangeIOExp();
+            LOG.error("Error I/O serialize User ", e);
+        }
+    }
+
     private void showPopUp(final String title, final String message, final NotificationType.Duration secondsDuration,
             final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
         Platform.runLater(() -> {
@@ -287,15 +321,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
         }
 
-    }
-
-    private void writeUserFile(final User user) {
-        try (ObjectOutputStream obj = this.fileManager.getUserOutObj(user.getNickname())) {
-            obj.writeObject(user);
-        } catch (final IOException e) {
-            this.strangeIOExp();
-            LOG.error("Error I/O serialize User ", e);
-        }
     }
 
     @Override

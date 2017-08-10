@@ -93,8 +93,11 @@ public interface FileManager {
      * @throws IOException
      *             {@link IOException} {@link File} not found!
      *
+     * @param nickName
+     *            the name of {@link File} directory.
+     *
      */
-    ObjectInputStream getStatsInpObj() throws FileNotFoundException, IOException;
+    ObjectInputStream getStatsInpObj(String nickName) throws FileNotFoundException, IOException;
 
     /**
      *
@@ -119,8 +122,10 @@ public interface FileManager {
      * @throws IOException
      *             {@link IOException} {@link File} not found!
      *
+     * @param nickname
+     *            the name of {@link File} directory.
      */
-    ObjectOutputStream getStatsOutObj() throws FileNotFoundException, IOException;
+    ObjectOutputStream getStatsOutObj(String nickname) throws FileNotFoundException, IOException;
 
     /**
      *

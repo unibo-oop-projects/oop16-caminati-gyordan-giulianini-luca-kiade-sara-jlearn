@@ -182,8 +182,8 @@ public final class FileManagerImpl implements FileManager {
         return FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + EXERCISE_EXT;
     }
 
-    private static String getPathStats() {
-        return FileManagerImpl.getDefPath() + STATS_F;
+    private static String getPathStats(final String nickname) {
+        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + STATS_F;
     }
 
     private static String getPathUser(final String nickname) {
@@ -209,13 +209,13 @@ public final class FileManagerImpl implements FileManager {
     }
 
     @Override
-    public ObjectInputStream getStatsInpObj() throws FileNotFoundException, IOException {
-        return this.genImputStream(FileManagerImpl.getPathStats());
+    public ObjectInputStream getStatsInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genImputStream(FileManagerImpl.getPathStats(nickname));
     }
 
     @Override
-    public ObjectOutputStream getStatsOutObj() throws FileNotFoundException, IOException {
-        return this.genOutputStream(FileManagerImpl.getPathStats());
+    public ObjectOutputStream getStatsOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genOutputStream(FileManagerImpl.getPathStats(nickname));
 
     }
 

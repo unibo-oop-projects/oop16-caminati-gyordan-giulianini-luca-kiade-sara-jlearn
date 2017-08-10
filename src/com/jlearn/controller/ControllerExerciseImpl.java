@@ -19,12 +19,15 @@ import com.jlearn.controller.exercise.ParserImpl;
 import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.model.checker.UnitChecker;
+import com.jlearn.model.checker.UnitCheckerImpl;
 import com.jlearn.model.exercises.CompleteExerciseBuilder;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.MultiExerciseBuilder;
 import com.jlearn.model.exercises.TrueFalseExerciseBuilder;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.exercises.UnitImpl;
+import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.ExerciseType;
@@ -48,8 +51,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     private static final String COMPLETE_QUESTION_REGEX = ",";
 
-    private Unit unit;
-
+    private Unit                unit;
+    private UnitChecker         checker;
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
@@ -163,10 +166,12 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             this.unit = this.initUnit(this.pars);
 
-            Platform.runLater(() -> this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
-                    .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
-                            this.pars.getMultiExRisp(),
-                            mapViewDom.values().iterator().next().size()))));
+            Platform.runLater(() -> {
+                this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
+                        .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
+                                this.pars.getMultiExRisp(),
+                                mapViewDom.values().iterator().next().size())));
+            });
 
         } catch (
 
@@ -287,8 +292,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         final List<Integer> answerErrorPos = new ArrayList<>();
 
-        this.pauseTimer();
-
         // final UnitChecker checker;
 
         final List<List<?>> listAns = new ArrayList<>();
@@ -333,9 +336,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     final List<?> listAnsw = this.unit.getExercisesByType(exTipe).get(0).getAnswers();
 
                     for (int i = 0; i < listAnsw.size(); i++) {
-                        final int x = ((List<?>) listAnsw.get(i)).size();
-                        final int v = listUserAnsw.get(i).length;
-
                         if (((List<?>) listAnsw.get(i)).size() != listUserAnsw.get(i).length) {
                             answerErrorPos.add(i);
                         }
@@ -343,8 +343,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     if (!answerErrorPos.isEmpty()) {
                         throw new IllegalArgumentException("Invalid input from view");
                     }
+                    this.pauseTimer();
 
                     final List<String> lisSplittedAnsw = new ArrayList<>();
+
                     for (final String[] arrAnsw : listUserAnsw) {
                         for (final String splittedAnsw : arrAnsw) {
                             lisSplittedAnsw.add(splittedAnsw);
@@ -353,6 +355,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     }
 
                     listAns.add(lisSplittedAnsw);
+
                     break;
 
                 default:
@@ -362,8 +365,16 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             });
 
-            this.uiExercise.forEach((jfxcontroller) -> {
-                jfxcontroller.resetScreen();
+            this.checker = new UnitCheckerImpl(this.unit, listAns,
+                    this.agentTimer.getTimerRemainingTime(),
+                    Levels.EASY);
+
+            this.getWrongAnswerPosition();
+
+            Platform.runLater(() -> {
+                this.uiExercise.forEach((jfxcontroller) -> {
+                    jfxcontroller.resetScreen();
+                });
             });
 
         } catch (final IllegalArgumentException e) {
@@ -373,10 +384,21 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         }
 
-        // checker = new UnitCheckerImpl(this.unit, listAns,
-        // this.agentTimer.getTimerRemainingTime(),
-        // Levels.EASY);
         return answerErrorPos;
+    }
+
+    public void getWrongAnswerPosition() {
+
+        final List<?> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE).get(0).getAnswers();
+
+        for (final Object x : listAnsw) {
+
+        }
+
+        this.checker.getUnitCheckLogs().forEach(x -> {
+            final List<Integer> b = x.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER);
+            System.out.println(b);
+        });
     }
 
     @Override
