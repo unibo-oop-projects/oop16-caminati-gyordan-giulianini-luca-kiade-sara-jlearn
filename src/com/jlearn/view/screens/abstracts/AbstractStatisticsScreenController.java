@@ -5,13 +5,13 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXScrollPane;
-import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -33,12 +33,13 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.chart.AreaChart;
+import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -64,7 +65,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private BorderPane mainBorderPanel, toolbarBorder;
     @FXML
-    private JFXTabPane tabPane;
+    private TabPane tabPane;
     @FXML
     private JFXButton menuButton;
     @FXML
@@ -74,13 +75,18 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
-    private AreaChart<String, Integer> areaChart;
+    private BarChart<String, Integer> barChart;
+    @FXML
+    private BarChart<String, Integer> barChart1;
     @FXML
     private LineChart<String, Integer> lineChart;
     @FXML
-    private JFXScrollPane scrollo;
-    @FXML
     private PieChart pieChart;
+    @FXML
+    private JFXComboBox<String> comboBarModality, comboBarLevels, comboPie;
+
+    @FXML
+    private JFXScrollPane scrollo;
 
     // ################################################ DRAWER VAR ###############################################
     private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
@@ -129,6 +135,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.initGraphicTab();
         // INIT SCROLLING
         this.initScrollPane();
+        // INI THE COMBOS
+        this.initCombo();
 
     }
 
@@ -175,11 +183,21 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         // CHECKSTYLE:ON Magicnumber
     }
 
+    private void initCombo() {
+        this.comboBarModality.getItems().addAll("Easy", "Medium", "Hard");
+        for (int i = 0; i < 10; i++) {
+            this.comboBarLevels.getItems().add("Level:" + i);
+            this.comboPie.getItems().add("Level:" + i);
+        }
+    }
+
     private void initGraphicTab() {
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.BUBBLE_CHART, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.PIE_CHART, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.MULTILINE_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.SHOW_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.SHOW_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.PIE_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(4).setGraphic(ViewUtilities.iconSetter(Material.MULTILINE_CHART, IconDim.MEDIUM));
+
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             this.playAudio(SoundFX.SWIPE);
         });
@@ -205,7 +223,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     // CHECKSTYLE:OFF Magicnumber
     private void initChart() {
         HBox.setHgrow(this.lineChart, Priority.ALWAYS);
-        HBox.setHgrow(this.areaChart, Priority.ALWAYS);
+        VBox.setVgrow(this.barChart, Priority.ALWAYS);
+        VBox.setVgrow(this.barChart1, Priority.ALWAYS);
+        VBox.setVgrow(this.pieChart, Priority.ALWAYS);
 
         final XYChart.Series<String, Integer> series = new XYChart.Series<>();
         final XYChart.Series<String, Integer> series1 = new XYChart.Series<>();
@@ -220,7 +240,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         series1.getData().add(new Data<String, Integer>("bomab", 45));
         this.pieChart.setData(list);
         this.lineChart.getData().add(series);
-        this.areaChart.getData().add(series1);
+        this.barChart.getData().add(series1);
     }
     // CHECKSTYLE:ON Magicnumber
 

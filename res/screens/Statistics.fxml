@@ -6,9 +6,8 @@
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXRadioButton?>
 <?import com.jfoenix.controls.JFXScrollPane?>
-<?import com.jfoenix.controls.JFXTabPane?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
@@ -47,7 +46,7 @@
       </BorderPane>
    </bottom>
    <center>
-      <JFXTabPane fx:id="tabPane" onMouseClicked="#tabPaneClicked" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <TabPane fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>
@@ -56,27 +55,53 @@
             </Tab>
           <Tab text="">
                <content>
-                  <HBox>
+                  <VBox>
                      <children>
-                        <AreaChart fx:id="areaChart" title="Area Chart">
+                        <JFXComboBox fx:id="comboBarModality" promptText="Select modality">
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </JFXComboBox>
+                        <BarChart fx:id="barChart" title="Score by mode">
                           <xAxis>
                             <CategoryAxis side="BOTTOM" />
                           </xAxis>
                           <yAxis>
                             <NumberAxis side="LEFT" />
                           </yAxis>
-                        </AreaChart>
+                        </BarChart>
                      </children>
-                  </HBox>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab>
+               <content>
+                  <VBox>
+                     <children>
+                        <JFXComboBox fx:id="comboBarLevels" promptText="Choose the level">
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </JFXComboBox>
+                        <BarChart fx:id="barChart1" title="Select by Level">
+                           <xAxis>
+                              <CategoryAxis side="BOTTOM" />
+                           </xAxis>
+                           <yAxis>
+                              <NumberAxis side="LEFT" />
+                           </yAxis>
+                        </BarChart>
+                     </children>
+                  </VBox>
                </content>
             </Tab>
           <Tab text="">
                <content>
                   <VBox>
                      <children>
-                        <JFXComboBox promptText="Choose the level" VBox.vgrow="ALWAYS">
+                        <JFXComboBox fx:id="comboPie" promptText="Choose the level" VBox.vgrow="ALWAYS">
                            <padding>
-                              <Insets bottom="10.0" left="10.0" top="10.0" />
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                            </padding>
                         </JFXComboBox>
                         <PieChart fx:id="pieChart" prefWidth="500.0" VBox.vgrow="ALWAYS" />
@@ -101,7 +126,7 @@
                </content>
             </Tab>
         </tabs>
-      </JFXTabPane>
+      </TabPane>
    </center>
    <right>
       <JFXDrawer fx:id="drawerLevels" cache="true" cacheHint="SPEED" direction="RIGHT" BorderPane.alignment="CENTER" />
