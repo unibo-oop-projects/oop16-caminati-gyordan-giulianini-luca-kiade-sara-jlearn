@@ -98,8 +98,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.tabChangedListener();
     }
 
-    // ################################################ TO CONTROLLER
-    // ###############################################
+    // ################################################ TO CONTROLLER ###############################################
 
     private void tabChangedListener() {
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -174,8 +173,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO, null);
     }
 
-    // ############################################## FROM CONTROLLER
-    // #############################################
+    // ########################################## FROM CONTROLLER #############################################
 
     @Override
     public void updateTimerView(final TimerEventImpl ev) {

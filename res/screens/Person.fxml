@@ -22,20 +22,57 @@
             </Label>
          </children>
       </StackPane>
-      <Label fx:id="labelName" layoutX="25.0" layoutY="250.0" text="Luca " AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="250.0" />
-      <Label fx:id="labelSurname" layoutX="25.0" layoutY="270.0" text="Giulianini" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="270.0" />
-      <Label fx:id="labelNickname" layoutX="25.0" layoutY="290.0" text="Nini" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="290.0" />
-      <Separator layoutX="25.0" layoutY="310.0" prefWidth="200.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="75.0" AnchorPane.topAnchor="310.0" />
-      <Label fx:id="labelAge" layoutX="25.0" layoutY="330.0" text="22" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="330.0" />
-      <Label fx:id="labelEmail" layoutX="25.0" layoutY="350.0" text="luca201194@gmail.com" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="350.0" />
-      <Label fx:id="labelTelephone" layoutX="25.0" layoutY="370.0" text="333 876 3452" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="370.0" />
-      <Separator layoutX="25.0" layoutY="390.0" prefWidth="200.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="75.0" AnchorPane.topAnchor="390.0" />
-      <Label layoutX="45.0" layoutY="420.0" text="Peso" AnchorPane.leftAnchor="45.0" AnchorPane.rightAnchor="155.0" AnchorPane.topAnchor="420.0" />
-      <Label alignment="CENTER_RIGHT" layoutX="145.0" layoutY="420.0" text="500" AnchorPane.leftAnchor="145.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="420.0" />
-      <Label layoutX="45.0" layoutY="440.0" text="Punti" AnchorPane.leftAnchor="45.0" AnchorPane.rightAnchor="155.0" AnchorPane.topAnchor="440.0" />
-      <Label layoutX="45.0" layoutY="460.0" text="Errori" AnchorPane.leftAnchor="45.0" AnchorPane.rightAnchor="155.0" AnchorPane.topAnchor="460.0" />
-      <Label alignment="CENTER_RIGHT" layoutX="145.0" layoutY="440.0" text="300" AnchorPane.leftAnchor="145.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="440.0" />
-      <Label alignment="CENTER_RIGHT" layoutX="145.0" layoutY="460.0" text="2340" AnchorPane.leftAnchor="145.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="460.0" />
-      <JFXToggleButton fx:id="showPhotoButton" layoutX="171.0" layoutY="230.0" onAction="#showPhoto" prefHeight="50.0" prefWidth="110.0" text="Photo" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="230.0" />
+      <Label fx:id="labelName" layoutX="25.0" layoutY="250.0" minWidth="100.0" text="Luca " AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="250.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label fx:id="labelSurname" layoutX="25.0" layoutY="270.0" minWidth="100.0" text="Giulianini" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="270.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label fx:id="labelNickname" layoutX="25.0" layoutY="290.0" minWidth="100.0" text="Nini" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="290.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Separator layoutX="25.0" layoutY="310.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="150.0" AnchorPane.topAnchor="310.0" />
+      <Label fx:id="labelAge" layoutX="25.0" layoutY="330.0" text="22" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="330.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label fx:id="labelEmail" layoutX="25.0" layoutY="350.0" minWidth="200.0" text="luca201194@gmail.com" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="350.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label fx:id="labelTelephone" layoutX="25.0" layoutY="370.0" minWidth="100.0" text="333 876 3452" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="370.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Separator layoutX="25.0" layoutY="390.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="150.0" AnchorPane.topAnchor="390.0" />
+      <Label layoutX="45.0" layoutY="420.0" text="Easy" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="420.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label layoutX="45.0" layoutY="440.0" text="Medium" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="440.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label layoutX="45.0" layoutY="460.0" text="Hard" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="460.0">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <JFXToggleButton fx:id="showPhotoButton" contentDisplay="RIGHT" layoutX="178.0" layoutY="241.0" maxWidth="150.0" onAction="#showPhoto" text="Photo" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="190.0" />
+      <Label layoutX="66.0" layoutY="213.0" text="Bios" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="230.0">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="136.0" layoutY="403.0" minWidth="100.0" text="Achivements" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="400.0">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="easyLabel" layoutX="145.0" layoutY="420.0" minWidth="20.0" text="0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="420.0" />
+      <Label fx:id="mediumLabel" layoutX="145.0" layoutY="440.0" minWidth="20.0" text="0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="440.0" />
+      <Label fx:id="hardLabel" layoutX="145.0" layoutY="460.0" minWidth="20.0" text="0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="460.0" />
    </children>
 </AnchorPane>
