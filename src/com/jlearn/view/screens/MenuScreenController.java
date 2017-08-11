@@ -13,7 +13,6 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.controller.exercise.AudioAgentImpl;
-import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
@@ -56,8 +55,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     // ################################################ FXML VAR ###############################################
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment environment;
-    private final ControllerLogic controller; // NOPMD
+    private final FXEnvironment          environment;
+    private final ControllerLogic        controller;       // NOPMD
     private final DrawerScreenController drawerController; // NOPMD
 
     private final AudioAgent background;
@@ -80,15 +79,18 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.environment.loadScreen(FXMLScreens.MENU, this);
         this.controller.toString();
         this.drawerController.toString();
-
+        final Class<java.nio.file.Paths> ss = java.nio.file.Paths.class;
         this.background = new AudioAgentImpl();
         try {
-            this.background.firstTrack(this.getClass()
-                    .getResource(FileManagerImpl.getPathAudFx(SoundFX.MENU_ANTH))
-                    .toURI()
-                    .toString());
+
+            this.background.firstTrack(
+                    this.getClass()
+                            .getResource(("/audioFX/" + "Clock.aiff"))
+                            .toURI()
+                            .toString());
             this.background.setCycleCount();
             this.background.startPlayer();
+
         } catch (final URISyntaxException e) {
             e.printStackTrace();
         }
@@ -152,22 +154,22 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
-        private static final double IMAGE_WIDTH = 150;
+        private static final double IMAGE_WIDTH  = 150;
         private static final double IMAGE_HEIGHT = 130;
         // ################################################ FXML VAR ###############################################
         // ################################################ TAB 1 ###############################################
         @FXML
         private Label nameLoginPlayer;
         @FXML
-        private Pane paneImageView;
+        private Pane  paneImageView;
 
         private JFXSnackbar snackBar;
         @FXML
-        private JFXDrawer personPhotoDrawer;
+        private JFXDrawer   personPhotoDrawer;
 
         // ################################################ TAB 2 ###############################################
         @FXML
-        private JFXScrollPane scrollPane;
+        private JFXScrollPane           scrollPane;
         @FXML
         private JFXListView<BorderPane> playersListView;
 
@@ -177,7 +179,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                 telephoneTextField;
 
         // ############################################# LOCAL VAR ###################################################
-        private final FXEnvironment environment;
+        private final FXEnvironment   environment;
         private final ControllerLogic controller;
 
         /**
@@ -230,7 +232,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         private void initPlayerDeleteListViewListeners() {
             this.playersListView.getItems()
                     .stream()
-                    .map(t -> new Pair<Label, JFXButton>((Label) t.getCenter(), (JFXButton) t.getRight()))
+                    .map(t -> new Pair<>((Label) t.getCenter(), (JFXButton) t.getRight()))
                     .forEach(j -> {
                         j.getY().setOnMouseClicked(k -> {
                             this.controller.deletePlayer(j.getX().getText());

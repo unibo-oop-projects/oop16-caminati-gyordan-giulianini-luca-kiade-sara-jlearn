@@ -43,10 +43,11 @@ import javafx.event.EventHandler;
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
-    private final Set<UIExercise>    uiExercise;
-    private final Set<UITheory>      uiTheory;
-    private final TimerAgentImpl     agentTimer;
-    private final AudioAgentImpl     agentAudio;
+    private final Set<UIExercise> uiExercise;
+    private final Set<UITheory>   uiTheory;
+    private final TimerAgentImpl  agentTimer;
+    private final AudioAgentImpl  agentAudioExercise;
+
     private int                      actualUnit;
     private final List<ExerciseType> exerciseSequence;
     private static final String      COMPLETE_QUESTION_REGEX = ",";
@@ -67,7 +68,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private ControllerExerciseImpl() {
         // LOG.setLevel(Level.OFF);
         this.exerciseSequence = new ArrayList<>();
-        this.agentAudio = new AudioAgentImpl();
+        this.agentAudioExercise = new AudioAgentImpl();
         this.actualUnit = 0;
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
@@ -188,7 +189,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 LOG.error("Strange Error! :", e);
                 this.strangeExp();
             }
-            this.agentTimer.changeStartTime(100);
+            this.agentTimer.changeStartTime(ControllerLogicImpl.getInstance().getActualDiff().getSecs());
 
             this.resumeTimer();
             return true;
@@ -268,7 +269,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     private void initAudio(final int selectedIndex) throws URISyntaxException {
-        this.agentAudio.firstTrack(this.getClass()
+        this.agentAudioExercise.firstTrack(this.getClass()
                 .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
                 .toURI()
                 .toString());
@@ -279,19 +280,19 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     public void stopAudioExercise() {
 
         LOG.info("Audio stopped");
-        this.agentAudio.stopPlayer();
+        this.agentAudioExercise.stopPlayer();
     }
 
     @Override
     public void pauseAudioExercise() {
         LOG.info("Audio paused");
-        this.agentAudio.pausePlayer();
+        this.agentAudioExercise.pausePlayer();
     }
 
     @Override
     public void playAudioExercise() {
         LOG.info("Audio played");
-        this.agentAudio.startPlayer();
+        this.agentAudioExercise.startPlayer();
     }
 
     @Override
