@@ -1,25 +1,32 @@
-*Stock Name,CompaGny Name      #  V+
-*AXP,American JExpress Co			#  V+
-*BA,Boeing V Co						#  V+
-*CAT,CaterpillNar Inc #  F+
-*BA,Boeing,. Co						#  V+
+*”The cat is on the table” is a simple present form#+T
+*”He wrote a letter for her” is a simple present form#+F
+*”You aren’t a fireman” is a negative form#+T
+*”Are we friends?” isn’t a question#+F
+*”Don’t lie to me” isn’t a question#+T
+*”Carrol cleans the bathroom” is a correct sentence#+T
+*”Practice make perfect” isn’t a wrong sentence#+F
 ----------TRUE_FALSE-----------
-*CDXXXC #A#B#C#D # +A
-*AVCCB #A#B#C#D #+A
-*E4CTGQE #A#B#C#D # C+
-*AMFVDTRHTY #A#B#C#D #+C 
-*E4BTGQE #A#B#C#D # C+
+*Andy _____ the family car #washs#washes#wash# +washes
+*Every morning my mother _____ at 6 o’ clock#get up #gets up #get ups#+gets up
+*Mr. Black _____ e-mails every day#write #writes #writs#+writes
+*Mandy and Susan _____ shopping on weekends#gos#go#goes#+go
+*Do you _____ baseball?#laik#like#likes#+like
+*Johnny _____ a good boy#his#is#are#+is
+*_____I right?#am#ham#is#+am
+*She _____ chess#don’t play#don’t plays#doesn’t play#+doesn't play
 -----------MULTI--------------
-*CDAT,Caterpillar_____Inc #  VVV+
-*CSASC, _____ Systems______Inc		#  CCC+ 
-*CAVX,Chevron_____Corp		#  BBBB+
-*DXD,______ E I De Nemours_______& Co		#  GGGG+
-*CVXD,Chevron_____Corp		#  DDDD+
+*They _____(to have) a nice garden#+have
+*She _____(to try) to lose weight#+tries
+*Hawaii _____(to be) in the Pacific Ocean#+is
+*My sister  _____(to jump) queues when she _____(to be) in a hurry#+jumps#+is
+*Ally _____ (can/not/to read) his handwriting because it _____(to be) very small#+can't read#+is
+*We sometimes _____(to look) around the shops and _____(to buy) a lot of things#+look#+buy
+*I _____ (to enjoy) travelling. Every year I _____(to visit) a new place#+enjoy
+*Water _____(to expand) when it _____(to freeze)#+expands#+freezes
 -----------COMPLETE--------------
-*StocGk Name,Company Name 	#V+
-*StocJk Name,Company Name		#F+
-*StoKck Name,Company Name	#	V+
-*Sto,ck Name,Company Name	#	F+
-*StoRck Name,Company Name	#	V+
+*Question1#+T
+*Question2#+F
+*Question3#+T
+*Question4#+F
+*Question5#+T
 -------------AUDIO------------
-
