@@ -21,6 +21,10 @@ import com.jlearn.view.utilities.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.ViewUtilities.IconDim;
+import com.jlearn.view.voice_recognition.EObserver;
+import com.jlearn.view.voice_recognition.ESource;
+import com.jlearn.view.voice_recognition.VoiceCommands;
+import com.jlearn.view.voice_recognition.VoiceRecognition;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;
@@ -54,7 +58,7 @@ import javafx.util.Duration;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public abstract class AbstractMenuScreenController implements UIMenu {
+public abstract class AbstractMenuScreenController implements UIMenu, EObserver<String> {
 
     private static final double MENU_ITEM_SIZE = 50;
     private static final Rectangle2D PRIMARY_SCREEN_BOUNDS = Screen.getPrimary().getVisualBounds();
@@ -106,6 +110,7 @@ public abstract class AbstractMenuScreenController implements UIMenu {
      */
     public AbstractMenuScreenController(final FXEnvironment envirolment) throws IOException {
         this.envirolment = envirolment;
+        VoiceRecognition.getInstance().addEObserver(this);
 
     }
 
@@ -159,9 +164,11 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
                 this.sliderVolumePopup.show(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
+                VoiceRecognition.getInstance().toggleRecognize();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
                 System.exit(0);
+                // CHECKSTYLE:ON
             }
-            // CHECKSTYLE:ON
         });
     }
 
@@ -276,6 +283,37 @@ public abstract class AbstractMenuScreenController implements UIMenu {
             this.envirolment.displayScreen(FXMLScreens.STATISTICS);
             this.envirolment.fadeTransition();
             this.playAudio(SoundFX.STATS_LOAD);
+        }
+    }
+
+    /**
+     *
+     * @param src
+     * @param arg
+     */
+    @Override
+    public void update(final ESource<? extends String> src, final String arg) {
+        if (arg.equals(VoiceCommands.EXERCISE.getVoiceCommand())) {
+            this.envirolment.fadeTransition();
+            this.envirolment.displayScreen(FXMLScreens.EXERCISE);
+        } else if (arg.equals(VoiceCommands.THEORY.getVoiceCommand())) {
+            this.envirolment.fadeTransition();
+            this.envirolment.displayScreen(FXMLScreens.THEORY);
+        } else if (arg.equals(VoiceCommands.STATISTICS.getVoiceCommand())) {
+            this.envirolment.fadeTransition();
+            this.playAudio(SoundFX.STATS_LOAD);
+            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
+        } else if (arg.equals(VoiceCommands.HOME.getVoiceCommand())) {
+            this.envirolment.fadeTransition();
+            this.envirolment.displayScreen(FXMLScreens.MENU);
+        } else if (arg.equals(VoiceCommands.MENU.getVoiceCommand())) {
+            if (this.menuPopup.isShowing()) {
+                this.menuPopup.hide();
+            } else {
+                this.menuPopup.show(this.nodeBorderMenu);
+            }
+        } else if (arg.equals(VoiceCommands.EXIT.getVoiceCommand())) {
+            Runtime.getRuntime().exit(0);
         }
     }
 

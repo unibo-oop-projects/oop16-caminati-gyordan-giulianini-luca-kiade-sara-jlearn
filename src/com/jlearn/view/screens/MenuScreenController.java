@@ -1,7 +1,6 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
@@ -11,9 +10,6 @@ import com.jfoenix.controls.JFXSnackbar;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.AudioAgentImpl;
-import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
@@ -52,6 +48,7 @@ import javafx.stage.Stage;
  *
  */
 public final class MenuScreenController extends AbstractMenuScreenController {
+
     private static final long SNACKBAR_DURATION = 3000;
     // ################################################ FXML VAR ###############################################
 
@@ -59,8 +56,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     private final FXEnvironment environment;
     private final ControllerLogic controller; // NOPMD
     private final DrawerScreenController drawerController; // NOPMD
-
-    private final AudioAgent background;
 
     /**
      * The constructor of the controller.
@@ -81,17 +76,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.controller.toString();
         this.drawerController.toString();
 
-        this.background = new AudioAgentImpl();
-        try {
-            this.background.firstTrack(this.getClass()
-                    .getResource(FileManagerImpl.getPathAudFx(SoundFX.MENU_ANTH))
-                    .toURI()
-                    .toString());
-            this.background.setCycleCount();
-            this.background.startPlayer();
-        } catch (final URISyntaxException e) {
-            e.printStackTrace();
-        }
     }
 
     @Override

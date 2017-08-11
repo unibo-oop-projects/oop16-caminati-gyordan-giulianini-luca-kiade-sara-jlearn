@@ -46,6 +46,7 @@ public final class GeneralFactory {
         final Label menu5;
         final Label menu6;
         final Label menu7;
+        final Label menu8;
         switch (screen) {
         case MENU:
             menu1 = new Label(help);
@@ -54,7 +55,8 @@ public final class GeneralFactory {
             menu4 = new Label("Full Screen Off");
             menu5 = new Label("Toggle FX Audio");
             menu6 = new Label("Change FX Volume");
-            menu7 = new Label("Exit");
+            menu7 = new Label("Toggle Voice Command");
+            menu8 = new Label("Exit");
 
             menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
             menu2.setGraphic(ViewUtilities.iconSetter(Material.TRANSFORM, IconDim.SMALL));
@@ -62,9 +64,10 @@ public final class GeneralFactory {
             menu4.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN_EXIT, IconDim.SMALL));
             menu5.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_OFF, IconDim.SMALL));
             menu6.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_DOWN, IconDim.SMALL));
-            menu7.setGraphic(ViewUtilities.iconSetter(Material.EXIT_TO_APP, IconDim.SMALL));
+            menu7.setGraphic(ViewUtilities.iconSetter(Material.MIC, IconDim.SMALL));
+            menu8.setGraphic(ViewUtilities.iconSetter(Material.EXIT_TO_APP, IconDim.SMALL));
 
-            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7);
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7, menu8);
             break;
         case THEORY:
             menu1 = new Label(help);

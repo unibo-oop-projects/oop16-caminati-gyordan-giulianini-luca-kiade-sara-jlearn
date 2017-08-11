@@ -9,6 +9,7 @@ import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.screens.MenuScreenController;
 import com.jlearn.view.screens.StatisticsScreenController;
 import com.jlearn.view.screens.TheoryScreenController;
+import com.jlearn.view.voice_recognition.VoiceRecognition;
 import com.sun.javafx.application.PlatformImpl;
 
 import javafx.application.Platform;
@@ -35,9 +36,10 @@ public final class Main {
      *             teh exceptino
      */
     public static void main(final String[] args) throws IOException {
-
         PlatformImpl.startup(() -> {
         });
+        final VoiceRecognition recog = VoiceRecognition.getInstance();
+        recog.getClass();
         // ####################################### ENVIRONMENT
         // #######################################
         final ControllerEnvironment environmentCtrl = ControllerEnvironmentImpl.getInstance();
