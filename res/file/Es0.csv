@@ -1,32 +1,36 @@
-*”The cat is on the table” is a simple present form,#,+T
-*”He wrote a letter for her” is a simple present form,#,+F
-*”You aren’t a fireman” is a negative form,#,+T
-*”Are we friends?” isn’t a question,#,+F
-*”Don’t lie to me” isn’t a question,#,+T
-*”Carrol cleans the bathroom” is a correct sentence,#,+T
-*”Practice make perfect” isn’t a wrong sentence,#,+F
-----------TRUE_FALSE-----------,,
-*Andy _____ the family car ,#washs#washes#wash# ,+washes
-*Every morning my mother _____ at 6 o’ clock,#get up #gets up #get ups#,+gets up
-*Mr. Black _____ e-mails every day,#write #writes #writs#,+writes
-*Mandy and Susan _____ shopping on weekends,#gos#go#goes#,+go
-*Do you _____ baseball?,#laik#like#likes#,+like
-*Johnny _____ a good boy,#his#is#are#,+is
-*_____I right?,#am#ham#is#,+am
-*She _____ chess,#don’t play#don’t plays#doesn’t play#,+doesn't play
------------MULTI--------------,,
-*They _____(to have) a nice garden,#,+have
-*She _____(to try) to lose weight,#,+tries
-*Hawaii _____(to be) in the Pacific Ocean,#,+is
-*My sister  _____(to jump) queues when she _____(to be) in a hurry,#,+jumps#+is
-*Ally _____ (can/not/to read) his handwriting because it _____(to be) very small,#,+can't read#+is
-*We sometimes _____(to look) around the shops and _____(to buy) a lot of things,#,+look#+buy
-*I _____ (to enjoy) travelling. Every year I _____(to visit) a new place,#,+enjoy
-*Water _____(to expand) when it _____(to freeze),#,+expands#+freezes
------------COMPLETE--------------,,
-*Question1,#,+T
-*Question2,#,+F
-*Question3,#,+T
-*Question4,#,+F
-*Question5,#,+T
--------------AUDIO------------,,
+*”The cat is on the table” is a simple present form # +T
+*”He wrote a letter for her” is a simple present form # +F
+*”You aren’t a fireman” is a negative form # +T
+*”Are we friends?” isn’t a question # +F
+*”Don’t lie to me” isn’t a question # +T
+*”Carrol cleans the bathroom” is a correct sentence # +T
+*”It isn’t true that you know nothing” doesn’t mean you know something # +F
+*”Practice make perfect” isn’t a wrong sentence # +F
+----------TRUE_FALSE-----------
+*Andy _____ the family car  #washs#washes#wash#  +washes
+*Every morning my mother _____ at 6 o’ clock #get up #gets up #get ups# +gets up
+*Mr. Black _____ emails every day #write #writes #writs# +writes
+*Mandy and Susan _____ shopping on weekends #gos#go#goes# +go
+*Do you _____ baseball? #laik#like#likes# +like
+*Johnny _____ a good boy #his#is#are# +is
+*_____I right? #am#ham#is# +am
+*She _____ chess #don’t play#don’t plays#doesn’t play# +doesn't play
+-----------MULTI--------------
+*They _____(to have) a nice garden # +have
+*She _____(to try) to lose weight # +tries
+*Hawaii _____(to be) in the Pacific Ocean # +is
+*My sister  _____(to jump) queues when she _____(to be) in a hurry # +jumps#+is
+*Ally _____ (can/not/to read) his handwriting because it _____(to be) very small # +can't read#+is
+*We sometimes _____(to look) around the shops and _____(to buy) a lot of things # +look#+buy
+*I _____ (to enjoy) travelling. Every year I _____(to visit) a new place # +enjoy#+visit
+*Water _____(to expand) when it _____(to freeze) # +expands#+freezes
+-----------COMPLETE--------------
+*Question1 # +T
+*Question2 # +F
+*Question3 # +T
+*Question4 # +F
+*Question5 # +T
+*Question6 # +F
+*Question7 # +F
+*Question8 # +T
+-------------AUDIO------------
