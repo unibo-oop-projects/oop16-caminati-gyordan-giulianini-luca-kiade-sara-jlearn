@@ -183,22 +183,24 @@ public final class ControllerLogicImpl implements ControllerLogic {
                     NotificationType.WARNING,
                     null);
             return false;
-        } else if (!(user.getTel()
-                .matches("[0-9]+"))
-                || (user.getTel()
-                        .length() != NUMBER_LENGTH)) {
-            this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.WARNING,
-                    null);
-            return false;
+        } else if (!user.getTel().isEmpty()) {
+            if (!(user.getTel()
+                    .matches("[0-9]+"))
+                    || (user.getTel()
+                            .length() != NUMBER_LENGTH)) {
+                this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.WARNING,
+                        null);
+                return false;
+            }
+
         } else if (user.getNickname()
                 .isEmpty() && (user.getNickname().length() > INPUT_MAX_LENGTH)) {
             this.showPopUp("Error Nickname", "Can not be empty, less than 20 letters", Duration.MEDIUM,
                     NotificationType.WARNING,
                     null);
             return false;
-        } else {
-            return true;
         }
+        return true;
     }
 
     private void fileNotFoundExp() {

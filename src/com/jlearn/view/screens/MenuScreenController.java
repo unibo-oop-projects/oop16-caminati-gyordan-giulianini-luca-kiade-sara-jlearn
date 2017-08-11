@@ -13,6 +13,7 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.controller.exercise.AudioAgentImpl;
+import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
@@ -79,13 +80,12 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.environment.loadScreen(FXMLScreens.MENU, this);
         this.controller.toString();
         this.drawerController.toString();
-        final Class<java.nio.file.Paths> ss = java.nio.file.Paths.class;
         this.background = new AudioAgentImpl();
         try {
 
             this.background.firstTrack(
                     this.getClass()
-                            .getResource(("/audioFX/" + "Clock.aiff"))
+                            .getResource(FileManagerImpl.getPathAudFx(SoundFX.MENU_ANTH))
                             .toURI()
                             .toString());
             this.background.setCycleCount();
