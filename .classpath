@@ -35,5 +35,6 @@
 			<attribute name="javadoc_location" value="jar:platform:/resource/JLearn/lib/JavaDocs/WebCam-javadoc.zip!/"/>
 		</attributes>
 	</classpathentry>
+	<classpathentry kind="lib" path="lib/jl1.0.1.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
