@@ -19,6 +19,7 @@ public final class ScrollPaneFactory {
     }
 
     /**
+     * Wrap a {@link JFXListView} on a {@link JFXScrollPane} adding functionality.
      *
      * @param pane
      *            the {@link JFXScrollPane} pane
@@ -27,7 +28,7 @@ public final class ScrollPaneFactory {
      * @param titleString
      *            the {@link String} title
      */
-    public static void buildListViewScrollPane(final JFXScrollPane pane, final JFXListView<BorderPane> list,
+    public static void wrapListViewOnScrollPane(final JFXScrollPane pane, final JFXListView<BorderPane> list,
             // CHECKSTYLE:OFF Magicnumber
             final String titleString, final String cssId) {
         list.setMaxHeight(3400);

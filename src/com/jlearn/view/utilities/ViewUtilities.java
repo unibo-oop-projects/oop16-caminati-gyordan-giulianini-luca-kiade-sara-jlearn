@@ -3,9 +3,12 @@ package com.jlearn.view.utilities;
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.IconDim;
 
+import javafx.collections.ObservableList;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.effect.GaussianBlur;
 
 /**
  * This class has all the utilities for the view.
@@ -29,33 +32,27 @@ public final class ViewUtilities {
      */
     public static FontIcon iconSetter(final Ikon icon, final IconDim fontSize) {
         final FontIcon tempIcon = new FontIcon(icon);
-        tempIcon.setIconSize(fontSize.dim);
+        tempIcon.setIconSize(fontSize.getDim());
         return tempIcon;
     }
 
     /**
-     * Enum for text {@link DimDialogs}. You can set all the dimensions.
+     * Blur in depth.
      *
+     * @param node
+     *            the root node
+     * @param blur
+     *            the {@link GaussianBlur}
      */
-    public enum IconDim {
-        /**
-         * Dims.
-         */
-        BIGGEST(80), BIGGER(60), BIG(40), MEDIUM(30), SMALL(20), SMALLER(15), SMALLEST(10);
-
-        private int dim;
-
-        IconDim(final int size) {
-            this.dim = size;
-        }
-
-        /**
-         * Get the dim.
-         *
-         * @return the dim
-         */
-        public int getDim() {
-            return this.dim;
+    public static void blurDeeply(final Node node, final GaussianBlur blur) {
+        node.setEffect(blur);
+        if (node instanceof Parent) {
+            final Parent parent = (Parent) node;
+            final ObservableList<Node> children = parent.getChildrenUnmodifiable();
+            for (final Node child : children) {
+                blurDeeply(child, blur);
+            }
         }
     }
+
 }

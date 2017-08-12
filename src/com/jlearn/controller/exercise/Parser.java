@@ -4,7 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
  * Represent an {@link File}.csv parser.

@@ -23,7 +23,7 @@ import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.users.User;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.scene.image.Image;
 import javafx.scene.media.Media;

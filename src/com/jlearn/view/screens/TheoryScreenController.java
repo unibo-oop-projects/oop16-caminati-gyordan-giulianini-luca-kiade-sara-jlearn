@@ -9,9 +9,9 @@ import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractTheoryScreenController;
 import com.jlearn.view.ui.UITheory;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
@@ -33,6 +33,7 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
     private final ControllerExercise controller; // NOPMD
+    private static TheoryScreenController singleton;
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
@@ -45,12 +46,26 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public TheoryScreenController(final FXEnvironment environment, final ControllerExercise controller) {
-        super(environment);
-        this.environment = environment;
+    private TheoryScreenController() {
+        super(FXEnvironment.getInstance());
+        this.environment = FXEnvironment.getInstance();
         this.environment.loadScreen(FXMLScreens.THEORY, this);
-        this.controller = controller;
+        this.controller = ControllerExerciseImpl.getInstance();
         this.controller.toString();
+    }
+
+    /**
+     * Get the {@link TheoryScreenController} instance.
+     *
+     * @return the {@link TheoryScreenController}
+     */
+    public static TheoryScreenController getInstance() {
+        synchronized (TheoryScreenController.class) {
+            if (singleton == null) {
+                singleton = new TheoryScreenController();
+            }
+        }
+        return singleton;
     }
 
     /**

@@ -9,6 +9,7 @@ import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.screens.MenuScreenController;
 import com.jlearn.view.screens.StatisticsScreenController;
 import com.jlearn.view.screens.TheoryScreenController;
+import com.jlearn.view.voice_recognition.VoiceRecognition;
 import com.sun.javafx.application.PlatformImpl;
 
 import javafx.application.Platform;
@@ -35,29 +36,26 @@ public final class Main {
      *             teh exceptino
      */
     public static void main(final String[] args) throws IOException {
-
         PlatformImpl.startup(() -> {
         });
-        // ####################################### ENVIRONMENT
-        // #######################################
+        final VoiceRecognition recog = VoiceRecognition.getInstance();
+        // ############################## ENVIRONMENT ################################
         final ControllerEnvironment environmentCtrl = ControllerEnvironmentImpl.getInstance();
-        final FXEnvironment environment = new FXEnvironment(environmentCtrl);
+        final FXEnvironment environment = FXEnvironment.getInstance();
 
-        // ###################################### EXERCISE AND THEORY
-        // #######################################
+        // ########################### EXERCISE AND THEORY ##############################
 
         final ControllerExercise controllerExercise = ControllerExerciseImpl.getInstance();
-        final ExerciseScreenController esScreenCtrl = new ExerciseScreenController(environment, controllerExercise);
+        final ExerciseScreenController esScreenCtrl = ExerciseScreenController.getInstance();
         controllerExercise.attacheExerciseUI(esScreenCtrl);
-        final TheoryScreenController thScreenCtrl = new TheoryScreenController(environment, controllerExercise);
+        final TheoryScreenController thScreenCtrl = TheoryScreenController.getInstance();
         controllerExercise.attacheTheoryUI(thScreenCtrl);
 
-        // ####################################### MENU AND STATISTICS
-        // ######################################
+        // ############################ MENU AND STATISTICS ###########################
         final ControllerLogic controllerLogic = ControllerLogicImpl.getInstance();
-        final StatisticsScreenController statsScreenCtrl = new StatisticsScreenController(environment, controllerLogic);
+        final StatisticsScreenController statsScreenCtrl = StatisticsScreenController.getInstance();
         controllerLogic.attacheStatisticsUI(statsScreenCtrl);
-        final MenuScreenController menuScreenCtrl = new MenuScreenController(environment, controllerLogic);
+        final MenuScreenController menuScreenCtrl = MenuScreenController.getInstance();
         controllerLogic.attacheMenuUI(menuScreenCtrl);
 
         // NEW TRHEAD FOR JAVAFX
@@ -73,6 +71,8 @@ public final class Main {
             menuScreenCtrl.show();
         });
         LOG.debug("Stage lauched");
+        recog.getClass();
+        environmentCtrl.getClass();
 
     }
 }

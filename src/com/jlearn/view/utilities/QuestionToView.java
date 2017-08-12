@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.jfoenix.controls.JFXComboBox;
+import com.jlearn.view.utilities.enums.ExerciseType;
 import com.sun.glass.ui.View;
 
 /**

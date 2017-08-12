@@ -1,7 +1,6 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
@@ -11,19 +10,17 @@ import com.jfoenix.controls.JFXSnackbar;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.AudioAgentImpl;
-import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.ControllerLogicImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.Pair;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;
@@ -52,15 +49,15 @@ import javafx.stage.Stage;
  *
  */
 public final class MenuScreenController extends AbstractMenuScreenController {
+
     private static final long SNACKBAR_DURATION = 3000;
     // ################################################ FXML VAR ###############################################
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment          environment;
-    private final ControllerLogic        controller;       // NOPMD
+    private final FXEnvironment environment;
+    private final ControllerLogic controller; // NOPMD
+    private static MenuScreenController singleton;
     private final DrawerScreenController drawerController; // NOPMD
-
-    private final AudioAgent background;
 
     /**
      * The constructor of the controller.
@@ -72,28 +69,14 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public MenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller) throws IOException {
-        super(envirolment);
-        this.controller = controller;
-        this.environment = envirolment;
+    private MenuScreenController() {
+        super(FXEnvironment.getInstance());
+        this.environment = FXEnvironment.getInstance();
+        this.controller = ControllerLogicImpl.getInstance();
         this.drawerController = new DrawerScreenController(this.environment, this.controller);
         this.environment.loadScreen(FXMLScreens.MENU, this);
         this.controller.toString();
         this.drawerController.toString();
-        this.background = new AudioAgentImpl();
-        try {
-
-            this.background.firstTrack(
-                    this.getClass()
-                            .getResource(FileManagerImpl.getPathAudFx(SoundFX.MENU_ANTH))
-                            .toURI()
-                            .toString());
-            this.background.setCycleCount();
-            this.background.startPlayer();
-
-        } catch (final URISyntaxException e) {
-            e.printStackTrace();
-        }
     }
 
     @Override
@@ -107,6 +90,21 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     public void show() {
         this.environment.displayScreen(FXMLScreens.MENU);
+    }
+
+    /**
+     * Get the {@link MenuScreenController} instance.
+     *
+     * @return the {@link MenuScreenController}
+     */
+    public static MenuScreenController getInstance() {
+        synchronized (MenuScreenController.class) {
+            if (singleton == null) {
+                singleton = new MenuScreenController();
+            }
+        }
+        return singleton;
+
     }
 
     // ################################################ FROM CONTROLLER ###############################################
@@ -154,22 +152,22 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     final class DrawerScreenController extends AbstractMenuDrawerScreenController {
 
-        private static final double IMAGE_WIDTH  = 150;
+        private static final double IMAGE_WIDTH = 150;
         private static final double IMAGE_HEIGHT = 130;
         // ################################################ FXML VAR ###############################################
         // ################################################ TAB 1 ###############################################
         @FXML
         private Label nameLoginPlayer;
         @FXML
-        private Pane  paneImageView;
+        private Pane paneImageView;
 
         private JFXSnackbar snackBar;
         @FXML
-        private JFXDrawer   personPhotoDrawer;
+        private JFXDrawer personPhotoDrawer;
 
         // ################################################ TAB 2 ###############################################
         @FXML
-        private JFXScrollPane           scrollPane;
+        private JFXScrollPane scrollPane;
         @FXML
         private JFXListView<BorderPane> playersListView;
 
@@ -179,7 +177,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                 telephoneTextField;
 
         // ############################################# LOCAL VAR ###################################################
-        private final FXEnvironment   environment;
+        private final FXEnvironment environment;
         private final ControllerLogic controller;
 
         /**

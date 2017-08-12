@@ -8,7 +8,7 @@ import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
  * Interface for {@link UIExercise}, and {@link UITheory} Logic.

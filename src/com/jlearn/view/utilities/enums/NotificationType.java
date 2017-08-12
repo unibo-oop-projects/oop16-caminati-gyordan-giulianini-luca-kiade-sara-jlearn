@@ -1,4 +1,4 @@
-package com.jlearn.view.utilities;
+package com.jlearn.view.utilities.enums;
 
 import eu.hansolo.enzo.notification.Notification;
 

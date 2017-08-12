@@ -3,6 +3,7 @@ package com.jlearn.view.utilities;
 import java.util.List;
 import java.util.Map;
 
+import com.jlearn.view.utilities.enums.ExerciseType;
 import com.sun.glass.ui.View;
 
 /**

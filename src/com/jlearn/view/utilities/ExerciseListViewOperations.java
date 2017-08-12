@@ -1,4 +1,4 @@
-package com.jlearn.view.factories;
+package com.jlearn.view.utilities;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -8,7 +8,7 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -20,8 +20,8 @@ import javafx.scene.layout.BorderPane;
  *
  * src/com/jlearn/view/factories/ListViewBehaviour.java
  */
-public final class ListViewOperations {
-    private ListViewOperations() {
+public final class ExerciseListViewOperations {
+    private ExerciseListViewOperations() {
     }
 
     /**

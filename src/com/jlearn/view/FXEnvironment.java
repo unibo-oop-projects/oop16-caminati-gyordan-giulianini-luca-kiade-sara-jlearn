@@ -5,13 +5,14 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
-import com.jfoenix.controls.JFXDialogLayout;
 import com.jlearn.controller.ControllerEnvironment;
+import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
+import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -20,13 +21,11 @@ import javafx.animation.TranslateTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
-import javafx.scene.CacheHint;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -39,6 +38,7 @@ import javafx.util.Duration;
  */
 public final class FXEnvironment extends Application {
     private final ControllerEnvironment controller;
+    private static FXEnvironment singleton;
     private boolean isMuted;
     private double volume = 1;
 
@@ -64,9 +64,8 @@ public final class FXEnvironment extends Application {
      *
      */
 
-    public FXEnvironment(final ControllerEnvironment controller) {
-        this.controller = controller;
-
+    private FXEnvironment() {
+        this.controller = ControllerEnvironmentImpl.getInstance();
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         this.loader = ScreenLoader.getScreenLoader();
@@ -88,6 +87,21 @@ public final class FXEnvironment extends Application {
 
     private void chargeSceneSheets(final FXMLScreens screen) {
         this.mainScene.getStylesheets().add(Main.class.getResource(screen.getCssPath()).toString());
+    }
+
+    /**
+     * Get the {@link FXEnvironment} instance.
+     *
+     * @return the {@link FXEnvironment}
+     */
+    public static FXEnvironment getInstance() {
+        synchronized (FXEnvironment.class) {
+            if (singleton == null) {
+
+                FXEnvironment.singleton = new FXEnvironment();
+            }
+        }
+        return singleton;
     }
 
     /**
@@ -144,34 +158,7 @@ public final class FXEnvironment extends Application {
      */
     public void showDialog(final String title, final String description, final DimDialogs size,
             final EventHandler<? super MouseEvent> ev) {
-        String css = "";
-        final JFXDialogLayout content = new JFXDialogLayout();
-        final Text titolo = new Text(title);
-        final Text descrizione = new Text(description);
-        switch (size) {
-        case SMALL:
-            css = "dialogTextSmall";
-            break;
-        case MEDIUM:
-            css = "dialogTextMedium";
-            break;
-        case BIG:
-            css = "dialogTextBig";
-            break;
-        default:
-            break;
-        }
-        descrizione.getStyleClass().add(css);
-        titolo.getStyleClass().add(css);
-        content.setHeading(titolo);
-        content.setBody(descrizione);
-        content.getStyleClass().add("dialogContentBackground");
-        final JFXDialog dialog = new JFXDialog(this.mainPane, content, JFXDialog.DialogTransition.CENTER);
-        dialog.getStyleClass().add("dialogBackground");
-        dialog.show();
-        content.setCache(true);
-        content.setCacheHint(CacheHint.SPEED);
-        dialog.setOnMouseClicked(ev);
+        GeneralFactory.showDialog(this.mainPane, title, description, size, ev);
         this.playAudioFX(SoundFX.POP);
     }
 
@@ -183,7 +170,8 @@ public final class FXEnvironment extends Application {
      * @param message
      *            the String text of the {@link Notification}
      * @param secondsDuration
-     *            the number of {@link com.jlearn.view.utilities.NotificationType.Duration} of the {@link Notification}
+     *            the number of {@link com.jlearn.view.utilities.enums.NotificationType.Duration} of the
+     *            {@link Notification}
      * @param notiType
      *            the {@link NotificationType} of the {@link Notification}
      * @param ev
@@ -191,32 +179,9 @@ public final class FXEnvironment extends Application {
      */
     public void showNotificationPopup(final String title, final String message,
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
-            final EventHandler<NotificationEvent> ev) { // _____________________________PATTERN STRATEGY
-
-        final Notification notification = new Notification(title, message);
-        final Notification.Notifier no = Notification.Notifier.INSTANCE;
-
-        no.setOnNotificationPressed(ev);
-        no.setPopupLifetime(Duration.seconds(secondsDuration.getValue()));
-        switch (notiType) {
-        case ERROR:
-            no.notifyError(title, message);
-            break;
-        case WARNING:
-            no.notifyWarning(title, message);
-            break;
-        case SUCCESS:
-            no.notifySuccess(title, message);
-            break;
-        case INFO:
-            no.notifyInfo(title, message);
-            break;
-        default:
-            no.notify(notification);
-            break;
-        }
+            final EventHandler<NotificationEvent> ev) {
+        GeneralFactory.showNotificationPopup(title, message, secondsDuration, notiType, ev);
         this.playAudioFX(SoundFX.POP);
-
     }
 
     /**

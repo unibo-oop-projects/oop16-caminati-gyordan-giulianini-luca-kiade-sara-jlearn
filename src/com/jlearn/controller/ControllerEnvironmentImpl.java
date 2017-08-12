@@ -4,7 +4,7 @@ import java.net.URISyntaxException;
 
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.scene.media.AudioClip;
 
