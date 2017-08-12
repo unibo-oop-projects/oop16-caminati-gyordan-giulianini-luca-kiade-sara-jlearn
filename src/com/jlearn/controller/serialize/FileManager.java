@@ -88,8 +88,7 @@ public interface FileManager {
      * @return the {@link ObjectInputStream} of Statistics {@link File}.
      *
      * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Some error in reading/writing
-     *             {@link File}.
+     *             {@link FileNotFoundException} Some error in reading/writing {@link File}.
      * @throws IOException
      *             {@link IOException} {@link File} not found!
      *
@@ -103,8 +102,7 @@ public interface FileManager {
      *
      * @return the {@link ObjectInputStream} of {@link User} {@link File}.
      * @throws FileNotFoundException
-     *             {@link FileNotFoundException}Some error in reading/writing
-     *             {@link File}.
+     *             {@link FileNotFoundException}Some error in reading/writing {@link File}.
      * @throws IOException
      *             {@link IOException } {@link File} not found!
      * @param nickName
@@ -117,8 +115,7 @@ public interface FileManager {
      *
      * @return the {@link ObjectOutputStream} of Statistics {@link File}.
      * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Some error in reading/writing
-     *             {@link File}
+     *             {@link FileNotFoundException} Some error in reading/writing {@link File}
      * @throws IOException
      *             {@link IOException} {@link File} not found!
      *
@@ -141,8 +138,7 @@ public interface FileManager {
      *
      * @return the {@link ObjectOutputStream} of User file
      * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Some error in reading/writing
-     *             {@link File}
+     *             {@link FileNotFoundException} Some error in reading/writing {@link File}
      * @throws IOException
      *             {@link IOException} {@link File} not found!
      * @param nickName
@@ -157,8 +153,7 @@ public interface FileManager {
      * @param selectedIndex
      *            Es.csv number.
      * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Some error in reading/writing
-     *             {@link File}
+     *             {@link FileNotFoundException} Some error in reading/writing {@link File}
      * @throws IOException
      *             {@link IOException} {@link File} not found!
      *

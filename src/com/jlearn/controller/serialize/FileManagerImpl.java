@@ -40,11 +40,9 @@ public final class FileManagerImpl implements FileManager {
     private static final String AUD_EXT         = ".wav";
     private static final String EXERCISE_EXT    = ".csv";
     private static final String STATS_F         = "Stats.txt";
-
-    private static final String STD_DIR_ES_AUD = "/file/audio/Es";
-
+    private static final String STD_DIR_ES_AUD  = "/file/audio/";
     private static final String STD_DIR_AUD_FX  = "/audioFX/";
-    private static final String STD_DIR_ES      = "/file/Es";
+    private static final String STD_DIR_ES      = "/file/";
     private static final String STD_DIR_DEF_IMG = "/images/";
     private static final String IMAGE_FORMAT    = "PNG";
     private static FileManager  fileManagerObj;
@@ -138,16 +136,14 @@ public final class FileManagerImpl implements FileManager {
     }
 
     /**
-     * @return return the {@link Paths} of default {@link File} directory of
-     *         {@link User} and Statistics {@link File}.
+     * @return return the {@link Paths} of default {@link File} directory of {@link User} and Statistics {@link File}.
      */
     public static java.nio.file.Path getDefPath() {
         return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
     }
 
     /**
-     * @return return the {@link Paths} of default {@link File} directory of
-     *         user and Statistics {@link File}.
+     * @return return the {@link Paths} of default {@link File} directory of user and Statistics {@link File}.
      */
     public static java.nio.file.Path getDefPathUser() {
 
@@ -161,7 +157,7 @@ public final class FileManagerImpl implements FileManager {
      * @return return the {@link String} of exercise {@link File}.
      */
     public static String getPathAud(final String num) {
-        return STD_DIR_ES_AUD + num + AUD_EXT;
+        return STD_DIR_ES_AUD + EXERCISE_NAME + num + AUD_EXT;
     }
 
     /**
@@ -171,15 +167,6 @@ public final class FileManagerImpl implements FileManager {
      */
     public static String getPathAudFx(final SoundFX path) {
         return STD_DIR_AUD_FX + path.getPath();
-    }
-
-    /**
-     * @param num
-     *            of the Es.csv
-     * @return return the {@link String} of exercise {@link File}.
-     */
-    public static String getPathCsv(final String num) {
-        return FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + EXERCISE_EXT;
     }
 
     private static String getPathStats(final String nickname) {
@@ -206,7 +193,7 @@ public final class FileManagerImpl implements FileManager {
     @Override
     public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
         return new BufferedReader(new InputStreamReader(this.getClass()
-                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + num + FileManagerImpl.EXERCISE_EXT)));
+                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + FileManagerImpl.EXERCISE_EXT)));
     }
 
     @Override
@@ -252,6 +239,7 @@ public final class FileManagerImpl implements FileManager {
         }
         if (!dir.delete()) {
             throw new IOException();
+
         }
     }
 
