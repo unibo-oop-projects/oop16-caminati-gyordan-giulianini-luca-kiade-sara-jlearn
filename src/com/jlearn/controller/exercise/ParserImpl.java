@@ -21,10 +21,11 @@ import com.jlearn.view.utilities.Pair;
  */
 public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String, List<String>>>>>, Parser {
 
-    private static final String                                              ANSWER_REGEX       = "+";
-    private static final String                                              QUESTION_REGEX     = "*";
-    private static final char                                                WORD_REGEX         = '#';
-    private static final String                                              EXERCISE_DELIMITER = "----";
+    private static final String                                              ANSWER_REGEX          = "+";
+    private static final String                                              QUESTION_REGEX        = "*";
+    private static final char                                                WORD_REGEX            = '#';
+    private static final String                                              EXERCISE_DELIMITER    = "----";
+    private static final String                                              EXERCISE_DELIMITER_RE = "-";
     private int                                                              index;
     private final List<List<String>>                                         listaCombo;
     private final List<Pair<ExerciseType, List<Pair<String, List<String>>>>> lisModule;
@@ -69,7 +70,7 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
                             listaRisp.clear();
                         }
 
-                        this.lisModule.add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER, "")),
+                        this.lisModule.add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER_RE, "")),
                                 new ArrayList<>(lisExercise)));
 
                         listaDom.clear();
