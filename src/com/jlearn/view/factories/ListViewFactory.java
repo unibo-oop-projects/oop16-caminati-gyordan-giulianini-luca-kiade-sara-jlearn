@@ -10,8 +10,8 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.ViewUtilities.IconDim;
 import com.jlearn.view.utilities.enums.ExerciseType;
+import com.jlearn.view.utilities.enums.IconDim;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;

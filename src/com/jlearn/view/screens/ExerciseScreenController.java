@@ -15,8 +15,8 @@ import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.controller.exercise.SimpleTimerImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ListViewOperations;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
+import com.jlearn.view.utilities.ExerciseListViewOperations;
 import com.jlearn.view.utilities.QuestionToView;
 import com.jlearn.view.utilities.enums.ExerciseType;
 import com.jlearn.view.utilities.enums.NotificationType;
@@ -162,10 +162,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.playAudio(SoundFX.SELECT_LVL);
         final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
         mappaOut.put(ExerciseType.TRUE_FALSE,
-                ListViewOperations.readListView(this.trueFalseListView, ExerciseType.TRUE_FALSE));
-        mappaOut.put(ExerciseType.COMPLETE, ListViewOperations.readListView(this.compListView, ExerciseType.COMPLETE));
-        mappaOut.put(ExerciseType.MULTI, ListViewOperations.readListView(this.multiListView, ExerciseType.MULTI));
-        mappaOut.put(ExerciseType.AUDIO, ListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
+                ExerciseListViewOperations.readListView(this.trueFalseListView, ExerciseType.TRUE_FALSE));
+        mappaOut.put(ExerciseType.COMPLETE, ExerciseListViewOperations.readListView(this.compListView, ExerciseType.COMPLETE));
+        mappaOut.put(ExerciseType.MULTI, ExerciseListViewOperations.readListView(this.multiListView, ExerciseType.MULTI));
+        mappaOut.put(ExerciseType.AUDIO, ExerciseListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
 
         this.colorError(this.controller.getViewModule(mappaOut));
     }
@@ -211,15 +211,15 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @Override
     public void setViewModule(final QuestionToView dataOutToView) {
         this.addElemToListView(dataOutToView.getElemNumber());
-        ListViewOperations.fillQuestionListView(this.trueFalseListView,
+        ExerciseListViewOperations.fillQuestionListView(this.trueFalseListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.TRUE_FALSE));
-        ListViewOperations.fillQuestionListView(this.multiListView,
+        ExerciseListViewOperations.fillQuestionListView(this.multiListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.MULTI));
-        ListViewOperations.fillQuestionListView(this.compListView,
+        ExerciseListViewOperations.fillQuestionListView(this.compListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.COMPLETE));
-        ListViewOperations.fillQuestionListView(this.audioListView,
+        ExerciseListViewOperations.fillQuestionListView(this.audioListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
-        ListViewOperations.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
+        ExerciseListViewOperations.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
     }
 
     @Override
@@ -232,10 +232,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
         this.getDrawerListView().setDisable(false);
         this.doneButton.setDisable(true);
-        ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
-        ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
-        ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
-        ListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
+        ExerciseListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
+        ExerciseListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
+        ExerciseListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
+        ExerciseListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
         this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }
 

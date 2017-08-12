@@ -1,6 +1,10 @@
 package com.jlearn.view.voice_recognition;
 
 import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.apache.log4j.Logger;
 
 import com.jlearn.controller.ControllerExercise;
 
@@ -10,11 +14,14 @@ import edu.cmu.sphinx.api.SpeechResult;
 import javafx.application.Platform;
 
 /**
- *
+ * Class for {@link VoiceRecognition}. Singleton pattern that allows to attache a lot of observer in a very simple way.
+ * <p>
+ * The {@link VoiceRecognition} is not so accurate, this is only an experiment for now.
  */
-public final class VoiceRecognition implements ESource<String> {
+public final class VoiceRecognition implements ESource<String> { // NOPMD //DEVO SECCARE I LOG DELLA LIBRERIA
+    private static final Logger LOG = Logger.getLogger(VoiceRecognition.class);
     private static VoiceRecognition singleton;
-    private EObserver<? super String> observer;
+    private final Set<EObserver<? super String>> observer;
     // Threads
     private Thread speechThread;
     private String result;
@@ -25,6 +32,7 @@ public final class VoiceRecognition implements ESource<String> {
     private final java.util.logging.Logger cmRootLogger = java.util.logging.Logger.getLogger("default.config");
 
     private VoiceRecognition() {
+        this.observer = new HashSet<>();
         this.cmRootLogger.setLevel(java.util.logging.Level.OFF);
         // Configuration
         final Configuration configuration = new Configuration();
@@ -46,6 +54,7 @@ public final class VoiceRecognition implements ESource<String> {
     }
 
     /**
+     * Get the {@link VoiceRecognition} instance.
      *
      * @return The only instance of {@link ControllerExercise}
      */
@@ -79,7 +88,7 @@ public final class VoiceRecognition implements ESource<String> {
                     final SpeechResult speechResult = this.recognizer.getResult();
                     if (speechResult != null) {
                         this.result = speechResult.getHypothesis();
-                        System.out.println("You said: [" + this.result + "]");
+                        LOG.info(this.result);
                         this.notifyEObservers(this.result);
                     }
                 }
@@ -102,17 +111,17 @@ public final class VoiceRecognition implements ESource<String> {
 
     @Override
     public void addEObserver(final EObserver<? super String> obs) {
-        this.observer = obs;
+        this.observer.add(obs);
     }
 
     @Override
     public void notifyEObservers(final String arg) {
-        Platform.runLater(() -> this.observer.update(null, arg));
+        Platform.runLater(() -> this.observer.forEach(t -> t.update(null, arg)));
     }
 
     @Override
     public void clearObservers() {
-
+        this.observer.clear();
     }
 
 }

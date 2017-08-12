@@ -24,11 +24,11 @@ import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.ViewUtilities.IconDim;
-import com.jlearn.view.utilities.enums.ExerciseType;
-import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.ExerciseType;
+import com.jlearn.view.utilities.enums.IconDim;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.animation.FadeTransition;
 import javafx.event.Event;
@@ -129,12 +129,12 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ############################################# INIT ###################################################
     private void initListViews() {
         // INIT SCROLLING
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False",
+        ScrollPaneFactory.wrapListViewOnScrollPane(this.scrollTrueFalse, this.trueFalseListView, "True False",
                 "trueFalseHeader");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer",
+        ScrollPaneFactory.wrapListViewOnScrollPane(this.scrollMultiple, this.multiListView, "Multi Answer",
                 "multiHeader");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollComplete, this.compListView, "Complete", "completeHeader");
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollAudio, this.audioListView, "Listen", "audioHeader");
+        ScrollPaneFactory.wrapListViewOnScrollPane(this.scrollComplete, this.compListView, "Complete", "completeHeader");
+        ScrollPaneFactory.wrapListViewOnScrollPane(this.scrollAudio, this.audioListView, "Listen", "audioHeader");
 
     }
 

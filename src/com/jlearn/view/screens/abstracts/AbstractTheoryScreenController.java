@@ -18,11 +18,11 @@ import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.ViewUtilities.IconDim;
-import com.jlearn.view.utilities.enums.NotificationType;
-import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.IconDim;
+import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
+import com.jlearn.view.utilities.enums.SoundFX;
 import com.sun.xml.internal.ws.api.pipe.Engine;
 
 import javafx.animation.FadeTransition;

@@ -1,4 +1,4 @@
-package com.jlearn.view.factories;
+package com.jlearn.view.utilities;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,8 +20,8 @@ import javafx.scene.layout.BorderPane;
  *
  * src/com/jlearn/view/factories/ListViewBehaviour.java
  */
-public final class ListViewOperations {
-    private ListViewOperations() {
+public final class ExerciseListViewOperations {
+    private ExerciseListViewOperations() {
     }
 
     /**

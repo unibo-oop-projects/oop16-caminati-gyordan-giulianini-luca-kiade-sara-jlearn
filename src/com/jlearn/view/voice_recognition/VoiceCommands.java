@@ -6,7 +6,7 @@ package com.jlearn.view.voice_recognition;
  */
 public enum VoiceCommands {
     /**
-     *
+     * Commands.
      */
     HOME("home"), EXERCISE("exercise"), THEORY("theory"), STATISTICS("statistics"), MENU("menu"), EXIT("exit application");
     private String voiceCommand;
