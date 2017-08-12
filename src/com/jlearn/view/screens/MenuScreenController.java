@@ -17,10 +17,10 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.abstracts.AbstractMenuDrawerScreenController;
 import com.jlearn.view.screens.abstracts.AbstractMenuScreenController;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.Pair;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.ActionEvent;

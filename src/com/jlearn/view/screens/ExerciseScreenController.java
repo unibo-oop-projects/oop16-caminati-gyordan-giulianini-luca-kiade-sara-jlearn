@@ -17,12 +17,12 @@ import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ListViewOperations;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
-import com.jlearn.view.utilities.ExerciseType;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.ExerciseType;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;

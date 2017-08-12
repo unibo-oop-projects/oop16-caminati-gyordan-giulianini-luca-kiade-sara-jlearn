@@ -3,7 +3,7 @@ package com.jlearn.controller;
 import java.nio.file.Path;
 
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 /**
  * Controller for the {@link FXEnvironment}.

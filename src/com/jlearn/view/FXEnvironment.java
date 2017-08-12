@@ -10,9 +10,9 @@ import com.jlearn.controller.ControllerEnvironment;
 import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 
 import eu.hansolo.enzo.notification.Notification;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -199,7 +199,7 @@ public final class FXEnvironment extends Application {
      * @param message
      *            the String text of the {@link Notification}
      * @param secondsDuration
-     *            the number of {@link com.jlearn.view.utilities.NotificationType.Duration} of the {@link Notification}
+     *            the number of {@link com.jlearn.view.utilities.enums.NotificationType.Duration} of the {@link Notification}
      * @param notiType
      *            the {@link NotificationType} of the {@link Notification}
      * @param ev

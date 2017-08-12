@@ -8,7 +8,7 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;

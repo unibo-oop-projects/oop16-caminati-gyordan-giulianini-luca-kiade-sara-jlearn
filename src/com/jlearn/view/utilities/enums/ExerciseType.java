@@ -1,4 +1,4 @@
-package com.jlearn.view.utilities;
+package com.jlearn.view.utilities.enums;
 
 /**
  * The type of the exercises.

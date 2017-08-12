@@ -3,7 +3,7 @@ package com.jlearn.view.utilities;
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 
 import javafx.scene.Node;
 

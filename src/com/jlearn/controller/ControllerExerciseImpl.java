@@ -30,10 +30,10 @@ import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.exercises.UnitImpl;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
-import com.jlearn.view.utilities.ExerciseType;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
 import com.jlearn.view.utilities.QuestionToView;
+import com.jlearn.view.utilities.enums.ExerciseType;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
