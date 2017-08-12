@@ -19,12 +19,14 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.screens.MenuScreenController;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.IconDim;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
 import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.voice_recognition.VoiceRecognition;
 
 import javafx.animation.FadeTransition;
 import javafx.collections.FXCollections;
@@ -209,12 +211,29 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
             this.popup.show(this.menuButton);
             this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
+        // ACTION HANDLER
+        // CHECKSTYLE:OFF
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
                 this.environment.showDialog("HELP",
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
+                MenuScreenController.getInstance().showSliderScreenPopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
+                MenuScreenController.getInstance().fullScreenOn();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
+                MenuScreenController.getInstance().fullScreenOff();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
+                this.environment.muteAudio();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
+                MenuScreenController.getInstance().showSliderVolumePopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
+                VoiceRecognition.getInstance().toggleRecognize();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
+                System.exit(0);
+                // CHECKSTYLE:ON
             }
         });
 

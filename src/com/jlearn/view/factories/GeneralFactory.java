@@ -56,49 +56,40 @@ public final class GeneralFactory {
         final Label menu6;
         final Label menu7;
         final Label menu8;
+
+        menu2 = new Label("Resize App");
+        menu3 = new Label("Full Screen");
+        menu4 = new Label("Full Screen Off");
+        menu5 = new Label("Toggle FX Audio");
+        menu6 = new Label("Change FX Volume");
+        menu7 = new Label("Toggle Voice Command");
+        menu8 = new Label("Exit");
+
+        menu2.setGraphic(ViewUtilities.iconSetter(Material.TRANSFORM, IconDim.SMALL));
+        menu3.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN, IconDim.SMALL));
+        menu4.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN_EXIT, IconDim.SMALL));
+        menu5.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_OFF, IconDim.SMALL));
+        menu6.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_DOWN, IconDim.SMALL));
+        menu7.setGraphic(ViewUtilities.iconSetter(Material.MIC, IconDim.SMALL));
+        menu8.setGraphic(ViewUtilities.iconSetter(Material.EXIT_TO_APP, IconDim.SMALL));
+
         switch (screen) {
         case MENU:
             menu1 = new Label(help);
-            menu2 = new Label("Resize App");
-            menu3 = new Label("Full Screen");
-            menu4 = new Label("Full Screen Off");
-            menu5 = new Label("Toggle FX Audio");
-            menu6 = new Label("Change FX Volume");
-            menu7 = new Label("Toggle Voice Command");
-            menu8 = new Label("Exit");
-
             menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
-            menu2.setGraphic(ViewUtilities.iconSetter(Material.TRANSFORM, IconDim.SMALL));
-            menu3.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN, IconDim.SMALL));
-            menu4.setGraphic(ViewUtilities.iconSetter(Material.FULLSCREEN_EXIT, IconDim.SMALL));
-            menu5.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_OFF, IconDim.SMALL));
-            menu6.setGraphic(ViewUtilities.iconSetter(Material.VOLUME_DOWN, IconDim.SMALL));
-            menu7.setGraphic(ViewUtilities.iconSetter(Material.MIC, IconDim.SMALL));
-            menu8.setGraphic(ViewUtilities.iconSetter(Material.EXIT_TO_APP, IconDim.SMALL));
-
             menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7, menu8);
             break;
         case THEORY:
             menu1 = new Label(help);
             menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
-            menuListView.getItems().addAll(menu1);
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7, menu8);
             break;
         case EXERCISE:
             menu1 = new Label(help);
             menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
-            menuListView.getItems().addAll(menu1);
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7, menu8);
             break;
         default:
-            menu1 = new Label(help);
-            menu2 = new Label("button2");
-            menu3 = new Label("button3");
-            menu4 = new Label("");
-            menu1.setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.SMALL));
-            menu2.setGraphic(ViewUtilities.iconSetter(Material.SETTINGS, IconDim.SMALL));
-            menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
-            menu3.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALL));
-            menuListView.getItems().addAll(menu1, menu2, menu3, menu4);
-
         }
         menuListView.setMinSize(DIM_LIST_VIEW_WIDTH, 0);
         popup.setPopupContent(menuListView);

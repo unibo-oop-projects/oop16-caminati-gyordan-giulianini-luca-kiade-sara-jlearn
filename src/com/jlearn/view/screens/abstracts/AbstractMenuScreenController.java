@@ -45,6 +45,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.util.Duration;
@@ -153,8 +154,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
-                this.sliderPopup.show(this.nodeBorderMenu);
-                this.scaleEngine();
+                this.showSliderScreenPopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
                 this.fullScreenOn();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
@@ -162,7 +162,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
                 this.envirolment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
-                this.sliderVolumePopup.show(this.nodeBorderMenu);
+                this.showSliderVolumePopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
@@ -170,6 +170,27 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
                 // CHECKSTYLE:ON
             }
         });
+    }
+
+    /**
+     * Slider screen popup.
+     *
+     * @param container
+     *            the {@link Pane} popup container
+     */
+    public void showSliderScreenPopup(final Pane container) {
+        this.sliderPopup.show(container);
+        this.scaleEngine();
+    }
+
+    /**
+     * Slider volume popup.
+     *
+     * @param container
+     *            the {@link Pane} popup container
+     */
+    public void showSliderVolumePopup(final Pane container) {
+        this.sliderVolumePopup.show(container);
     }
 
     private void changeVolume() {
@@ -374,7 +395,10 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         });
     }
 
-    private void fullScreenOff() {
+    /**
+     * Toggle the full screen off.
+     */
+    public void fullScreenOff() {
         this.envirolment.fadeTransition();
         Platform.runLater(() -> {
             this.envirolment.getMainStage().setHeight(APP_HEIGHT);
@@ -385,7 +409,10 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         this.playAudio(SoundFX.SELECTION2);
     }
 
-    private void fullScreenOn() {
+    /**
+     * Toggle the full screen on.
+     */
+    public void fullScreenOn() {
         this.envirolment.fadeTransition();
         Platform.runLater(() -> {
             this.envirolment.getMainStage().setHeight(PRIMARY_SCREEN_BOUNDS.getHeight());

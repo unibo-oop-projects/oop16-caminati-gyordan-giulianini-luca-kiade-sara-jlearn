@@ -17,12 +17,14 @@ import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.screens.MenuScreenController;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.IconDim;
 import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
 import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.voice_recognition.VoiceRecognition;
 import com.sun.xml.internal.ws.api.pipe.Engine;
 
 import javafx.animation.FadeTransition;
@@ -85,18 +87,18 @@ public abstract class AbstractTheoryScreenController {
     private WebView browser;
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment envirolment;
+    private final FXEnvironment environment;
 
     /**
      * The constructor of the controller.
      *
-     * @param envirolment
+     * @param environment
      *            the {@link FXEnvironment}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public AbstractTheoryScreenController(final FXEnvironment envirolment) {
-        this.envirolment = envirolment;
+    public AbstractTheoryScreenController(final FXEnvironment environment) {
+        this.environment = environment;
     }
 
     /**
@@ -141,12 +143,28 @@ public abstract class AbstractTheoryScreenController {
             this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
         // ACTION HANDLER
+        // CHECKSTYLE:OFF
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
-                this.envirolment.showDialog("HELP",
+                this.environment.showDialog("HELP",
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
+                MenuScreenController.getInstance().showSliderScreenPopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
+                MenuScreenController.getInstance().fullScreenOn();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
+                MenuScreenController.getInstance().fullScreenOff();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
+                this.environment.muteAudio();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
+                MenuScreenController.getInstance().showSliderVolumePopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
+                VoiceRecognition.getInstance().toggleRecognize();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
+                System.exit(0);
+                // CHECKSTYLE:ON
             }
         });
     }
@@ -156,7 +174,7 @@ public abstract class AbstractTheoryScreenController {
         // ACTION HANDLER
         this.drawerListView.setOnMouseClicked(t -> {
             final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();
-            this.envirolment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
+            this.environment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
                     null);
             this.loadPdf(null);
             this.radioButtonDrawer.setText(tmp);
@@ -172,7 +190,7 @@ public abstract class AbstractTheoryScreenController {
             this.engine.getLoadWorker().exceptionProperty().addListener(
                     (ChangeListener<Throwable>) (observable, oldValue, newValue) -> Platform.runLater(() -> {
                         if (newValue != null) {
-                            AbstractTheoryScreenController.this.envirolment.showNotificationPopup("Exception",
+                            AbstractTheoryScreenController.this.environment.showNotificationPopup("Exception",
                                     newValue.getMessage() + '\n' + "Check Internet Connection!", Duration.LONG,
                                     NotificationType.ERROR, null);
                         }
@@ -186,8 +204,8 @@ public abstract class AbstractTheoryScreenController {
     private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
-            this.envirolment.displayScreen(FXMLScreens.MENU);
-            this.envirolment.translateTransition();
+            this.environment.displayScreen(FXMLScreens.MENU);
+            this.environment.translateTransition();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
             if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
