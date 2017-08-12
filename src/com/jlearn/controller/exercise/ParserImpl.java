@@ -24,8 +24,8 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
     private static final String                                              ANSWER_REGEX       = "+";
     private static final String                                              QUESTION_REGEX     = "*";
     private static final char                                                WORD_REGEX         = '#';
+    private static final String                                              EXERCISE_DELIMITER = "----";
     private int                                                              index;
-    private static final String                                              EXERCISE_DELIMITER = "-";
     private final List<List<String>>                                         listaCombo;
     private final List<Pair<ExerciseType, List<Pair<String, List<String>>>>> lisModule;
     private final FileManager                                                fileManager;
@@ -56,12 +56,10 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
             final List<String> listaRispPoss = new ArrayList<>();
             String dom = null;
             final List<Pair<String, List<String>>> lisExercise = new ArrayList<>();
-            // final Map<ExerciseType, Pair<String, List<String>>> mapViewDom =
-            // new HashMap<>();
 
             for (final CSVRecord record : CSVFormat.DEFAULT.withDelimiter(WORD_REGEX)
                     .parse(reader)) {
-                // listaRisp.add(QUESTION_REGEX);
+
                 for (final String field : record) {
 
                     if (field.contains(EXERCISE_DELIMITER)) {
@@ -107,33 +105,6 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
 
     }
 
-    /*
-     * private void setMapDom(final ExerciseType es, final Map<ExerciseType,
-     * List<String>> mapViewDom, final List<String> listaDom, final List<String>
-     * listaRisp) { final List<String> risp = new ArrayList<>();
-     * listaRisp.remove(listaRisp.lastIndexOf(QUESTION_REGEX));
-     * listaRisp.remove(0);
-     *
-     * listaRisp.indexOf(QUESTION_REGEX); mapViewDom.put(es, new
-     * ArrayList<>(listaDom));
-     *
-     * for (final String dom : listaDom) { final int i = 0;
-     *
-     * while (i < listaRisp.size()) {
-     *
-     * if (!listaRisp.get(i).equals(QUESTION_REGEX)) {
-     * risp.add(listaRisp.get(i)); listaRisp.remove(i); } else {
-     * listaRisp.remove(i); break; } }
-     *
-     * dom.getClass(); // consegno ha sara //
-     * System.out.println(ExerciseType.values()[es]); //
-     * System.out.println(dom); // System.out.println(risp); risp.clear(); } //
-     * System.out.println("----" + ExerciseType.values()[es]); //
-     * System.out.println("----" + listaDom); // System.out.println("----" +
-     * listaRisp);
-     *
-     * }
-     */
     /**
      * Reset the Iterator to the starting index whit the same data.
      */
@@ -143,7 +114,7 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
 
     @Override
     public boolean hasNext() {
-        return this.index < (ExerciseType.values().length);
+        return this.lisModule.isEmpty() ? false : this.index < (ExerciseType.values().length);
     }
 
     @Override
@@ -154,19 +125,15 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
         return this.lisModule.get(this.index++);
     }
 
-    /**
-     * Return the possible answer for {@link ExerciseType} Multi.
-     *
-     * @return {@link List} of {@link String} whit all possible answer into
-     *         another {@link List}
-     */
+    @Override
     public List<List<String>> getMultiExRisp() {
-        return this.listaCombo;
+        return new ArrayList<>(this.listaCombo);
     }
 
     @Override
     public List<ExerciseType> exerciseSequence() {
-        return this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
+        return this.lisModule.isEmpty() ? new ArrayList<>()
+                : this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
     }
 
 }

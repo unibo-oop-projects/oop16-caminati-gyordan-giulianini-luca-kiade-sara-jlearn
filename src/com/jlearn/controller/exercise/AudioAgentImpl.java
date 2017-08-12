@@ -29,12 +29,14 @@ public class AudioAgentImpl implements AudioAgent {
         if (this.mediaPlayer != null) {
             this.stopPlayer();
         }
+
         this.mediaPlayer = new MediaPlayer(new Media(filename));
+        this.mediaPlayer.setAutoPlay(true);
     }
 
     @Override
     public void setCycleCount() {
-        this.mediaPlayer.setCycleCount(Integer.MAX_VALUE);
+        this.mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
     }
 
     @Override

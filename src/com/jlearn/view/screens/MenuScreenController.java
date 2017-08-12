@@ -75,7 +75,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.environment.loadScreen(FXMLScreens.MENU, this);
         this.controller.toString();
         this.drawerController.toString();
-
     }
 
     @Override
@@ -214,7 +213,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         private void initPlayerDeleteListViewListeners() {
             this.playersListView.getItems()
                     .stream()
-                    .map(t -> new Pair<Label, JFXButton>((Label) t.getCenter(), (JFXButton) t.getRight()))
+                    .map(t -> new Pair<>((Label) t.getCenter(), (JFXButton) t.getRight()))
                     .forEach(j -> {
                         j.getY().setOnMouseClicked(k -> {
                             this.controller.deletePlayer(j.getX().getText());
