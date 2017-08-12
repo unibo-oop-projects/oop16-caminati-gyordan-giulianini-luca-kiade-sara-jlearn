@@ -11,6 +11,13 @@ public class OutOfTimeException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
+     * Standard Exception Constructor.
+     */
+    public OutOfTimeException() {
+        super();
+    }
+
+    /**
      *
      * @param message
      *            the {@link Exception} message
@@ -19,9 +26,25 @@ public class OutOfTimeException extends Exception {
         super(message);
     }
 
-    @Override
-    public String getMessage() {
-        return "Can't decrement anymore!";
+    /**
+     *
+     * @param message
+     *            the {@link Exception} message.
+     *
+     * @param cause
+     *            {@link Throwable} cause.
+     */
+    public OutOfTimeException(final String message, final Throwable cause) {
+        super(message, cause);
+    }
+
+    /**
+     *
+     * @param cause
+     *            the {@link Throwable} cause.
+     */
+    public OutOfTimeException(final Throwable cause) {
+        super(cause);
     }
 
 }
