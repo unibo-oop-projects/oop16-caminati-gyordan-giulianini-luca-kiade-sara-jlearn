@@ -7,7 +7,6 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
-import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 import javafx.scene.control.Label;
@@ -36,16 +35,12 @@ public final class ExerciseListViewOperations {
      */
     public static void fillQuestionListView(final JFXListView<BorderPane> listView, final List<String> list)
             throws IllegalStateException {
-        if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
-            throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
-        } else {
-            listView.getItems()
-                    .stream()
-                    .map(t -> (Label) t.getCenter())
-                    .forEach(k -> {
-                        k.setText(list.remove(0));
-                    });
-        }
+        listView.getItems()
+                .stream()
+                .map(t -> (Label) t.getCenter())
+                .forEach(k -> {
+                    k.setText(list.remove(0));
+                });
     }
 
     /**
@@ -61,16 +56,12 @@ public final class ExerciseListViewOperations {
     @SuppressWarnings("unchecked")
     public static void fillComboBoxListView(final JFXListView<BorderPane> listView, final List<List<String>> list)
             throws IllegalStateException {
-        if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
-            throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
-        } else {
-            listView.getItems()
-                    .stream()
-                    .map(t -> (JFXComboBox<String>) t.getRight())
-                    .forEach(k -> {
-                        k.getItems().setAll(list.remove(0));
-                    });
-        }
+        listView.getItems()
+                .stream()
+                .map(t -> (JFXComboBox<String>) t.getRight())
+                .forEach(k -> {
+                    k.getItems().setAll(list.remove(0));
+                });
     }
 
     /**
