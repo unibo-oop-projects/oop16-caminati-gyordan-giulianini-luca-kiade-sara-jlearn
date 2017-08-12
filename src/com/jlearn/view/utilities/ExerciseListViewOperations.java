@@ -1,4 +1,4 @@
-package com.jlearn.view.factories;
+package com.jlearn.view.utilities;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -7,8 +7,7 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
-import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -20,8 +19,8 @@ import javafx.scene.layout.BorderPane;
  *
  * src/com/jlearn/view/factories/ListViewBehaviour.java
  */
-public final class ListViewOperations {
-    private ListViewOperations() {
+public final class ExerciseListViewOperations {
+    private ExerciseListViewOperations() {
     }
 
     /**
@@ -36,16 +35,12 @@ public final class ListViewOperations {
      */
     public static void fillQuestionListView(final JFXListView<BorderPane> listView, final List<String> list)
             throws IllegalStateException {
-        if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
-            throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
-        } else {
-            listView.getItems()
-                    .stream()
-                    .map(t -> (Label) t.getCenter())
-                    .forEach(k -> {
-                        k.setText(list.remove(0));
-                    });
-        }
+        listView.getItems()
+                .stream()
+                .map(t -> (Label) t.getCenter())
+                .forEach(k -> {
+                    k.setText(list.remove(0));
+                });
     }
 
     /**
@@ -61,16 +56,12 @@ public final class ListViewOperations {
     @SuppressWarnings("unchecked")
     public static void fillComboBoxListView(final JFXListView<BorderPane> listView, final List<List<String>> list)
             throws IllegalStateException {
-        if (list.size() != AbstractExerciseScreenController.N_LIST_ITEMS) {
-            throw new IllegalStateException("The number of elem in the list are less than the number of boxes");
-        } else {
-            listView.getItems()
-                    .stream()
-                    .map(t -> (JFXComboBox<String>) t.getRight())
-                    .forEach(k -> {
-                        k.getItems().setAll(list.remove(0));
-                    });
-        }
+        listView.getItems()
+                .stream()
+                .map(t -> (JFXComboBox<String>) t.getRight())
+                .forEach(k -> {
+                    k.getItems().setAll(list.remove(0));
+                });
     }
 
     /**

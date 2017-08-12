@@ -1,4 +1,4 @@
-package com.jlearn.view.utilities;
+package com.jlearn.view.utilities.enums;
 
 import java.io.File;
 import java.nio.file.Path;

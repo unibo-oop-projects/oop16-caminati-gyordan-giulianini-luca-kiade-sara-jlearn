@@ -12,7 +12,7 @@ import java.util.Optional;
 
 import org.junit.Test;
 
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
  *

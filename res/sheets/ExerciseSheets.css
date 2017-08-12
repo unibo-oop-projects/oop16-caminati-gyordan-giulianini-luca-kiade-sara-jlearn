@@ -64,7 +64,7 @@
     -jfx-cell-vertical-margin: 5.0;
     -jfx-vertical-gap: 10;
     -jfx-expanded: false;
-    -fx-pref-width: 200;
+    -fx-min-width: 200;
 }
 .jfx-popup-container {
 	-fx-background-radius: 5 5 10 5;

@@ -15,9 +15,9 @@ import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.ScrollPaneFactory;
 import com.jlearn.view.screens.FXMLScreens;
-import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.ViewUtilities.IconDim;
+import com.jlearn.view.utilities.enums.IconDim;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -137,7 +137,7 @@ public abstract class AbstractMenuDrawerScreenController {
     }
 
     private void initListView() {
-        ScrollPaneFactory.buildListViewScrollPane(this.scrollPane, this.playersListView, "Players", "headerPlayers");
+        ScrollPaneFactory.wrapListViewOnScrollPane(this.scrollPane, this.playersListView, "Players", "headerPlayers");
     }
 
     /**

@@ -23,6 +23,15 @@ public interface ControllerLogic {
     void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
+     *
+     * Set the {@link Levels} of difficult selected.
+     *
+     * @param index
+     *            of the {@link Levels} difficult.
+     */
+    void setDifficult(int index);
+
+    /**
      * This method return if {@link User} is selected.
      *
      * @return return true if one {@link User} is selected.
@@ -36,13 +45,18 @@ public interface ControllerLogic {
      *
      * @param unitID
      *            the {@link Unit} represent unit.
-     *
-     * @param diff
-     *            the {@link Levels} of difficult.
+     * @return
      *
      *
      */
-    void updateStats(int unitID, Levels diff, UnitChecker check);
+    void updateStats(int unitID, UnitChecker check);
+
+    /**
+     * Return the actual difficult.
+     *
+     * @return the actual selected difficult {@link Levels}.
+     */
+    Levels getActualDiff();
 
     /**
      * Save the actual user Stats.

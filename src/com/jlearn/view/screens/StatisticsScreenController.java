@@ -4,13 +4,14 @@ import java.io.IOException;
 
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
+import com.jlearn.controller.ControllerLogicImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
@@ -40,6 +41,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     private final FXEnvironment environment; // NOPMD
     private final ControllerLogic controller; // NOPMD
     private final PersonScreenController personController; // NOPMD
+    private static StatisticsScreenController singleton;
 
     /**
      * The constructor of the controller.
@@ -51,16 +53,29 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public StatisticsScreenController(final FXEnvironment environment, final ControllerLogic controller) {
-        super(environment);
-        this.controller = controller;
-        this.environment = environment;
+    private StatisticsScreenController() {
+        super(FXEnvironment.getInstance());
+        this.controller = ControllerLogicImpl.getInstance();
+        this.environment = FXEnvironment.getInstance();
         this.personController = new PersonScreenController(this.environment, this.controller);
 
         this.environment.loadScreen(FXMLScreens.STATISTICS, this);
         this.controller.toString();
         this.personController.toString();
+    }
 
+    /**
+     * Get the {@link StatisticsScreenController} instance.
+     *
+     * @return the {@link StatisticsScreenController}
+     */
+    public static StatisticsScreenController getInstance() {
+        synchronized (StatisticsScreenController.class) {
+            if (singleton == null) {
+                singleton = new StatisticsScreenController();
+            }
+        }
+        return singleton;
     }
 
     /**

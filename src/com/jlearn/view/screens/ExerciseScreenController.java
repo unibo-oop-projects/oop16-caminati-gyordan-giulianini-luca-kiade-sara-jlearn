@@ -11,17 +11,18 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.controller.exercise.SimpleTimerImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.factories.ListViewOperations;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
-import com.jlearn.view.utilities.DialogsType.DimDialogs;
-import com.jlearn.view.utilities.ExerciseType;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.ExerciseListViewOperations;
 import com.jlearn.view.utilities.QuestionToView;
-import com.jlearn.view.utilities.SoundFX;
+import com.jlearn.view.utilities.enums.ExerciseType;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.SoundFX;
+import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.lcd.Lcd;
 import eu.hansolo.enzo.notification.NotificationEvent;
@@ -46,8 +47,7 @@ import javafx.scene.paint.Color;
  */
 public final class ExerciseScreenController extends AbstractExerciseScreenController {
 
-    // ################################################ FXML VAR
-    // ###############################################
+    // ################################################ FXML VAR ###############################################
     @FXML
     private JFXButton doneButton;
     @FXML
@@ -59,10 +59,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @FXML
     private Lcd timer;
 
-    // ################################################ LOCAL VAR
-    // ###############################################
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
     private final ControllerExercise controller;
+    private static ExerciseScreenController singleton;
 
     /**
      * The constructor of the controller.
@@ -74,12 +74,25 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public ExerciseScreenController(final FXEnvironment environment, final ControllerExercise controller) {
-        super(environment);
-        this.environment = environment;
+    private ExerciseScreenController() {
+        super(FXEnvironment.getInstance());
+        this.environment = FXEnvironment.getInstance();
         this.environment.loadScreen(FXMLScreens.EXERCISE, this);
-        this.controller = controller;
+        this.controller = ControllerExerciseImpl.getInstance();
+    }
 
+    /**
+     * Get the {@link ExerciseScreenController} instance.
+     * 
+     * @return the {@link ExerciseScreenController}
+     */
+    public static ExerciseScreenController getInstance() {
+        synchronized (ExerciseScreenController.class) {
+            if (singleton == null) {
+                singleton = new ExerciseScreenController();
+            }
+        }
+        return singleton;
     }
 
     /**
@@ -149,13 +162,12 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         this.playAudio(SoundFX.SELECT_LVL);
         final Map<ExerciseType, List<?>> mappaOut = new HashMap<>();
         mappaOut.put(ExerciseType.TRUE_FALSE,
-                ListViewOperations.readListView(this.trueFalseListView, ExerciseType.TRUE_FALSE));
-        mappaOut.put(ExerciseType.COMPLETE, ListViewOperations.readListView(this.compListView, ExerciseType.COMPLETE));
-        mappaOut.put(ExerciseType.MULTI, ListViewOperations.readListView(this.multiListView, ExerciseType.MULTI));
-        mappaOut.put(ExerciseType.AUDIO, ListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
+                ExerciseListViewOperations.readListView(this.trueFalseListView, ExerciseType.TRUE_FALSE));
+        mappaOut.put(ExerciseType.COMPLETE, ExerciseListViewOperations.readListView(this.compListView, ExerciseType.COMPLETE));
+        mappaOut.put(ExerciseType.MULTI, ExerciseListViewOperations.readListView(this.multiListView, ExerciseType.MULTI));
+        mappaOut.put(ExerciseType.AUDIO, ExerciseListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
 
         this.colorError(this.controller.getViewModule(mappaOut));
-
     }
 
     private void colorError(final List<Integer> errorList) {
@@ -199,15 +211,15 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @Override
     public void setViewModule(final QuestionToView dataOutToView) {
         this.addElemToListView(dataOutToView.getElemNumber());
-        ListViewOperations.fillQuestionListView(this.trueFalseListView,
+        ExerciseListViewOperations.fillQuestionListView(this.trueFalseListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.TRUE_FALSE));
-        ListViewOperations.fillQuestionListView(this.multiListView,
+        ExerciseListViewOperations.fillQuestionListView(this.multiListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.MULTI));
-        ListViewOperations.fillQuestionListView(this.compListView,
+        ExerciseListViewOperations.fillQuestionListView(this.compListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.COMPLETE));
-        ListViewOperations.fillQuestionListView(this.audioListView,
+        ExerciseListViewOperations.fillQuestionListView(this.audioListView,
                 dataOutToView.getMappaTextField().get(ExerciseType.AUDIO));
-        ListViewOperations.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
+        ExerciseListViewOperations.fillComboBoxListView(this.multiListView, dataOutToView.getListComboBoxFields());
     }
 
     @Override
@@ -220,10 +232,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
         this.getDrawerListView().setDisable(false);
         this.doneButton.setDisable(true);
-        ListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
-        ListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
-        ListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
-        ListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
+        ExerciseListViewOperations.resetModule(this.multiListView, ExerciseType.MULTI);
+        ExerciseListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
+        ExerciseListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
+        ExerciseListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
         this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }
 

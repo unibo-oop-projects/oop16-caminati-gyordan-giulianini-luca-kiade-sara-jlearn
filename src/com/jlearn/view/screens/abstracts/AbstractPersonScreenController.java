@@ -8,9 +8,9 @@ import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXToggleButton;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.FXEnvironment;
-import com.jlearn.view.utilities.SoundFX;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.ViewUtilities.IconDim;
+import com.jlearn.view.utilities.enums.IconDim;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

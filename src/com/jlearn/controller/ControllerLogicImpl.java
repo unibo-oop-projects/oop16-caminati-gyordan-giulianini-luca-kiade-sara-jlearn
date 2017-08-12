@@ -30,8 +30,8 @@ import com.jlearn.model.users.UserImpl;
 import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
-import com.jlearn.view.utilities.NotificationType;
-import com.jlearn.view.utilities.NotificationType.Duration;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.application.Platform;
@@ -49,6 +49,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private static final int        MIN_AGE          = 1;
     private static final int        INPUT_MAX_LENGTH = 20;
     private static final int        NUMBER_LENGTH    = 10;
+    private Levels                  actualDiff;
     private static ControllerLogic  controllerLogicObj;
     private UserStatistics          actualStats;
     private final Set<UIStatistics> uisStatistic;
@@ -68,6 +69,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.fileManager = FileManagerImpl.getInstance();
         this.fileManager.constructDirApp();
         this.actualUser = null;
+        this.actualDiff = Levels.EASY;
         // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
@@ -101,26 +103,26 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void updateStats(final int unitID, final Levels diff, final UnitChecker check) {
+    public void updateStats(final int unitID, final UnitChecker check) {
 
-        if ((this.actualUser.getReachedUnitID(diff) <= unitID)) {
+        if ((this.actualUser.getReachedUnitID(this.actualDiff) <= unitID)) {
             final Map<Levels, Integer> map = new HashMap<>();
             final Map<Levels, List<CheckLog>> map1 = new HashMap<>();
             final List<Levels> lis = new ArrayList<>(Arrays.asList(Levels.values()));
-            lis.remove(lis.indexOf(diff));
+            lis.remove(lis.indexOf(this.actualDiff));
             lis.forEach(remainingDiff -> {
                 map.put(remainingDiff, 0);
-                map1.put(diff, new ArrayList<CheckLog>());
+                map1.put(this.actualDiff, new ArrayList<CheckLog>());
             });
-            this.actualUser.incrementReachedUnit(diff);
-            map.put(diff, check.getUnitTotalScore());
+            this.actualUser.incrementReachedUnit(this.actualDiff);
+            map.put(this.actualDiff, check.getUnitTotalScore());
 
-            map1.put(diff, check.getUnitCheckLogs());
+            map1.put(this.actualDiff, check.getUnitCheckLogs());
             this.actualStats.addStatistic(new StatisticsImpl(unitID, map, map1));
         } else {
 
-            this.actualStats.registerNewScore(unitID, diff, check.getUnitTotalScore());
-            this.actualStats.registerNewUnitCheckLogs(unitID, diff, check.getUnitCheckLogs());
+            this.actualStats.registerNewScore(unitID, this.actualDiff, check.getUnitTotalScore());
+            this.actualStats.registerNewUnitCheckLogs(unitID, this.actualDiff, check.getUnitCheckLogs());
 
         }
     }
@@ -136,6 +138,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.uisStatistic.add(observedUI);
     }
 
+    @Override
+    public Levels getActualDiff() {
+        return this.actualDiff;
+    }
+
     private void changeViewImage(final Image img) {
         Platform.runLater(() -> {
             this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(img));
@@ -147,6 +154,16 @@ public final class ControllerLogicImpl implements ControllerLogic {
         Platform.runLater(() -> {
             this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.addPlayerListView(nickname, im));
         });
+
+    }
+
+    @Override
+    public void setDifficult(final int index) {
+        if (this.actualUser != null) {
+            this.actualDiff = Levels.values()[index];
+        } else {
+            this.showPopUp("Errore", "select one User", Duration.MEDIUM, NotificationType.WARNING, null);
+        }
 
     }
 
@@ -166,22 +183,24 @@ public final class ControllerLogicImpl implements ControllerLogic {
                     NotificationType.WARNING,
                     null);
             return false;
-        } else if (!(user.getTel()
-                .matches("[0-9]+"))
-                || (user.getTel()
-                        .length() != NUMBER_LENGTH)) {
-            this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.WARNING,
-                    null);
-            return false;
+        } else if (!user.getTel().isEmpty()) {
+            if (!(user.getTel()
+                    .matches("[0-9]+"))
+                    || (user.getTel()
+                            .length() != NUMBER_LENGTH)) {
+                this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.WARNING,
+                        null);
+                return false;
+            }
+
         } else if (user.getNickname()
                 .isEmpty() && (user.getNickname().length() > INPUT_MAX_LENGTH)) {
             this.showPopUp("Error Nickname", "Can not be empty, less than 20 letters", Duration.MEDIUM,
                     NotificationType.WARNING,
                     null);
             return false;
-        } else {
-            return true;
         }
+        return true;
     }
 
     private void fileNotFoundExp() {

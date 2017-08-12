@@ -2,7 +2,7 @@ package com.jlearn.model.exercises;
 
 import java.util.List;
 
-import com.jlearn.view.utilities.ExerciseType;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
  *
