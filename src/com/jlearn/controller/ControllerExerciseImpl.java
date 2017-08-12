@@ -44,20 +44,20 @@ import javafx.event.EventHandler;
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
-    private final Set<UIExercise>    uiExercise;
-    private final Set<UITheory>      uiTheory;
-    private final TimerAgentImpl     agentTimer;
-    private final AudioAgentImpl     agentAudio;
-    private int                      actualUnit;
+    private final Set<UIExercise> uiExercise;
+    private final Set<UITheory> uiTheory;
+    private final TimerAgentImpl agentTimer;
+    private final AudioAgentImpl agentAudio;
+    private int actualUnit;
     private final List<ExerciseType> exerciseSequence;
-    private static final String      COMPLETE_QUESTION_REGEX = ",";
+    private static final String COMPLETE_QUESTION_REGEX = ",";
 
-    private Unit                unit;
-    private UnitChecker         checker;
+    private Unit unit;
+    private UnitChecker checker;
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
-    private final ParserImpl          pars = new ParserImpl();
+    private final ParserImpl pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -169,11 +169,20 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
                 this.unit = this.initUnit(this.pars);
 
+                final int x = mapViewDom.values().iterator().next().size();
+
+                System.out.println("+++" + x);
+                for (final List<String> lis : mapViewDom.values()) {
+                    System.out.println(lis.size());
+                }
+
+                System.out.println(mapViewDom.values());
                 Platform.runLater(() -> {
                     this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                             .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
                                     this.pars.getMultiExRisp(),
                                     mapViewDom.values().iterator().next().size())));
+
                 });
                 this.actualUnit = selectedIndex;
             } catch (
