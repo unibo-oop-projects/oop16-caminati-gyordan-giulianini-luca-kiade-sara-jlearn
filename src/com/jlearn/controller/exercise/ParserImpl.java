@@ -70,8 +70,9 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
                             listaRisp.clear();
                         }
 
-                        this.lisModule.add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER_RE, "")),
-                                new ArrayList<>(lisExercise)));
+                        this.lisModule
+                                .add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER_RE, "").trim()),
+                                        new ArrayList<>(lisExercise)));
 
                         listaDom.clear();
                         lisExercise.clear();
