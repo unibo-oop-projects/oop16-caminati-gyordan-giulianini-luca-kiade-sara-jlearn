@@ -7,6 +7,7 @@ import java.util.Map;
 import com.jfoenix.controls.JFXDialog;
 import com.jfoenix.controls.JFXDialogLayout;
 import com.jlearn.controller.ControllerEnvironment;
+import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.DialogsType.DimDialogs;
@@ -39,6 +40,7 @@ import javafx.util.Duration;
  */
 public final class FXEnvironment extends Application {
     private final ControllerEnvironment controller;
+    private static FXEnvironment singleton;
     private boolean isMuted;
     private double volume = 1;
 
@@ -64,9 +66,8 @@ public final class FXEnvironment extends Application {
      *
      */
 
-    public FXEnvironment(final ControllerEnvironment controller) {
-        this.controller = controller;
-
+    private FXEnvironment() {
+        this.controller = ControllerEnvironmentImpl.getInstance();
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         this.loader = ScreenLoader.getScreenLoader();
@@ -88,6 +89,21 @@ public final class FXEnvironment extends Application {
 
     private void chargeSceneSheets(final FXMLScreens screen) {
         this.mainScene.getStylesheets().add(Main.class.getResource(screen.getCssPath()).toString());
+    }
+
+    /**
+     * Get the {@link FXEnvironment} instance.
+     *
+     * @return the {@link FXEnvironment}
+     */
+    public static FXEnvironment getInstance() {
+        synchronized (FXEnvironment.class) {
+            if (singleton == null) {
+
+                FXEnvironment.singleton = new FXEnvironment();
+            }
+        }
+        return singleton;
     }
 
     /**

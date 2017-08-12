@@ -10,6 +10,7 @@ import com.jfoenix.controls.JFXSnackbar;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
+import com.jlearn.controller.ControllerLogicImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.view.FXEnvironment;
@@ -55,6 +56,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
     private final ControllerLogic controller; // NOPMD
+    private static MenuScreenController singleton;
     private final DrawerScreenController drawerController; // NOPMD
 
     /**
@@ -67,10 +69,10 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public MenuScreenController(final FXEnvironment envirolment, final ControllerLogic controller) throws IOException {
-        super(envirolment);
-        this.controller = controller;
-        this.environment = envirolment;
+    private MenuScreenController() {
+        super(FXEnvironment.getInstance());
+        this.environment = FXEnvironment.getInstance();
+        this.controller = ControllerLogicImpl.getInstance();
         this.drawerController = new DrawerScreenController(this.environment, this.controller);
         this.environment.loadScreen(FXMLScreens.MENU, this);
         this.controller.toString();
@@ -88,6 +90,21 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     public void show() {
         this.environment.displayScreen(FXMLScreens.MENU);
+    }
+
+    /**
+     * Get the {@link MenuScreenController} instance.
+     *
+     * @return the {@link MenuScreenController}
+     */
+    public static MenuScreenController getInstance() {
+        synchronized (MenuScreenController.class) {
+            if (singleton == null) {
+                singleton = new MenuScreenController();
+            }
+        }
+        return singleton;
+
     }
 
     // ################################################ FROM CONTROLLER ###############################################

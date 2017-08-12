@@ -11,6 +11,7 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.controller.exercise.SimpleTimerImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
@@ -46,8 +47,7 @@ import javafx.scene.paint.Color;
  */
 public final class ExerciseScreenController extends AbstractExerciseScreenController {
 
-    // ################################################ FXML VAR
-    // ###############################################
+    // ################################################ FXML VAR ###############################################
     @FXML
     private JFXButton doneButton;
     @FXML
@@ -59,10 +59,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @FXML
     private Lcd timer;
 
-    // ################################################ LOCAL VAR
-    // ###############################################
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
     private final ControllerExercise controller;
+    private static ExerciseScreenController singleton;
 
     /**
      * The constructor of the controller.
@@ -74,12 +74,25 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public ExerciseScreenController(final FXEnvironment environment, final ControllerExercise controller) {
-        super(environment);
-        this.environment = environment;
+    private ExerciseScreenController() {
+        super(FXEnvironment.getInstance());
+        this.environment = FXEnvironment.getInstance();
         this.environment.loadScreen(FXMLScreens.EXERCISE, this);
-        this.controller = controller;
+        this.controller = ControllerExerciseImpl.getInstance();
+    }
 
+    /**
+     * Get the {@link ExerciseScreenController} instance.
+     * 
+     * @return the {@link ExerciseScreenController}
+     */
+    public static ExerciseScreenController getInstance() {
+        synchronized (ExerciseScreenController.class) {
+            if (singleton == null) {
+                singleton = new ExerciseScreenController();
+            }
+        }
+        return singleton;
     }
 
     /**
@@ -155,7 +168,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         mappaOut.put(ExerciseType.AUDIO, ListViewOperations.readListView(this.audioListView, ExerciseType.AUDIO));
 
         this.colorError(this.controller.getViewModule(mappaOut));
-
     }
 
     private void colorError(final List<Integer> errorList) {

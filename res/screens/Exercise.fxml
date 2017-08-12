@@ -43,7 +43,7 @@
                <children>
                   <JFXButton id="resume-button" cache="true" cacheHint="SPEED" onAction="#pauseTimer" text="PAUSE" />
                   <JFXButton id="resume-button" cache="true" cacheHint="SPEED" onAction="#resumeTimer" text="RESUME" />
-                  <Lcd fx:id="timer" alarmVisible="true" animationDuration="1000.0" batteryVisible="true" cache="true" cacheHint="SPEED" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="300.0" maxMeasuredValueVisible="true" maxValue="300.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
+                  <Lcd fx:id="timer" alarmVisible="true" animationDuration="1000.0" batteryVisible="true" cache="true" cacheHint="SPEED" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="3000.0" maxMeasuredValueVisible="true" maxValue="3000.0" minMeasuredValue="0.0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" HBox.hgrow="NEVER" />
                </children>
             </HBox>
          </center>

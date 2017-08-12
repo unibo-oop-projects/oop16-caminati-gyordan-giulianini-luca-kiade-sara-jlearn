@@ -108,7 +108,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public AbstractMenuScreenController(final FXEnvironment envirolment) throws IOException {
+    public AbstractMenuScreenController(final FXEnvironment envirolment) {
         this.envirolment = envirolment;
         VoiceRecognition.getInstance().addEObserver(this);
 
