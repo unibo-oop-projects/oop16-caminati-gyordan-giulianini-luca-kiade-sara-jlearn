@@ -66,9 +66,4 @@ public interface Exercise<X> {
      */
     List<Pair<String, List<X>>> getQuestionsAndAnswers();
 
-    /**
-     *
-     * @return the answer value which is considered null for this exercise.
-     */
-    X getNullValue();
 }

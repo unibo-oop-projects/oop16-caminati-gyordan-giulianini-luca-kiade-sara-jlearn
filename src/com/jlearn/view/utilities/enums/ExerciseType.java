@@ -6,16 +6,19 @@ package com.jlearn.view.utilities.enums;
  */
 public enum ExerciseType {
     /**
-     * The True false.
+     * Types.
      */
-    TRUE_FALSE("TrueFalse", true), COMPLETE("Complete", true), MULTI("Multi", true), AUDIO("Audio", false);
+    TRUE_FALSE("TrueFalse", Boolean.class, 1), COMPLETE("Complete", String.class, 10), MULTI("Multi", String.class, 1), AUDIO("Audio", Boolean.class, 1);
 
     private String exerciseTypeName;
-    private boolean isSubtype;
+    private Class<?> answersType;
+    private int maxAnswers;
 
-    ExerciseType(final String exerciseTypeName, final boolean isSubtype) {
+    ExerciseType(final String exerciseTypeName, final Class<?> answersType,
+            final int maxAnswers) {
         this.exerciseTypeName = exerciseTypeName;
-        this.isSubtype = isSubtype;
+        this.answersType = answersType;
+        this.maxAnswers = maxAnswers;
     }
 
     /**
@@ -26,10 +29,17 @@ public enum ExerciseType {
     }
 
     /**
-     * @return if the exercise type is a sub-type.
+     * @return the answers type.
      */
-    public boolean isSubtype() {
-        return this.isSubtype;
+    public Class<?> getAnswersType() {
+        return this.answersType;
+    }
+
+    /**
+     * @return the max number of answers allowed.
+     */
+    public int getMaxAnswers() {
+        return this.maxAnswers;
     }
 
 }

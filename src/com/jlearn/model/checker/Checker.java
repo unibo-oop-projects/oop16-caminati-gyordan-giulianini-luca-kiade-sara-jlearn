@@ -1,6 +1,7 @@
 package com.jlearn.model.checker;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.jlearn.model.exercises.Exercise;
 
@@ -39,7 +40,7 @@ public interface Checker {
      *            the answers to check
      * @return an instance of CheckLog, containing the correction information.
      */
-    CheckLog check(Exercise<?> ex, List<?> givenAnswers);
+    CheckLog check(Exercise<?> ex, List<Optional<?>> givenAnswers);
 
     /**
      *

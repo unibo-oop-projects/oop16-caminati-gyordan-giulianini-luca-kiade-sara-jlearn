@@ -22,11 +22,10 @@ import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.checker.UnitCheckerImpl;
-import com.jlearn.model.exercises.AudioExerciseBuilder;
-import com.jlearn.model.exercises.CompleteExerciseBuilder;
+import com.jlearn.model.exercises.BooleanExerciseBuilder;
 import com.jlearn.model.exercises.Exercise;
-import com.jlearn.model.exercises.MultiExerciseBuilder;
-import com.jlearn.model.exercises.TrueFalseExerciseBuilder;
+import com.jlearn.model.exercises.ExerciseBuilder;
+import com.jlearn.model.exercises.StringExerciseBuilder;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.exercises.UnitImpl;
 import com.jlearn.view.ui.UIExercise;
@@ -207,10 +206,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     private UnitImpl initUnit(final ParserImpl pars) {
 
-        final CompleteExerciseBuilder complBuilder = new CompleteExerciseBuilder();
-        final MultiExerciseBuilder multiBuilder = new MultiExerciseBuilder();
-        final TrueFalseExerciseBuilder trufalBuilder = new TrueFalseExerciseBuilder();
-        final AudioExerciseBuilder audBuilder = new AudioExerciseBuilder();
+        final ExerciseBuilder<String> complBuilder = new StringExerciseBuilder(ExerciseType.COMPLETE);
+        final ExerciseBuilder<String> multiBuilder = new StringExerciseBuilder(ExerciseType.MULTI);
+        final ExerciseBuilder<Boolean> trufalBuilder = new BooleanExerciseBuilder(ExerciseType.TRUE_FALSE);
+        final ExerciseBuilder<Boolean> audBuilder = new BooleanExerciseBuilder(ExerciseType.AUDIO);
         final List<Exercise<?>> listEs = new ArrayList<>();
 
         this.exerciseSequence.clear();
