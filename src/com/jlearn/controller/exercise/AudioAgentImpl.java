@@ -25,7 +25,7 @@ public class AudioAgentImpl implements AudioAgent {
     }
 
     @Override
-    public void firstTrack(final String filename) {
+    public void changeTrack(final String filename) {
         if (this.mediaPlayer != null) {
             this.stopPlayer();
         }
@@ -37,11 +37,6 @@ public class AudioAgentImpl implements AudioAgent {
     @Override
     public void setCycleCount() {
         this.mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-    }
-
-    @Override
-    public void changeTrack(final String filename) {
-        this.firstTrack(filename);
     }
 
     @Override

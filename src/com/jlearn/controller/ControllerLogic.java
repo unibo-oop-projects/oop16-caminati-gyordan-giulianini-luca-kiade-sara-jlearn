@@ -118,7 +118,7 @@ public interface ControllerLogic {
      *
      * @param nickname
      *            the name of the user to read.
-     * @return {@link User}
+     * @return {@link User}, return {@link <code>null</code>} if IO error occur.
      */
     User readUserFile(String nickname);
 

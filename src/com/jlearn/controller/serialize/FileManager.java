@@ -6,10 +6,13 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Paths;
 
 import com.jlearn.model.users.User;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.scene.image.Image;
+import javafx.scene.media.Media;
 
 /**
  * Interface for reading and saving exercises and Statistics file.
@@ -30,28 +33,6 @@ public interface FileManager {
     String PATH_SEP         = System.getProperty("file.separator");
 
     /**
-     * Prepare the {@link File} directory for the first Application lunch.
-     *
-     * @throws IOException
-     *             {@link IOException} an error with the file
-     **/
-    void constructDirApp();
-
-    /**
-     *
-     * @param nickName
-     *            The {@link User} nickName for read it {@link Image}.
-     * @return the {@link User} {@link Image}.
-     *
-     * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Can't found the {@link File}.
-     *
-     * @throws IOException
-     *             {@link IOException} Some error reading writing {@link File}.
-     */
-    Image readImage(String nickName) throws FileNotFoundException, IOException;
-
-    /**
      *
      * @param dir
      *            The {@link File} directory to delete.
@@ -61,10 +42,20 @@ public interface FileManager {
     void cancelDirectory(File dir) throws IOException;
 
     /**
+     * Prepare the {@link File} directory for the first Application lunch.
      *
-     * @return the path of standard {@link User} {@link Image}.
+     * @throws IOException
+     *             {@link IOException} an error with the file
+     **/
+    void constructDirApp();
+
+    /**
+     * Create new Statistics {@link File} for the selected {@link User}.
+     *
+     * @throws IOException
+     *             can't create {@link File} statistics.
      */
-    String getDefPathImag();
+    void createStats() throws IOException;
 
     /**
      *
@@ -76,12 +67,42 @@ public interface FileManager {
     void createUserFolder(String nickName) throws IOException;
 
     /**
-     * Create new Statistics {@link File} for the selected {@link User}.
      *
+     * @return the {@link BufferedReader} of the exerciseCSV {@link File}.
+     * @param selectedIndex
+     *            Es.csv number.
+     * @throws FileNotFoundException
+     *             {@link FileNotFoundException} Some error in reading/writing {@link File}
      * @throws IOException
-     *             can't create {@link File} statistics.
+     *             {@link IOException} {@link File} not found!
+     *
      */
-    void createStats() throws IOException;
+    BufferedReader getCsvExerciseReader(int selectedIndex) throws FileNotFoundException, IOException;
+
+    /**
+     *
+     * @return the path of standard {@link User} {@link Image}.
+     */
+    String getDefPathImag();
+
+    /**
+     * @return return the {@link Paths} of default {@link File} directory of user and Statistics {@link File}.
+     */
+    java.nio.file.Path getDefPathUser();
+
+    /**
+     * @param num
+     *            of the {@link Media} {@link File} number Es*.wav
+     * @return return the {@link String} of exercise {@link File}.
+     */
+    String getPathAud(String num);
+
+    /**
+     * @param path
+     *            the media name.
+     * @return return the {@link String} of media for view..
+     */
+    String getPathAudFx(SoundFX path);
 
     /**
      *
@@ -100,19 +121,6 @@ public interface FileManager {
 
     /**
      *
-     * @return the {@link ObjectInputStream} of {@link User} {@link File}.
-     * @throws FileNotFoundException
-     *             {@link FileNotFoundException}Some error in reading/writing {@link File}.
-     * @throws IOException
-     *             {@link IOException } {@link File} not found!
-     * @param nickName
-     *            the name of {@link File} directory.
-     */
-
-    ObjectInputStream getUserInpObj(String nickName) throws FileNotFoundException, IOException;
-
-    /**
-     *
      * @return the {@link ObjectOutputStream} of Statistics {@link File}.
      * @throws FileNotFoundException
      *             {@link FileNotFoundException} Some error in reading/writing {@link File}
@@ -126,13 +134,16 @@ public interface FileManager {
 
     /**
      *
-     * @param nickName
-     *            The {@link User} nickName for save her photo.
-     * @return True if the {@link Image} is correctly saved.
+     * @return the {@link ObjectInputStream} of {@link User} {@link File}.
+     * @throws FileNotFoundException
+     *             {@link FileNotFoundException}Some error in reading/writing {@link File}.
      * @throws IOException
-     *             {@link IOException} Some I/O error.
+     *             {@link IOException } {@link File} not found!
+     * @param nickName
+     *            the name of {@link File} directory.
      */
-    Boolean saveImagefromWebcam(String nickName);
+
+    ObjectInputStream getUserInpObj(String nickName) throws FileNotFoundException, IOException;
 
     /**
      *
@@ -149,15 +160,26 @@ public interface FileManager {
 
     /**
      *
-     * @return the {@link BufferedReader} of the exerciseCSV {@link File}.
-     * @param selectedIndex
-     *            Es.csv number.
-     * @throws FileNotFoundException
-     *             {@link FileNotFoundException} Some error in reading/writing {@link File}
-     * @throws IOException
-     *             {@link IOException} {@link File} not found!
+     * @param nickName
+     *            The {@link User} nickName for read it {@link Image}.
+     * @return the {@link User} {@link Image}.
      *
+     * @throws FileNotFoundException
+     *             {@link FileNotFoundException} Can't found the {@link File}.
+     *
+     * @throws IOException
+     *             {@link IOException} Some error reading writing {@link File}.
      */
-    BufferedReader getCsvExerciseReader(int selectedIndex) throws FileNotFoundException, IOException;
+    Image readImage(String nickName) throws FileNotFoundException, IOException;
+
+    /**
+     *
+     * @param nickName
+     *            The {@link User} nickName for save her photo.
+     * @return True if the {@link Image} is correctly saved.
+     * @throws IOException
+     *             {@link IOException} Some I/O error.
+     */
+    Boolean saveImagefromWebcam(String nickName);
 
 }
