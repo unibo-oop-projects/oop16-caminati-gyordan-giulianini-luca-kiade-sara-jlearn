@@ -82,7 +82,6 @@ public class TestChecker {
                 Optional.empty(), Optional.of("zwei"), Optional.of("polizei"))); //answers 2,3 incorrect, 4 null, others correct
 
         //Create unit checker
-
         final UnitChecker uCheck = new UnitCheckerImpl(unit, unitAnswers, 0, Levels.EASY);
 
         //Test total answers by result

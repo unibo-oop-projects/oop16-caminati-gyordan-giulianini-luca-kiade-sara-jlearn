@@ -77,7 +77,6 @@ public class UnitCheckerImpl implements UnitChecker {
 
     @Override
     public int totalAnswersByResult(final Checker.Result result) {
-        System.out.println(this.logs);
         return this.logs.stream().mapToInt(x -> x.getAnswersNumberByResult(result)).sum();
     }
 
