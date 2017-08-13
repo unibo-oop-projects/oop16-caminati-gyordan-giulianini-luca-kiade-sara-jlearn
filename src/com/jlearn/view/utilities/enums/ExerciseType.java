@@ -8,12 +8,14 @@ public enum ExerciseType {
     /**
      * The True false.
      */
-    TRUE_FALSE("TrueFalse"), COMPLETE("Complete"), MULTI("Multi"), AUDIO("Audio");
+    TRUE_FALSE("TrueFalse", true), COMPLETE("Complete", true), MULTI("Multi", true), AUDIO("Audio", false);
 
     private String exerciseTypeName;
+    private boolean isSubtype;
 
-    ExerciseType(final String exerciseTypeNamez) {
-        this.exerciseTypeName = exerciseTypeNamez;
+    ExerciseType(final String exerciseTypeName, final boolean isSubtype) {
+        this.exerciseTypeName = exerciseTypeName;
+        this.isSubtype = isSubtype;
     }
 
     /**
@@ -21,6 +23,13 @@ public enum ExerciseType {
      */
     public String getExerciseTypeName() {
         return this.exerciseTypeName;
+    }
+
+    /**
+     * @return if the exercise type is a sub-type.
+     */
+    public boolean isSubtype() {
+        return this.isSubtype;
     }
 
 }
