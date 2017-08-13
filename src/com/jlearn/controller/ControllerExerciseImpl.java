@@ -46,20 +46,20 @@ import javafx.event.EventHandler;
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private final TimerAgentImpl  agentTimer;
-    private final AudioAgentImpl  agentAudioExercise;
+    private final Set<UITheory> uiTheory;
+    private final TimerAgentImpl agentTimer;
+    private final AudioAgentImpl agentAudioExercise;
 
-    private int                      actualUnit;
+    private int actualUnit;
     private final List<ExerciseType> exerciseSequence;
-    private static final String      COMPLETE_QUESTION_REGEX = ",";
+    private static final String COMPLETE_QUESTION_REGEX = ",";
 
-    private Unit                unit;
-    private UnitChecker         checker;
+    private Unit unit;
+    private UnitChecker checker;
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
-    private final ParserImpl          pars = new ParserImpl();
+    private final ParserImpl pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -174,8 +174,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
                 this.unit = this.initUnit(this.pars);
 
-
-
                 Platform.runLater(() -> {
                     this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                             .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
@@ -270,7 +268,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             }
 
         });
-        return new UnitImpl(listEs, this.actualUnit);
+        return new UnitImpl(listEs, this.actualUnit, "title");
 
     }
 

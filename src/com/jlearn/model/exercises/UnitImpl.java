@@ -15,6 +15,7 @@ public class UnitImpl implements Unit {
 
     private final List<Exercise<?>> exercises;
     private final int unitID;
+    private final String title;
 
     /**
      *
@@ -24,11 +25,14 @@ public class UnitImpl implements Unit {
      *            the exercises this unit is composed of
      * @param unitID
      *            the unit identifier
+     * @param title
+     *            the unit title
      *
      */
-    public UnitImpl(final List<Exercise<?>> exercises, final int unitID) {
+    public UnitImpl(final List<Exercise<?>> exercises, final int unitID, final String title) {
         this.exercises = exercises;
         this.unitID = unitID;
+        this.title = title;
     }
 
     @Override
@@ -90,6 +94,11 @@ public class UnitImpl implements Unit {
     public int getUnitID() {
 
         return this.unitID;
+    }
+
+    @Override
+    public String getUnitTitle() {
+        return this.title;
     }
 
 }
