@@ -3,7 +3,6 @@ package com.jlearn.view.screens;
 import java.io.IOException;
 import java.util.List;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
@@ -61,8 +60,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     private PieChart pieChart;
     @FXML
     private JFXComboBox<String> comboLineLevels, comboPie;
-    @FXML
-    private JFXButton buttonClearLineChart;
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
     private final ControllerLogic controller; // NOPMD
