@@ -4,9 +4,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -54,11 +54,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private int                      actualUnit;
     private final List<ExerciseType> exerciseSequence;
     private static final String      COMPLETE_QUESTION_REGEX = ",";
-
-    private final FileManager   fileManager;
-    private Unit                unit;
-    private UnitChecker         checker;
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final FileManager        fileManager;
+    private Unit                     unit;
+    private UnitChecker              checker;
+    private static final Logger      LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
     private final ParserImpl          pars = new ParserImpl();
@@ -158,8 +157,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public boolean moduleSelected(final int selectedIndex) {
-        final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
+
         if (ControllerLogicImpl.getInstance().checkUser()) {
+            final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
 
             LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
 
@@ -174,6 +174,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 });
 
                 this.unit = this.initUnit(this.pars);
+
+                final int x = mapViewDom.values().iterator().next().size();
 
                 Platform.runLater(() -> {
                     this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
@@ -306,65 +308,67 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         final List<Integer> answerErrorPos = new ArrayList<>();
         final List<List<?>> listAns = new ArrayList<>();
-        final List<String[]> listUserAnsw = new ArrayList<>();
 
-        this.pars.exerciseSequence().forEach(exTipe -> {
+        try {
 
-            switch (exTipe) {
-            case AUDIO:
-                listAns.add(mappaOut.get(exTipe)
-                        .stream()
-                        .map(answ -> Optional.of((Boolean) answ))
-                        .collect(Collectors.toList()));
-                break;
+            this.pars.exerciseSequence().forEach(exTipe -> {
 
-            case TRUE_FALSE:
-                listAns.add(
-                        mappaOut.get(exTipe)
-                                .stream()
-                                .map(answ -> Optional.of((Boolean) answ))
-                                .collect(Collectors.toList()));
-                break;
+                switch (exTipe) {
+                case AUDIO:
+                    listAns.add(mappaOut.get(exTipe)
+                            .stream()
+                            .map(answ -> Optional.of((Boolean) answ))
+                            .collect(Collectors.toList()));
+                    break;
 
-            case MULTI:
-                listAns.add(
-                        mappaOut.get(exTipe)
-                                .stream()
-                                .map(answ -> answ == null
-                                        ? this.unit.getExercisesByType(exTipe).get(0).getNullValue()
-                                        : answ)
-                                .collect(Collectors.toList()));
-                break;
+                case TRUE_FALSE:
+                    listAns.add(
+                            mappaOut.get(exTipe)
+                                    .stream()
+                                    .map(answ -> Optional.of((Boolean) answ))
+                                    .collect(Collectors.toList()));
+                    break;
 
-            case COMPLETE:
+                case MULTI:
+                    listAns.add(
+                            mappaOut.get(exTipe)
+                                    .stream()
+                                    .map(answ -> answ == null
+                                            ? this.unit.getExercisesByType(exTipe).get(0).getNullValue()
+                                            : answ)
+                                    .collect(Collectors.toList()));
+                    break;
 
-                listUserAnsw.addAll(mappaOut.get(exTipe)
-                        .stream()
-                        .map(answ -> ((String) answ).split(COMPLETE_QUESTION_REGEX))
-                        .collect(Collectors.toList()));
+                case COMPLETE:
 
-                final List<String> lisSplittedAnsw = new ArrayList<>();
+                    final List<String[]> listUserAnsw = mappaOut.get(exTipe)
+                            .stream()
+                            .map(answ -> ((String) answ).split(COMPLETE_QUESTION_REGEX))
+                            .collect(Collectors.toList());
 
-                for (final String[] arrAnsw : listUserAnsw) {
-                    for (final String splittedAnsw : arrAnsw) {
-                        lisSplittedAnsw.add(splittedAnsw);
+                    this.checkInputView(exTipe, listUserAnsw, answerErrorPos);
+
+                    this.pauseTimer();
+
+                    final List<String> lisSplittedAnsw = new ArrayList<>();
+
+                    for (final String[] arrAnsw : listUserAnsw) {
+                        for (final String splittedAnsw : arrAnsw) {
+                            lisSplittedAnsw.add(splittedAnsw);
+                        }
+
                     }
 
+                    listAns.add(lisSplittedAnsw);
+
+                    break;
+
+                default:
+                    LOG.warn("Enter in switch defaul case Possible Error");
+                    break;
                 }
 
-                listAns.add(lisSplittedAnsw);
-
-                break;
-
-            default:
-                LOG.warn("Enter in switch defaul case Possible Error");
-                break;
-            }
-
-        });
-
-        if (this.checkInputView(listUserAnsw, answerErrorPos)) {
-            this.pauseTimer();
+            });
 
             this.checker = new UnitCheckerImpl(this.unit, listAns,
                     this.agentTimer.getTimerRemainingTime(),
@@ -380,18 +384,21 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 });
             });
 
-        } else {
+        } catch (final InputMismatchException e) {
+
             LOG.debug("Wrong input exercice form user");
             this.showPopUp("Complete section error", "Enter the correct number of answers", Duration.LONG,
                     NotificationType.WARNING, null);
+
         }
-        return Collections.unmodifiableList(answerErrorPos);
+
+        return answerErrorPos;
     }
 
-    private boolean checkInputView(final List<String[]> listUserAnsw,
+    private void checkInputView(final ExerciseType exTipe, final List<String[]> listUserAnsw,
             final List<Integer> answerErrorPos) {
 
-        final List<?> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE).get(0).getAnswers();
+        final List<?> listAnsw = this.unit.getExercisesByType(exTipe).get(0).getAnswers();
 
         for (int i = 0; i < listAnsw.size(); i++) {
             if (((List<?>) listAnsw.get(i)).size() != listUserAnsw.get(i).length) {
@@ -399,7 +406,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             }
 
         }
-        return answerErrorPos.isEmpty() ? true : false;
+        if (!answerErrorPos.isEmpty()) {
+            throw new InputMismatchException();
+        }
 
     }
 
@@ -408,14 +417,16 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         final List<Integer> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE)
                 .get(0)
                 .getNumAnswersForEachQuestion();
+
         final List<List<Integer>> listExercisePositionError = new ArrayList<>();
+
         this.checker.getUnitCheckLogs().forEach(listWrongWord -> {
             listExercisePositionError
                     .add(listWrongWord.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
 
         });
-        final List<Integer> lis = new ArrayList<>();
 
+        final List<Integer> lis = new ArrayList<>();
         listExercisePositionError.get(this.exerciseSequence.indexOf(ExerciseType.COMPLETE)).forEach(wrongWord -> {
             int pos = 0;
             int val = 0;
@@ -434,7 +445,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         listExercisePositionError.set(this.exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
         System.out.println(lis);
 
-        return Collections.unmodifiableList(listExercisePositionError);
+        return listExercisePositionError;
 
     }
 

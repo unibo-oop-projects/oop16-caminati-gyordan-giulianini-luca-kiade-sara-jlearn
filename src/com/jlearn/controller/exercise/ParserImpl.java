@@ -124,8 +124,7 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
             throw new NoSuchElementException();
         }
 
-        return new Pair<>(this.lisModule.get(this.index++).getX(),
-                this.lisModule.get(this.index++).getY());
+        return this.lisModule.get(this.index++);
     }
 
     @Override
