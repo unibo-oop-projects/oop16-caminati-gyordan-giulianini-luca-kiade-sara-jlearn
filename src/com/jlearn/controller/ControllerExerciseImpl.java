@@ -174,7 +174,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
                 this.unit = this.initUnit(this.pars);
 
-                final int x = mapViewDom.values().iterator().next().size();
+
 
                 Platform.runLater(() -> {
                     this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
