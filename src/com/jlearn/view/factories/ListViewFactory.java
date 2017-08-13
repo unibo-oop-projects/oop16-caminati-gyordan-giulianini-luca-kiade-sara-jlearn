@@ -9,12 +9,14 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
+import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.ExerciseType;
 import com.jlearn.view.utilities.enums.IconDim;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -23,6 +25,8 @@ import javafx.scene.layout.BorderPane;
  * A simil factory class for the creation of gui components ({@link JFXListView}).
  */
 public final class ListViewFactory {
+    private static final double SMALL_SIZE_MARGIN = 200;
+
     private ListViewFactory() {
     }
 
@@ -63,7 +67,7 @@ public final class ListViewFactory {
         final int base = listView.getItems().size();
         for (int i = 0; i < elemNumber; i++) {
             final BorderPane pane = new BorderPane();
-            final Label labelNumber = new Label(i + base + " ");
+            final Label labelNumber = new Label(i + base + ")  ");
             final Label label = new Label("Select Exercise");
             switch (exerciseType) {
             case TRUE_FALSE:
@@ -96,7 +100,13 @@ public final class ListViewFactory {
             labelNumber.setId("exercise-number-label");
             pane.setCenter(label);
             pane.setLeft(labelNumber);
+            label.maxWidthProperty()
+                    .bind(FXEnvironment.getInstance().getMainStage().widthProperty().subtract(SMALL_SIZE_MARGIN));
+            label.textProperty().addListener((observable, oldValue, newValue) -> {
+                label.setTooltip(new Tooltip(newValue));
+            });
             BorderPane.setAlignment(labelNumber, Pos.CENTER_LEFT);
+            BorderPane.setAlignment(label, Pos.CENTER_LEFT);
             listView.getItems().add(pane);
         }
     }

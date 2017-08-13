@@ -13,7 +13,7 @@ import org.apache.commons.csv.CSVRecord;
 
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.view.utilities.Pair;
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
@@ -70,8 +70,9 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
                             listaRisp.clear();
                         }
 
-                        this.lisModule.add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER_RE, "")),
-                                new ArrayList<>(lisExercise)));
+                        this.lisModule
+                                .add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER_RE, "").trim()),
+                                        new ArrayList<>(lisExercise)));
 
                         listaDom.clear();
                         lisExercise.clear();
@@ -124,7 +125,12 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
             throw new NoSuchElementException();
         }
 
-        return this.lisModule.get(this.index++);
+        final Pair<ExerciseType, List<Pair<String, List<String>>>> pair = new Pair<>(
+                this.lisModule.get(this.index).getX(),
+                this.lisModule.get(this.index).getY());
+        this.index++;
+        return pair;
+
     }
 
     @Override

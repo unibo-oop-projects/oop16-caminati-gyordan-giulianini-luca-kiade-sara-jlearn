@@ -1,6 +1,9 @@
 package com.jlearn.view.ui;
 
+import java.util.List;
+
 import com.jlearn.model.users.User;
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.screens.StatisticsScreenController;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.NotificationType;
@@ -8,6 +11,9 @@ import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.PieChart;
 import javafx.scene.image.Image;
 
 /**
@@ -46,6 +52,32 @@ public interface UIStatistics {
     void setProfileImageView(Image image);
 
     /**
+     * Update the {@link BarChart} Modality.
+     *
+     * @param lista
+     *            the {@link List}
+     */
+    void updateBarChartModality(List<Pair<String, List<Pair<String, Integer>>>> lista);
+
+    /**
+     * Update the {@link LineChart}.
+     *
+     * @param lista
+     *            the list of modality
+     * @param level
+     *            the {@link String} label
+     */
+    void updateLineChart(List<Pair<String, Integer>> lista, String level);
+
+    /**
+     * Update the {@link PieChart}.
+     * 
+     * @param lista
+     *            the {@link List} of data
+     */
+    void updatePieChart(List<Pair<String, Integer>> lista);
+
+    /**
      * Show a popup message with title and gravity.
      *
      * @param title
@@ -61,4 +93,5 @@ public interface UIStatistics {
      */
     void showNotificationPopup(String title, String message, NotificationType.Duration secondsDuration,
             NotificationType notiType, EventHandler<NotificationEvent> ev);
+
 }
