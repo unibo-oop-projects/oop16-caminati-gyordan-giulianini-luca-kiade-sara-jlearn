@@ -21,15 +21,15 @@ import com.jlearn.view.utilities.enums.ExerciseType;
  */
 public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String, List<String>>>>>, Parser {
 
-    private static final String ANSWER_REGEX = "+";
-    private static final String QUESTION_REGEX = "*";
-    private static final char WORD_REGEX = '#';
-    private static final String EXERCISE_DELIMITER = "----";
-    private static final String EXERCISE_DELIMITER_RE = "-";
-    private int index;
-    private final List<List<String>> listaCombo;
+    private static final String                                              ANSWER_REGEX          = "+";
+    private static final String                                              QUESTION_REGEX        = "*";
+    private static final char                                                WORD_REGEX            = '#';
+    private static final String                                              EXERCISE_DELIMITER    = "----";
+    private static final String                                              EXERCISE_DELIMITER_RE = "-";
+    private int                                                              index;
+    private final List<List<String>>                                         listaCombo;
     private final List<Pair<ExerciseType, List<Pair<String, List<String>>>>> lisModule;
-    private final FileManager fileManager;
+    private final FileManager                                                fileManager;
 
     /**
      * Initialize the parser.
@@ -124,7 +124,9 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
         if (!this.hasNext()) {
             throw new NoSuchElementException();
         }
-        return this.lisModule.get(this.index++);
+
+        return new Pair<>(this.lisModule.get(this.index++).getX(),
+                this.lisModule.get(this.index++).getY());
     }
 
     @Override

@@ -3,7 +3,7 @@ package com.jlearn.controller.exercise;
 /**
  * The {@link TimerEventImpl}, contains the effective number of the {@link SimpleTimerImpl}.
  */
-public class TimerEventImpl {
+public class TimerEventImpl implements TimerEvent {
 
     private final int value;
 
@@ -16,10 +16,7 @@ public class TimerEventImpl {
         this.value = currValue;
     }
 
-    /**
-     *
-     * @return value of the {@link SimpleTimerImpl}.
-     */
+    @Override
     public int getValue() {
         return this.value;
 
