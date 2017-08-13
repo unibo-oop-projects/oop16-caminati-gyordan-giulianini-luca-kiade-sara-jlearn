@@ -13,7 +13,7 @@ import org.apache.commons.csv.CSVRecord;
 
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.view.utilities.Pair;
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**

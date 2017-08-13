@@ -1,23 +1,36 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
+import java.util.List;
 
+import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.controller.ControllerLogicImpl;
 import com.jlearn.model.users.User;
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractPersonScreenController;
 import com.jlearn.view.screens.abstracts.AbstractStatisticsScreenController;
 import com.jlearn.view.utilities.enums.NotificationType;
-import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.PieChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
@@ -37,7 +50,20 @@ import javafx.scene.layout.Pane;
  */
 public final class StatisticsScreenController extends AbstractStatisticsScreenController {
 
-    // ____________________________________________________LOCAL VAR________________________________________________
+    // ################################################ FXML VAR ###############################################
+    @FXML
+    private TabPane tabPane;
+    @FXML
+    private BarChart<String, Integer> barChart;
+    @FXML
+    private LineChart<String, Integer> lineChart;
+    @FXML
+    private PieChart pieChart;
+    @FXML
+    private JFXComboBox<String> comboLineLevels, comboPie;
+    @FXML
+    private JFXButton buttonClearLineChart;
+    // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment; // NOPMD
     private final ControllerLogic controller; // NOPMD
     private final PersonScreenController personController; // NOPMD
@@ -89,10 +115,79 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     @FXML
     protected void initialize() {
         super.initialize();
-
+        this.tabChangedListener();
+        this.initCombos(10);
     }
 
     // ################################################ FROM CONTROLLER ###############################################
+
+    /**
+     * Update the first {@link BarChart}.
+     *
+     * @param lista
+     *            the {@link List}
+     */
+    @Override
+    public void updateBarChartModality(final List<Pair<String, List<Pair<String, Integer>>>> lista) {
+        final XYChart.Series<String, Integer> easySerie = new XYChart.Series<>();
+        final XYChart.Series<String, Integer> mediumSerie = new XYChart.Series<>();
+        final XYChart.Series<String, Integer> hardSerie = new XYChart.Series<>();
+        final ObservableList<Data<String, Integer>> listEasy = FXCollections.observableArrayList();
+        lista.get(0).getY().stream().forEach(t -> {
+            listEasy.add(new Data<String, Integer>(t.getX(), t.getY()));
+        });
+
+        final ObservableList<Data<String, Integer>> listMedium = FXCollections.observableArrayList();
+        lista.get(1).getY().stream().forEach(t -> {
+            listMedium.add(new Data<String, Integer>(t.getX(), t.getY()));
+        });
+        final ObservableList<Data<String, Integer>> listHard = FXCollections.observableArrayList();
+        lista.get(2).getY().stream().forEach(t -> {
+            listHard.add(new Data<String, Integer>(t.getX(), t.getY()));
+        });
+
+        easySerie.getData().addAll(listEasy);
+        easySerie.setName("Easy");
+        mediumSerie.getData().addAll(listMedium);
+        mediumSerie.setName("Medium");
+        hardSerie.getData().addAll(listHard);
+        hardSerie.setName("Hard");
+
+        this.barChart.getData().clear();
+        this.barChart.getData().add(easySerie);
+        this.barChart.getData().add(mediumSerie);
+        this.barChart.getData().add(hardSerie);
+
+    }
+
+    @Override
+    public void updateLineChart(final List<Pair<String, Integer>> lista, final String level) {
+        final XYChart.Series<String, Integer> serie = new XYChart.Series<>();
+        final ObservableList<Data<String, Integer>> list = FXCollections.observableArrayList();
+        lista.stream().forEach(t -> {
+            list.add(new Data<String, Integer>(t.getX(), t.getY()));
+        });
+        serie.getData().addAll(list);
+        serie.setName(level);
+        this.lineChart.getData().add(serie);
+    }
+
+    @Override
+    public void updatePieChart(final List<Pair<String, Integer>> lista) {
+        final ObservableList<PieChart.Data> list = FXCollections.observableArrayList();
+        for (final Pair<String, Integer> elem : lista) {
+            list.add(new PieChart.Data(elem.getX(), elem.getY()));
+        }
+        this.pieChart.getData().clear();
+        this.pieChart.getData().addAll(list);
+
+    }
+
+    @FXML
+    private void clearLineChart(final ActionEvent event) { // NOPMD
+        this.lineChart.getData().clear();
+    }
+
     /**
      * Set the achivemetns labels.
      *
@@ -125,6 +220,32 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
     // ################################################ TO CONTROLLER ###############################################
+
+    @FXML // NOPMD
+    void lineChartComboLevelSelected(final ActionEvent event) {
+        this.controller.updateLineChart(this.comboLineLevels.getSelectionModel().getSelectedIndex());
+    }
+
+    @FXML // NOPMD
+    void pieChartComboLevelSelected(final ActionEvent event) {
+        this.controller.updatePieChart(this.comboPie.getSelectionModel().getSelectedIndex());
+    }
+
+    private void initCombos(final int levelNumber) {
+        for (int i = 0; i < levelNumber; i++) {
+            this.comboPie.getItems().add(" " + i);
+            this.comboLineLevels.getItems().add(" " + i);
+        }
+    }
+
+    private void tabChangedListener() {
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (this.tabPane.getTabs().get(1).equals(newValue)) {
+                this.controller.updateModalityStats();
+            }
+            this.playAudio(SoundFX.SWIPE);
+        });
+    }
 
     // ###################################################___PERSON___################################################à
     /**

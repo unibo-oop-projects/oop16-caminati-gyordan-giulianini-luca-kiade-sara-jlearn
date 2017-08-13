@@ -28,6 +28,7 @@ import com.jlearn.model.statistics.UserStatisticsImpl;
 import com.jlearn.model.users.User;
 import com.jlearn.model.users.UserImpl;
 import com.jlearn.model.utilities.Levels;
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.enums.NotificationType;
@@ -45,21 +46,21 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int        MAX_AGE          = 120;
-    private static final int        MIN_AGE          = 1;
-    private static final int        INPUT_MAX_LENGTH = 20;
-    private static final int        NUMBER_LENGTH    = 10;
-    private Levels                  actualDiff;
-    private static ControllerLogic  controllerLogicObj;
-    private UserStatistics          actualStats;
+    private static final int MAX_AGE = 120;
+    private static final int MIN_AGE = 1;
+    private static final int INPUT_MAX_LENGTH = 20;
+    private static final int NUMBER_LENGTH = 10;
+    private Levels actualDiff;
+    private static ControllerLogic controllerLogicObj;
+    private UserStatistics actualStats;
     private final Set<UIStatistics> uisStatistic;
 
     private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image      im;
-    private User       actualUser;
+    private Image im;
+    private User actualUser;
 
     /**
      * The constructor.
@@ -448,6 +449,55 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.actualUser = null;
         this.im = null;
 
+    }
+
+    @Override
+    public void updateModalityStats() {
+        // CHECKSTYLE:OFF
+        final List<Pair<String, Integer>> tempEasy = new ArrayList<>();
+        tempEasy.add(new Pair<String, Integer>("Level 1", 36));
+        tempEasy.add(new Pair<String, Integer>("Level 2", 2));
+        tempEasy.add(new Pair<String, Integer>("Level 3", 100));
+        tempEasy.add(new Pair<String, Integer>("Level 4", 2));
+        tempEasy.add(new Pair<String, Integer>("Level 5", 104));
+        final List<Pair<String, Integer>> tempMedium = new ArrayList<>();
+        tempMedium.add(new Pair<String, Integer>("Level 1", 23));
+        tempMedium.add(new Pair<String, Integer>("Level 2", 1));
+        tempMedium.add(new Pair<String, Integer>("Level 3", 23));
+        tempMedium.add(new Pair<String, Integer>("Level 4", 2));
+        tempMedium.add(new Pair<String, Integer>("Level 5", 134));
+        final List<Pair<String, Integer>> tempHard = new ArrayList<>();
+        tempHard.add(new Pair<String, Integer>("Level 1", 33));
+        tempHard.add(new Pair<String, Integer>("Level 2", 26));
+        tempHard.add(new Pair<String, Integer>("Level 3", 140));
+        tempHard.add(new Pair<String, Integer>("Level 4", 22));
+        tempHard.add(new Pair<String, Integer>("Level 5", 107));
+
+        final List<Pair<String, List<Pair<String, Integer>>>> series = new ArrayList<>();
+        series.add(new Pair<>("Easy", tempEasy));
+        series.add(new Pair<>("Medium", tempMedium));
+        series.add(new Pair<>("Hard", tempHard));
+        Platform.runLater(() -> this.uisStatistic.forEach(t -> t.updateBarChartModality(series)));
+    }
+
+    @Override
+    public void updatePieChart(final int level) {
+        final List<Pair<String, Integer>> temp = new ArrayList<>();
+
+        temp.add(new Pair<String, Integer>("Corrette", 36));
+        temp.add(new Pair<String, Integer>("Sbagliate", 2));
+        temp.add(new Pair<String, Integer>("Non date", 100));
+
+        Platform.runLater(() -> this.uisStatistic.forEach(t -> t.updatePieChart(temp)));
+    }
+
+    @Override
+    public void updateLineChart(final int level) {
+        final List<Pair<String, Integer>> temp = new ArrayList<>();
+        temp.add(new Pair<String, Integer>("Easy", 36));
+        temp.add(new Pair<String, Integer>("Medium", 2));
+        temp.add(new Pair<String, Integer>("Hard", 100));
+        Platform.runLater(() -> this.uisStatistic.forEach(t -> t.updateLineChart(temp, "level" + level)));
     }
 
 }
