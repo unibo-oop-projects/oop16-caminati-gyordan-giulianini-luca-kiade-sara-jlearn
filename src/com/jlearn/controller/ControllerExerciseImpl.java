@@ -46,22 +46,22 @@ import javafx.event.EventHandler;
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final TimerAgentImpl agentTimer;
-    private final AudioAgentImpl agentAudioExercise;
+    private final Set<UITheory>   uiTheory;
+    private final TimerAgentImpl  agentTimer;
+    private final AudioAgentImpl  agentAudioExercise;
 
-    private int actualUnit;
+    private int                      actualUnit;
     private final List<ExerciseType> exerciseSequence;
-    private static final String COMPLETE_QUESTION_REGEX = ",";
+    private static final String      COMPLETE_QUESTION_REGEX = ",";
 
     private final FileManager fileManager;
-    private Unit unit;
-    private UnitChecker checker;
+    private Unit              unit;
+    private UnitChecker       checker;
 
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
-    private final ParserImpl pars = new ParserImpl();
+    private final ParserImpl          pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -229,7 +229,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     audBuilder.addQuestion(pair.getX(),
                             pair.getY()
                                     .stream()
-                                    .map(answer -> answer.equals("F") ? Optional.of(false) : Optional.of(true))
+                                    .map(answer -> answer.equals("F") ? false : true)
                                     .collect(Collectors.toList()));
                 });
                 listEs.add(audBuilder.build());
@@ -258,7 +258,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     trufalBuilder.addQuestion(pair.getX(),
                             pair.getY()
                                     .stream()
-                                    .map(answer -> answer.equals("F") ? Optional.of(false) : Optional.of(true))
+                                    .map(answer -> answer.equals("F") ? false : true)
                                     .collect(Collectors.toList()));
                 });
                 listEs.add(trufalBuilder.build());
@@ -305,7 +305,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         // LOG.debug(mappaOut);
 
         final List<Integer> answerErrorPos = new ArrayList<>();
-        final List<List<?>> listAns = new ArrayList<>();
+        final List<List<Optional<?>>> listAns = new ArrayList<>();
         final List<String[]> listUserAnsw = new ArrayList<>();
 
         this.pars.exerciseSequence().forEach(exTipe -> {
@@ -331,8 +331,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                         mappaOut.get(exTipe)
                                 .stream()
                                 .map(answ -> answ == null
-                                        ? this.unit.getExercisesByType(exTipe).get(0).getNullValue()
-                                        : answ)
+                                        ? Optional.empty()
+                                        : Optional.of(answ))
                                 .collect(Collectors.toList()));
                 break;
 
@@ -343,13 +343,13 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                         .map(answ -> ((String) answ).split(COMPLETE_QUESTION_REGEX))
                         .collect(Collectors.toList()));
 
-                final List<String> lisSplittedAnsw = new ArrayList<>();
+                final List<Optional<?>> lisSplittedAnsw = new ArrayList<>();
 
                 for (final String[] arrAnsw : listUserAnsw) {
                     for (final String splittedAnsw : arrAnsw) {
-                        lisSplittedAnsw.add(splittedAnsw);
+                        lisSplittedAnsw.add(
+                                splittedAnsw.trim().equals("") ? Optional.empty() : Optional.of(splittedAnsw.trim()));
                     }
-
                 }
 
                 listAns.add(lisSplittedAnsw);
