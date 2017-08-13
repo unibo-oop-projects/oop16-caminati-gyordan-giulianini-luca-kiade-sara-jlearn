@@ -88,7 +88,7 @@ public interface ControllerExercise {
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.
-     * @return the index of wrong answer.
+     * @return An unmodifiable {@link List} of the wrong answer.
      */
     List<Integer> getViewModule(Map<ExerciseType, List<?>> mappaOut);
 }

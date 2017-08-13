@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -22,35 +23,30 @@ import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
-import com.jlearn.model.users.User;
 import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.scene.image.Image;
-import javafx.scene.media.Media;
 
 /**
  * Implement ControllerfileIOImpl interface whit same function.
  */
 public final class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT = "Jlearn";
-    private static final String HOME            = "user.home";
-    private static final String USER_F          = "User.txt";
-    private static final String EXERCISE_NAME   = "Es";
-    private static final String AUD_EXT         = ".wav";
-    private static final String EXERCISE_EXT    = ".csv";
-    private static final String STATS_F         = "Stats.txt";
-    private static final String STD_DIR_ES_AUD  = "/file/audio/";
-    private static final String STD_DIR_AUD_FX  = "/audioFX/";
-    private static final String STD_DIR_ES      = "/file/";
-    private static final String STD_DIR_DEF_IMG = "/images/";
-    private static final String IMAGE_FORMAT    = "PNG";
+    private static final String STD_NAME_DIR_UT   = "Jlearn";
+    private static final String HOME              = "user.home";
+    private static final String USER_F            = "User.txt";
+    private static final String EXERCISE_NAME     = "Es";
+    private static final String AUD_EXT           = ".wav";
+    private static final String EXERCISE_EXT      = ".csv";
+    private static final String STATS_F           = "Stats.txt";
+    private static final String STD_DIR_ES_AUD    = "/file/audio/";
+    private static final String STD_DIR_AUD_FX    = "/audioFX/";
+    private static final String STD_DIR_ES        = "/file/";
+    private static final String STD_DIR_DEF_IMG   = "/images/";
+    private static final String IMAGE_FORMAT      = "PNG";
+    private static final String DEF_USER_DIR_NAME = "User";
     private static FileManager  fileManagerObj;
-    private static final Logger LOG             = Logger.getLogger(FileManagerImpl.class);
-
-    private FileManagerImpl() {
-        LOG.setLevel(Level.OFF);
-    }
+    private static final Logger LOG               = Logger.getLogger(FileManagerImpl.class);
 
     /**
      *
@@ -68,167 +64,13 @@ public final class FileManagerImpl implements FileManager {
         return fileManagerObj;
     }
 
-    @Override
-    public void constructDirApp() {
-
-        try {
-
-            try {
-                Files.createDirectory(FileManagerImpl.getDefPath());
-            } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e);
-            }
-
-            try {
-                Files.createDirectory(FileManagerImpl.getDefPathUser());
-            } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e);
-            }
-
-            try {
-                Files.createFile(Paths.get(FileManagerImpl.getDefPath()
-                        .toString(), USER_F));
-            } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e);
-            }
-
-        } catch (final IOException e) {
-            LOG.error("Strange error occur! : " + e.getMessage());
-        }
-    }
-
-    @Override
-    public void createStats() throws IOException {
-        try {
-            Files.createFile(Paths.get(FileManagerImpl.getDefPath()
-                    .toString(), USER_F));
-        } catch (final FileAlreadyExistsException e) {
-            this.fileExist(e);
-        }
-    }
-
-    @Override
-    public Boolean saveImagefromWebcam(final String nickName) {
-
-        if (Webcam.getDefault() != null) {
-            final Webcam webcam = Webcam.getDefault();
-            webcam.open();
-            Boolean result;
-            try {
-                result = ImageIO.write(webcam.getImage(), IMAGE_FORMAT,
-                        new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickName
-                                + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME));
-            } catch (final IOException e) {
-                result = false;
-            }
-            webcam.close();
-            return result;
-        } else {
-            return false;
-        }
-
-    }
-
-    @Override
-    public void createUserFolder(final String nickname) throws IOException {
-        Files.createDirectory(Paths.get(FileManagerImpl.getDefPathUser()
-                .toString(), nickname));
-    }
-
-    /**
-     * @return return the {@link Paths} of default {@link File} directory of {@link User} and Statistics {@link File}.
-     */
-    public static java.nio.file.Path getDefPath() {
-        return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
-    }
-
-    /**
-     * @return return the {@link Paths} of default {@link File} directory of user and Statistics {@link File}.
-     */
-    public static java.nio.file.Path getDefPathUser() {
-
-        return Paths.get(FileManagerImpl.getDefPath()
-                .toString(), "User");
-    }
-
-    /**
-     * @param num
-     *            of the {@link Media} {@link File} number Es*.wav
-     * @return return the {@link String} of exercise {@link File}.
-     */
-    public static String getPathAud(final String num) {
-        return STD_DIR_ES_AUD + EXERCISE_NAME + num + AUD_EXT;
-    }
-
-    /**
-     * @param path
-     *            the media name.
-     * @return return the {@link String} of media for view..
-     */
-    public static String getPathAudFx(final SoundFX path) {
-        return STD_DIR_AUD_FX + path.getPath();
-    }
-
-    private static String getPathStats(final String nickname) {
-        return FileManagerImpl.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
-                + STATS_F;
-    }
-
-    private static String getPathUser(final String nickname) {
-        return FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
-                + USER_F;
-    }
-
-    private ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
-        return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
-
-    }
-
-    private ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
-
-        return new ObjectInputStream(new BufferedInputStream(new FileInputStream(path)));
-
-    }
-
-    @Override
-    public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
-        return new BufferedReader(new InputStreamReader(this.getClass()
-                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + FileManagerImpl.EXERCISE_EXT)));
-    }
-
-    @Override
-    public ObjectInputStream getStatsInpObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genImputStream(FileManagerImpl.getPathStats(nickname));
-    }
-
-    @Override
-    public ObjectOutputStream getStatsOutObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genOutputStream(FileManagerImpl.getPathStats(nickname));
-
-    }
-
-    @Override
-    public ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genImputStream(FileManagerImpl.getPathUser(nickname));
-    }
-
-    @Override
-    public ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genOutputStream(FileManagerImpl.getPathUser(nickname));
-
-    }
-
-    private void fileExist(final FileAlreadyExistsException e) {
-        LOG.info(e.getMessage() + " Alredy exists! ");
-    }
-
-    @Override
-    public String getDefPathImag() {
-        return FileManagerImpl.STD_DIR_DEF_IMG;
+    private FileManagerImpl() {
+        LOG.setLevel(Level.OFF);
     }
 
     @Override
     public void cancelDirectory(final File dir) throws IOException {
+
         final File[] fileInsideDir = dir.listFiles();
         if (fileInsideDir != null) {
             for (final File file : fileInsideDir) {
@@ -244,11 +86,168 @@ public final class FileManagerImpl implements FileManager {
     }
 
     @Override
+    public void constructDirApp() {
+
+        try {
+
+            try {
+                Files.createDirectory(this.getDefPath());
+            } catch (final FileAlreadyExistsException e) {
+                this.fileExist(e);
+            }
+
+            try {
+                Files.createDirectory(this.getDefPathUser());
+            } catch (final FileAlreadyExistsException e) {
+                this.fileExist(e);
+            }
+
+            try {
+                Files.createFile(Paths.get(this.getDefPath()
+                        .toString(), USER_F));
+            } catch (final FileAlreadyExistsException e) {
+                this.fileExist(e);
+            }
+
+        } catch (final IOException e) {
+            LOG.error("Strange error occur! : ", e);
+        }
+    }
+
+    @Override
+    public void createStats() throws IOException {
+        try {
+            Files.createFile(Paths.get(this.getDefPath()
+                    .toString(), USER_F));
+        } catch (final FileAlreadyExistsException e) {
+            this.fileExist(e);
+        }
+    }
+
+    @Override
+    public void createUserFolder(final String nickname) throws IOException {
+        Files.createDirectory(Paths.get(this.getDefPathUser()
+                .toString(), nickname));
+    }
+
+    private void fileExist(final FileAlreadyExistsException e) {
+        LOG.info(e.getMessage() + "Alredy exists! ");
+    }
+
+    private ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
+        return new ObjectInputStream(new BufferedInputStream(new FileInputStream(path)));
+
+    }
+
+    private ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
+        return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
+
+    }
+
+    @Override
+    public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
+        return new BufferedReader(new InputStreamReader(this.getClass()
+                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + FileManagerImpl.EXERCISE_EXT)));
+    }
+
+    private java.nio.file.Path getDefPath() {
+        return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
+    }
+
+    @Override
+    public String getDefPathImag() {
+        return FileManagerImpl.STD_DIR_DEF_IMG;
+    }
+
+    @Override
+    public java.nio.file.Path getDefPathUser() {
+        return Paths.get(this.getDefPath()
+                .toString(), DEF_USER_DIR_NAME);
+    }
+
+    private int getNumberUnit() {
+        try {
+            return (int) Files.list(Paths.get(this.getClass().getResource(STD_DIR_ES).toURI()))
+                    .filter(path -> path.toString().endsWith(EXERCISE_EXT))
+                    .count();
+        } catch (final IOException e) {
+            LOG.error("I/O Error :", e);
+        } catch (final URISyntaxException e) {
+            LOG.error("Wrong Uri for jar file :", e);
+        }
+        return 0;
+
+    }
+
+    @Override
+    public String getPathAud(final String num) {
+        return STD_DIR_ES_AUD + EXERCISE_NAME + num + AUD_EXT;
+    }
+
+    @Override
+    public String getPathAudFx(final SoundFX path) {
+        return STD_DIR_AUD_FX + path.getPath();
+    }
+
+    private String getPathStats(final String nickname) {
+        return this.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+                + STATS_F;
+    }
+
+    private String getPathUser(final String nickname) {
+        return this.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
+                + USER_F;
+    }
+
+    @Override
+    public ObjectInputStream getStatsInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genImputStream(this.getPathStats(nickname));
+    }
+
+    @Override
+    public ObjectOutputStream getStatsOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genOutputStream(this.getPathStats(nickname));
+
+    }
+
+    @Override
+    public ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genImputStream(this.getPathUser(nickname));
+    }
+
+    @Override
+    public ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return this.genOutputStream(this.getPathUser(nickname));
+    }
+
+    @Override
     public Image readImage(final String nickname) throws FileNotFoundException, IOException {
-        try (InputStream inps = new FileInputStream(new File(FileManagerImpl.getDefPathUser() + FileManager.PATH_SEP
+        try (InputStream inps = new FileInputStream(new File(this.getDefPathUser() + FileManager.PATH_SEP
                 + nickname + FileManager.PATH_SEP + SAVE_IMG_NAME))) {
             return new Image(inps);
         }
+    }
+
+    @Override
+    public Boolean saveImagefromWebcam(final String nickName) {
+        Boolean result;
+        final Webcam webcam = Webcam.getDefault();
+        if (webcam != null) {
+            webcam.open();
+
+            try {
+                result = ImageIO.write(webcam.getImage(), IMAGE_FORMAT,
+                        new File(this.getDefPathUser() + FileManager.PATH_SEP + nickName
+                                + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME));
+            } catch (final IOException e) {
+                result = false;
+            }
+            webcam.close();
+            return result;
+        } else {
+            return false;
+        }
+
     }
 
 }
