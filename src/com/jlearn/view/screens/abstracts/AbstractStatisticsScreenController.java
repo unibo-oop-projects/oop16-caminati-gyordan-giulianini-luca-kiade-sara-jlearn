@@ -5,7 +5,6 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -29,8 +28,6 @@ import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.voice_recognition.VoiceRecognition;
 
 import javafx.animation.FadeTransition;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -38,8 +35,6 @@ import javafx.geometry.Pos;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
-import javafx.scene.chart.XYChart;
-import javafx.scene.chart.XYChart.Data;
 import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseButton;
@@ -79,13 +74,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private BarChart<String, Integer> barChart;
     @FXML
-    private BarChart<String, Integer> barChart1;
-    @FXML
     private LineChart<String, Integer> lineChart;
     @FXML
     private PieChart pieChart;
-    @FXML
-    private JFXComboBox<String> comboBarModality, comboBarLevels, comboPie;
 
     @FXML
     private JFXScrollPane scrollo;
@@ -137,8 +128,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.initGraphicTab();
         // INIT SCROLLING
         this.initScrollPane();
-        // INI THE COMBOS
-        this.initCombo();
 
     }
 
@@ -166,6 +155,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
         // STACK CENTER PERSONA
         final AnchorPane persona = (AnchorPane) this.environment.getNode(FXMLScreens.PERSON);
+        persona.setMaxWidth(300);
         final StackPane stack = new StackPane(persona);
         StackPane.setAlignment(persona, Pos.CENTER);
         JFXDepthManager.setDepth(persona, 6);
@@ -185,24 +175,12 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         // CHECKSTYLE:ON Magicnumber
     }
 
-    private void initCombo() {
-        this.comboBarModality.getItems().addAll("Easy", "Medium", "Hard");
-        for (int i = 0; i < 10; i++) {
-            this.comboBarLevels.getItems().add("Level:" + i);
-            this.comboPie.getItems().add("Level:" + i);
-        }
-    }
-
     private void initGraphicTab() {
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.PERSON, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.SHOW_CHART, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.SHOW_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.INSERT_CHART, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.MULTILINE_CHART, IconDim.MEDIUM));
         this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.PIE_CHART, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(4).setGraphic(ViewUtilities.iconSetter(Material.MULTILINE_CHART, IconDim.MEDIUM));
 
-        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            this.playAudio(SoundFX.SWIPE);
-        });
     }
 
     private void initPopup() {
@@ -243,23 +221,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private void initChart() {
         HBox.setHgrow(this.lineChart, Priority.ALWAYS);
         VBox.setVgrow(this.barChart, Priority.ALWAYS);
-        VBox.setVgrow(this.barChart1, Priority.ALWAYS);
         VBox.setVgrow(this.pieChart, Priority.ALWAYS);
-
-        final XYChart.Series<String, Integer> series = new XYChart.Series<>();
-        final XYChart.Series<String, Integer> series1 = new XYChart.Series<>();
-        final ObservableList<PieChart.Data> list = FXCollections.observableArrayList();
-
-        list.add(new PieChart.Data("jordan", 23));
-        list.add(new PieChart.Data("Sara", 34));
-        list.add(new PieChart.Data("Gnigni", 23));
-        series.getData().add(new Data<String, Integer>("ciao", 89));
-        series.getData().add(new Data<String, Integer>("bomab", 45));
-        series1.getData().add(new Data<String, Integer>("ciao", 89));
-        series1.getData().add(new Data<String, Integer>("bomab", 45));
-        this.pieChart.setData(list);
-        this.lineChart.getData().add(series);
-        this.barChart.getData().add(series1);
     }
     // CHECKSTYLE:ON Magicnumber
 

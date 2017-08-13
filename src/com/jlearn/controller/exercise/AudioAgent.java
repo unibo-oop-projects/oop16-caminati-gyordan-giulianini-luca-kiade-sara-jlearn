@@ -9,15 +9,7 @@ import javafx.scene.media.MediaPlayer;
 public interface AudioAgent {
 
     /**
-     * Set the first track to play whit {@link MediaPlayer}.
-     *
-     * @param filename
-     *            The {@link String} for {@link Media} to play.
-     */
-    void firstTrack(String filename);
-
-    /**
-     * Change the {@link Media} played.
+     * Set the {@link Media} played.
      *
      * @param filename
      *            The {@link String} for {@link Media} to play.

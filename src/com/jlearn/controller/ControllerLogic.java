@@ -9,6 +9,9 @@ import com.jlearn.model.utilities.Levels;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
 
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.PieChart;
+
 /**
  * Interface for {@link UIMenu}, and {@link UIStatistics} Logic.
  *
@@ -115,8 +118,29 @@ public interface ControllerLogic {
      *
      * @param nickname
      *            the name of the user to read.
-     * @return {@link User}
+     * @return {@link User}, return {@link <code>null</code>} if IO error occur.
      */
     User readUserFile(String nickname);
+
+    /**
+     * Update the Stats for the Easy Medium Hard mode. Graphic 1.
+     */
+    void updateModalityStats();
+
+    /**
+     * Update the {@link PieChart}.
+     *
+     * @param level
+     *            the level
+     */
+    void updatePieChart(int level);
+
+    /**
+     * Update the {@link LineChart}.
+     * 
+     * @param selectedIndex
+     *            the level
+     */
+    void updateLineChart(int selectedIndex);
 
 }
