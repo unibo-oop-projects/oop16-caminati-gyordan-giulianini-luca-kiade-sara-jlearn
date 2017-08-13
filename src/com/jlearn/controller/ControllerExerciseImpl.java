@@ -56,8 +56,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private static final String      COMPLETE_QUESTION_REGEX = ",";
     private final FileManager        fileManager;
     private Unit                     unit;
-    private UnitChecker              checker;
-    private static final Logger      LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
+    private final ControllerLogic    controllerLogic;
+
+    private UnitChecker         checker;
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
     private final ParserImpl          pars = new ParserImpl();
@@ -73,6 +75,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         this.fileManager = FileManagerImpl.getInstance();
         this.exerciseSequence = new ArrayList<>();
         this.agentAudioExercise = new AudioAgentImpl();
+
+        this.controllerLogic = ControllerLogicImpl.getInstance();
         this.actualUnit = 0;
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
@@ -105,6 +109,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     @Override
     public void attacheTheoryUI(final UITheory observedUI) {
+
         this.uiTheory.add(observedUI);
 
     }
@@ -158,7 +163,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public boolean moduleSelected(final int selectedIndex) {
 
-        if (ControllerLogicImpl.getInstance().checkUser()) {
+        if (this.controllerLogic.checkUser()) {
             final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
 
             LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
@@ -174,8 +179,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 });
 
                 this.unit = this.initUnit(this.pars);
-
-                final int x = mapViewDom.values().iterator().next().size();
 
                 Platform.runLater(() -> {
                     this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
@@ -197,7 +200,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 LOG.error("Strange Error! :", e);
                 this.strangeExp();
             }
-            this.agentTimer.changeStartTime(ControllerLogicImpl.getInstance().getActualDiff().getSecs());
+            this.agentTimer.changeStartTime(this.controllerLogic.getActualDiff().getSecs());
 
             this.resumeTimer();
             return true;
@@ -372,10 +375,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             this.checker = new UnitCheckerImpl(this.unit, listAns,
                     this.agentTimer.getTimerRemainingTime(),
-                    ControllerLogicImpl.getInstance().getActualDiff());
+                    this.controllerLogic.getActualDiff());
 
-            ControllerLogicImpl.getInstance().updateStats(this.actualUnit, this.checker);
-            ControllerLogicImpl.getInstance().saveChanges();
+            this.controllerLogic.updateStats(this.actualUnit, this.checker);
+            this.controllerLogic.saveChanges();
             this.getWrongAnswerPosition();
 
             Platform.runLater(() -> {
@@ -443,7 +446,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         });
 
         listExercisePositionError.set(this.exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
-        System.out.println(lis);
 
         return listExercisePositionError;
 
