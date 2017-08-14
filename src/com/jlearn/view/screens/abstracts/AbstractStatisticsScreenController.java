@@ -10,6 +10,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -36,7 +37,6 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -62,7 +62,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private BorderPane mainBorderPanel, toolbarBorder;
     @FXML
-    private TabPane tabPane;
+    private JFXTabPane tabPane;
     @FXML
     private JFXButton menuButton, buttonClearLineChart, buttonPieChart;
     @FXML
@@ -130,8 +130,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
     private void initCombos(final int levelNumber) {
         for (int i = 0; i < levelNumber; i++) {
-            this.comboPieLevel.getItems().add(" " + i);
-            this.comboLineLevels.getItems().add(" " + i);
+            final int k = i + 1;
+            this.comboPieLevel.getItems().add(" " + k);
+            this.comboLineLevels.getItems().add(" " + k);
         }
         this.comboPieModality.getItems().add("Easy");
         this.comboPieModality.getItems().add("Medium");
