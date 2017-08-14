@@ -19,6 +19,7 @@ import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.IconDim;
+import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.voice_recognition.EObserver;
 import com.jlearn.view.voice_recognition.ESource;
@@ -162,6 +163,10 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
                 this.showVolumePopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
+                this.envirolment.showNotificationPopup("Recognizer On",
+                        "Words: menu, theory, exercise, \n voice off, menu, exit application",
+                        com.jlearn.view.utilities.enums.NotificationType.Duration.VERY_LONG,
+                        NotificationType.INFO, null);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
                 System.exit(0);
                 // CHECKSTYLE:ON
@@ -320,6 +325,8 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         } else if (arg.equals(VoiceCommands.HOME.getVoiceCommand())) {
             this.envirolment.fadeTransition();
             this.envirolment.displayScreen(FXMLScreens.MENU);
+        } else if (arg.equals(VoiceCommands.VOICE_OFF.getVoiceCommand())) {
+            VoiceRecognition.getInstance().toggleRecognize();
         } else if (arg.equals(VoiceCommands.MENU.getVoiceCommand())) {
             if (this.menuPopup.isShowing()) {
                 this.menuPopup.hide();
