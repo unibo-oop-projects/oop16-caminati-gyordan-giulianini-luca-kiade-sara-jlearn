@@ -85,6 +85,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     @FXML
     protected void initialize() throws IOException { // NOPMD
         super.initialize();
+        this.getMenu().setDisable(true);
     }
 
     /**
@@ -209,15 +210,15 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             this.initSnackBar();
         }
 
+        private void initSnackBar() {
+            this.snackBar = new JFXSnackbar(this.paneImageView);
+            this.paneImageView.setOnMouseClicked(e -> this.webCamPhoto());
+        }
+
         // ########################################## TO CONTROLLER ###############################################
         @FXML
         private void selectedModality() {
             this.controller.setMode(this.comboModality.getSelectionModel().getSelectedIndex());
-        }
-
-        private void initSnackBar() {
-            this.snackBar = new JFXSnackbar(this.paneImageView);
-            this.paneImageView.setOnMouseClicked(e -> this.webCamPhoto());
         }
 
         private void iniListViewSelection() {
@@ -227,6 +228,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                             .getSelectedItem()
                             .getCenter();
                     this.controller.choosenUser(nickname.getText());
+                    // ENABLE THE RADIAL MENU
+                    MenuScreenController.super.getMenu().setDisable(false);
                 }
             });
 
@@ -239,6 +242,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                     .forEach(j -> {
                         j.getY().setOnMouseClicked(k -> {
                             this.controller.deletePlayer(j.getX().getText());
+                            MenuScreenController.super.getMenu().setDisable(true);
                         });
                     });
         }

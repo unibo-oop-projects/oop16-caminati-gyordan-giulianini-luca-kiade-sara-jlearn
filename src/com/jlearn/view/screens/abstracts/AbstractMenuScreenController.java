@@ -426,4 +426,14 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      *
      */
     public abstract void playAudio(SoundFX sound);
+
+    // ################################################ GETTERS ###############################################
+    /**
+     * Get the {@link RadialMenu}.
+     *
+     * @return the {@link RadialMenu}
+     */
+    public RadialMenu getMenu() {
+        return this.menu;
+    }
 }
