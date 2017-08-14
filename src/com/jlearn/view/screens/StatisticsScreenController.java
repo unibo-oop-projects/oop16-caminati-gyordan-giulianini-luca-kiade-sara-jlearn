@@ -52,25 +52,19 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private TabPane                    tabPane;
+    private TabPane tabPane;
     @FXML
-    private BarChart<String, Integer>  barChart;
+    private BarChart<String, Integer> barChart;
     @FXML
     private LineChart<String, Integer> lineChart;
     @FXML
-    private PieChart                   pieChart;
+    private PieChart pieChart;
     @FXML
-<<<<<<< HEAD
-
-    private JFXComboBox<String>        comboLineLevels, comboPie;
-
-=======
     private JFXComboBox<String> comboLineLevels, comboPieLevel, comboPieModality;
->>>>>>> 3cc745552b8a6e32c4629fb141552228e45605dc
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment               environment;      // NOPMD
-    private final ControllerLogic             controller;       // NOPMD
-    private final PersonScreenController      personController; // NOPMD
+    private final FXEnvironment environment; // NOPMD
+    private final ControllerLogic controller; // NOPMD
+    private final PersonScreenController personController; // NOPMD
     private static StatisticsScreenController singleton;
 
     /**
@@ -270,18 +264,18 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
      * Person Controller for {@link FXML}.
      */
     public class PersonScreenController extends AbstractPersonScreenController {
-        private static final double IMAGE_WIDTH  = 150;
+        private static final double IMAGE_WIDTH = 150;
         private static final double IMAGE_HEIGHT = 130;
         @FXML
-        private Pane                paneImageView;
+        private Pane paneImageView;
         @FXML
-        private Label               labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone,
-                nicknamePhotoImage;                                                                              // NOPMD
+        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone,
+                nicknamePhotoImage; // NOPMD
         @FXML
-        private Label               easyLabel, mediumLabel, hardLabel;
+        private Label easyLabel, mediumLabel, hardLabel;
 
         private final ControllerLogic controller;
-        private final FXEnvironment   environment;
+        private final FXEnvironment environment;
 
         /**
          * Constructor.
