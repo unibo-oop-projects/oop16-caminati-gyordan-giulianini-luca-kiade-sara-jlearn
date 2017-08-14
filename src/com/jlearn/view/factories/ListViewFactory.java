@@ -10,9 +10,11 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.view.FXEnvironment;
+import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.ExerciseType;
 import com.jlearn.view.utilities.enums.IconDim;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -111,6 +113,59 @@ public final class ListViewFactory {
             BorderPane.setAlignment(label, Pos.CENTER_LEFT);
             listView.getItems().add(pane);
         }
+    }
+
+    /**
+     * Set the handlers on the {@link JFXListView}.
+     *
+     * @param listView
+     *            the {@link JFXListView}
+     * @param exerciseType
+     *            the {@link ExerciseType}
+     */
+    @SuppressWarnings("unchecked")
+    public static void lsitViewBehaviour(final JFXListView<BorderPane> listView, final ExerciseType exerciseType) {
+        switch (exerciseType) {
+        case TRUE_FALSE:
+            listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
+                if (t.getText().equals("F")) {
+                    t.setText("T");
+                } else {
+                    t.setText("F");
+                }
+                ExerciseScreenController.getInstance().playAudio(SoundFX.SELECTION1);
+            }));
+            break;
+        case MULTI:
+            listView.getItems()
+                    .stream()
+                    .map(t -> (JFXComboBox<String>) t.getRight())
+                    .forEach(k -> {
+                        k.setOnMouseClicked(e -> ExerciseScreenController.getInstance().playAudio(SoundFX.SELECTION1));
+                    });
+            break;
+        case COMPLETE:
+            listView.getItems()
+                    .stream()
+                    .map(t -> (JFXTextField) t.getRight())
+                    .forEach(k -> {
+                        k.setOnMouseClicked(e -> ExerciseScreenController.getInstance().playAudio(SoundFX.SELECTION1));
+                    });
+            break;
+        case AUDIO:
+            listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
+                if (t.getText().equals("F")) {
+                    t.setText("T");
+                } else {
+                    t.setText("F");
+                }
+                ExerciseScreenController.getInstance().playAudio(SoundFX.SELECTION1);
+            }));
+            break;
+        default:
+            break;
+        }
+
     }
 
     /**
