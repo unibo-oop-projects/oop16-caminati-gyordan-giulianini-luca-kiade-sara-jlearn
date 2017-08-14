@@ -36,6 +36,7 @@
 .jfx-snackbar-content {
     -fx-background-color: rgba(0,0,0,0.5);
     -fx-background-radius: 10;
+    -fx-translate-y: -10;
 }
 
 .jfx-snackbar-toast {
