@@ -130,6 +130,7 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
                 this.lisModule.get(this.index).getY());
         this.index++;
         return pair;
+
     }
 
     @Override

@@ -16,19 +16,34 @@ public interface Checker {
      */
     enum Result {
 
-        WRONG_ANSWER(0), RIGHT_ANSWER(2), NULL_ANSWER(1);
+        WRONG_ANSWER("Wrong Answer", 0), RIGHT_ANSWER("Right Answer", 2), NULL_ANSWER("Null Answer", 1);
 
-        private final int points;
+        private final int    points;
+        private final String name;
 
+        /**
+         *
+         * @return value of Answer.
+         */
         public int getPoints() {
-            return points;
+            return this.points;
         }
 
-        Result(final int points) {
-
+        Result(final String name, final int points) {
+            this.name = name;
             this.points = points;
 
         }
+
+        /**
+         *
+         * @return the given name.
+         *
+         */
+        public String getName() {
+            return this.name;
+        }
+
     }
 
     /**
