@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.model.exercises.Exercise;
+import com.jlearn.model.exercises.Unit;
 import com.jlearn.view.ui.UIExercise;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.enums.ExerciseType;
@@ -42,6 +43,13 @@ public interface ControllerExercise {
      * Pause the {@link TimerAgentImpl}.
      */
     void pauseTimer();
+
+    /**
+     * Give the actual {@link Unit} ID.
+     *
+     * @return the actual {@link Unit} ID.
+     */
+    int getActualUnitId();
 
     /**
      * Resume the {@link TimerAgentImpl}.

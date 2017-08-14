@@ -51,19 +51,21 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private TabPane tabPane;
+    private TabPane                    tabPane;
     @FXML
-    private BarChart<String, Integer> barChart;
+    private BarChart<String, Integer>  barChart;
     @FXML
     private LineChart<String, Integer> lineChart;
     @FXML
-    private PieChart pieChart;
+    private PieChart                   pieChart;
     @FXML
-    private JFXComboBox<String> comboLineLevels, comboPie;
+
+    private JFXComboBox<String>        comboLineLevels, comboPie;
+
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment environment; // NOPMD
-    private final ControllerLogic controller; // NOPMD
-    private final PersonScreenController personController; // NOPMD
+    private final FXEnvironment               environment;      // NOPMD
+    private final ControllerLogic             controller;       // NOPMD
+    private final PersonScreenController      personController; // NOPMD
     private static StatisticsScreenController singleton;
 
     /**
@@ -131,16 +133,16 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         final XYChart.Series<String, Integer> hardSerie = new XYChart.Series<>();
         final ObservableList<Data<String, Integer>> listEasy = FXCollections.observableArrayList();
         lista.get(0).getY().stream().forEach(t -> {
-            listEasy.add(new Data<String, Integer>(t.getX(), t.getY()));
+            listEasy.add(new Data<>(t.getX(), t.getY()));
         });
 
         final ObservableList<Data<String, Integer>> listMedium = FXCollections.observableArrayList();
         lista.get(1).getY().stream().forEach(t -> {
-            listMedium.add(new Data<String, Integer>(t.getX(), t.getY()));
+            listMedium.add(new Data<>(t.getX(), t.getY()));
         });
         final ObservableList<Data<String, Integer>> listHard = FXCollections.observableArrayList();
         lista.get(2).getY().stream().forEach(t -> {
-            listHard.add(new Data<String, Integer>(t.getX(), t.getY()));
+            listHard.add(new Data<>(t.getX(), t.getY()));
         });
 
         easySerie.getData().addAll(listEasy);
@@ -162,7 +164,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         final XYChart.Series<String, Integer> serie = new XYChart.Series<>();
         final ObservableList<Data<String, Integer>> list = FXCollections.observableArrayList();
         lista.stream().forEach(t -> {
-            list.add(new Data<String, Integer>(t.getX(), t.getY()));
+            list.add(new Data<>(t.getX(), t.getY()));
         });
         serie.getData().addAll(list);
         serie.setName(level);
@@ -171,6 +173,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
     @Override
     public void updatePieChart(final List<Pair<String, Integer>> lista) {
+
         final ObservableList<PieChart.Data> list = FXCollections.observableArrayList();
         for (final Pair<String, Integer> elem : lista) {
             list.add(new PieChart.Data(elem.getX(), elem.getY()));
@@ -249,17 +252,18 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
      * Person Controller for {@link FXML}.
      */
     public class PersonScreenController extends AbstractPersonScreenController {
-        private static final double IMAGE_WIDTH = 150;
+        private static final double IMAGE_WIDTH  = 150;
         private static final double IMAGE_HEIGHT = 130;
         @FXML
-        private Pane paneImageView;
+        private Pane                paneImageView;
         @FXML
-        private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone, nicknamePhotoImage; // NOPMD
+        private Label               labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone,
+                nicknamePhotoImage;                                                                              // NOPMD
         @FXML
-        private Label easyLabel, mediumLabel, hardLabel;
+        private Label               easyLabel, mediumLabel, hardLabel;
 
         private final ControllerLogic controller;
-        private final FXEnvironment environment;
+        private final FXEnvironment   environment;
 
         /**
          * Constructor.
