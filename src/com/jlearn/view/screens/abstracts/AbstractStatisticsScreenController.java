@@ -30,6 +30,7 @@ import javafx.animation.FadeTransition;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
@@ -143,6 +144,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     // CHECKSTYLE:OFF Magicnumber
     private void initScrollPane() {
         final Label title = new Label("Statistics");
+        StackPane.setMargin(title, new Insets(0, 0, 0, 80));
+        StackPane.setAlignment(title, Pos.CENTER_LEFT);
         this.scrollo.getBottomBar().getChildren().add(title);
         title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
         this.scrollo.getMainHeader().setId("personHeader");
@@ -175,8 +178,10 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         AnchorPane.setRightAnchor(backBox, 0d);
         AnchorPane.setBottomAnchor(backBox, 0d);
         AnchorPane.setTopAnchor(backBox, 0d);
+        final StackPane container = new StackPane(anchor);
+        container.setPadding(new Insets(-1));
         // SET THE CONTENT
-        this.scrollo.setContent(anchor);
+        this.scrollo.setContent(container);
         // CHECKSTYLE:ON Magicnumber
     }
 
