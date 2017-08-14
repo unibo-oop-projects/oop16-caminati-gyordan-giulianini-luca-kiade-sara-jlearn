@@ -5,10 +5,10 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXScrollPane;
-import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
@@ -23,8 +23,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
@@ -41,17 +43,19 @@ public abstract class AbstractMenuDrawerScreenController {
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXTabPane tabPane;
+    private TabPane tabPane;
 
     // ################################################ TAB 1 ###############################################
     @FXML
     private JFXButton webCamButtonLoginPlayer;
-
     @FXML
     private Pane paneImageView;
-
+    @FXML
+    private JFXComboBox<String> comboModality;
     @FXML
     private JFXDrawer personPhotoDrawer;
+    @FXML
+    private HBox hBoxMode;
     // ################################################ TAB 2 ###############################################
     @FXML
     private JFXScrollPane scrollPane;
@@ -94,6 +98,14 @@ public abstract class AbstractMenuDrawerScreenController {
         this.initTab();
         this.bindImageViews();
         this.setDrawerPhoto();
+        this.initComboModality();
+    }
+
+    private void initComboModality() {
+        this.comboModality.getItems().add("Easy");
+        this.comboModality.getItems().add("Medium");
+        this.comboModality.getItems().add("Hard");
+        JFXDepthManager.setDepth(this.hBoxMode, 1);
     }
 
     private void bindImageViews() {
