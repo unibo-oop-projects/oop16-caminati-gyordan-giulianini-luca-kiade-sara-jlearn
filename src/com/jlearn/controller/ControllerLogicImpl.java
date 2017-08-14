@@ -46,22 +46,22 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int        MAX_AGE          = 120;
-    private static final int        MIN_AGE          = 1;
-    private static final int        INPUT_MAX_LENGTH = 20;
-    private static final int        NUMBER_LENGTH    = 10;
-    private Levels                  actualDiff;
-    private static ControllerLogic  controllerLogicObj;
-    private UserStatistics          actualStats;
+    private static final int MAX_AGE = 120;
+    private static final int MIN_AGE = 1;
+    private static final int INPUT_MAX_LENGTH = 20;
+    private static final int NUMBER_LENGTH = 10;
+    private Levels actualDiff;
+    private static ControllerLogic controllerLogicObj;
+    private UserStatistics actualStats;
     private final Set<UIStatistics> uisStatistic;
-    private static final String     UNIT_NAME        = "Level";
+    private static final String UNIT_NAME = "Level";
 
     private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image      im;
-    private User       actualUser;
+    private Image im;
+    private User actualUser;
 
     /**
      * The constructor.
@@ -487,7 +487,9 @@ public final class ControllerLogicImpl implements ControllerLogic {
     @Override
 
     public void updatePieChart(final int level, final int modality) {
-
+        if ((level == -1) || (modality == -1)) { // JORDAN BISOGNAVA CONTROLLARE ANCHE QUESTO
+            return;
+        }
         if (this.actualUser != null) {
             final List<Pair<String, Integer>> temp = new ArrayList<>();
 
@@ -503,7 +505,9 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void updateLineChart(final int level) {
-
+        if ((level == -1)) { // JORDAN BISOGNAVA CONTROLLARE ANCHE QUESTO
+            return;
+        }
         if (this.actualUser != null) {
             final List<Pair<String, Integer>> temp = new ArrayList<>();
 

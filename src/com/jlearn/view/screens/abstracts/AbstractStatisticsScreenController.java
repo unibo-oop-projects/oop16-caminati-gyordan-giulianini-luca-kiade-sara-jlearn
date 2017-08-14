@@ -5,18 +5,15 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
-import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
-import com.jlearn.view.factories.ListViewFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.screens.MenuScreenController;
 import com.jlearn.view.ui.UIStatistics;
@@ -68,10 +65,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
-    private JFXDrawer drawerLevels;
-    @FXML
-    private JFXRadioButton radioButtonDrawer;
-    @FXML
     private BarChart<String, Integer> barChart;
     @FXML
     private LineChart<String, Integer> lineChart;
@@ -81,9 +74,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private JFXScrollPane scrollo;
     @FXML
     private HBox lineHBox, pieHBox;
-
-    // ################################################ DRAWER VAR ###############################################
-    private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
 
     // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
@@ -119,8 +109,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.setHamburgerTransition();
         // INIT BUTTONS
         this.initButtons();
-        // INIT LISTVIEW AND DRAWER
-        this.createListView();
         // INIT CHARTS
         this.initChart();
         // INIT POPUP
@@ -238,11 +226,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.hambTrans.setRate(-1);
     }
 
-    private void createListView() {
-        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, 10);
-        JFXDepthManager.setDepth(this.drawerListView, 10);
-    }
-
     @FXML
     private void handleBackMenu(final Event event) { // NOPMD
         final Object obj = event.getSource();
@@ -266,11 +249,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         fade.setFromValue(0.5);
         fade.setToValue(1);
         fade.setAutoReverse(true);
-
-        if (this.drawerLevels.isShown()) {
-            this.drawerLevels.close();
-            this.radioButtonDrawer.fire();
-        }
         if (event.getButton().equals(MouseButton.SECONDARY)) {
             this.mainBorderPanel.setTop(this.toolbarBorder);
             fade.play();
@@ -280,19 +258,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
             fade.play();
             this.playAudio(SoundFX.SELECTION2);
         }
-    }
-
-    /**
-     * Open the {@link JFXDrawer} that show all the modules.
-     */
-    @FXML
-    private void showDrawerModules() { // NOPMD
-        if (this.radioButtonDrawer.isSelected()) {
-            this.drawerLevels.open();
-        } else {
-            this.drawerLevels.close();
-        }
-        this.playAudio(SoundFX.DRAWER);
     }
 
     /**

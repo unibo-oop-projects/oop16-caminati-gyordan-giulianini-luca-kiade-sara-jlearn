@@ -52,7 +52,7 @@ import javafx.scene.layout.BorderPane;
  */
 public abstract class AbstractExerciseScreenController implements UIExercise {
 
-    private static final int N_LEVELS = 20;
+    private static final int N_LEVELS = 10;
 
     /**
      * Number of question per level.
