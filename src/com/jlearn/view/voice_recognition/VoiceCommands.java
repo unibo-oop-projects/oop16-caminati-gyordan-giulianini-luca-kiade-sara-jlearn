@@ -8,7 +8,7 @@ public enum VoiceCommands {
     /**
      * Commands.
      */
-    HOME("home"), EXERCISE("exercise"), THEORY("theory"), STATISTICS("statistics"), MENU("menu"), EXIT("exit application");
+    HOME("home"), EXERCISE("exercise"), THEORY("theory"), STATISTICS("statistics"), MENU("menu"), VOICE_OFF("voice off"), EXIT("exit application");
     private String voiceCommand;
 
     VoiceCommands(final String voice) {

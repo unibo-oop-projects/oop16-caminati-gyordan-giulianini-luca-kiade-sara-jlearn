@@ -6,4 +6,4 @@
 
 grammar grammar;
 
-public <syntax>  = (theory | statistics | exercise | home | exit application | menu);
+public <syntax>  = (theory | statistics | exercise | home | exit application | menu | voice off);

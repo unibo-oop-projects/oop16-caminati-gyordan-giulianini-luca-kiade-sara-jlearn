@@ -10,6 +10,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
@@ -30,12 +31,12 @@ import javafx.animation.FadeTransition;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -61,7 +62,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private BorderPane mainBorderPanel, toolbarBorder;
     @FXML
-    private TabPane tabPane;
+    private JFXTabPane tabPane;
     @FXML
     private JFXButton menuButton, buttonClearLineChart, buttonPieChart;
     @FXML
@@ -129,8 +130,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
     private void initCombos(final int levelNumber) {
         for (int i = 0; i < levelNumber; i++) {
-            this.comboPieLevel.getItems().add(" " + i);
-            this.comboLineLevels.getItems().add(" " + i);
+            final int k = i + 1;
+            this.comboPieLevel.getItems().add(" " + k);
+            this.comboLineLevels.getItems().add(" " + k);
         }
         this.comboPieModality.getItems().add("Easy");
         this.comboPieModality.getItems().add("Medium");
@@ -143,6 +145,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     // CHECKSTYLE:OFF Magicnumber
     private void initScrollPane() {
         final Label title = new Label("Statistics");
+        StackPane.setMargin(title, new Insets(0, 0, 0, 80));
+        StackPane.setAlignment(title, Pos.CENTER_LEFT);
         this.scrollo.getBottomBar().getChildren().add(title);
         title.setStyle("-fx-text-fill:WHITE; -fx-font-size: 40;");
         this.scrollo.getMainHeader().setId("personHeader");
@@ -175,8 +179,10 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         AnchorPane.setRightAnchor(backBox, 0d);
         AnchorPane.setBottomAnchor(backBox, 0d);
         AnchorPane.setTopAnchor(backBox, 0d);
+        final StackPane container = new StackPane(anchor);
+        container.setPadding(new Insets(-1));
         // SET THE CONTENT
-        this.scrollo.setContent(anchor);
+        this.scrollo.setContent(container);
         // CHECKSTYLE:ON Magicnumber
     }
 

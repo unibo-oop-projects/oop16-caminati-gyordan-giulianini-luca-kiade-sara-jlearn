@@ -15,6 +15,7 @@ import com.jlearn.view.utilities.enums.SoundFX;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.Pane;
 
 /**
@@ -71,6 +72,7 @@ public abstract class AbstractPersonScreenController {
     private void initButtons() {
         JFXDepthManager.setDepth(this.personPhotoDrawer, 4);
         this.personPhotoDrawer.setSidePane(this.paneImageView);
+        this.showPhotoButton.setTooltip(new Tooltip("Show the photo or make a photo"));
     }
 
     // ################################################ HANDLERS ###################################################

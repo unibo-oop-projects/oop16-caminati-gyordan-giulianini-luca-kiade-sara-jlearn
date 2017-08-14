@@ -7,6 +7,8 @@ import java.util.Set;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.view.screens.MenuScreenController;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import edu.cmu.sphinx.api.Configuration;
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
@@ -76,8 +78,9 @@ public final class VoiceRecognition implements ESource<String> { // NOPMD //DEVO
             return;
         }
         this.speechThread = new Thread(() -> {
-            synchronized (this.waiter) {
-                while (true) {
+
+            while (true) {
+                synchronized (this.waiter) {
                     if (!this.recognize) {
                         try {
                             this.waiter.wait();
@@ -104,7 +107,10 @@ public final class VoiceRecognition implements ESource<String> { // NOPMD //DEVO
         if (!this.recognize) {
             synchronized (this.waiter) {
                 this.waiter.notifyAll();
+                MenuScreenController.getInstance().playAudio(SoundFX.SPEECH_ON);
             }
+        } else {
+            MenuScreenController.getInstance().playAudio(SoundFX.SPEECH_OFF);
         }
         this.recognize = !this.recognize;
     }

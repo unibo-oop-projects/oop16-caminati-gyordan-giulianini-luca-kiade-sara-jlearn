@@ -72,6 +72,14 @@ public enum SoundFX {
      */
     SELECTION2("Selection2.wav"),
     /**
+     *
+     */
+    SPEECH_ON("SpeechOn.wav"),
+    /**
+     *
+     */
+    SPEECH_OFF("SpeechOff.wav"),
+    /**
     *
     */
     SWIPE("SwipeFX.wav");

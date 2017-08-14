@@ -19,6 +19,7 @@ import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.IconDim;
+import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.voice_recognition.EObserver;
 import com.jlearn.view.voice_recognition.ESource;
@@ -42,6 +43,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -162,6 +164,10 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
                 this.showVolumePopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
+                this.envirolment.showNotificationPopup("Recognizer On",
+                        "Words: menu, theory, exercise, \n voice off, menu, exit application",
+                        com.jlearn.view.utilities.enums.NotificationType.Duration.VERY_LONG,
+                        NotificationType.INFO, null);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
                 System.exit(0);
                 // CHECKSTYLE:ON
@@ -178,6 +184,8 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
 
     private void initButtons() {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.MORE_VERT, IconDim.MEDIUM));
+        this.buttonCredits.setTooltip(new Tooltip("Player Room: Select or create a new Player"));
+        this.menuButton.setTooltip(new Tooltip("Open the menu"));
     }
 
     private void initSliderPopup() {
@@ -320,6 +328,8 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         } else if (arg.equals(VoiceCommands.HOME.getVoiceCommand())) {
             this.envirolment.fadeTransition();
             this.envirolment.displayScreen(FXMLScreens.MENU);
+        } else if (arg.equals(VoiceCommands.VOICE_OFF.getVoiceCommand())) {
+            VoiceRecognition.getInstance().toggleRecognize();
         } else if (arg.equals(VoiceCommands.MENU.getVoiceCommand())) {
             if (this.menuPopup.isShowing()) {
                 this.menuPopup.hide();

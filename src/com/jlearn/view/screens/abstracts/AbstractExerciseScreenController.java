@@ -6,7 +6,6 @@ import java.util.List;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
@@ -39,6 +38,7 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
@@ -186,6 +186,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
         JFXDepthManager.setDepth(this.doneButton, 10);
+        this.radioButtonDrawer.setTooltip(new Tooltip("Select the Unit"));
     }
 
     private void initScreensListeners() {
@@ -198,55 +199,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     private void initHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);
-    }
-
-    /**
-     * Set the handlers on the {@link JFXListView}.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     */
-    public void setTrueFalseBehaviour(final JFXListView<BorderPane> listView) {
-        listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
-            if (t.getText().equals("F")) {
-                t.setText("T");
-                this.playAudio(SoundFX.SELECTION1);
-            } else {
-                t.setText("F");
-                this.playAudio(SoundFX.SELECTION1);
-            }
-        }));
-    }
-
-    /**
-     * Set the {@link JFXComboBox} behaviour.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     */
-    @SuppressWarnings("unchecked")
-    protected void setComboBehaviour(final JFXListView<BorderPane> listView) {
-        listView.getItems()
-                .stream()
-                .map(t -> (JFXComboBox<String>) t.getRight())
-                .forEach(k -> {
-                    k.setOnMouseClicked(e -> this.playAudio(SoundFX.SELECTION1));
-                });
-    }
-
-    /**
-     * Set the {@link JFXComboBox} behaviour.
-     *
-     * @param listView
-     *            the {@link JFXListView}
-     */
-    protected void setTextFieldBehaviour(final JFXListView<BorderPane> listView) {
-        listView.getItems()
-                .stream()
-                .map(t -> (JFXTextField) t.getRight())
-                .forEach(k -> {
-                    k.setOnMouseClicked(e -> this.playAudio(SoundFX.SELECTION1));
-                });
     }
 
     private void refreshListView() {
@@ -283,10 +235,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             ListViewFactory.addElemToListView(this.compListView, elemNumber - this.listViewSize, ExerciseType.COMPLETE);
             ListViewFactory.addElemToListView(this.audioListView, elemNumber - this.listViewSize, ExerciseType.AUDIO);
             // SETTING LISTVIEW BEHAVIOUR
-            this.setTrueFalseBehaviour(this.trueFalseListView);
-            this.setTrueFalseBehaviour(this.audioListView);
-            this.setComboBehaviour(this.multiListView);
-            this.setTextFieldBehaviour(this.compListView);
+            ListViewFactory.lsitViewBehaviour(this.trueFalseListView, ExerciseType.TRUE_FALSE);
+            ListViewFactory.lsitViewBehaviour(this.audioListView, ExerciseType.AUDIO);
+            ListViewFactory.lsitViewBehaviour(this.multiListView, ExerciseType.MULTI);
+            ListViewFactory.lsitViewBehaviour(this.compListView, ExerciseType.COMPLETE);
 
             this.listViewSize = elemNumber;
             this.refreshListView();
