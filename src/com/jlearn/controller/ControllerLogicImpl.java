@@ -481,7 +481,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void updatePieChart(final int level) {
+    public void updatePieChart(final int level, final int modality) {
         final List<Pair<String, Integer>> temp = new ArrayList<>();
 
         temp.add(new Pair<String, Integer>("Corrette", 36));

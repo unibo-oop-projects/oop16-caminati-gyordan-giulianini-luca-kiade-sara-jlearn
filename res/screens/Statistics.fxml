@@ -73,15 +73,18 @@
                <content>
                   <VBox alignment="TOP_RIGHT">
                      <children>
-                        <HBox alignment="TOP_RIGHT">
+                        <HBox alignment="TOP_RIGHT" spacing="10.0">
                            <children>
-                              <JFXButton fx:id="buttonClearLineChart" minHeight="40.0" onAction="#clearLineChart" text="Clear Chart" />
                               <JFXComboBox id="exercise-combo-box" fx:id="comboLineLevels" onAction="#lineChartComboLevelSelected" promptText="Choose the level">
                                  <padding>
                                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                  </padding>
                               </JFXComboBox>
+                              <JFXButton id="lineChartButton" fx:id="buttonClearLineChart" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#clearLineChart" prefHeight="40.0" prefWidth="40.0" />
                            </children>
+                           <padding>
+                              <Insets right="5.0" top="5.0" />
+                           </padding>
                         </HBox>
                         <LineChart fx:id="lineChart" title="Scores">
                           <xAxis>
@@ -99,11 +102,23 @@
                <content>
                   <VBox alignment="TOP_RIGHT">
                      <children>
-                        <JFXComboBox id="exercise-combo-box" fx:id="comboPie" onAction="#pieChartComboLevelSelected" promptText="Choose the level" VBox.vgrow="ALWAYS">
-                           <padding>
-                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                           </padding>
-                        </JFXComboBox>
+                        <HBox nodeOrientation="RIGHT_TO_LEFT" spacing="5.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <JFXComboBox id="exercise-combo-box" fx:id="comboPieLevel" nodeOrientation="LEFT_TO_RIGHT" onAction="#updatePie" promptText="Choose level">
+                                 <padding>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </padding>
+                              </JFXComboBox>
+                              <JFXComboBox id="exercise-combo-box" fx:id="comboPieModality" nodeOrientation="LEFT_TO_RIGHT" promptText="Choose mode">
+                                 <padding>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </padding>
+                              </JFXComboBox>
+                           </children>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </HBox>
                         <PieChart fx:id="pieChart" prefWidth="500.0" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
