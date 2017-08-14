@@ -18,6 +18,7 @@ import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;
@@ -59,8 +60,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     /**
      * Number of question per level.
      */
-    public static final int N_LIST_ITEMS = 5;
-    private static final int N_LEVELS = 10;
 
     // ################################################ FXML VAR ###############################################
 
@@ -178,7 +177,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initListDrawerView() {
-        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, FileManagerImpl.getNumberUnit());
         JFXDepthManager.setDepth(this.drawerListView, 10);
     }
 

@@ -32,21 +32,21 @@ import javafx.scene.image.Image;
  */
 public final class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT   = "Jlearn";
-    private static final String HOME              = "user.home";
-    private static final String USER_F            = "User.txt";
-    private static final String EXERCISE_NAME     = "Es";
-    private static final String AUD_EXT           = ".wav";
-    private static final String EXERCISE_EXT      = ".csv";
-    private static final String STATS_F           = "Stats.txt";
-    private static final String STD_DIR_ES_AUD    = "/file/audio/";
-    private static final String STD_DIR_AUD_FX    = "/audioFX/";
-    private static final String STD_DIR_ES        = "/file/";
-    private static final String STD_DIR_DEF_IMG   = "/images/";
-    private static final String IMAGE_FORMAT      = "PNG";
+    private static final String STD_NAME_DIR_UT = "Jlearn";
+    private static final String HOME = "user.home";
+    private static final String USER_F = "User.txt";
+    private static final String EXERCISE_NAME = "Es";
+    private static final String AUD_EXT = ".wav";
+    private static final String EXERCISE_EXT = ".csv";
+    private static final String STATS_F = "Stats.txt";
+    private static final String STD_DIR_ES_AUD = "/file/audio/";
+    private static final String STD_DIR_AUD_FX = "/audioFX/";
+    private static final String STD_DIR_ES = "/file/";
+    private static final String STD_DIR_DEF_IMG = "/images/";
+    private static final String IMAGE_FORMAT = "PNG";
     private static final String DEF_USER_DIR_NAME = "User";
-    private static FileManager  fileManagerObj;
-    private static final Logger LOG               = Logger.getLogger(FileManagerImpl.class);
+    private static FileManager fileManagerObj;
+    private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
 
     /**
      *
@@ -165,9 +165,14 @@ public final class FileManagerImpl implements FileManager {
                 .toString(), DEF_USER_DIR_NAME);
     }
 
-    private int getNumberUnit() {
+    /**
+     * Get the number of units.
+     *
+     * @return the number of units
+     */
+    public static int getNumberUnit() {
         try {
-            return (int) Files.list(Paths.get(this.getClass().getResource(STD_DIR_ES).toURI()))
+            return (int) Files.list(Paths.get(FileManagerImpl.class.getResource(STD_DIR_ES).toURI()))
                     .filter(path -> path.toString().endsWith(EXERCISE_EXT))
                     .count();
         } catch (final IOException e) {
@@ -190,7 +195,7 @@ public final class FileManagerImpl implements FileManager {
     }
 
     private String getPathStats(final String nickname) {
-        return this.getDefPathUser() + FileManagerImpl.PATH_SEP + nickname + FileManagerImpl.PATH_SEP
+        return this.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
                 + STATS_F;
     }
 

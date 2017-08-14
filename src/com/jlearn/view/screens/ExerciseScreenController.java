@@ -105,6 +105,9 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     private void onActionDrawerListView() {
         this.getDrawerListView().setOnMouseClicked(t -> {
             this.playAudio(SoundFX.SELECT_LVL);
+            if (this.getDrawerListView().getSelectionModel().getSelectedIndex() == -1) {
+                return;
+            }
             final String tmp = this.getDrawerListView().getSelectionModel().getSelectedItem().getText();
 
             if (this.controller.moduleSelected(this.getDrawerListView().getSelectionModel().getSelectedIndex())) {

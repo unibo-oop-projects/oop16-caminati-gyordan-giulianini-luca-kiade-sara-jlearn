@@ -46,7 +46,8 @@ public final class ListViewFactory {
         drawer.setSidePane(borderDrawer);
 
         for (int i = 0; i < levels; i++) {
-            final Label label = new Label("Level: " + i);
+            final int k = i + 1;
+            final Label label = new Label("Level: " + k);
             listView.getItems().add(label);
         }
         listView.setId("list-view");
@@ -66,8 +67,9 @@ public final class ListViewFactory {
             final ExerciseType exerciseType) {
         final int base = listView.getItems().size();
         for (int i = 0; i < elemNumber; i++) {
+            final int k = i + 1;
             final BorderPane pane = new BorderPane();
-            final Label labelNumber = new Label(i + base + ")  ");
+            final Label labelNumber = new Label(k + base + ")  ");
             final Label label = new Label("Select Exercise");
             switch (exerciseType) {
             case TRUE_FALSE:

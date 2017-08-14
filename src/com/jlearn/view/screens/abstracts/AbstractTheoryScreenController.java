@@ -13,6 +13,7 @@ import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;
@@ -50,8 +51,6 @@ import javafx.scene.web.WebView;
  *
  */
 public abstract class AbstractTheoryScreenController {
-
-    private static final int N_LEVELS = 10;
 
     // ################################################ FXML VAR ###############################################
     @FXML
@@ -162,9 +161,12 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initDrawerListView() {
-        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, N_LEVELS);
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, FileManagerImpl.getNumberUnit());
         // ACTION HANDLER
         this.drawerListView.setOnMouseClicked(t -> {
+            if (this.drawerListView.getSelectionModel().getSelectedIndex() == -1) {
+                return;
+            }
             final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();
             this.environment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
                     null);
