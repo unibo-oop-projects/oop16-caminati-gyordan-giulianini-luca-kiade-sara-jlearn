@@ -3,13 +3,13 @@ package com.jlearn.controller.exercise;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
+import org.apache.log4j.Logger;
 
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
@@ -19,17 +19,21 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 /**
  * An class represent the csv file parser whit pattern iterator.
  */
-public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String, List<String>>>>>, Parser {
+public class ParserImpl implements Parser {
 
     private static final String                                              ANSWER_REGEX          = "+";
     private static final String                                              QUESTION_REGEX        = "*";
     private static final char                                                WORD_REGEX            = '#';
     private static final String                                              EXERCISE_DELIMITER    = "----";
     private static final String                                              EXERCISE_DELIMITER_RE = "-";
+    private static final String                                              UNIT_NAME_IDENTIFIER  = "``";
     private int                                                              index;
+    private String                                                           unitName;
     private final List<List<String>>                                         listaCombo;
     private final List<Pair<ExerciseType, List<Pair<String, List<String>>>>> lisModule;
     private final FileManager                                                fileManager;
+    private static final Logger                                              LOG                   = Logger
+            .getLogger(ParserImpl.class);
 
     /**
      * Initialize the parser.
@@ -37,6 +41,7 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
     public ParserImpl() {
         this.fileManager = FileManagerImpl.getInstance();
         this.index = 0;
+        this.unitName = "";
         this.lisModule = new ArrayList<>();
         this.listaCombo = new ArrayList<>();
     }
@@ -49,7 +54,7 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
     @Override
     public void inizializeParser(final int selectedIndex) throws IOException {
         this.clearData();
-        this.resetIterator();
+        this.resetParserIterator();
         try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             final List<String> listaRisp = new ArrayList<>();
@@ -69,7 +74,6 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
                             lisExercise.add(new Pair<String, List<String>>(dom, new ArrayList<>(listaRisp)));
                             listaRisp.clear();
                         }
-
                         this.lisModule
                                 .add(new Pair<>(ExerciseType.valueOf(field.replace(EXERCISE_DELIMITER_RE, "").trim()),
                                         new ArrayList<>(lisExercise)));
@@ -96,10 +100,17 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
                         } else if (field.contains(ANSWER_REGEX)) {
                             listaRisp.add(field.replace(ANSWER_REGEX, "")
                                     .trim());
+                        } else if (field.contains(UNIT_NAME_IDENTIFIER)) {
+                            if (this.unitName.isEmpty()) {
+                                this.unitName = field.replace(UNIT_NAME_IDENTIFIER, "").trim();
+                            } else {
+                                LOG.warn("The name of unit is set 2 time!");
+                            }
                         } else {
                             listaRispPoss.add(field.trim());
                         }
                     }
+
                 }
 
             }
@@ -107,10 +118,8 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
 
     }
 
-    /**
-     * Reset the Iterator to the starting index whit the same data.
-     */
-    public void resetIterator() {
+    @Override
+    public void resetParserIterator() {
         this.index = 0;
     }
 
@@ -143,6 +152,11 @@ public class ParserImpl implements Iterator<Pair<ExerciseType, List<Pair<String,
     public List<ExerciseType> exerciseSequence() {
         return this.lisModule.isEmpty() ? new ArrayList<>()
                 : this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
+    }
+
+    @Override
+    public String getUnitName() {
+        return this.unitName;
     }
 
 }

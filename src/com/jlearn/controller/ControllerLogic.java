@@ -26,9 +26,20 @@ public interface ControllerLogic {
     void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
+     * Return the last {@link Unit} index reached
+     *
+     * in one {@link Levels}.
+     *
+     * @param diff
+     *            the {@link Levels} of difficult .
+     * @return the index reached.
+     */
+    int getUnitReachd(Levels diff);
+
+    /**
      * This method return if {@link User} is selected.
      *
-     * @return return true if one {@link User} is selected.
+     * @return return true if one {@link User} is selected, return 0 if no one user is selected.
      */
     boolean checkUser();
 

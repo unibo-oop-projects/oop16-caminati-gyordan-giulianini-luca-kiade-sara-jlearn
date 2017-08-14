@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.exercise.AudioAgentImpl;
+import com.jlearn.controller.exercise.Parser;
 import com.jlearn.controller.exercise.ParserImpl;
 import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.controller.exercise.TimerEventImpl;
@@ -117,7 +118,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void pauseTimer() {
         this.agentTimer.pauseTimer();
-
+        FileManagerImpl.getAllUnitName();
     }
 
     @Override
@@ -156,7 +157,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private void strangeExp() {
         this.showPopUp("Strange Error", "Some Error occured, see log.", Duration.VERY_VERY_LONG,
                 NotificationType.ERROR, null);
-
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
@@ -164,46 +164,54 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     public boolean moduleSelected(final int selectedIndex) {
 
         if (this.controllerLogic.checkUser()) {
-            final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
+            System.out.println(this.controllerLogic.getUnitReachd(this.controllerLogic.getActualDiff()));
+            if (this.controllerLogic.getUnitReachd(this.controllerLogic.getActualDiff()) >= selectedIndex) {
 
-            LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
+                final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
 
-            try {
-                this.initAudio(selectedIndex);
-                this.pars.inizializeParser(selectedIndex);
+                LOG.debug("Level: " + selectedIndex + System.getProperty("line.separator") + "Load List");
 
-                // PREPARO MAPPA PER NINI
-                this.pars.forEachRemaining(exercise -> {
-                    mapViewDom.put(exercise.getX(),
-                            exercise.getY().stream().map(pair -> pair.getX()).collect(Collectors.toList()));
-                });
+                try {
+                    this.initAudio(selectedIndex);
+                    this.pars.inizializeParser(selectedIndex);
 
-                this.unit = this.initUnit(this.pars);
+                    // PREPARO MAPPA PER NINI
+                    this.pars.forEachRemaining(exercise -> {
+                        mapViewDom.put(exercise.getX(),
+                                exercise.getY().stream().map(pair -> pair.getX()).collect(Collectors.toList()));
+                    });
 
-                Platform.runLater(() -> {
-                    this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
-                            .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
-                                    this.pars.getMultiExRisp(),
-                                    mapViewDom.values().iterator().next().size())));
+                    this.unit = this.initUnit(this.pars);
+                    System.out.println(this.unit.getUnitTitle());
+                    Platform.runLater(() -> {
+                        this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
+                                .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
+                                        this.pars.getMultiExRisp(),
+                                        mapViewDom.values().iterator().next().size())));
 
-                });
-                this.actualUnit = selectedIndex;
-            } catch (
+                    });
+                    this.actualUnit = selectedIndex;
+                } catch (
 
-            final FileNotFoundException e) {
-                this.fileNotFoundExp();
-                LOG.error("File csv not found! :", e);
-            } catch (final IOException e) {
-                LOG.error("I/O Error! :", e);
-                this.strangeIOExp();
-            } catch (final Exception e) {
-                LOG.error("Strange Error! :", e);
-                this.strangeExp();
+                final FileNotFoundException e) {
+                    this.fileNotFoundExp();
+                    LOG.error("File csv not found! :", e);
+                } catch (final IOException e) {
+                    LOG.error("I/O Error! :", e);
+                    this.strangeIOExp();
+                } catch (final Exception e) {
+                    LOG.error("Strange Error! :", e);
+                    this.strangeExp();
+                }
+                this.agentTimer.changeStartTime(this.controllerLogic.getActualDiff().getSecs());
+
+                this.resumeTimer();
+                return true;
+            } else {
+                this.showPopUp("Level not reached", "First completes the previous levels", Duration.MEDIUM,
+                        NotificationType.INFO, null);
+                return false;
             }
-            this.agentTimer.changeStartTime(this.controllerLogic.getActualDiff().getSecs());
-
-            this.resumeTimer();
-            return true;
         } else {
             this.showPopUp("Error User", "Select one User", Duration.MEDIUM, NotificationType.WARNING, null);
             return false;
@@ -211,7 +219,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     }
 
-    private UnitImpl initUnit(final ParserImpl pars) {
+    private UnitImpl initUnit(final Parser pars) {
 
         final ExerciseBuilder<String> complBuilder = new StringExerciseBuilder(ExerciseType.COMPLETE);
         final ExerciseBuilder<String> multiBuilder = new StringExerciseBuilder(ExerciseType.MULTI);
@@ -220,7 +228,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         final List<Exercise<?>> listEs = new ArrayList<>();
 
         this.exerciseSequence.clear();
-        pars.resetIterator();
+        pars.resetParserIterator();
 
         pars.forEachRemaining(exercise -> {
 
@@ -274,7 +282,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             }
 
         });
-        return new UnitImpl(listEs, this.actualUnit, "title");
+
+        return new UnitImpl(listEs, this.actualUnit, pars.getUnitName());
 
     }
 

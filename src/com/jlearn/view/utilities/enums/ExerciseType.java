@@ -10,15 +10,32 @@ public enum ExerciseType {
      */
     TRUE_FALSE("TrueFalse", Boolean.class, 1), COMPLETE("Complete", String.class, 10), MULTI("Multi", String.class, 1), AUDIO("Audio", Boolean.class, 1);
 
-    private String exerciseTypeName;
+    private String   exerciseTypeName;
     private Class<?> answersType;
-    private int maxAnswers;
+    private int      maxAnswers;
 
     ExerciseType(final String exerciseTypeName, final Class<?> answersType,
             final int maxAnswers) {
         this.exerciseTypeName = exerciseTypeName;
         this.answersType = answersType;
         this.maxAnswers = maxAnswers;
+    }
+
+    /**
+     *
+     * @param value
+     *            The string to be checked.
+     * @return true if is part of {@link ExerciseType} Enum.
+     */
+    public static boolean isValue(final String value) {
+
+        for (final ExerciseType type : ExerciseType.values()) {
+            if (type.name().equals(value)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

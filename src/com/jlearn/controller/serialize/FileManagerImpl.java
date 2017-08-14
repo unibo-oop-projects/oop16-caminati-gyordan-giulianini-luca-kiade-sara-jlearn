@@ -16,6 +16,8 @@ import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 
@@ -23,6 +25,7 @@ import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
+import com.jlearn.model.exercises.Unit;
 import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.scene.image.Image;
@@ -32,21 +35,21 @@ import javafx.scene.image.Image;
  */
 public final class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT = "Jlearn";
-    private static final String HOME = "user.home";
-    private static final String USER_F = "User.txt";
-    private static final String EXERCISE_NAME = "Es";
-    private static final String AUD_EXT = ".wav";
-    private static final String EXERCISE_EXT = ".csv";
-    private static final String STATS_F = "Stats.txt";
-    private static final String STD_DIR_ES_AUD = "/file/audio/";
-    private static final String STD_DIR_AUD_FX = "/audioFX/";
-    private static final String STD_DIR_ES = "/file/";
-    private static final String STD_DIR_DEF_IMG = "/images/";
-    private static final String IMAGE_FORMAT = "PNG";
+    private static final String STD_NAME_DIR_UT   = "Jlearn";
+    private static final String HOME              = "user.home";
+    private static final String USER_F            = "User.txt";
+    private static final String EXERCISE_NAME     = "Es";
+    private static final String AUD_EXT           = ".wav";
+    private static final String EXERCISE_EXT      = ".csv";
+    private static final String STATS_F           = "Stats.txt";
+    private static final String STD_DIR_ES_AUD    = "/file/audio/";
+    private static final String STD_DIR_AUD_FX    = "/audioFX/";
+    private static final String STD_DIR_ES        = "/file/";
+    private static final String STD_DIR_DEF_IMG   = "/images/";
+    private static final String IMAGE_FORMAT      = "PNG";
     private static final String DEF_USER_DIR_NAME = "User";
-    private static FileManager fileManagerObj;
-    private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
+    private static FileManager  fileManagerObj;
+    private static final Logger LOG               = Logger.getLogger(FileManagerImpl.class);
 
     /**
      *
@@ -182,6 +185,32 @@ public final class FileManagerImpl implements FileManager {
         }
         return 0;
 
+    }
+
+    /**
+     * Get all {@link Unit} name.
+     *
+     * @return return {@link List} contains all {@link Unit} name.
+     */
+    public static List<String> getAllUnitName() {
+        final List<String> nameList = new ArrayList<>();
+        try {
+
+            Files.list(Paths.get(FileManagerImpl.class.getResource(STD_DIR_ES).toURI()))
+                    .filter(path -> path.toString().endsWith(EXERCISE_EXT))
+                    .forEach(remainingPath -> {
+                        try {
+                            nameList.add(Files.lines(remainingPath).findFirst().orElse("").trim());
+                        } catch (final IOException e) {
+                            LOG.error("I/O Error :", e);
+                        }
+                    });
+        } catch (final IOException e) {
+            LOG.error("I/O Error :", e);
+        } catch (final URISyntaxException e) {
+            LOG.error("Wrong Uri for jar file :", e);
+        }
+        return nameList;
     }
 
     @Override

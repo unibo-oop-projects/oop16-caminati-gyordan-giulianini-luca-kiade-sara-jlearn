@@ -21,7 +21,10 @@ public class CheckerImpl implements Checker {
                     + "No matter if they're null, they must be present");
         }
 
-        final Optional<?> oneAns = givenAnswers.stream().filter(x -> x.isPresent()).findAny().orElse(Optional.empty());
+        final Optional<?> oneAns = givenAnswers.stream()
+                .filter(x -> x.isPresent())
+                .findAny()
+                .orElse(Optional.empty());
 
         if (oneAns.isPresent() && (oneAns.get().getClass() != ex.getFlatAnswers().get(0).getClass())) {
             throw new IllegalArgumentException("The given answers type doesn't match the exercise answers type");

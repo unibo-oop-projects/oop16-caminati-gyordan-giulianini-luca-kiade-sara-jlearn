@@ -2,14 +2,16 @@ package com.jlearn.controller.exercise;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Iterator;
 import java.util.List;
 
+import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
  * Represent an {@link File}.csv parser.
  */
-public interface Parser {
+public interface Parser extends Iterator<Pair<ExerciseType, List<Pair<String, List<String>>>>> {
 
     /**
      *
@@ -31,5 +33,16 @@ public interface Parser {
      * @return {@link List} of {@link String} whit all possible answer into another {@link List}
      */
     List<List<String>> getMultiExRisp();
+
+    /**
+     * Reset the Iterator to the starting index whit the same data.
+     */
+    void resetParserIterator();
+
+    /**
+     *
+     * @return The name of the unit read.
+     */
+    String getUnitName();
 
 }

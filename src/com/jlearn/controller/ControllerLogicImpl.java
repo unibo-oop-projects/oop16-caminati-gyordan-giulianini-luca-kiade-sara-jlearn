@@ -8,6 +8,7 @@ import java.io.ObjectOutputStream;
 import java.nio.file.FileAlreadyExistsException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -452,7 +453,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     @Override
     public void updateModalityStats() {
 
-        if (this.actualUser != null) {
+        if (this.checkUser()) {
 
             final List<Pair<String, List<Pair<String, Integer>>>> series = new ArrayList<>();
 
@@ -480,7 +481,14 @@ public final class ControllerLogicImpl implements ControllerLogic {
         if ((level == -1) || (modality == -1)) {
             return;
         }
-        if (this.actualUser != null) {
+
+        /*
+         * System.out.println("a" + this.actualUser.getReachedUnitID(Levels.EASY)); System.out.println("b" +
+         * this.actualUser.getReachedUnitID(Levels.MEDIUM)); System.out.println("c" +
+         * this.actualUser.getReachedUnitID(Levels.HARD));
+         */
+
+        if (this.checkUser()) {
             if (this.actualUser.getReachedUnitID(Levels.values()[modality]) > level) {
                 final List<Pair<String, Integer>> temp = new ArrayList<>();
 
@@ -509,16 +517,22 @@ public final class ControllerLogicImpl implements ControllerLogic {
             return;
         }
 
-        if (this.actualUser != null) {
+        if (this.checkUser()) {
             final List<Pair<String, Integer>> temp = new ArrayList<>();
 
             if ((this.actualUser.getReachedUnitID(Levels.EASY) > level)
                     || (this.actualUser.getReachedUnitID(Levels.MEDIUM) > level)
                     || (this.actualUser.getReachedUnitID(Levels.HARD) > level)) {
+
+                System.out.println("a" + this.actualUser.getReachedUnitID(Levels.EASY));
+                System.out.println("b" + this.actualUser.getReachedUnitID(Levels.MEDIUM));
+                System.out.println("c" + this.actualUser.getReachedUnitID(Levels.HARD));
+
+                System.out.println("asda" + level);
                 this.actualStats.getLevelsTopScore(level).forEach((diff, score) -> {
                     temp.add(new Pair<>(diff.getName(), score));
                 });
-
+                Collections.reverse(temp);
                 Platform.runLater(() -> this.uisStatistic
                         .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp, UNIT_NAME + level)));
             } else {
@@ -534,11 +548,24 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void setMode(final int selectedIndex) {
-        if (this.actualUser != null) {
+        if (this.checkUser()) {
             this.actualDiff = Levels.values()[selectedIndex];
+
+            Platform.runLater(() -> this.uisStatistic
+                    .forEach((jfxcontroller) -> jfxcontroller.setAchivements(10, 20, 30)));
         } else {
             this.showSelectUser();
         }
+    }
+
+    @Override
+    public int getUnitReachd(final Levels diff) {
+        if (this.checkUser()) {
+            return this.actualUser.getReachedUnitID(diff);
+        } else {
+            return 0;
+        }
+
     }
 
 }
