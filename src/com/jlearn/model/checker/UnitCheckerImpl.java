@@ -2,6 +2,7 @@ package com.jlearn.model.checker;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.jlearn.model.exercises.Exercise;
@@ -16,7 +17,7 @@ public class UnitCheckerImpl implements UnitChecker {
     private final Unit unit;
     private final List<CheckLog> logs;
     private final Checker checker;
-    private final List<List<?>> exAns;
+    private final List<List<Optional<?>>> exAns;
     private final Double rightAnsCoefficient;
 
     /**
@@ -31,7 +32,7 @@ public class UnitCheckerImpl implements UnitChecker {
      * @param level
      *            the unit level, from which depends the given time
      */
-    public UnitCheckerImpl(final Unit unit, final List<List<?>> exAns, final int timeLeft,
+    public UnitCheckerImpl(final Unit unit, final List<List<Optional<?>>> exAns, final int timeLeft,
             final Levels level) {
         this.unit = unit;
         this.logs = new ArrayList<>();

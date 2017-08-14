@@ -12,14 +12,14 @@ import java.util.Optional;
 import org.junit.Test;
 
 import com.jlearn.model.checker.Checker.Result;
-import com.jlearn.model.exercises.CompleteExerciseBuilder;
+import com.jlearn.model.exercises.BooleanExerciseBuilder;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.ExerciseBuilder;
-import com.jlearn.model.exercises.MultiExerciseBuilder;
-import com.jlearn.model.exercises.TrueFalseExerciseBuilder;
+import com.jlearn.model.exercises.StringExerciseBuilder;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.exercises.UnitImpl;
 import com.jlearn.model.utilities.Levels;
+import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
  * Checker tester.
@@ -30,7 +30,7 @@ public class TestChecker {
         final List<Exercise<?>> exercises = new ArrayList<>();
 
         //Create and add a multiple choice exercise
-        final ExerciseBuilder<String> multiBuilder = new MultiExerciseBuilder();
+        final ExerciseBuilder<String> multiBuilder = new StringExerciseBuilder(ExerciseType.MULTI);
         multiBuilder.addQuestion("monkey", Arrays.asList("banana"));
         multiBuilder.addQuestion("ringo", Arrays.asList("pingu"));
         multiBuilder.addQuestion("ponzio", Arrays.asList("pilates"));
@@ -38,15 +38,15 @@ public class TestChecker {
         exercises.add(multiBuilder.build());
 
         //Create and add a trueFalse Exercise
-        final ExerciseBuilder<Optional<Boolean>> tfBuilder = new TrueFalseExerciseBuilder();
-        tfBuilder.addQuestion("q1", Arrays.asList(Optional.of(true)));
-        tfBuilder.addQuestion("q2", Arrays.asList(Optional.of(false)));
-        tfBuilder.addQuestion("q3", Arrays.asList(Optional.of(true)));
+        final ExerciseBuilder<Boolean> tfBuilder = new BooleanExerciseBuilder(ExerciseType.TRUE_FALSE);
+        tfBuilder.addQuestion("q1", Arrays.asList(true));
+        tfBuilder.addQuestion("q2", Arrays.asList(false));
+        tfBuilder.addQuestion("q3", Arrays.asList(true));
 
         exercises.add(tfBuilder.build());
 
         //Create and add a complete exercise
-        final ExerciseBuilder<String> completeBuilder = new CompleteExerciseBuilder();
+        final ExerciseBuilder<String> completeBuilder = new StringExerciseBuilder(ExerciseType.COMPLETE);
         completeBuilder.addQuestion("avengers", Arrays.asList("Thor", "Hulk", "Ugo"));
         completeBuilder.addQuestion("goku", Arrays.asList("Kamehameha"));
         completeBuilder.addQuestion("numbers", Arrays.asList("ein", "zwei", "polizei"));
@@ -54,7 +54,7 @@ public class TestChecker {
         exercises.add(completeBuilder.build());
 
         //Create unit
-        return new UnitImpl(exercises, 1);
+        return new UnitImpl(exercises, 1, "title");
 
     }
 
@@ -69,19 +69,19 @@ public class TestChecker {
 
         //Create answers to unit.
 
-        final List<List<?>> unitAnswers = new ArrayList<>();
+        final List<List<Optional<?>>> unitAnswers = new ArrayList<>();
 
         //add Answers to exercise 0 (multiple choice exercise)
-        unitAnswers.add(Arrays.asList("banana", "pilates", "fuffa")); //answer 0 correct, others incorrect
+        unitAnswers.add(Arrays.asList(Optional.of("banana"), Optional.of("pilates"), Optional.of("fuffa"))); //answer 0 correct, others incorrect
 
         //add Answers to exercise 1 (true/false)
         unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true))); //answer 0 incorrect, others correct
 
         //add Answers to exercise 2 (complete)
-        unitAnswers.add(Arrays.asList("Thor", "Hulk", "b", "kiki", "", "zwei", "polizei")); //answers 2,3 incorrect, 4 null, others correct
+        unitAnswers.add(Arrays.asList(Optional.of("Thor"), Optional.of("Hulk"), Optional.of("b"), Optional.of("kiki"),
+                Optional.empty(), Optional.of("zwei"), Optional.of("polizei"))); //answers 2,3 incorrect, 4 null, others correct
 
         //Create unit checker
-
         final UnitChecker uCheck = new UnitCheckerImpl(unit, unitAnswers, 0, Levels.EASY);
 
         //Test total answers by result
@@ -146,13 +146,14 @@ public class TestChecker {
 
         //Test fewer answers than expected
 
-        final List<List<?>> unitAnswers = new ArrayList<>();
+        final List<List<Optional<?>>> unitAnswers = new ArrayList<>();
 
         //add fewer answers than requested by the exercise (2 instead of 3)
-        unitAnswers.add(Arrays.asList("alpha", "bravo"));
+        unitAnswers.add(Arrays.asList(Optional.of("alpha"), Optional.of("bravo")));
 
         unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true)));
-        unitAnswers.add(Arrays.asList("charlie", "echo", "bravo", "delta", "two", "foxtrot", "asdrubale"));
+        unitAnswers.add(Arrays.asList(Optional.of("charlie"), Optional.of("echo"), Optional.of("bravo"),
+                Optional.of("delta"), Optional.of("two"), Optional.of("foxtrot"), Optional.of("asdrubale")));
 
         //the given answer mustn't be fewer than the expected answers
         try {
@@ -168,10 +169,11 @@ public class TestChecker {
 
         //Test more answers than expected
 
-        unitAnswers.add(Arrays.asList("ciquita", "pilato", "fuffa"));
+        unitAnswers.add(Arrays.asList(Optional.of("ciquita"), Optional.of("pilato"), Optional.of("fuffa")));
         //add more Answers than expected (4 instead of 3)
         unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true), Optional.of(true)));
-        unitAnswers.add(Arrays.asList("Thortelli", "a", "b", "Kamehameha", "zazu", "bubu", "cobra 11"));
+        unitAnswers.add(Arrays.asList(Optional.of("Thortelli"), Optional.of("a"), Optional.of("b"),
+                Optional.of("Kamehameha"), Optional.of("zazu"), Optional.of("bubu"), Optional.of("cobra 11")));
         //the given answer mustn't be more than the expected answers
         try {
             new UnitCheckerImpl(unit, unitAnswers, 0, Levels.EASY);
@@ -189,7 +191,8 @@ public class TestChecker {
         //add empty Answers list to exercise 0 (multiple choice exercise)
         unitAnswers.add(Collections.emptyList());
         unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true)));
-        unitAnswers.add(Arrays.asList("Thortino", "a", "b", "Kurochan", "ein", "ein", "cobra 11")); //answers 1,2,4 incorrect, others correct
+        unitAnswers.add(Arrays.asList(Optional.of("Thortino"), Optional.of("a"), Optional.of("b"),
+                Optional.of("Kurochan"), Optional.of("ein"), Optional.of("ein"), Optional.of("cobra 11"))); //answers 1,2,4 incorrect, others correct
 
         //the given answer mustn't be empty
         try {
@@ -206,13 +209,14 @@ public class TestChecker {
         //Test no matching answers type
 
         //add Answers to exercise 0 (multiple choice exercise)
-        unitAnswers.add(Arrays.asList("ciquita", "pilato", "fuffa")); //answer 0 correct, others incorrect
+        unitAnswers.add(Arrays.asList(Optional.of("ciquita"), Optional.of("pilato"), Optional.of("fuffa"))); //answer 0 correct, others incorrect
 
         //add Answers to exercise 1 (true/false)
-        unitAnswers.add(Arrays.asList(false, false, true)); //answer 0 incorrect, others correct
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true))); //answer 0 incorrect, others correct
 
         //add Answers to exercise 2 (complete)
-        unitAnswers.add(Arrays.asList("Thornio", "Hulk", "b", "kiki", "", "zwei", "cops")); //answers 1,2,4 incorrect, others correct
+        unitAnswers.add(Arrays.asList(Optional.of("Thornio"), Optional.of("Hulk"), Optional.of("b"),
+                Optional.of("kiki"), Optional.empty(), Optional.of("zwei"))); //answers 1,2,4 incorrect, others correct
 
         //the given answer must match the exercises answers type
         try {

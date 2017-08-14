@@ -44,4 +44,39 @@ public class CheckLogImpl implements CheckLog {
 
     }
 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = (prime * result) + ((this.log == null) ? 0 : this.log.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (this.getClass() != obj.getClass()) {
+            return false;
+        }
+        final CheckLogImpl other = (CheckLogImpl) obj;
+        if (this.log == null) {
+            if (other.log != null) {
+                return false;
+            }
+        } else if (!this.log.equals(other.log)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "CheckLogImpl [log=" + this.log + "]";
+    }
+
 }

@@ -1,6 +1,7 @@
 package com.jlearn.model.checker;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.jlearn.model.exercises.Exercise;
 
@@ -12,7 +13,7 @@ import com.jlearn.model.exercises.Exercise;
 public class CheckerImpl implements Checker {
 
     @Override
-    public CheckLog check(final Exercise<?> ex, final List<?> givenAnswers) {
+    public CheckLog check(final Exercise<?> ex, final List<Optional<?>> givenAnswers) {
 
         if (givenAnswers.size() != ex.getNumAnswers()) {
             throw new IllegalArgumentException("Ivalid given answers. "
@@ -20,15 +21,17 @@ public class CheckerImpl implements Checker {
                     + "No matter if they're null, they must be present");
         }
 
-        if (givenAnswers.get(0).getClass() != ex.getFlatAnswers().get(0).getClass()) {
+        final Optional<?> oneAns = givenAnswers.stream().filter(x -> x.isPresent()).findAny().get();
+
+        if (oneAns.isPresent() && (oneAns.get().getClass() != ex.getFlatAnswers().get(0).getClass())) {
             throw new IllegalArgumentException("The given answers type doesn't match the exercise answers type");
         }
 
         final CheckLogBuilder logB = new CheckLogBuilderImpl();
         for (int i = 0; i < ex.getNumAnswers(); i++) {
-            if (givenAnswers.get(i).equals(ex.getNullValue())) {
+            if (givenAnswers.get(i).equals(Optional.empty())) {
                 logB.registerAnswer(i, Checker.Result.NULL_ANSWER);
-            } else if (givenAnswers.get(i).equals(ex.getFlatAnswers().get(i))) {
+            } else if (givenAnswers.get(i).get().equals(ex.getFlatAnswers().get(i))) {
                 logB.registerAnswer(i, Checker.Result.RIGHT_ANSWER);
             } else {
 

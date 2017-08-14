@@ -32,4 +32,9 @@ public interface Unit {
      */
     int getUnitID();
 
+    /**
+     * @return the unit title.
+     */
+    String getUnitTitle();
+
 }

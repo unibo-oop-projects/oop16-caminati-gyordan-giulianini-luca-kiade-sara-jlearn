@@ -19,7 +19,6 @@ public class ExerciseImpl<X> implements Exercise<X> {
 
     private final List<Pair<String, List<X>>> questAndAns;
     private final ExerciseType type;
-    private final X nullValue;
 
     /**
      *
@@ -27,14 +26,11 @@ public class ExerciseImpl<X> implements Exercise<X> {
      *            a list of Pairs having the question as X value and a list of related answers as Y value
      * @param type
      *            the exercise type
-     * @param nullValue
-     *            the value that is considered null, if given as an answer
      */
-    public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type,
-            final X nullValue) {
+    public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type) {
         this.questAndAns = questAndAns;
         this.type = type;
-        this.nullValue = nullValue;
+
     }
 
     @Override
@@ -82,6 +78,12 @@ public class ExerciseImpl<X> implements Exercise<X> {
     }
 
     @Override
+    public List<Integer> getNumAnswersForEachQuestion() {
+        return this.getAnswers().stream().map(x -> x.size()).collect(Collectors.toList());
+
+    }
+
+    @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
@@ -95,17 +97,13 @@ public class ExerciseImpl<X> implements Exercise<X> {
         if (this == obj) {
             return true;
         }
-
         if (obj == null) {
             return false;
         }
-
         if (this.getClass() != obj.getClass()) {
             return false;
         }
-
         final ExerciseImpl<?> other = (ExerciseImpl<?>) obj;
-
         if (this.questAndAns == null) {
             if (other.questAndAns != null) {
                 return false;
@@ -118,15 +116,8 @@ public class ExerciseImpl<X> implements Exercise<X> {
     }
 
     @Override
-    public X getNullValue() {
-
-        return this.nullValue;
-    }
-
-    @Override
-    public List<Integer> getNumAnswersForEachQuestion() {
-        return this.getAnswers().stream().map(x -> x.size()).collect(Collectors.toList());
-
+    public String toString() {
+        return "ExerciseImpl [questAndAns=" + this.questAndAns + ", type=" + this.type + "]";
     }
 
 }
