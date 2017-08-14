@@ -5,6 +5,7 @@ import java.io.IOException;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
@@ -12,6 +13,7 @@ import com.jfoenix.controls.JFXScrollPane;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
+import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
@@ -74,6 +76,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private JFXScrollPane scrollo;
     @FXML
     private HBox lineHBox, pieHBox;
+    @FXML
+    private JFXComboBox<String> comboLineLevels, comboPieLevel, comboPieModality;
 
     // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
@@ -111,6 +115,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.initPopup();
         this.initGraphicTab();
         this.initScrollPane();
+        this.initCombos(FileManagerImpl.getNumberUnit());
 
     }
 
@@ -120,6 +125,19 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.buttonPieChart.setGraphic(ViewUtilities.iconSetter(Material.CLEAR, IconDim.SMALL));
         JFXDepthManager.setDepth(this.buttonClearLineChart, 3);
         JFXDepthManager.setDepth(this.buttonPieChart, 3);
+    }
+
+    private void initCombos(final int levelNumber) {
+        for (int i = 0; i < levelNumber; i++) {
+            this.comboPieLevel.getItems().add(" " + i);
+            this.comboLineLevels.getItems().add(" " + i);
+        }
+        this.comboPieModality.getItems().add("Easy");
+        this.comboPieModality.getItems().add("Medium");
+        this.comboPieModality.getItems().add("Hard");
+        JFXDepthManager.setDepth(this.comboLineLevels, 4);
+        JFXDepthManager.setDepth(this.comboPieLevel, 4);
+        JFXDepthManager.setDepth(this.comboPieModality, 4);
     }
 
     // CHECKSTYLE:OFF Magicnumber

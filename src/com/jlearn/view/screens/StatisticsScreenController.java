@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.List;
 
 import com.jfoenix.controls.JFXComboBox;
-import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.controller.ControllerLogicImpl;
@@ -112,7 +111,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     protected void initialize() {
         super.initialize();
         this.tabChangedListener();
-        this.initCombos(10);
     }
 
     // ################################################ FROM CONTROLLER ###############################################
@@ -232,19 +230,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         this.controller.updatePieChart(this.comboPieLevel.getSelectionModel().getSelectedIndex(),
                 this.comboPieModality.getSelectionModel().getSelectedIndex());
         System.out.println(this.comboPieModality.getSelectionModel().getSelectedIndex());
-    }
-
-    private void initCombos(final int levelNumber) {
-        for (int i = 0; i < levelNumber; i++) {
-            this.comboPieLevel.getItems().add(" " + i);
-            this.comboLineLevels.getItems().add(" " + i);
-        }
-        this.comboPieModality.getItems().add("Easy");
-        this.comboPieModality.getItems().add("Medium");
-        this.comboPieModality.getItems().add("Hard");
-        JFXDepthManager.setDepth(this.comboLineLevels, 4);
-        JFXDepthManager.setDepth(this.comboPieLevel, 4);
-        JFXDepthManager.setDepth(this.comboPieModality, 4);
     }
 
     private void tabChangedListener() {
