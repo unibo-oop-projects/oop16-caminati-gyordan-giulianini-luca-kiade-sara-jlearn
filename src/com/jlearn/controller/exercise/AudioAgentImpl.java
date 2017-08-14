@@ -67,6 +67,12 @@ public class AudioAgentImpl implements AudioAgent {
     }
 
     @Override
+    public boolean canStart() {
+        return this.mediaPlayer != null;
+
+    }
+
+    @Override
     public double getCurrentTime() {
         return this.mediaPlayer.getCurrentTime()
                 .toSeconds();

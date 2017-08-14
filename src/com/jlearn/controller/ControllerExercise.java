@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
+import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.controller.exercise.TimerAgentImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
@@ -78,18 +79,24 @@ public interface ControllerExercise {
 
     /**
      * Stop playing audio {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be stopped.
      */
-    void stopAudioExercise();
+    Boolean stopAudioExercise();
 
     /**
      * Pause playing {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be paused.
      */
-    void pauseAudioExercise();
+    Boolean pauseAudioExercise();
 
     /**
      * Play {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be played.
      */
-    void playAudioExercise();
+    Boolean playAudioExercise();
 
     /**
      * Get the answers of the from view.
