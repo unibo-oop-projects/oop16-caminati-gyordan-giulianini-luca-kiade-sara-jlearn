@@ -8,9 +8,9 @@
 	-fx-padding: 0 0 10 0;
 }
 #player-listView-border {
-	-fx-max-width: 300;
-	-fx-max-height: 50;
 	-fx-min-width: 350;
+	-fx-max-height: 50;
+	-fx-background-color: white;
 }
 #player-listView-label {
 	-fx-padding: 20;

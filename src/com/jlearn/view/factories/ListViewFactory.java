@@ -131,9 +131,8 @@ public final class ListViewFactory {
         final ImageView imageView = new ImageView(imageProfile);
         final JFXButton deletePlayer = new JFXButton();
         deletePlayer.setGraphic(ViewUtilities.iconSetter(Material.DELETE, IconDim.MEDIUM));
-        JFXDepthManager.setDepth(deletePlayer, 5);
-        JFXDepthManager.setDepth(pane, 5);
-        JFXDepthManager.setDepth(label, 5);
+        JFXDepthManager.setDepth(deletePlayer, 2);
+        JFXDepthManager.setDepth(pane, 1);
         label.setId("player-listView-label");
         pane.setId("player-listView-border");
         imageView.setFitHeight(70);

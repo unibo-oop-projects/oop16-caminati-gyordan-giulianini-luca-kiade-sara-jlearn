@@ -43,7 +43,7 @@
 }
 #exercise-combo-box .combo-box-popup .list-view {
 	-fx-background-color: rgba(255,255,255,0.95);
-	-fx-background-radius: 0 0 10 30;
+	-fx-background-radius: 0 0 10 10;
 	-fx-opacity: 1;
 }
 
