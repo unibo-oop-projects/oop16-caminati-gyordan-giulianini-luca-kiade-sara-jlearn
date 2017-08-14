@@ -38,6 +38,7 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
@@ -185,6 +186,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
         JFXDepthManager.setDepth(this.doneButton, 10);
+        this.radioButtonDrawer.setTooltip(new Tooltip("Select the Unit"));
     }
 
     private void initScreensListeners() {

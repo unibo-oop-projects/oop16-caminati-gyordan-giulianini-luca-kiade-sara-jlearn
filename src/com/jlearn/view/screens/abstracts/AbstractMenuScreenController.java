@@ -43,6 +43,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -183,6 +184,8 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
 
     private void initButtons() {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.MORE_VERT, IconDim.MEDIUM));
+        this.buttonCredits.setTooltip(new Tooltip("Player Room: Select or create a new Player"));
+        this.menuButton.setTooltip(new Tooltip("Open the menu"));
     }
 
     private void initSliderPopup() {
