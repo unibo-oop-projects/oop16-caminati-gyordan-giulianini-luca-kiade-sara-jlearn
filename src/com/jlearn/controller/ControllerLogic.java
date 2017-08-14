@@ -145,4 +145,12 @@ public interface ControllerLogic {
      */
     void updateLineChart(int selectedIndex);
 
+    /**
+     * Set the Modality.
+     *
+     * @param selectedIndex
+     *            the index. -1 if no selection
+     */
+    void setMode(int selectedIndex);
+
 }

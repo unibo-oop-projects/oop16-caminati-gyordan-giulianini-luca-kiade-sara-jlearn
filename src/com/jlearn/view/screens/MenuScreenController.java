@@ -3,6 +3,7 @@ package com.jlearn.view.screens;
 import java.io.IOException;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXScrollPane;
@@ -165,6 +166,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         private JFXSnackbar snackBar;
         @FXML
         private JFXDrawer personPhotoDrawer;
+        @FXML
+        private JFXComboBox<String> comboModality;
 
         // ################################################ TAB 2 ###############################################
         @FXML
@@ -211,6 +214,11 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         }
 
         // ########################################## TO CONTROLLER ###############################################
+        @FXML
+        private void selectedModality() {
+            this.controller.setMode(this.comboModality.getSelectionModel().getSelectedIndex());
+        }
+
         private void initSnackBar() {
             this.snackBar = new JFXSnackbar(this.paneImageView);
             this.paneImageView.setOnMouseClicked(e -> this.webCamPhoto());

@@ -524,4 +524,9 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     }
 
+    @Override
+    public void setMode(final int selectedIndex) {
+        System.out.println(selectedIndex);
+    }
+
 }
