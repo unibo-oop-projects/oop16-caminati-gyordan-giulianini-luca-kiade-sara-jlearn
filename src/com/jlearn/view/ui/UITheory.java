@@ -14,6 +14,13 @@ import javafx.event.EventHandler;
  * The controllers of the {@link ViewUtilities} must implements this interface.
  */
 public interface UITheory {
+    /**
+     * Show the pdf in the browser.
+     *
+     * @param path
+     *            the {@link String} path
+     */
+    void showPdf(String path);
 
     /**
      * Show a popup message with title and gravity.

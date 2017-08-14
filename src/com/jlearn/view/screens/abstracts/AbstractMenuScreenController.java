@@ -17,7 +17,6 @@ import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.enums.DialogsType;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.IconDim;
 import com.jlearn.view.utilities.enums.SoundFX;
@@ -123,21 +122,16 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      */
     @FXML
     protected void initialize() throws IOException { // NOPMD
-        // INIT THE DRAWER
         this.buildDrawer();
-        // INIT THE MENU
         this.createMenu();
-        // INIT POPUP SLIDER
-        this.initPopupSlider();
-        // INIT BUTTONS
+        this.initSliderPopup();
         this.initButtons();
-        // INIT POPUP
         this.initPopup();
-        // INIT CHANGE VOLUME
-        this.changeVolume();
+        this.initVolumeListener();
     }
 
     // ################################################ INIT ###############################################
+
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.menuPopup, this.menuListView, FXMLScreens.MENU);
         this.menuButton.setOnMouseClicked((e) -> {
@@ -145,16 +139,19 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
             this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
 
-        // ACTION HANDLER
-        // CHECKSTYLE:OFF
+        // CHECKSTYLE:OFF DAI E' SONO COSTRETTO
         this.menuListView.setOnMouseClicked(e -> {
             this.menuPopup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
                 this.envirolment.showDialog("HELP",
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
+                this.easterEgg++;
+                if (this.easterEgg == 3) {
+                    this.easterEggTransition();
+                }
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
-                this.showSliderScreenPopup(this.nodeBorderMenu);
+                this.showResizeScreenPopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
                 this.fullScreenOn();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
@@ -162,7 +159,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
                 this.envirolment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
-                this.showSliderVolumePopup(this.nodeBorderMenu);
+                this.showVolumePopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
@@ -172,28 +169,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         });
     }
 
-    /**
-     * Slider screen popup.
-     *
-     * @param container
-     *            the {@link Pane} popup container
-     */
-    public void showSliderScreenPopup(final Pane container) {
-        this.sliderPopup.show(container);
-        this.scaleEngine();
-    }
-
-    /**
-     * Slider volume popup.
-     *
-     * @param container
-     *            the {@link Pane} popup container
-     */
-    public void showSliderVolumePopup(final Pane container) {
-        this.sliderVolumePopup.show(container);
-    }
-
-    private void changeVolume() {
+    private void initVolumeListener() {
         this.volumeSlider.setValue(100);
         this.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             this.envirolment.setAudioVolume(newValue.doubleValue() / 100);
@@ -204,7 +180,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.MORE_VERT, IconDim.MEDIUM));
     }
 
-    private void initPopupSlider() {
+    private void initSliderPopup() {
         this.horRightSlider = new JFXSlider();
         this.horRightSlider.setIndicatorPosition(IndicatorPosition.RIGHT);
         this.horRightSlider.setMin(APP_WIDTH);
@@ -223,12 +199,6 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         this.volumeSlider.setId("jfx-slider-style");
     }
 
-    // SET DRAWER IN WINDOW
-    private void buildDrawer() throws IOException {
-        this.menuDrawer.setSidePane((BorderPane) this.envirolment.getNode(FXMLScreens.DRAWER));
-    }
-
-    // CREATE THE MAIN MENU
     private void createMenu() {
         // CREATE THE OPTIONS FOR THE MENU
         final RadialMenuOptions option = RadialMenuOptionsBuilder.create()
@@ -238,79 +208,102 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
                 .buttonVisible(true)
                 .buttonHideOnSelect(false)
                 .build();
-
         // THEORY
-        this.menuTheory = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.TEXT).build();
-
+        this.menuTheory = RadialMenuItemBuilder
+                .create()
+                .size(MENU_ITEM_SIZE)
+                .symbol(SymbolType.TEXT)
+                .build();
         // THEORY
-        this.menuPractice = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.PEN).build();
-
+        this.menuPractice = RadialMenuItemBuilder
+                .create()
+                .size(MENU_ITEM_SIZE)
+                .symbol(SymbolType.PEN)
+                .build();
         // OPTION AND STATS
-        this.menuSettings = RadialMenuItemBuilder.create().size(MENU_ITEM_SIZE).symbol(SymbolType.SETTINGS).build();
-
+        this.menuSettings = RadialMenuItemBuilder
+                .create()
+                .size(MENU_ITEM_SIZE)
+                .symbol(SymbolType.SETTINGS)
+                .build();
         // CREATE THE MENU
         this.menu = RadialMenuBuilder.create()
                 .items(this.menuTheory, this.menuPractice, this.menuSettings)
                 .options(option)
                 .build();
-
         // CENTRARE IL MENU
         this.menu.setId("radial-menu");
-
         // SETTING THE MENU
         this.vboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.setAlignment(Pos.CENTER);
         this.hboxCenter.getChildren().add(this.menu);
-
         // SETTING THE LISTENERS
         this.menu.setOnMenuOpenStarted(e -> this.playAudio(SoundFX.OPEN_MENU_ROTATE));
         this.menu.setOnMenuCloseStarted(e -> this.playAudio(SoundFX.CLOSE_MENU_ROTATE));
         this.menuTheory.setOnMouseClicked(this::handleMenuEvent);
         this.menuPractice.setOnMouseClicked(this::handleMenuEvent);
         this.menuSettings.setOnMouseClicked(this::handleMenuEvent);
-
     }
 
-    // ################################################ HANDLERS ###############################################
-
-    private void esterEggTransition() {
-        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
-        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
-
-        scale.setCycleCount(Animation.INDEFINITE);
-        rotate.setCycleCount(Animation.INDEFINITE);
-
-        // CHECKSTYLE:OFF Magicnumber
-        scale.setAutoReverse(true);
-        scale.setToX(-2);
-        scale.setToY(-2);
-
-        rotate.setToAngle(360);
-        scale.play();
-        rotate.play();
-        // CHECKSTYLE:ON Magicnumber
+    private void buildDrawer() throws IOException {
+        this.menuDrawer.setSidePane((BorderPane) this.envirolment.getNode(FXMLScreens.DRAWER));
     }
 
-    private void handleMenuEvent(final Event event) {
-        final Object obj = event.getSource();
+    // INIT THE SCALE ENGINE IT'S A LAMBDA THREAD THAT BIND AND MANAGE STAGE DIMENSIONS
+    private void scaleEngine() {
+        Platform.runLater(() -> {
+            this.horRightSlider.setValue((int) this.envirolment.getMainStage().getWidth() + DELTA);
 
-        if (obj.equals(this.menuTheory)) {
-            this.envirolment.displayScreen(FXMLScreens.THEORY);
-            this.envirolment.fadeTransition();
-        } else if (obj.equals(this.menuPractice)) {
-            this.envirolment.displayScreen(FXMLScreens.EXERCISE);
-            this.envirolment.fadeTransition();
-        } else if (obj.equals(this.menuSettings)) {
-            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
-            this.envirolment.fadeTransition();
-            this.playAudio(SoundFX.STATS_LOAD);
-        }
+            this.horRightSlider.valueProperty().addListener((observable, newValue, oldValue) -> {
+                if ((newValue.intValue() < (this.horRightSlider.getMax() - FULL_SCREEN_TRIGGER))) {
+                    if ((((int) this.envirolment.getMainStage()
+                            .getHeight()) >= ((int) (PRIMARY_SCREEN_BOUNDS.getHeight() - FULL_SCREEN_TRIGGER)))
+                            && (((int) this.envirolment.getMainStage().getWidth()
+                                    * SCALING_CONSTANT) > (int) PRIMARY_SCREEN_BOUNDS.getHeight())) {
+                        this.envirolment.getMainStage().setWidth(newValue.intValue());
+                    } else {
+                        this.envirolment.getMainStage().setWidth(newValue.intValue());
+                        this.envirolment.getMainStage().setHeight((int) (newValue.intValue() * SCALING_CONSTANT));
+                    }
+                } else {
+                    this.fullScreenOn();
+                }
+                if (newValue.intValue() < (APP_WIDTH + DELTA)) {
+                    this.fullScreenOff();
+                }
+            });
+        });
+    }
+
+    // #################################### PUBLIC METHODS ####################################
+    /**
+     * Slider screen popup.
+     *
+     * @param container
+     *            the {@link Pane} popup container
+     */
+    public void showResizeScreenPopup(final Pane container) {
+        this.sliderPopup.show(container);
+        this.scaleEngine(); // Sarts the scale engine (must be done runtime beacuse access to main Stage)
     }
 
     /**
+     * Slider volume popup.
+     *
+     * @param container
+     *            the {@link Pane} popup container
+     */
+    public void showVolumePopup(final Pane container) {
+        this.sliderVolumePopup.show(container);
+    }
+
+    /**
+     * Voice Recognition Observer Pattern.
      *
      * @param src
+     *            the {@link ESource} source
      * @param arg
+     *            the {@link String} argument
      */
     @Override
     public void update(final ESource<? extends String> src, final String arg) {
@@ -338,17 +331,44 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         }
     }
 
-    @FXML
-    private void handleHelpButton(final Event e) { // NOPMD
-        this.envirolment.showDialog(DialogsType.HELP.getTitle(), DialogsType.HELP.getDescription(),
-                DialogsType.DimDialogs.MEDIUM, null);
-        this.easterEgg++;
-        if (this.easterEgg == 3) {
-            this.esterEggTransition();
+    // ################################################ HANDLERS ###############################################
+
+    private void easterEggTransition() {
+        final RotateTransition rotate = new RotateTransition(Duration.seconds(2), this.menu);
+        final ScaleTransition scale = new ScaleTransition(Duration.seconds(2), this.menu);
+
+        scale.setCycleCount(Animation.INDEFINITE);
+        rotate.setCycleCount(Animation.INDEFINITE);
+
+        // CHECKSTYLE:OFF Magicnumber
+        scale.setAutoReverse(true);
+        scale.setToX(-2);
+        scale.setToY(-2);
+
+        rotate.setToAngle(360);
+        scale.play();
+        rotate.play();
+        // CHECKSTYLE:ON Magicnumber
+    }
+
+    // LISTEN MENU EVENT
+    private void handleMenuEvent(final Event event) {
+        final Object obj = event.getSource();
+
+        if (obj.equals(this.menuTheory)) {
+            this.envirolment.displayScreen(FXMLScreens.THEORY);
+            this.envirolment.fadeTransition();
+        } else if (obj.equals(this.menuPractice)) {
+            this.envirolment.displayScreen(FXMLScreens.EXERCISE);
+            this.envirolment.fadeTransition();
+        } else if (obj.equals(this.menuSettings)) {
+            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
+            this.envirolment.fadeTransition();
+            this.playAudio(SoundFX.STATS_LOAD);
         }
     }
 
-    @FXML
+    @FXML // DRAWER
     private void handleBackground(final Event e) { // NOPMD
         if (this.menuDrawer.isShown()) {
             this.menuDrawer.close();
@@ -356,7 +376,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         }
     }
 
-    @FXML
+    @FXML // OPEN DRAWER
     private void handleButtonCredits(final Event event) { // NOPMD
 
         if (this.buttonCredits.isSelected()) {
@@ -368,31 +388,6 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
             this.menuDrawer.close();
         }
         this.playAudio(SoundFX.DRAWER);
-    }
-
-    private void scaleEngine() {
-        Platform.runLater(() -> {
-            this.horRightSlider.setValue((int) this.envirolment.getMainStage().getWidth() + DELTA);
-
-            this.horRightSlider.valueProperty().addListener((observable, newValue, oldValue) -> {
-                if ((newValue.intValue() < (this.horRightSlider.getMax() - FULL_SCREEN_TRIGGER))) {
-                    if ((((int) this.envirolment.getMainStage()
-                            .getHeight()) >= ((int) (PRIMARY_SCREEN_BOUNDS.getHeight() - FULL_SCREEN_TRIGGER)))
-                            && (((int) this.envirolment.getMainStage().getWidth()
-                                    * SCALING_CONSTANT) > (int) PRIMARY_SCREEN_BOUNDS.getHeight())) {
-                        this.envirolment.getMainStage().setWidth(newValue.intValue());
-                    } else {
-                        this.envirolment.getMainStage().setWidth(newValue.intValue());
-                        this.envirolment.getMainStage().setHeight((int) (newValue.intValue() * SCALING_CONSTANT));
-                    }
-                } else {
-                    this.fullScreenOn();
-                }
-                if (newValue.intValue() < (APP_WIDTH + DELTA)) {
-                    this.fullScreenOff();
-                }
-            });
-        });
     }
 
     /**

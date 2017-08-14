@@ -62,9 +62,9 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     @FXML
     private JFXComboBox<String> comboLineLevels, comboPieLevel, comboPieModality;
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment environment; // NOPMD
-    private final ControllerLogic controller; // NOPMD
-    private final PersonScreenController personController; // NOPMD
+    private final FXEnvironment environment;
+    private final ControllerLogic controller;
+    private final PersonScreenController personController;
     private static StatisticsScreenController singleton;
 
     /**
@@ -84,8 +84,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         this.personController = new PersonScreenController(this.environment, this.controller);
 
         this.environment.loadScreen(FXMLScreens.STATISTICS, this);
-        this.controller.toString();
-        this.personController.toString();
     }
 
     /**
@@ -155,7 +153,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         this.barChart.getData().add(easySerie);
         this.barChart.getData().add(mediumSerie);
         this.barChart.getData().add(hardSerie);
-
     }
 
     @Override
@@ -259,6 +256,11 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         });
     }
 
+    @Override
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
+    }
+
     // ###################################################___PERSON___################################################à
     /**
      * Person Controller for {@link FXML}.
@@ -266,6 +268,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     public class PersonScreenController extends AbstractPersonScreenController {
         private static final double IMAGE_WIDTH = 150;
         private static final double IMAGE_HEIGHT = 130;
+        // ############################################### FXML VAR ##########################################
         @FXML
         private Pane paneImageView;
         @FXML
@@ -273,7 +276,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
                 nicknamePhotoImage; // NOPMD
         @FXML
         private Label easyLabel, mediumLabel, hardLabel;
-
+        // ################################################### LOCAL VAR ########################################
         private final ControllerLogic controller;
         private final FXEnvironment environment;
 
@@ -343,10 +346,4 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
             this.environment.playAudioFX(sound);
         }
     }
-
-    @Override
-    public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
-    }
-
 }

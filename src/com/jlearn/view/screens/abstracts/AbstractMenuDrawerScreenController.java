@@ -9,6 +9,7 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXScrollPane;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
@@ -23,7 +24,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -43,8 +43,7 @@ public abstract class AbstractMenuDrawerScreenController {
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private TabPane tabPane;
-
+    private JFXTabPane tabPane;
     // ################################################ TAB 1 ###############################################
     @FXML
     private JFXButton webCamButtonLoginPlayer;
@@ -63,7 +62,6 @@ public abstract class AbstractMenuDrawerScreenController {
     private JFXListView<BorderPane> playersListView;
     @FXML
     private AnchorPane registerPlayerMainPane;
-
     // ################################################ TAB 3 ###############################################
     @FXML
     private Label labelName, labelSurname, labelNickname, labelAge, labelEmail, labelTelephone;
@@ -101,6 +99,7 @@ public abstract class AbstractMenuDrawerScreenController {
         this.initComboModality();
     }
 
+    // ################################################ INIT ###############################################
     private void initComboModality() {
         this.comboModality.getItems().add("Easy");
         this.comboModality.getItems().add("Medium");
@@ -152,10 +151,11 @@ public abstract class AbstractMenuDrawerScreenController {
         ScrollPaneFactory.wrapListViewOnScrollPane(this.scrollPane, this.playersListView, "Players", "headerPlayers");
     }
 
+    // ################################################ PUBLIC ###############################################
     /**
      * Flush the Labels.
      */
-    public void flushRegister() {
+    protected void flushRegister() {
         this.registerPlayerMainPane.getChildren()
                 .stream()
                 .filter(t -> t.getClass().equals(JFXTextField.class))

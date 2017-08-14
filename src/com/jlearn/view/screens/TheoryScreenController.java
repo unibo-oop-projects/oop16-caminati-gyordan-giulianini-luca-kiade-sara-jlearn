@@ -2,16 +2,14 @@ package com.jlearn.view.screens;
 
 import java.io.IOException;
 
-import org.apache.log4j.Logger;
-
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractTheoryScreenController;
 import com.jlearn.view.ui.UITheory;
 import com.jlearn.view.utilities.enums.NotificationType;
-import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
+import com.jlearn.view.utilities.enums.SoundFX;
 
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.event.EventHandler;
@@ -34,7 +32,6 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
     private final FXEnvironment environment; // NOPMD
     private final ControllerExercise controller; // NOPMD
     private static TheoryScreenController singleton;
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     /**
      * The constructor of the controller.
@@ -80,24 +77,27 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
         super.initialize();
     }
 
-    // ################################################ FROM CONTROLLER ###############################################
     @Override
-    public void loadPdf(final String path) {
-        LOG.debug("showing pdf" + path);
-        final String pdf = "http://www.adobe.com/devnet/acrobat/pdfs/pdf_open_parameters.pdf";
-        super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + pdf);
-
+    public void playAudio(final SoundFX sound) {
+        this.environment.playAudioFX(sound);
     }
+    // ################################################ FROM CONTROLLER ###############################################
 
     @Override
     public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
             final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
         this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
     }
-    // ################################################ TO CONTROLLER ###############################################
 
     @Override
-    public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
+    public void showPdf(final String path) {
+        super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + path);
+    }
+
+    // ################################################ TO CONTROLLER ###############################################
+    @Override
+    public void loadPdf(final int level) {
+        this.controller.loadPdf(level);
+
     }
 }

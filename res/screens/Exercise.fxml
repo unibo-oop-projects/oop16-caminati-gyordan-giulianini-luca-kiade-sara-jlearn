@@ -39,8 +39,6 @@
          <center>
             <HBox id="exercise-bar" alignment="CENTER_RIGHT" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT">
                <children>
-                  <JFXButton id="resume-button" cache="true" cacheHint="SPEED" onAction="#pauseTimer" text="PAUSE" />
-                  <JFXButton id="resume-button" cache="true" cacheHint="SPEED" onAction="#resumeTimer" text="RESUME" />
                   <Lcd fx:id="timer" animationDuration="1000.0" cache="true" cacheHint="SPEED" crystalOverlayVisible="true" formerValueVisible="true" lowerCenterTextVisible="true" maxMeasuredValue="3000.0" maxMeasuredValueDecimals="0" maxMeasuredValueVisible="true" maxValue="3000.0" minMeasuredValue="0.0" minMeasuredValueDecimals="0" minMeasuredValueVisible="true" signalStrength="2.0" signalVisible="true" title="Timer" HBox.hgrow="NEVER" />
                </children>
             </HBox>

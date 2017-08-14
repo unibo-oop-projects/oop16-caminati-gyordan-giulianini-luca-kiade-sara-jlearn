@@ -99,4 +99,13 @@ public interface ControllerExercise {
      * @return An unmodifiable {@link List} of the wrong answer.
      */
     List<Integer> getViewModule(Map<ExerciseType, List<?>> mappaOut);
+
+    /**
+     * Tell the number of pdf to be retrived.
+     *
+     * @param level
+     *            the level
+     *
+     */
+    void loadPdf(int level);
 }

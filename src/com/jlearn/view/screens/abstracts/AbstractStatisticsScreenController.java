@@ -105,17 +105,11 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
     @FXML
     protected void initialize() {
-        // INIT THE HAMBURGER TRANSITION
         this.setHamburgerTransition();
-        // INIT BUTTONS
         this.initButtons();
-        // INIT CHARTS
         this.initChart();
-        // INIT POPUP
         this.initPopup();
-        // INIT GRAPHIC
         this.initGraphicTab();
-        // INIT SCROLLING
         this.initScrollPane();
 
     }
@@ -191,7 +185,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
-                MenuScreenController.getInstance().showSliderScreenPopup(this.mainBorderPanel);
+                MenuScreenController.getInstance().showResizeScreenPopup(this.mainBorderPanel);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
                 MenuScreenController.getInstance().fullScreenOn();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
@@ -199,7 +193,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
                 this.environment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
-                MenuScreenController.getInstance().showSliderVolumePopup(this.mainBorderPanel);
+                MenuScreenController.getInstance().showVolumePopup(this.mainBorderPanel);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
@@ -207,10 +201,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
                 // CHECKSTYLE:ON
             }
         });
-
     }
 
-    // CHECKSTYLE:OFF Magicnumber
     private void initChart() {
         HBox.setHgrow(this.lineChart, Priority.ALWAYS);
         VBox.setVgrow(this.barChart, Priority.ALWAYS);
@@ -219,8 +211,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         JFXDepthManager.setDepth(this.pieHBox, 1);
 
     }
-    // CHECKSTYLE:ON Magicnumber
 
+    // ################################################ HANDLERS ###################################################
     private void setHamburgerTransition() {
         this.hambTrans = new HamburgerBackArrowBasicTransition(this.hamburgerMenu);
         this.hambTrans.setRate(-1);

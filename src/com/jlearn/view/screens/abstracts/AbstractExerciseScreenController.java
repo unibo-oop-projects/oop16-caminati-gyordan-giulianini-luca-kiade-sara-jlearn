@@ -1,6 +1,7 @@
 package com.jlearn.view.screens.abstracts;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.kordamp.ikonli.material.Material;
 
@@ -39,7 +40,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.paint.Color;
 
 /**
  * Exercise controller for the Exercise.
@@ -52,12 +56,11 @@ import javafx.scene.layout.BorderPane;
  */
 public abstract class AbstractExerciseScreenController implements UIExercise {
 
-    private static final int N_LEVELS = 10;
-
     /**
      * Number of question per level.
      */
     public static final int N_LIST_ITEMS = 5;
+    private static final int N_LEVELS = 10;
 
     // ################################################ FXML VAR ###############################################
 
@@ -112,20 +115,14 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
      */
     @FXML
     protected void initialize() { // NOPMD
-        // INIT THE HAMBURGER TRANSITION
         this.initHamburgerTransition();
-        // INIT LISTVIEW AND DRAWER
         this.initListDrawerView();
-        // INIT THE LISTENDERS
         this.initScreensListeners();
-        // INIT BUTTON
-        this.setButtons();
-        // INIT POPUP
+        this.initButtons();
         this.initPopup();
-        // INIT GRAPHIC TAB
         this.initGraphicTab();
-        // INIT LIST VIEWS
         this.initListViews();
+        this.initTabPaneListener();
     }
 
     // ############################################# INIT ###################################################
@@ -154,7 +151,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             this.popup.show(this.menuButton);
             this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
-        // ACTION HANDLER
         // CHECKSTYLE:OFF
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
@@ -163,7 +159,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
-                MenuScreenController.getInstance().showSliderScreenPopup(this.mainBorderPanel);
+                MenuScreenController.getInstance().showResizeScreenPopup(this.mainBorderPanel);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
                 MenuScreenController.getInstance().fullScreenOn();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
@@ -171,7 +167,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
                 this.environment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
-                MenuScreenController.getInstance().showSliderVolumePopup(this.mainBorderPanel);
+                MenuScreenController.getInstance().showVolumePopup(this.mainBorderPanel);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
@@ -186,7 +182,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         JFXDepthManager.setDepth(this.drawerListView, 10);
     }
 
-    private void setButtons() {
+    private void initButtons() {
         this.doneButton.setGraphic(ViewUtilities.iconSetter(Material.SEND, IconDim.MEDIUM));
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.menuButton.getGraphic().setId("exercise-menu-button-icon");
@@ -254,6 +250,25 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
                 });
     }
 
+    private void refreshListView() {
+        this.scrollTrueFalse.setContent(this.trueFalseListView);
+        this.scrollMultiple.setContent(this.multiListView);
+        this.scrollComplete.setContent(this.compListView);
+        this.scrollAudio.setContent(this.audioListView);
+    }
+
+    private void initTabPaneListener() {
+        this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            this.playAudio(SoundFX.SWIPE);
+            if (this.tabPane.getTabs().get(3).equals(newValue) && !oldValue.equals(newValue)) {
+                this.playPauseAudioExercise();
+            } else if (this.tabPane.getTabs().get(3).equals(oldValue) && !newValue.equals(oldValue)) {
+                this.stopAudioExercise();
+            }
+        });
+    }
+
+    // ################################################ PUBLIC ###############################################
     /**
      * Add {@link BorderPane} cell to {@link JFXListView}.
      *
@@ -285,14 +300,20 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             this.listViewSize = elemNumber;
             this.refreshListView();
         }
-
     }
 
-    private void refreshListView() {
-        this.scrollTrueFalse.setContent(this.trueFalseListView);
-        this.scrollMultiple.setContent(this.multiListView);
-        this.scrollComplete.setContent(this.compListView);
-        this.scrollAudio.setContent(this.audioListView);
+    /**
+     * Set color of {@link JFXTextField}.
+     *
+     * @param errorList
+     *            the {@link List} of error
+     */
+    protected void colorError(final List<Integer> errorList) {
+        errorList.stream()
+                .forEach(t -> {
+                    final JFXTextField text = (JFXTextField) this.compListView.getItems().get(t.intValue()).getRight();
+                    text.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
+                });
     }
 
     // ############################################## HANDLERS ###################################################
@@ -362,6 +383,16 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
      *            the {@link SoundFX}
      *
      */
-    public abstract void playAudio(SoundFX sound);
+    protected abstract void playAudio(SoundFX sound);
+
+    /**
+     * Stops the audio exercise.
+     */
+    protected abstract void playPauseAudioExercise();
+
+    /**
+     * Play the audio exercise.
+     */
+    protected abstract void stopAudioExercise();
 
 }

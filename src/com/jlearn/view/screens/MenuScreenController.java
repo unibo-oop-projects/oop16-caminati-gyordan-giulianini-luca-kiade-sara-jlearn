@@ -88,13 +88,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     }
 
     /**
-     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Stage}.
-     */
-    public void show() {
-        this.environment.displayScreen(FXMLScreens.MENU);
-    }
-
-    /**
      * Get the {@link MenuScreenController} instance.
      *
      * @return the {@link MenuScreenController}
@@ -106,7 +99,13 @@ public final class MenuScreenController extends AbstractMenuScreenController {
             }
         }
         return singleton;
+    }
 
+    /**
+     * Call the {@link FXEnvironment} show method for updatig the grafic and the {@link Stage}.
+     */
+    public void show() {
+        this.environment.displayScreen(FXMLScreens.MENU);
     }
 
     // ################################################ FROM CONTROLLER ###############################################
@@ -205,11 +204,8 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         @FXML
         protected void initialize() { // NOPMD
             super.initialize();
-            // LISTENERS FOR LISTVIEW ITEMS
             this.iniListViewSelection();
-            // LISTENERS FOR BUTTON DELETE IN LISTVIEW
             this.initPlayerDeleteListViewListeners();
-            // INIT SNACKBAR
             this.initSnackBar();
         }
 
@@ -289,7 +285,6 @@ public final class MenuScreenController extends AbstractMenuScreenController {
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                     new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,
                             false, false))));
-
         }
 
         /**

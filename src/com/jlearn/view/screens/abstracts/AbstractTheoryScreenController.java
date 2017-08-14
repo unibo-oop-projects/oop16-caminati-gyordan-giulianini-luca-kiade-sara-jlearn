@@ -54,7 +54,6 @@ public abstract class AbstractTheoryScreenController {
     private static final int N_LEVELS = 10;
 
     // ################################################ FXML VAR ###############################################
-
     @FXML
     private JFXButton menuButton;
     @FXML
@@ -109,17 +108,11 @@ public abstract class AbstractTheoryScreenController {
      */
     @FXML
     public void initialize() {
-        // INIT GRAPHICS
         this.initButtons();
-        // INIT THE HAMBURGER TRANSITION
         this.initHamburgerTransition();
-        // INIT POPUP
         this.initPopup();
-        // TAB PANE SELECTED
         this.initTabPane();
-        // INIT LISTVIEW AND DRAWER
         this.initDrawerListView();
-        // INIT THE BROWSER
         this.initBrowser();
     }
 
@@ -142,7 +135,6 @@ public abstract class AbstractTheoryScreenController {
             this.popup.show(this.menuButton);
             this.playAudio(SoundFX.OPEN_MENU_POPUP);
         });
-        // ACTION HANDLER
         // CHECKSTYLE:OFF
         this.menuListView.setOnMouseClicked(e -> {
             this.popup.hide();
@@ -151,7 +143,7 @@ public abstract class AbstractTheoryScreenController {
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
-                MenuScreenController.getInstance().showSliderScreenPopup(this.mainBorderPanel);
+                MenuScreenController.getInstance().showResizeScreenPopup(this.mainBorderPanel);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
                 MenuScreenController.getInstance().fullScreenOn();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
@@ -159,7 +151,7 @@ public abstract class AbstractTheoryScreenController {
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
                 this.environment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
-                MenuScreenController.getInstance().showSliderVolumePopup(this.mainBorderPanel);
+                MenuScreenController.getInstance().showVolumePopup(this.mainBorderPanel);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
@@ -176,7 +168,7 @@ public abstract class AbstractTheoryScreenController {
             final String tmp = this.drawerListView.getSelectionModel().getSelectedItem().getText();
             this.environment.showNotificationPopup("Level", "Selected " + tmp, Duration.SHORTER, NotificationType.INFO,
                     null);
-            this.loadPdf(null);
+            this.loadPdf(this.drawerListView.getSelectionModel().getSelectedIndex());
             this.radioButtonDrawer.setText(tmp);
         });
 
@@ -264,10 +256,10 @@ public abstract class AbstractTheoryScreenController {
     /**
      * Load the Pdf into the browser.
      *
-     * @param path
-     *            the {@link String} path
+     * @param i
+     *            the int level.
      */
-    public abstract void loadPdf(String path);
+    public abstract void loadPdf(int i);
 
     /**
      * The {@link Engine}.
