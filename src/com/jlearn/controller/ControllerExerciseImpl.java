@@ -464,4 +464,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         this.pauseTimer();
         this.agentTimer.resetTimer();
     }
+
+    @Override
+    public int getActualUnitId() {
+        return this.actualUnit;
+    }
 }

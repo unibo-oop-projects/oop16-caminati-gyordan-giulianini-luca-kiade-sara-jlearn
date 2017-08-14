@@ -46,15 +46,15 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int         MAX_AGE          = 120;
-    private static final int         MIN_AGE          = 1;
-    private static final int         INPUT_MAX_LENGTH = 20;
-    private static final int         NUMBER_LENGTH    = 10;
-    private Levels                   actualDiff;
-    private static ControllerLogic   controllerLogicObj;
-    private UserStatistics           actualStats;
-    private final Set<UIStatistics>  uisStatistic;
-    private final ControllerExercise controllerExercise;
+    private static final int        MAX_AGE          = 120;
+    private static final int        MIN_AGE          = 1;
+    private static final int        INPUT_MAX_LENGTH = 20;
+    private static final int        NUMBER_LENGTH    = 10;
+    private Levels                  actualDiff;
+    private static ControllerLogic  controllerLogicObj;
+    private UserStatistics          actualStats;
+    private final Set<UIStatistics> uisStatistic;
+    private final String            UNIT_NAME        = "Level";
 
     private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
@@ -68,12 +68,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
      */
     private ControllerLogicImpl() {
 
-        this.controllerExercise = ControllerExerciseImpl.getInstance();
         LOG.setLevel(Level.OFF);
         this.fileManager = FileManagerImpl.getInstance();
         this.fileManager.constructDirApp();
         this.actualUser = null;
-        this.actualDiff = Levels.EASY;
+        this.actualDiff = Levels.MEDIUM;
         // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
@@ -106,30 +105,12 @@ public final class ControllerLogicImpl implements ControllerLogic {
         return this.actualUser != null;
     }
 
-    public void updateCharts() {
-
-        Platform.runLater(() -> {
-
-            // this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updateBarChartModality(null));
-
-            // this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updateLineChart(null, null));
-
-            final List<Pair<String, Integer>> lista = new ArrayList<>();
-
-            lista.add(new Pair<>("CIAO", 10));
-
-            lista.add(new Pair<>("mammma mia", 90));
-
-            this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updatePieChart(lista));
-
-        });
-
-    }
-
     @Override
     public void updateStats(final int unitID, final UnitChecker check) {
 
-        if ((this.actualUser.getReachedUnitID(this.actualDiff) <= unitID)) {
+        if ((this.actualUser.getReachedUnitID(Levels.EASY) <= unitID)
+                && (this.actualUser.getReachedUnitID(Levels.MEDIUM) <= unitID)
+                && (this.actualUser.getReachedUnitID(Levels.HARD) <= unitID)) {
             final Map<Levels, Integer> map = new HashMap<>();
             final Map<Levels, List<CheckLog>> map1 = new HashMap<>();
             final List<Levels> lis = new ArrayList<>(Arrays.asList(Levels.values()));
@@ -143,6 +124,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
             map1.put(this.actualDiff, check.getUnitCheckLogs());
             this.actualStats.addStatistic(new StatisticsImpl(unitID, map, map1));
+
         } else {
 
             this.actualStats.registerNewScore(unitID, this.actualDiff, check.getUnitTotalScore());
@@ -185,9 +167,13 @@ public final class ControllerLogicImpl implements ControllerLogic {
         if (this.actualUser != null) {
             this.actualDiff = Levels.values()[index];
         } else {
-            this.showPopUp("Errore", "select one User", Duration.MEDIUM, NotificationType.WARNING, null);
+            this.showSelectUser();
         }
 
+    }
+
+    private void showSelectUser() {
+        this.showPopUp("Info", "select one User", Duration.MEDIUM, NotificationType.INFO, null);
     }
 
     private Boolean checkUserInput(final User user) {
@@ -380,7 +366,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     public synchronized void webCamPhoto() {
 
         if (this.actualUser == null) {
-            this.showPopUp("No User Selected", "Select a user", Duration.MEDIUM, NotificationType.ERROR, null);
+            this.showSelectUser();
         } else {
             this.activeLoadGif();
             new Thread(() -> {
@@ -475,52 +461,62 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void updateModalityStats() {
-        // CHECKSTYLE:OFF
 
-        final List<Pair<String, Integer>> tempEasy = new ArrayList<>();
-        tempEasy.add(new Pair<>("Level 1", 36));
-        tempEasy.add(new Pair<>("Level 2", 2));
-        tempEasy.add(new Pair<>("Level 3", 100));
-        tempEasy.add(new Pair<>("Level 4", 2));
-        tempEasy.add(new Pair<>("Level 5", 104));
-        final List<Pair<String, Integer>> tempMedium = new ArrayList<>();
-        tempMedium.add(new Pair<>("Level 1", 23));
-        tempMedium.add(new Pair<>("Level 2", 1));
-        tempMedium.add(new Pair<>("Level 3", 23));
-        tempMedium.add(new Pair<>("Level 4", 2));
-        tempMedium.add(new Pair<>("Level 5", 134));
-        final List<Pair<String, Integer>> tempHard = new ArrayList<>();
-        tempHard.add(new Pair<>("Level 1", 33));
-        tempHard.add(new Pair<>("Level 2", 26));
-        tempHard.add(new Pair<>("Level 3", 140));
-        tempHard.add(new Pair<>("Level 4", 22));
-        tempHard.add(new Pair<>("Level 5", 107));
+        if (this.actualUser != null) {
 
-        final List<Pair<String, List<Pair<String, Integer>>>> series = new ArrayList<>();
-        series.add(new Pair<>("Easy", tempEasy));
-        series.add(new Pair<>("Medium", tempMedium));
-        series.add(new Pair<>("Hard", tempHard));
-        Platform.runLater(() -> this.uisStatistic.forEach(t -> t.updateBarChartModality(series)));
+            final List<Pair<String, List<Pair<String, Integer>>>> series = new ArrayList<>();
+
+            for (final Levels diff : Levels.values()) {
+
+                final List<Pair<String, Integer>> temp = new ArrayList<>();
+                this.actualStats.getUnitsTopScore(diff).forEach((unitID, score) -> {
+                    temp.add(new Pair<>(this.UNIT_NAME + unitID, score));
+                });
+                series.add(new Pair<>(diff.getName(), temp));
+            }
+
+            Platform.runLater(
+                    () -> this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updateBarChartModality(series)));
+
+        } else {
+            this.showSelectUser();
+        }
+
     }
 
     @Override
     public void updatePieChart(final int level) {
-        final List<Pair<String, Integer>> temp = new ArrayList<>();
 
-        temp.add(new Pair<>("Corrette", 36));
-        temp.add(new Pair<>("Sbagliate", 2));
-        temp.add(new Pair<>("Non date", 100));
+        if (this.actualUser != null) {
+            final List<Pair<String, Integer>> temp = new ArrayList<>();
 
-        Platform.runLater(() -> this.uisStatistic.forEach(t -> t.updatePieChart(temp)));
+            this.actualStats.getUnitRates(level, Levels.EASY).forEach((type, score) -> {
+                temp.add(new Pair<>(type.getName(), score));
+            });
+
+            Platform.runLater(() -> this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updatePieChart(temp)));
+        } else {
+            this.showSelectUser();
+        }
     }
 
     @Override
     public void updateLineChart(final int level) {
-        final List<Pair<String, Integer>> temp = new ArrayList<>();
-        temp.add(new Pair<>("Easy", 36));
-        temp.add(new Pair<>("Medium", 2));
-        temp.add(new Pair<>("Hard", 100));
-        Platform.runLater(() -> this.uisStatistic.forEach(t -> t.updateLineChart(temp, "level" + level)));
+
+        if (this.actualUser != null) {
+            final List<Pair<String, Integer>> temp = new ArrayList<>();
+
+            this.actualStats.getLevelsTopScore(level).forEach((diff, score) -> {
+                temp.add(new Pair<>(diff.getName(), score));
+            });
+
+            Platform.runLater(() -> this.uisStatistic
+                    .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp, this.UNIT_NAME + level)));
+
+        } else {
+            this.showSelectUser();
+        }
+
     }
 
 }
