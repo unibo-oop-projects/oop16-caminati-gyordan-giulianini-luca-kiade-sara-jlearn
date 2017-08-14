@@ -17,6 +17,13 @@ public interface AudioAgent {
     void changeTrack(String filename);
 
     /**
+     * Return if {@link AudioAgent} can start.
+     *
+     * @return true if {@link AudioAgent} can start.
+     */
+    boolean canStart();
+
+    /**
      * Pauses the {@link MediaPlayer}.
      *
      */

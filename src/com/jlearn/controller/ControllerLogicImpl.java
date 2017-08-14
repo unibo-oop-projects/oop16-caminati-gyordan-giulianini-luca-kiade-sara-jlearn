@@ -46,22 +46,22 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int MAX_AGE = 120;
-    private static final int MIN_AGE = 1;
-    private static final int INPUT_MAX_LENGTH = 20;
-    private static final int NUMBER_LENGTH = 10;
-    private Levels actualDiff;
-    private static ControllerLogic controllerLogicObj;
-    private UserStatistics actualStats;
+    private static final int        MAX_AGE          = 120;
+    private static final int        MIN_AGE          = 1;
+    private static final int        INPUT_MAX_LENGTH = 20;
+    private static final int        NUMBER_LENGTH    = 10;
+    private Levels                  actualDiff;
+    private static ControllerLogic  controllerLogicObj;
+    private UserStatistics          actualStats;
     private final Set<UIStatistics> uisStatistic;
-    private static final String UNIT_NAME = "Level";
+    private static final String     UNIT_NAME        = "Level";
 
     private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image im;
-    private User actualUser;
+    private Image      im;
+    private User       actualUser;
 
     /**
      * The constructor.
@@ -72,7 +72,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.fileManager = FileManagerImpl.getInstance();
         this.fileManager.constructDirApp();
         this.actualUser = null;
-        this.actualDiff = Levels.MEDIUM;
+        this.actualDiff = Levels.EASY;
         // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
@@ -159,16 +159,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         Platform.runLater(() -> {
             this.uisMenu.forEach((jfxcontroller) -> jfxcontroller.addPlayerListView(nickname, im));
         });
-
-    }
-
-    @Override
-    public void setDifficult(final int index) {
-        if (this.actualUser != null) {
-            this.actualDiff = Levels.values()[index];
-        } else {
-            this.showSelectUser();
-        }
 
     }
 
@@ -487,36 +477,54 @@ public final class ControllerLogicImpl implements ControllerLogic {
     @Override
 
     public void updatePieChart(final int level, final int modality) {
-        if ((level == -1) || (modality == -1)) { // JORDAN BISOGNAVA CONTROLLARE ANCHE QUESTO
+        if ((level == -1) || (modality == -1)) {
             return;
         }
         if (this.actualUser != null) {
-            final List<Pair<String, Integer>> temp = new ArrayList<>();
+            if (this.actualUser.getReachedUnitID(Levels.values()[modality]) > level) {
+                final List<Pair<String, Integer>> temp = new ArrayList<>();
 
-            this.actualStats.getUnitRates(level, Levels.EASY).forEach((type, score) -> {
-                temp.add(new Pair<>(type.getName(), score));
-            });
+                this.actualStats.getUnitRates(level, Levels.values()[modality]).forEach((type, score) -> {
+                    temp.add(new Pair<>(type.getName(), score));
+                });
 
-            Platform.runLater(() -> this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updatePieChart(temp)));
+                Platform.runLater(
+                        () -> this.uisStatistic.forEach((jfxcontroller) -> jfxcontroller.updatePieChart(temp)));
+
+            } else {
+                LOG.warn("update piechart Wrong input LELEL EMPTY:");
+                this.showPopUp("", "Never Play this level", Duration.MEDIUM, NotificationType.INFO, null);
+            }
+
         } else {
             this.showSelectUser();
         }
+
     }
 
     @Override
     public void updateLineChart(final int level) {
-        if ((level == -1)) { // JORDAN BISOGNAVA CONTROLLARE ANCHE QUESTO
+
+        if ((level == -1)) {
             return;
         }
+
         if (this.actualUser != null) {
             final List<Pair<String, Integer>> temp = new ArrayList<>();
 
-            this.actualStats.getLevelsTopScore(level).forEach((diff, score) -> {
-                temp.add(new Pair<>(diff.getName(), score));
-            });
+            if ((this.actualUser.getReachedUnitID(Levels.EASY) > level)
+                    || (this.actualUser.getReachedUnitID(Levels.MEDIUM) > level)
+                    || (this.actualUser.getReachedUnitID(Levels.HARD) > level)) {
+                this.actualStats.getLevelsTopScore(level).forEach((diff, score) -> {
+                    temp.add(new Pair<>(diff.getName(), score));
+                });
 
-            Platform.runLater(() -> this.uisStatistic
-                    .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp, UNIT_NAME + level)));
+                Platform.runLater(() -> this.uisStatistic
+                        .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp, UNIT_NAME + level)));
+            } else {
+                LOG.warn("update linechart Wrong input LELEL EMPTY:");
+                this.showPopUp("", "Never Play this level", Duration.MEDIUM, NotificationType.INFO, null);
+            }
 
         } else {
             this.showSelectUser();
@@ -526,7 +534,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void setMode(final int selectedIndex) {
-        System.out.println(selectedIndex);
+        if (this.actualUser != null) {
+            this.actualDiff = Levels.values()[selectedIndex];
+        } else {
+            this.showSelectUser();
+        }
     }
 
 }

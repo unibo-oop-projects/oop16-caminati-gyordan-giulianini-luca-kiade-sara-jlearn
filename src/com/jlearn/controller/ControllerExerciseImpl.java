@@ -286,23 +286,38 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     }
 
-    @Override
-    public void stopAudioExercise() {
-
-        LOG.info("Audio stopped");
-        this.agentAudioExercise.stopPlayer();
+    private boolean checkAudio() {
+        return (this.agentAudioExercise != null) && this.agentAudioExercise.canStart();
     }
 
     @Override
-    public void pauseAudioExercise() {
-        LOG.info("Audio paused");
-        this.agentAudioExercise.pausePlayer();
+    public Boolean stopAudioExercise() {
+        if (this.checkAudio()) {
+            LOG.info("Audio stopped");
+            this.agentAudioExercise.stopPlayer();
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public void playAudioExercise() {
-        LOG.info("Audio played");
-        this.agentAudioExercise.startPlayer();
+    public Boolean pauseAudioExercise() {
+        if (this.checkAudio()) {
+            LOG.info("Audio paused");
+            this.agentAudioExercise.pausePlayer();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean playAudioExercise() {
+        if (this.checkAudio()) {
+            LOG.info("Audio played");
+            this.agentAudioExercise.startPlayer();
+            return true;
+        }
+        return false;
     }
 
     @Override
