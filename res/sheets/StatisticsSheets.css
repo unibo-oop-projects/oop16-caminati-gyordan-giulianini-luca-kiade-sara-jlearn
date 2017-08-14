@@ -81,5 +81,9 @@
 /*CHARTS */
 #lineChartButton {
 	-fx-background-radius: 40;
-	-fx-background-color: #009688;
+	-fx-background-color: #03A9F4;
+}
+#lineChartHBox {
+	-fx-background-color: #FAFAFA;
+	-fx-background-radius: 30 30 30 30;
 }

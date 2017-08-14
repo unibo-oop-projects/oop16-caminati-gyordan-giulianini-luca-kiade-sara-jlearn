@@ -186,6 +186,11 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         this.lineChart.getData().clear();
     }
 
+    @FXML
+    private void clearPieChart(final ActionEvent event) { // NOPMD
+        this.pieChart.getData().clear();
+    }
+
     /**
      * Set the achivemetns labels.
      *

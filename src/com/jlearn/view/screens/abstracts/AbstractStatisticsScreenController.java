@@ -64,7 +64,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private TabPane tabPane;
     @FXML
-    private JFXButton menuButton, buttonClearLineChart;
+    private JFXButton menuButton, buttonClearLineChart, buttonPieChart;
     @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
@@ -79,6 +79,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private PieChart pieChart;
     @FXML
     private JFXScrollPane scrollo;
+    @FXML
+    private HBox lineHBox, pieHBox;
 
     // ################################################ DRAWER VAR ###############################################
     private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
@@ -133,7 +135,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private void initButtons() {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
         this.buttonClearLineChart.setGraphic(ViewUtilities.iconSetter(Material.CLEAR, IconDim.SMALL));
+        this.buttonPieChart.setGraphic(ViewUtilities.iconSetter(Material.CLEAR, IconDim.SMALL));
         JFXDepthManager.setDepth(this.buttonClearLineChart, 3);
+        JFXDepthManager.setDepth(this.buttonPieChart, 3);
     }
 
     // CHECKSTYLE:OFF Magicnumber
@@ -223,6 +227,9 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         HBox.setHgrow(this.lineChart, Priority.ALWAYS);
         VBox.setVgrow(this.barChart, Priority.ALWAYS);
         VBox.setVgrow(this.pieChart, Priority.ALWAYS);
+        JFXDepthManager.setDepth(this.lineHBox, 1);
+        JFXDepthManager.setDepth(this.pieHBox, 1);
+
     }
     // CHECKSTYLE:ON Magicnumber
 
