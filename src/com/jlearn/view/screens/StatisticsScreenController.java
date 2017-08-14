@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import com.jfoenix.controls.JFXComboBox;
+import com.jfoenix.effects.JFXDepthManager;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerLogic;
 import com.jlearn.controller.ControllerLogicImpl;
@@ -59,9 +60,13 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     @FXML
     private PieChart                   pieChart;
     @FXML
+<<<<<<< HEAD
 
     private JFXComboBox<String>        comboLineLevels, comboPie;
 
+=======
+    private JFXComboBox<String> comboLineLevels, comboPieLevel, comboPieModality;
+>>>>>>> 3cc745552b8a6e32c4629fb141552228e45605dc
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment               environment;      // NOPMD
     private final ControllerLogic             controller;       // NOPMD
@@ -227,15 +232,23 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     }
 
     @FXML // NOPMD
-    void pieChartComboLevelSelected(final ActionEvent event) {
-        this.controller.updatePieChart(this.comboPie.getSelectionModel().getSelectedIndex());
+    void updatePie(final ActionEvent event) {
+        this.controller.updatePieChart(this.comboPieLevel.getSelectionModel().getSelectedIndex(),
+                this.comboPieModality.getSelectionModel().getSelectedIndex());
+        System.out.println(this.comboPieModality.getSelectionModel().getSelectedIndex());
     }
 
     private void initCombos(final int levelNumber) {
         for (int i = 0; i < levelNumber; i++) {
-            this.comboPie.getItems().add(" " + i);
+            this.comboPieLevel.getItems().add(" " + i);
             this.comboLineLevels.getItems().add(" " + i);
         }
+        this.comboPieModality.getItems().add("Easy");
+        this.comboPieModality.getItems().add("Medium");
+        this.comboPieModality.getItems().add("Hard");
+        JFXDepthManager.setDepth(this.comboLineLevels, 4);
+        JFXDepthManager.setDepth(this.comboPieLevel, 4);
+        JFXDepthManager.setDepth(this.comboPieModality, 4);
     }
 
     private void tabChangedListener() {

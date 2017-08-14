@@ -78,3 +78,8 @@
 	-fx-border-width: 5;
 	-fx-padding: 5;
 }
+/*CHARTS */
+#lineChartButton {
+	-fx-background-radius: 40;
+	-fx-background-color: #009688;
+}

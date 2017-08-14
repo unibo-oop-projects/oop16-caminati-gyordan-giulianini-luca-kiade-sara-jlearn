@@ -485,7 +485,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void updatePieChart(final int level) {
+
+    public void updatePieChart(final int level, final int modality) {
 
         if (this.actualUser != null) {
             final List<Pair<String, Integer>> temp = new ArrayList<>();

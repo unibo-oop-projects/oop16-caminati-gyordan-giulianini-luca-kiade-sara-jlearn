@@ -64,7 +64,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     @FXML
     private TabPane tabPane;
     @FXML
-    private JFXButton menuButton;
+    private JFXButton menuButton, buttonClearLineChart;
     @FXML
     private JFXHamburger hamburgerMenu;
     @FXML
@@ -77,7 +77,6 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private LineChart<String, Integer> lineChart;
     @FXML
     private PieChart pieChart;
-
     @FXML
     private JFXScrollPane scrollo;
 
@@ -133,6 +132,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
     private void initButtons() {
         this.menuButton.setGraphic(ViewUtilities.iconSetter(Material.EXPAND_MORE, IconDim.MEDIUM));
+        this.buttonClearLineChart.setGraphic(ViewUtilities.iconSetter(Material.CLEAR, IconDim.SMALL));
+        JFXDepthManager.setDepth(this.buttonClearLineChart, 3);
     }
 
     // CHECKSTYLE:OFF Magicnumber

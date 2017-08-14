@@ -132,12 +132,14 @@ public interface ControllerLogic {
      *
      * @param level
      *            the level
+     * @param modality
+     *            the modality
      */
-    void updatePieChart(int level);
+    void updatePieChart(int level, int modality);
 
     /**
      * Update the {@link LineChart}.
-     * 
+     *
      * @param selectedIndex
      *            the level
      */
