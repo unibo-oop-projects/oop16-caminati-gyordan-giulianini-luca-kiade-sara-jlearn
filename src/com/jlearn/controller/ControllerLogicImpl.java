@@ -21,6 +21,7 @@ import org.apache.log4j.Logger;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.checker.CheckLog;
+import com.jlearn.model.checker.Checker.Result;
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.statistics.Statistics;
 import com.jlearn.model.statistics.StatisticsImpl;
@@ -134,6 +135,12 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.actualStats.registerNewScore(unitID, this.actualDiff, check.getUnitTotalScore());
             this.actualStats.registerNewUnitCheckLogs(unitID, this.actualDiff, check.getUnitCheckLogs());
         }
+
+        this.showPopUp("Your Score", "Score:" + check.getUnitTotalScore()
+                + System.lineSeparator() + "Correct:" + check.totalAnswersByResult(Result.RIGHT_ANSWER)
+                + " Null:" + check.totalAnswersByResult(Result.NULL_ANSWER)
+                + " Wrong:" + check.totalAnswersByResult(Result.WRONG_ANSWER), Duration.VERY_LONG,
+                NotificationType.SUCCESS, null);
         Platform.runLater(() -> this.uisStatistic
                 .forEach(
                         (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),

@@ -395,8 +395,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         });
 
         if (this.checkInputView(listUserAnsw, answerErrorPos)) {
-            this.pauseTimer();
 
+            this.pauseTimer();
             this.checker = new UnitCheckerImpl(this.unit, listAns,
                     this.agentTimer.getTimerRemainingTime(),
                     ControllerLogicImpl.getInstance().getActualDiff());
