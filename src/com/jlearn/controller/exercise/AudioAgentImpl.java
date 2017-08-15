@@ -31,7 +31,6 @@ public class AudioAgentImpl implements AudioAgent {
         }
 
         this.mediaPlayer = new MediaPlayer(new Media(filename));
-
     }
 
     @Override
@@ -47,6 +46,11 @@ public class AudioAgentImpl implements AudioAgent {
     @Override
     public void startPlayer() {
         this.mediaPlayer.play();
+    }
+
+    @Override
+    public void cleanTrack() {
+        this.mediaPlayer = null;
     }
 
     @Override

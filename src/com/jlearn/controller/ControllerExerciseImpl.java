@@ -164,7 +164,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     public boolean moduleSelected(final int selectedIndex) {
 
         if (this.controllerLogic.checkUser()) {
-            System.out.println(this.controllerLogic.getUnitReachd(this.controllerLogic.getActualDiff()));
             if (this.controllerLogic.getUnitReachd(this.controllerLogic.getActualDiff()) >= selectedIndex) {
 
                 final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
@@ -182,7 +181,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     });
 
                     this.unit = this.initUnit(this.pars);
-                    System.out.println(this.unit.getUnitTitle());
                     Platform.runLater(() -> {
                         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                                 .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
@@ -405,8 +403,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
             ControllerLogicImpl.getInstance().updateStats(this.actualUnit, this.checker);
             ControllerLogicImpl.getInstance().saveChanges();
-            this.getWrongAnswerPosition();
 
+            this.getWrongAnswerPosition();
+            this.agentAudioExercise.cleanTrack();
             Platform.runLater(() -> {
                 this.uiExercise.forEach((jfxcontroller) -> {
                     jfxcontroller.resetScreen();

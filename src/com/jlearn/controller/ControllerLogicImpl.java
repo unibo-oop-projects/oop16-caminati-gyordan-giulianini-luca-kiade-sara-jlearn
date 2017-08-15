@@ -127,10 +127,18 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.actualStats.addStatistic(new StatisticsImpl(unitID, map, map1));
 
         } else {
+            if ((this.actualUser.getReachedUnitID(this.actualDiff) <= unitID)) {
+                this.actualUser.incrementReachedUnit(this.actualDiff);
+            }
 
             this.actualStats.registerNewScore(unitID, this.actualDiff, check.getUnitTotalScore());
             this.actualStats.registerNewUnitCheckLogs(unitID, this.actualDiff, check.getUnitCheckLogs());
         }
+        Platform.runLater(() -> this.uisStatistic
+                .forEach(
+                        (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),
+                                (this.actualUser.getReachedUnitID(Levels.MEDIUM)),
+                                (this.actualUser.getReachedUnitID(Levels.HARD)))));
     }
 
     @Override
@@ -415,8 +423,14 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
         this.changeViewImage(this.im);
         this.upViewPersonStats(user, nickname);
+
         this.showPopUp("User change", "User changed correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
 
+        Platform.runLater(() -> this.uisStatistic
+                .forEach(
+                        (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),
+                                (this.actualUser.getReachedUnitID(Levels.MEDIUM)),
+                                (this.actualUser.getReachedUnitID(Levels.HARD)))));
     }
 
     private void clearListPlayer() {
@@ -524,11 +538,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
                     || (this.actualUser.getReachedUnitID(Levels.MEDIUM) > level)
                     || (this.actualUser.getReachedUnitID(Levels.HARD) > level)) {
 
-                System.out.println("a" + this.actualUser.getReachedUnitID(Levels.EASY));
-                System.out.println("b" + this.actualUser.getReachedUnitID(Levels.MEDIUM));
-                System.out.println("c" + this.actualUser.getReachedUnitID(Levels.HARD));
-
-                System.out.println("asda" + level);
                 this.actualStats.getLevelsTopScore(level).forEach((diff, score) -> {
                     temp.add(new Pair<>(diff.getName(), score));
                 });
@@ -551,8 +560,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         if (this.checkUser()) {
             this.actualDiff = Levels.values()[selectedIndex];
 
-            Platform.runLater(() -> this.uisStatistic
-                    .forEach((jfxcontroller) -> jfxcontroller.setAchivements(10, 20, 30)));
         } else {
             this.showSelectUser();
         }

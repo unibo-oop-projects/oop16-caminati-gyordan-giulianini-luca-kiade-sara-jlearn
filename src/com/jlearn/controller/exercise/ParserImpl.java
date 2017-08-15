@@ -49,6 +49,7 @@ public class ParserImpl implements Parser {
     private void clearData() {
         this.lisModule.clear();
         this.listaCombo.clear();
+        this.unitName = "";
     }
 
     @Override

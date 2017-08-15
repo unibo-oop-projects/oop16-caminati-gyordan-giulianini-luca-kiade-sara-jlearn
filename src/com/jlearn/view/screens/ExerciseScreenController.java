@@ -43,17 +43,17 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXButton doneButton;
+    private JFXButton               doneButton;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXRadioButton radioButtonDrawer;
+    private JFXRadioButton          radioButtonDrawer;
     @FXML
-    private Lcd timer;
+    private Lcd                     timer;
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment environment;
-    private final ControllerExercise controller;
+    private final FXEnvironment             environment;
+    private final ControllerExercise        controller;
     private static ExerciseScreenController singleton;
 
     /**
@@ -139,15 +139,19 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @Override
     protected void stopAudioExercise() {
-        this.controller.stopAudioExercise();
-        this.environment.showNotificationPopup("STOP", "Audio stopped", Duration.MEDIUM, NotificationType.WARNING,
-                null);
+        if (this.controller.stopAudioExercise()) {
+            this.environment.showNotificationPopup("STOP", "Audio stopped", Duration.MEDIUM, NotificationType.WARNING,
+                    null);
+        }
     }
 
     @Override
     protected void playPauseAudioExercise() {
-        this.controller.playAudioExercise();
-        this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO, null);
+        if (this.controller.playAudioExercise()) {
+            this.environment.showNotificationPopup("PLAY", "Audio played", Duration.MEDIUM, NotificationType.INFO,
+                    null);
+        }
+
     }
 
     // ########################################## FROM CONTROLLER #############################################

@@ -9,12 +9,17 @@ import javafx.scene.media.MediaPlayer;
 public interface AudioAgent {
 
     /**
-     * Set the {@link Media} played.
+     * Set the {@link Media} for {@link AudioAgent}.
      *
      * @param filename
      *            The {@link String} for {@link Media} to play.
      */
     void changeTrack(String filename);
+
+    /**
+     * Reset the {@link AudioAgent} whit no{@link Media}.
+     */
+    void cleanTrack();
 
     /**
      * Return if {@link AudioAgent} can start.
