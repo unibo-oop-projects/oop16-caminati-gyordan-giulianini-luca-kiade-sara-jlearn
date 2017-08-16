@@ -1,17 +1,29 @@
 package com.jlearn.controller;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.exercises.Unit;
+import com.jlearn.model.users.User;
+import com.jlearn.view.ui.UIStatistics;
 import com.jlearn.view.utilities.enums.ExerciseType;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
+
+import javafx.application.Platform;
 
 /**
  * Check input form view to controller.
  *
  */
 public final class ControllerInputCheckImpl {
+
+    private static final int MAX_AGE          = 120;
+    private static final int MIN_AGE          = 1;
+    private static final int INPUT_MAX_LENGTH = 20;
+    private static final int NUMBER_LENGTH    = 10;
 
     private static ControllerInputCheckImpl controllerInpCheckIn;
 
@@ -86,6 +98,66 @@ public final class ControllerInputCheckImpl {
         listExercisePositionError.set(exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
 
         return listExercisePositionError;
+    }
+
+    public Boolean checkUserInput(final User user, final Collection<UIStatistics> ser) {
+
+        if (!((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE))) {
+            ser.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("Age Error!", "Age between  1 and 120",
+                    Duration.MEDIUM,
+                    NotificationType.WARNING, null));
+            return false;
+        } else if (user.getName()
+                .matches(".*\\d.*") && (user.getName().length() > INPUT_MAX_LENGTH)) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Name Error!",
+                                "No number, name less than 20 letters",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING, null));
+            });
+            return false;
+        } else if (user.getSurname()
+                .matches(".*\\d.*") && (user.getSurname().length() > INPUT_MAX_LENGTH)) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Surname Error!",
+                                "No number, surname less than 20 letters",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+
+            return false;
+        } else if (!user.getTel().isEmpty()) {
+            if (!(user.getTel()
+                    .matches("[0-9]+"))
+                    || (user.getTel()
+                            .length() != NUMBER_LENGTH)) {
+                Platform.runLater(() -> {
+                    ser.forEach(
+                            (jfxcontroller) -> jfxcontroller.showNotificationPopup("Incorrect Format",
+                                    "Only 10-digit numbers!", Duration.MEDIUM,
+                                    NotificationType.WARNING,
+                                    null));
+                });
+
+                return false;
+            }
+
+        } else if (user.getNickname()
+                .isEmpty() && (user.getNickname().length() > INPUT_MAX_LENGTH)) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Error Nickname",
+                                "Can not be empty, less than 20 letters",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+            return false;
+        }
+        return true;
     }
 
 }

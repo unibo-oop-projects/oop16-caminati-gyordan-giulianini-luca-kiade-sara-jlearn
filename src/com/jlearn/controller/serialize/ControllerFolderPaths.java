@@ -16,7 +16,7 @@ public enum ControllerFolderPaths {
      */
     DEF_USER_DIR_NAME("User"),
     /**
-     * Sepatator and home for portable App.
+     * Separator and home for portable App.
      */
     HOME(System.getProperty("user.home")), PATH_SEP(System.getProperty("file.separator")),
 

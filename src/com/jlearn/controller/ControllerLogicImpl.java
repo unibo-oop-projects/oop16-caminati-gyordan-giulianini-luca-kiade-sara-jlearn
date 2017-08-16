@@ -3,8 +3,6 @@ package com.jlearn.controller;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.nio.file.FileAlreadyExistsException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -50,26 +48,25 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int MAX_AGE = 120;
-    private static final int MIN_AGE = 1;
-    private static final int INPUT_MAX_LENGTH = 20;
-    private static final int NUMBER_LENGTH = 10;
-    private Levels actualDiff;
-    private static ControllerLogic controllerLogicObj;
-    private UserStatistics actualStats;
-    private final Set<UIStatistics> uisStatistic;
+    private Levels                       actualDiff;
+    private static ControllerLogic       controllerLogicObj;
+    private UserStatistics               actualStats;
+    private final ControllerIOObjectImpl controllerIO;
 
-    private final Set<UIMenu> uisMenu;
+    private final Set<UIStatistics>        uisStatistic;
+    private final ControllerInputCheckImpl controllerInpCheckIn;
+    private final Set<UIMenu>              uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image im;
-    private User actualUser;
+    private Image      im;
+    private User       actualUser;
 
     /**
      * The constructor.
      */
     private ControllerLogicImpl() {
 
+        this.controllerInpCheckIn = ControllerInputCheckImpl.getInstance();
         LOG.setLevel(Level.OFF);
         FileManagerImpl.constructDirApp();
         this.actualUser = null;
@@ -77,7 +74,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
         // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
-
+        this.controllerIO = ControllerIOObjectImpl.getInstance(this.uisStatistic);
     }
 
     /**
@@ -149,8 +146,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void saveChanges() {
-        this.writeUserFile(this.actualUser);
-        this.writeStatsFile(this.actualStats);
+        this.controllerIO.writeUserFile(this.actualUser);
+        this.controllerIO.writeStatsFile(this.actualStats, this.actualUser.getNickname());
     }
 
     @Override
@@ -181,47 +178,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.showPopUp("Info", "select one User", Duration.MEDIUM, NotificationType.INFO, null);
     }
 
-    private Boolean checkUserInput(final User user) {
-
-        if (!((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE))) {
-            this.showPopUp("Age Error!", "Age between  1 and 120", Duration.MEDIUM, NotificationType.WARNING, null);
-            return false;
-        } else if (user.getName()
-                .matches(".*\\d.*") && (user.getName().length() > INPUT_MAX_LENGTH)) {
-            this.showPopUp("Name Error!", "No number, name less than 20 letters", Duration.MEDIUM,
-                    NotificationType.WARNING, null);
-            return false;
-        } else if (user.getSurname()
-                .matches(".*\\d.*") && (user.getSurname().length() > INPUT_MAX_LENGTH)) {
-            this.showPopUp("Surname Error!", "No number, surname less than 20 letters", Duration.MEDIUM,
-                    NotificationType.WARNING,
-                    null);
-            return false;
-        } else if (!user.getTel().isEmpty()) {
-            if (!(user.getTel()
-                    .matches("[0-9]+"))
-                    || (user.getTel()
-                            .length() != NUMBER_LENGTH)) {
-                this.showPopUp("Incorrect Format", "Only 10-digit numbers!", Duration.MEDIUM, NotificationType.WARNING,
-                        null);
-                return false;
-            }
-
-        } else if (user.getNickname()
-                .isEmpty() && (user.getNickname().length() > INPUT_MAX_LENGTH)) {
-            this.showPopUp("Error Nickname", "Can not be empty, less than 20 letters", Duration.MEDIUM,
-                    NotificationType.WARNING,
-                    null);
-            return false;
-        }
-        return true;
-    }
-
-    private void fileNotFoundExp() {
-        this.showPopUp("I/O Error see log", "Error File not found", Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                null);
-    }
-
     @Override
     public void readAllUser(final String path) {
         final File[] folders = new File(path).listFiles(File::isDirectory);
@@ -244,63 +200,16 @@ public final class ControllerLogicImpl implements ControllerLogic {
                         }
 
                     } catch (final FileNotFoundException e) {
-                        this.fileNotFoundExp();
-
+                        this.controllerIO.fileNotFoundExp(this.uisStatistic);
                         LOG.error("User Image not found", e);
                     } catch (final IOException e) {
-                        this.strangeIOExp();
+                        this.controllerIO.strangeIOExp(this.uisStatistic);
                         LOG.error("Error Reading User!", e);
                     }
                 });
             }
         } else {
             LOG.error("Warning : no directory found in :" + path);
-        }
-    }
-
-    @Override
-    public User readUserFile(final String nickname) {
-        try (ObjectInputStream obj = FileManagerImpl.getUserInpObj(nickname)) {
-            return (User) obj.readObject();
-        } catch (final IOException e) {
-            this.strangeIOExp();
-            LOG.error("File not Found!", e);
-        } catch (final ClassNotFoundException e) {
-            this.strangeExp();
-            LOG.error("Class not found Error!", e);
-        }
-        return null;
-
-    }
-
-    private void writeUserFile(final User user) {
-        try (ObjectOutputStream obj = FileManagerImpl.getUserOutObj(user.getNickname())) {
-            obj.writeObject(user);
-        } catch (final IOException e) {
-            this.strangeIOExp();
-            LOG.error("Error I/O serialize User ", e);
-        }
-    }
-
-    private UserStatistics readStatsFile(final String nickname) {
-        try (ObjectInputStream obj = FileManagerImpl.getStatsInpObj(nickname)) {
-            return (UserStatistics) obj.readObject();
-        } catch (final IOException e) {
-            this.strangeIOExp();
-            LOG.error("File not Found!", e);
-        } catch (final ClassNotFoundException e) {
-            this.strangeExp();
-            LOG.error("Class not found Error!", e);
-        }
-        return null;
-    }
-
-    private void writeStatsFile(final UserStatistics stats) {
-        try (ObjectOutputStream obj = FileManagerImpl.getStatsOutObj(this.actualUser.getNickname())) {
-            obj.writeObject(stats);
-        } catch (final IOException e) {
-            this.strangeIOExp();
-            LOG.error("Error I/O serialize User ", e);
         }
     }
 
@@ -316,16 +225,18 @@ public final class ControllerLogicImpl implements ControllerLogic {
     @Override
     public void signUser(final User user) {
 
-        if (this.checkUserInput(user)) {
+        if (this.controllerInpCheckIn.checkUserInput(user, this.uisStatistic)) {
 
             try {
                 FileManagerImpl.createUserFolder(user.getNickname());
                 this.actualUser = user;
 
-                this.writeUserFile(user);
+                this.controllerIO.writeUserFile(user);
 
-                this.writeStatsFile(new UserStatisticsImpl(this.actualUser.getNickname(), new ArrayList<Statistics>()));
-                this.actualStats = this.readStatsFile(this.actualUser.getNickname());
+                this.controllerIO.writeStatsFile(
+                        new UserStatisticsImpl(this.actualUser.getNickname(), new ArrayList<Statistics>()),
+                        this.actualUser.getNickname());
+                this.actualStats = this.controllerIO.readStatsFile(this.actualUser.getNickname());
                 this.upViewPersonStats(user, this.actualUser.getNickname());
 
                 this.changeListUser(this.actualUser.getNickname(),
@@ -342,22 +253,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
                         null);
 
             } catch (final IOException e) {
-                this.strangeIOExp();
+                this.controllerIO.strangeIOExp(this.uisStatistic);
                 LOG.error("I/O exeption", e);
             }
         }
 
-    }
-
-    private void strangeExp() {
-        this.showPopUp("Error, see log.", "Some Error occured :", Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                null);
-
-    }
-
-    private void strangeIOExp() {
-        this.showPopUp("I/O Error, see log", "Some I/O Error occured :", Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, null);
     }
 
     private void upViewPersonStats(final User user, final String nickname) {
@@ -367,20 +267,18 @@ public final class ControllerLogicImpl implements ControllerLogic {
         });
     }
 
-    private void activeLoadGif() {
-        Platform.runLater(() -> {
-            this.uisMenu
-                    .forEach((jfxcontroller) -> jfxcontroller.setProfileImageView(new Image("/images/Preloader2.gif")));
-        });
-    }
-
     @Override
     public synchronized void webCamPhoto() {
 
         if (this.actualUser == null) {
             this.showSelectUser();
         } else {
-            this.activeLoadGif();
+            Platform.runLater(() -> {
+                this.uisMenu
+                        .forEach((jfxcontroller) -> jfxcontroller
+                                .setProfileImageView(new Image("/images/Preloader2.gif")));
+            });
+
             new Thread(() -> {
 
                 if (FileManagerImpl.saveImagefromWebcam(this.actualUser.getNickname())) {
@@ -388,11 +286,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
                     try {
                         this.im = FileManagerImpl.readImage(this.actualUser.getNickname());
                     } catch (final FileNotFoundException e) {
-                        this.fileNotFoundExp();
+                        this.controllerIO.fileNotFoundExp(this.uisStatistic);
                         LOG.error("Image not found", e);
 
                     } catch (final IOException e) {
-                        this.strangeIOExp();
+                        this.controllerIO.strangeIOExp(this.uisStatistic);
                         LOG.error("I/O exeption image reading", e);
                     }
                     this.changeViewImage(this.im);
@@ -418,8 +316,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
     public void choosenUser(final String nickname) {
 
         LOG.debug("Utente selezionato : " + nickname);
-        final User user = this.readUserFile(nickname);
-        this.actualStats = this.readStatsFile(nickname);
+        final User user = this.controllerIO.readUserFile(nickname);
+        this.actualStats = this.controllerIO.readStatsFile(nickname);
         this.actualUser = user;
 
         if (new File(FileManagerImpl.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
@@ -429,7 +327,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
             try {
                 this.im = FileManagerImpl.readImage(nickname);
             } catch (final IOException e) {
-                this.strangeIOExp();
+                this.controllerIO.strangeIOExp(this.uisStatistic);
                 LOG.error("Error load User Image!", e);
             }
         } else {
@@ -458,16 +356,14 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void deletePlayer(final String nickname) {
-        final File dir = new File(FileManagerImpl.getDefPathUser()
-                .toString() + ControllerFolderPaths.PATH_SEP.getPath() + nickname);
-
         try {
-            FileManagerImpl.cancelDirectory(dir);
+            FileManagerImpl.cancelDirectory(new File(FileManagerImpl.getDefPathUser()
+                    .toString() + ControllerFolderPaths.PATH_SEP.getPath() + nickname));
             LOG.info("User " + nickname + "deleate");
             this.showPopUp("", "User Delete", Duration.MEDIUM, NotificationType.SUCCESS, null);
         } catch (final IOException e) {
             LOG.warn("Can't deleate User", e);
-            this.strangeIOExp();
+            this.controllerIO.strangeIOExp(this.uisStatistic);
         }
 
         this.clearListPlayer();
@@ -512,12 +408,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         if ((level == -1) || (modality == -1)) {
             return;
         }
-
-        /*
-         * System.out.println("a" + this.actualUser.getReachedUnitID(Levels.EASY)); System.out.println("b" +
-         * this.actualUser.getReachedUnitID(Levels.MEDIUM)); System.out.println("c" +
-         * this.actualUser.getReachedUnitID(Levels.HARD));
-         */
 
         if (this.checkUser()) {
             if (this.actualUser.getReachedUnitID(Levels.values()[modality]) > level) {

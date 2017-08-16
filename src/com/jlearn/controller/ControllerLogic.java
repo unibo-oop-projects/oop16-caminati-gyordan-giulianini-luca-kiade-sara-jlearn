@@ -115,16 +115,6 @@ public interface ControllerLogic {
     void deletePlayer(String string);
 
     /**
-     * Give the BufferedReader of the User file.
-     *
-     *
-     * @param nickname
-     *            the name of the user to read.
-     * @return {@link User}, return {@link <code>null</code>} if IO error occur.
-     */
-    User readUserFile(String nickname);
-
-    /**
      * Update the Stats for the Easy Medium Hard mode. Graphic 1.
      */
     void updateModalityStats();

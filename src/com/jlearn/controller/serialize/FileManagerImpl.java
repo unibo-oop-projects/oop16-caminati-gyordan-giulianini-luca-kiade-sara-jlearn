@@ -7,16 +7,17 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.imageio.ImageIO;
@@ -35,20 +36,7 @@ import javafx.scene.image.Image;
  */
 public final class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT   = "Jlearn";
-    private static final String HOME              = "user.home";
-    private static final String USER_F            = "User.txt";
-    private static final String EXERCISE_NAME     = "Es";
-    private static final String AUD_EXT           = ".wav";
-    private static final String EXERCISE_EXT      = ".csv";
-    private static final String STATS_F           = "Stats.txt";
-    private static final String STD_DIR_ES_AUD    = "/file/audio/";
-    private static final String STD_DIR_AUD_FX    = "/audioFX/";
-    private static final String STD_DIR_ES        = "/file/";
-    private static final String STD_DIR_DEF_IMG   = "/images/";
-    private static final String IMAGE_FORMAT      = "PNG";
-    private static final String DEF_USER_DIR_NAME = "User";
-    private static FileManager  fileManagerObj;
+    private static FileManager fileManagerObj;
 
     private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
 
@@ -165,17 +153,14 @@ public final class FileManagerImpl implements FileManager {
      * @return the number of units
      */
     public static int getNumberUnit() {
-        try {
-            return (int) Files.list(
-                    Paths.get(FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()))
-                    .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
-                    .count();
-        } catch (final IOException e) {
-            LOG.error("I/O Error :", e);
-        } catch (final URISyntaxException e) {
-            LOG.error("Wrong Uri for jar file :", e);
-        }
-        return 0;
+
+        final File[] fileContentList = new File(
+                FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toString()).listFiles();
+
+        return fileContentList != null ? (int) Arrays.asList(fileContentList)
+                .stream()
+                .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
+                .count() : 0;
 
     }
 
@@ -186,21 +171,30 @@ public final class FileManagerImpl implements FileManager {
      */
     public static List<String> getAllUnitName() {
         final List<String> nameList = new ArrayList<>();
-        try {
+        final File[] fileContentList = new File(
+                FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toString())
+                        .listFiles();
 
-            Files.list(Paths.get(FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()))
-                    .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
-                    .forEach(remainingPath -> {
-                        try {
-                            nameList.add(Files.lines(remainingPath).findFirst().orElse("").replace("`", "").trim());
+        if (fileContentList != null) {
+
+            Arrays.asList(fileContentList)
+                    .stream()
+                    .filter(file -> file.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
+                    .forEach(remainingFile -> {
+
+                        try (BufferedReader fileReader = new BufferedReader(new FileReader(remainingFile))) {
+                            nameList.add(
+
+                                    fileReader.lines()
+                                            .findFirst()
+                                            .orElse("")
+                                            .replace("`", "")
+                                            .trim());
+
                         } catch (final IOException e) {
                             LOG.error("I/O Error :", e);
                         }
                     });
-        } catch (final IOException e) {
-            LOG.error("I/O Error :", e);
-        } catch (final URISyntaxException e) {
-            LOG.error("Wrong Uri for jar file :", e);
         }
         return nameList;
     }
