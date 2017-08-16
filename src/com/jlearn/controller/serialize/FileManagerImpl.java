@@ -13,6 +13,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -154,9 +155,14 @@ public final class FileManagerImpl implements FileManager {
      */
     public static int getNumberUnit() {
 
-        final File[] fileContentList = new File(
-                FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toString()).listFiles();
-
+        File[] fileContentList = null;
+        try {
+            fileContentList = new File(
+                    FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()).listFiles();
+        } catch (final URISyntaxException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         return fileContentList != null ? (int) Arrays.asList(fileContentList)
                 .stream()
                 .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
@@ -168,16 +174,23 @@ public final class FileManagerImpl implements FileManager {
      * Get all {@link Unit} name.
      *
      * @return return {@link List} contains all {@link Unit} name.
+     * @throws URISyntaxException
      */
     public static List<String> getAllUnitName() {
         final List<String> nameList = new ArrayList<>();
-        final File[] fileContentList = new File(
-                FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toString())
-                        .listFiles();
+        File[] fileContentList1 = null;
 
-        if (fileContentList != null) {
+        try {
+            fileContentList1 = new File(
+                    FileManagerImpl.class.getResource("/file/").toURI())
+                            .listFiles();
+        } catch (final URISyntaxException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+        if (fileContentList1 != null) {
 
-            Arrays.asList(fileContentList)
+            Arrays.asList(fileContentList1)
                     .stream()
                     .filter(file -> file.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
                     .forEach(remainingFile -> {
