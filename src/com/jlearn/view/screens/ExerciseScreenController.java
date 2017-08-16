@@ -43,17 +43,17 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXButton               doneButton;
+    private JFXButton doneButton;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXRadioButton          radioButtonDrawer;
+    private JFXRadioButton radioButtonDrawer;
     @FXML
-    private Lcd                     timer;
+    private Lcd timer;
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment             environment;
-    private final ControllerExercise        controller;
+    private final FXEnvironment environment;
+    private final ControllerExercise controller;
     private static ExerciseScreenController singleton;
 
     /**
@@ -196,7 +196,6 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         ExerciseListViewOperations.resetModule(this.compListView, ExerciseType.COMPLETE);
         ExerciseListViewOperations.resetModule(this.trueFalseListView, ExerciseType.TRUE_FALSE);
         ExerciseListViewOperations.resetModule(this.audioListView, ExerciseType.AUDIO);
-        this.environment.showDialog("COMPLETED", "Exrcise complete, select another exercise", DimDialogs.MEDIUM, null);
     }
 
     @Override

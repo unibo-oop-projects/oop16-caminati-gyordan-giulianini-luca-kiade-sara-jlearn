@@ -131,8 +131,8 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     private void initCombos(final int levelNumber) {
         for (int i = 0; i < levelNumber; i++) {
             final int k = i + 1;
-            this.comboPieLevel.getItems().add(" " + k);
-            this.comboLineLevels.getItems().add(" " + k);
+            this.comboPieLevel.getItems().add(k + ") " + FileManagerImpl.getAllUnitName().get(i));
+            this.comboLineLevels.getItems().add(k + ") " + FileManagerImpl.getAllUnitName().get(i));
         }
         this.comboPieModality.getItems().add("Easy");
         this.comboPieModality.getItems().add("Medium");

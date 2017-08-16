@@ -34,6 +34,7 @@ import com.jlearn.model.utilities.Levels;
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
+import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
@@ -49,21 +50,20 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
 
-    private static final int        MAX_AGE          = 120;
-    private static final int        MIN_AGE          = 1;
-    private static final int        INPUT_MAX_LENGTH = 20;
-    private static final int        NUMBER_LENGTH    = 10;
-    private Levels                  actualDiff;
-    private static ControllerLogic  controllerLogicObj;
-    private UserStatistics          actualStats;
+    private static final int MAX_AGE = 120;
+    private static final int MIN_AGE = 1;
+    private static final int INPUT_MAX_LENGTH = 20;
+    private static final int NUMBER_LENGTH = 10;
+    private Levels actualDiff;
+    private static ControllerLogic controllerLogicObj;
+    private UserStatistics actualStats;
     private final Set<UIStatistics> uisStatistic;
-    private static final String     UNIT_NAME        = "Level";
 
     private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image      im;
-    private User       actualUser;
+    private Image im;
+    private User actualUser;
 
     /**
      * The constructor.
@@ -135,11 +135,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.actualStats.registerNewUnitCheckLogs(unitID, this.actualDiff, check.getUnitCheckLogs());
         }
 
-        this.showPopUp("Your Score", "Score:" + check.getUnitTotalScore()
+        ViewUtilities.showNotificationPopup("Your Score", "Score:" + check.getUnitTotalScore()
                 + System.lineSeparator() + "Correct:" + check.totalAnswersByResult(Result.RIGHT_ANSWER)
                 + " Null:" + check.totalAnswersByResult(Result.NULL_ANSWER)
                 + " Wrong:" + check.totalAnswersByResult(Result.WRONG_ANSWER), Duration.VERY_LONG,
-                NotificationType.SUCCESS, null);
+                NotificationType.SUCCESS, true, null);
         Platform.runLater(() -> this.uisStatistic
                 .forEach(
                         (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),
@@ -492,7 +492,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
                 final List<Pair<String, Integer>> temp = new ArrayList<>();
                 this.actualStats.getUnitsTopScore(diff).forEach((unitID, score) -> {
-                    temp.add(new Pair<>(UNIT_NAME + unitID, score));
+                    temp.add(new Pair<>(FileManagerImpl.getAllUnitName().get(unitID), score));
                 });
                 series.add(new Pair<>(diff.getName(), temp));
             }
@@ -560,7 +560,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 });
                 Collections.reverse(temp);
                 Platform.runLater(() -> this.uisStatistic
-                        .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp, UNIT_NAME + level)));
+                        .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp,
+                                FileManagerImpl.getAllUnitName().get(level))));
             } else {
                 LOG.warn("update linechart Wrong input LELEL EMPTY:");
                 this.showPopUp("", "Never Play this level", Duration.MEDIUM, NotificationType.INFO, null);

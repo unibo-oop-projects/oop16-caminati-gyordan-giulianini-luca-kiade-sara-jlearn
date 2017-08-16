@@ -35,7 +35,21 @@ import javafx.scene.image.Image;
  */
 public final class FileManagerImpl implements FileManager {
 
+    private static final String STD_NAME_DIR_UT   = "Jlearn";
+    private static final String HOME              = "user.home";
+    private static final String USER_F            = "User.txt";
+    private static final String EXERCISE_NAME     = "Es";
+    private static final String AUD_EXT           = ".wav";
+    private static final String EXERCISE_EXT      = ".csv";
+    private static final String STATS_F           = "Stats.txt";
+    private static final String STD_DIR_ES_AUD    = "/file/audio/";
+    private static final String STD_DIR_AUD_FX    = "/audioFX/";
+    private static final String STD_DIR_ES        = "/file/";
+    private static final String STD_DIR_DEF_IMG   = "/images/";
+    private static final String IMAGE_FORMAT      = "PNG";
+    private static final String DEF_USER_DIR_NAME = "User";
     private static FileManager  fileManagerObj;
+
     private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
 
     /**
@@ -200,6 +214,7 @@ public final class FileManagerImpl implements FileManager {
                 .toString();
     }
 
+    @Override
     public String getPathAudFx(final SoundFX path) {
         return this.getClass()
                 .getResource(ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath())
