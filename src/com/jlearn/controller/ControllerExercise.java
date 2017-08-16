@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.jlearn.controller.sound.AudioAgent;
-import com.jlearn.controller.timer.TimerAgentImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.view.ui.UIExercise;
@@ -26,13 +25,6 @@ public interface ControllerExercise {
     void attacheExerciseUI(UIExercise observedUI);
 
     /**
-     * Return all position of the wrong answer.
-     *
-     * @return the position of wrong answer.
-     */
-    List<List<Integer>> getWrongAnswerPosition();
-
-    /**
      * Attache the Theory UI.
      *
      * @param observedUI
@@ -41,32 +33,11 @@ public interface ControllerExercise {
     void attacheTheoryUI(UITheory observedUI);
 
     /**
-     * Pause the {@link TimerAgentImpl}.
-     */
-    void pauseTimer();
-
-    /**
      * Give the actual {@link Unit} ID.
      *
      * @return the actual {@link Unit} ID.
      */
     int getActualUnitId();
-
-    /**
-     * Resume the {@link TimerAgentImpl}.
-     */
-    void resumeTimer();
-
-    /**
-     * Start {@link TimerAgentImpl} and initialize it.
-     *
-     */
-    void startTimer();
-
-    /**
-     * Reset the second in {@link TimerAgentImpl}.
-     */
-    void resetTimer();
 
     /**
      * The module number is selected.

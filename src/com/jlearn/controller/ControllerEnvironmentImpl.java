@@ -1,9 +1,8 @@
 package com.jlearn.controller;
 
-import java.net.URISyntaxException;
-
 import org.apache.log4j.Logger;
 
+import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.controller.sound.AudioBackground;
 import com.jlearn.controller.sound.AudioBackgroundImpl;
@@ -19,9 +18,10 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
     private static ControllerEnvironment controllerEnv;
     private static final Logger          LOG = Logger.getLogger(ControllerEnvironmentImpl.class);
     private final AudioBackground        aud;
+    private final FileManager            filemanager;
 
     private ControllerEnvironmentImpl() {
-
+        this.filemanager = FileManagerImpl.getInstance();
         this.aud = AudioBackgroundImpl.getInstance();
     }
 
@@ -34,6 +34,7 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
         synchronized (ControllerEnvironmentImpl.class) {
             if (controllerEnv == null) {
                 controllerEnv = new ControllerEnvironmentImpl();
+                LOG.info("Instance ControllertEnviroment is created");
             }
         }
         return controllerEnv;
@@ -41,17 +42,7 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
 
     @Override
     public void playAudio(final SoundFX path, final double volume) {
-        try {
-            this.aud.setTrack(this.getClass()
-                    .getResource(FileManagerImpl.getPathAudFx(path))
-                    .toURI()
-                    .toString());
-            this.aud.playActualAudioClip(volume);
-
-        } catch (final URISyntaxException e) {
-            LOG.error("Wrong Url : ", e);
-
-        }
-
+        this.aud.setTrack(this.filemanager.getPathAudFx(path));
+        this.aud.playActualAudioClip(volume);
     }
 }

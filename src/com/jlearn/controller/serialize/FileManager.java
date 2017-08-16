@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import com.jlearn.view.utilities.enums.SoundFX;
+
 /**
  * Interface for reading and saving exercises and Statistics file.
  */
@@ -22,5 +24,9 @@ public interface FileManager {
      *
      */
     BufferedReader getCsvExerciseReader(int selectedIndex) throws FileNotFoundException, IOException;
+
+    public String getPathAud(final String num);
+
+    public String getPathAudFx(final SoundFX path);
 
 }

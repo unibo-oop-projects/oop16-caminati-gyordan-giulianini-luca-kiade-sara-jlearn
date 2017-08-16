@@ -191,13 +191,19 @@ public final class FileManagerImpl implements FileManager {
         return nameList;
     }
 
-    public static String getPathAud(final String num) {
-        return ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
-                + ControllerFileName.AUD_EXT.getName();
+    @Override
+    public String getPathAud(final String num) {
+        return this.getClass()
+                .getResource(ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName()
+                        + num
+                        + ControllerFileName.AUD_EXT.getName())
+                .toString();
     }
 
-    public static String getPathAudFx(final SoundFX path) {
-        return ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath();
+    public String getPathAudFx(final SoundFX path) {
+        return this.getClass()
+                .getResource(ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath())
+                .toString();
     }
 
     private static String getPathStats(final String nickname) {

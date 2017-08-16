@@ -21,7 +21,7 @@ public interface TimerAgent {
      * @param sec
      *            the new start timer.
      */
-    void changeStartTime(int sec);
+    void setStartTime(int sec);
 
     /**
      * @return the {@link SimpleTimer} remaining Time.

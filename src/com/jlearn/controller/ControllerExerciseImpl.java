@@ -17,9 +17,10 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.exercise.Parser;
 import com.jlearn.controller.exercise.ParserImpl;
+import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.controller.sound.AudioAgentImpl;
-import com.jlearn.controller.timer.TimerAgentImpl;
+import com.jlearn.controller.timer.ControllerTimer;
+import com.jlearn.controller.timer.ControllerTimerImpl;
 import com.jlearn.controller.timer.TimerEventImpl;
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.checker.UnitCheckerImpl;
@@ -45,21 +46,20 @@ import javafx.event.EventHandler;
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
-    private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private final TimerAgentImpl  agentTimer;
-    private final AudioAgentImpl  agentAudioExercise;
-
-    private int                      actualUnit;
-    private final List<ExerciseType> exerciseSequence;
-    private static final String      COMPLETE_QUESTION_REGEX = ",";
-
-    private Unit                  unit;
-    private final ControllerLogic controllerLogic;
-
-    private UnitChecker checker;
-
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private final Set<UIExercise>          uiExercise;
+    private final Set<UITheory>            uiTheory;
+    private final FileManager              filemanager;
+    private int                            actualUnit;
+    private final List<ExerciseType>       exerciseSequence;
+    private static final String            COMPLETE_QUESTION_REGEX = ",";
+    private final ControllerInputCheckImpl controllerInpCheckIn;
+    private Unit                           unit;
+    private final ControllerLogic          controllerLogic;
+    private final ControllerTimer          controllerTimer;
+    private final ControllerSoudImpl       controllerSound;
+    private UnitChecker                    checker;
+    private static final String            AUDIO_THREAD_NAME       = "AudioThread";
+    private static final Logger            LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
     private final ParserImpl          pars = new ParserImpl();
@@ -72,18 +72,17 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
      */
     private ControllerExerciseImpl() {
         // LOG.setLevel(Level.OFF);
-
+        this.controllerSound = new ControllerSoudImpl();
+        this.controllerInpCheckIn = ControllerInputCheckImpl.getInstance();
         this.exerciseSequence = new ArrayList<>();
-        this.agentAudioExercise = new AudioAgentImpl();
-
+        this.filemanager = FileManagerImpl.getInstance();
         this.controllerLogic = ControllerLogicImpl.getInstance();
         this.actualUnit = 0;
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.agentTimer = new TimerAgentImpl(10, "AudioAgent");
-        this.startTimer();
-        this.pauseTimer();
-        this.agentTimer.attacheController(this);
+        this.controllerTimer = new ControllerTimerImpl(AUDIO_THREAD_NAME);
+        this.controllerTimer.attacheController(this);
+        this.controllerTimer.startTimer();
 
     }
 
@@ -109,53 +108,20 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     @Override
     public void attacheTheoryUI(final UITheory observedUI) {
-
         this.uiTheory.add(observedUI);
-
-    }
-
-    @Override
-    public void pauseTimer() {
-        this.agentTimer.pauseTimer();
-        FileManagerImpl.getAllUnitName();
-    }
-
-    @Override
-    public void resumeTimer() {
-        this.agentTimer.resumeTimer();
     }
 
     @Override
     public void timerChanged(final TimerEventImpl ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
-
     }
 
     private void showPopUp(final String title, final String message, final NotificationType.Duration secondsDuration,
             final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
-
         Platform.runLater(() -> {
             this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup(title, message,
                     secondsDuration, notiType, ev));
         });
-
-    }
-
-    private void fileNotFoundExp() {
-        this.showPopUp("I/O Error", "Error File not found, see log.", Duration.VERY_VERY_LONG, NotificationType.ERROR,
-                null);
-    }
-
-    private void strangeIOExp() {
-        this.showPopUp("Strange I/O Error", "Some Error occured, see log. ", Duration.VERY_VERY_LONG,
-                NotificationType.ERROR,
-                null);
-
-    }
-
-    private void strangeExp() {
-        this.showPopUp("Strange Error", "Some Error occured, see log.", Duration.VERY_VERY_LONG,
-                NotificationType.ERROR, null);
     }
 
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
@@ -191,18 +157,23 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 } catch (
 
                 final FileNotFoundException e) {
-                    this.fileNotFoundExp();
+                    this.showPopUp("I/O Error", "Error File not found, see log.", Duration.VERY_VERY_LONG,
+                            NotificationType.ERROR,
+                            null);
                     LOG.error("File csv not found! :", e);
                 } catch (final IOException e) {
                     LOG.error("I/O Error! :", e);
-                    this.strangeIOExp();
+                    this.showPopUp("Strange I/O Error", "Some Error occured, see log. ", Duration.VERY_VERY_LONG,
+                            NotificationType.ERROR,
+                            null);
                 } catch (final Exception e) {
                     LOG.error("Strange Error! :", e);
-                    this.strangeExp();
+                    this.showPopUp("Strange Error", "Some Error occured, see log.", Duration.VERY_VERY_LONG,
+                            NotificationType.ERROR, null);
                 }
-                this.agentTimer.changeStartTime(this.controllerLogic.getActualDiff().getSecs());
+                this.controllerTimer.setTimer(this.controllerLogic.getActualDiff().getSecs());
 
-                this.resumeTimer();
+                this.controllerTimer.resumeTimer();
                 return true;
             } else {
                 this.showPopUp("Level not reached", "First completes the previous levels", Duration.MEDIUM,
@@ -228,9 +199,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         pars.resetParserIterator();
 
         pars.forEachRemaining(exercise -> {
-
             final ExerciseType ex = exercise.getX();
-
             this.exerciseSequence.add(ex);
             switch (ex) {
             case AUDIO:
@@ -285,56 +254,31 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     private void initAudio(final int selectedIndex) throws URISyntaxException {
-        this.agentAudioExercise.changeTrack(this.getClass()
-                .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
-                .toURI()
-                .toString());
+        this.controllerSound.changeTrack(this.filemanager.getPathAud(String.valueOf(selectedIndex)));
 
-    }
-
-    private boolean checkAudio() {
-        return (this.agentAudioExercise != null) && this.agentAudioExercise.canStart();
     }
 
     @Override
     public Boolean stopAudioExercise() {
-        if (this.checkAudio()) {
-            LOG.info("Audio stopped");
-            this.agentAudioExercise.stopPlayer();
-            return true;
-        }
-        return false;
+        return this.controllerSound.stopAudioExercise();
     }
 
     @Override
     public Boolean pauseAudioExercise() {
-        if (this.checkAudio()) {
-            LOG.info("Audio paused");
-            this.agentAudioExercise.pausePlayer();
-            return true;
-        }
-        return false;
+        return this.controllerSound.pauseAudioExercise();
     }
 
     @Override
     public Boolean playAudioExercise() {
-        if (this.checkAudio()) {
-            LOG.info("Audio played");
-            this.agentAudioExercise.startPlayer();
-            return true;
-        }
-        return false;
+        return this.controllerSound.playAudioExercise();
     }
 
     @Override
     public List<Integer> getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
         // LOG.debug(mappaOut);
-
         final List<Integer> answerErrorPos = new ArrayList<>();
-
         final List<List<Optional<?>>> listAns = new ArrayList<>();
         final List<String[]> listUserAnsw = new ArrayList<>();
-
         this.pars.exerciseSequence().forEach(exTipe -> {
 
             switch (exTipe) {
@@ -393,18 +337,19 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         });
 
-        if (this.checkInputView(listUserAnsw, answerErrorPos)) {
+        if (this.controllerInpCheckIn.checkInputView(listUserAnsw, answerErrorPos, this.unit)) {
 
-            this.pauseTimer();
+            this.controllerTimer.pauseTimer();
             this.checker = new UnitCheckerImpl(this.unit, listAns,
-                    this.agentTimer.getTimerRemainingTime(),
-                    ControllerLogicImpl.getInstance().getActualDiff());
+                    this.controllerTimer.timeLeft(),
+                    this.controllerLogic.getActualDiff());
 
-            ControllerLogicImpl.getInstance().updateStats(this.actualUnit, this.checker);
-            ControllerLogicImpl.getInstance().saveChanges();
+            this.controllerLogic.updateStats(this.actualUnit, this.checker);
+            this.controllerLogic.saveChanges();
 
-            this.getWrongAnswerPosition();
-            this.agentAudioExercise.cleanTrack();
+            ///// controlla la posizione delle domande sbagliate
+            this.controllerInpCheckIn.getWrongAnswerPosition(this.unit, this.checker, this.exerciseSequence);
+            this.controllerSound.cleanTrack();
             Platform.runLater(() -> {
                 this.uiExercise.forEach((jfxcontroller) -> {
                     jfxcontroller.resetScreen();
@@ -417,71 +362,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     NotificationType.WARNING, null);
         }
         return Collections.unmodifiableList(answerErrorPos);
-    }
-
-    private boolean checkInputView(final List<String[]> listUserAnsw,
-            final List<Integer> answerErrorPos) {
-
-        final List<?> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE).get(0).getAnswers();
-
-        for (int i = 0; i < listAnsw.size(); i++) {
-            if (((List<?>) listAnsw.get(i)).size() != listUserAnsw.get(i).length) {
-                answerErrorPos.add(i);
-            }
-
-        }
-        return answerErrorPos.isEmpty();
-
-    }
-
-    @Override
-    public List<List<Integer>> getWrongAnswerPosition() {
-        final List<Integer> listAnsw = this.unit.getExercisesByType(ExerciseType.COMPLETE)
-                .get(0)
-                .getNumAnswersForEachQuestion();
-
-        final List<List<Integer>> listExercisePositionError = new ArrayList<>();
-
-        this.checker.getUnitCheckLogs().forEach(listWrongWord -> {
-            listExercisePositionError
-                    .add(listWrongWord.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
-
-        });
-
-        final List<Integer> lis = new ArrayList<>();
-        listExercisePositionError.get(this.exerciseSequence.indexOf(ExerciseType.COMPLETE)).forEach(wrongWord -> {
-            int pos = 0;
-            int val = 0;
-            while (pos < listAnsw.size()) {
-                val += listAnsw.get(pos);
-                if ((val > wrongWord) && !lis.contains(pos)) {
-
-                    lis.add(pos);
-                    break;
-
-                }
-                pos++;
-            }
-        });
-
-        listExercisePositionError.set(this.exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
-
-        return listExercisePositionError;
-
-    }
-
-    @Override
-    public void startTimer() {
-        LOG.info("Agent timer created and started");
-        this.agentTimer.start();
-
-    }
-
-    @Override
-    public void resetTimer() {
-        LOG.info("Agent timer reset");
-        this.pauseTimer();
-        this.agentTimer.resetTimer();
     }
 
     @Override
