@@ -20,7 +20,6 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.serialize.ControllerFileName;
 import com.jlearn.controller.serialize.ControllerFolderPaths;
-import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.Checker.Result;
@@ -60,7 +59,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private final Set<UIStatistics> uisStatistic;
     private static final String     UNIT_NAME        = "Level";
 
-    private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
     // private final AudioAgent aud;
     private final User defaultUser = new UserImpl("", "", "", 0, "", "");
@@ -73,8 +71,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private ControllerLogicImpl() {
 
         LOG.setLevel(Level.OFF);
-        this.fileManager = FileManagerImpl.getInstance();
-        this.fileManager.constructDirApp();
+        FileManagerImpl.constructDirApp();
         this.actualUser = null;
         this.actualDiff = Levels.EASY;
         // this.aud = new AudioAgentImpl();
@@ -100,7 +97,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     @Override
     public void attacheMenuUI(final UIMenu observedUI) {
         this.uisMenu.add(observedUI);
-        this.readAllUser(this.fileManager.getDefPathUser()
+        this.readAllUser(FileManagerImpl.getDefPathUser()
                 .toString());
     }
 
@@ -237,11 +234,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
                                         + ControllerFileName.SAVE_IMG_NAME.getName()
                                         + ControllerFileName.IMAGE_EXTENSION.getName())
                                                 .exists()) {
-                            this.changeListUser(element.getName(), this.fileManager.readImage(element.getName()));
+                            this.changeListUser(element.getName(), FileManagerImpl.readImage(element.getName()));
 
                         } else {
                             this.changeListUser(element.getName(),
-                                    new Image(this.fileManager.getDefPathImag()
+                                    new Image(FileManagerImpl.getDefPathImag()
                                             + ControllerFileName.SAVE_IMG_NAME.getName()
                                             + ControllerFileName.IMAGE_EXTENSION.getName()));
                         }
@@ -263,7 +260,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public User readUserFile(final String nickname) {
-        try (ObjectInputStream obj = this.fileManager.getUserInpObj(nickname)) {
+        try (ObjectInputStream obj = FileManagerImpl.getUserInpObj(nickname)) {
             return (User) obj.readObject();
         } catch (final IOException e) {
             this.strangeIOExp();
@@ -277,7 +274,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     private void writeUserFile(final User user) {
-        try (ObjectOutputStream obj = this.fileManager.getUserOutObj(user.getNickname())) {
+        try (ObjectOutputStream obj = FileManagerImpl.getUserOutObj(user.getNickname())) {
             obj.writeObject(user);
         } catch (final IOException e) {
             this.strangeIOExp();
@@ -286,7 +283,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     private UserStatistics readStatsFile(final String nickname) {
-        try (ObjectInputStream obj = this.fileManager.getStatsInpObj(nickname)) {
+        try (ObjectInputStream obj = FileManagerImpl.getStatsInpObj(nickname)) {
             return (UserStatistics) obj.readObject();
         } catch (final IOException e) {
             this.strangeIOExp();
@@ -299,7 +296,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     private void writeStatsFile(final UserStatistics stats) {
-        try (ObjectOutputStream obj = this.fileManager.getStatsOutObj(this.actualUser.getNickname())) {
+        try (ObjectOutputStream obj = FileManagerImpl.getStatsOutObj(this.actualUser.getNickname())) {
             obj.writeObject(stats);
         } catch (final IOException e) {
             this.strangeIOExp();
@@ -322,7 +319,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
         if (this.checkUserInput(user)) {
 
             try {
-                this.fileManager.createUserFolder(user.getNickname());
+                FileManagerImpl.createUserFolder(user.getNickname());
                 this.actualUser = user;
 
                 this.writeUserFile(user);
@@ -332,10 +329,10 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 this.upViewPersonStats(user, this.actualUser.getNickname());
 
                 this.changeListUser(this.actualUser.getNickname(),
-                        new Image(this.fileManager.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
+                        new Image(FileManagerImpl.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
                                 + ControllerFileName.IMAGE_EXTENSION.getName()));
                 this.changeViewImage(
-                        new Image(this.fileManager.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
+                        new Image(FileManagerImpl.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
                                 + ControllerFileName.IMAGE_EXTENSION.getName()));
                 this.showPopUp("Accept", "User registered", Duration.MEDIUM, NotificationType.SUCCESS, null);
                 LOG.info("User correct singin.");
@@ -386,10 +383,10 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.activeLoadGif();
             new Thread(() -> {
 
-                if (this.fileManager.saveImagefromWebcam(this.actualUser.getNickname())) {
+                if (FileManagerImpl.saveImagefromWebcam(this.actualUser.getNickname())) {
 
                     try {
-                        this.im = this.fileManager.readImage(this.actualUser.getNickname());
+                        this.im = FileManagerImpl.readImage(this.actualUser.getNickname());
                     } catch (final FileNotFoundException e) {
                         this.fileNotFoundExp();
                         LOG.error("Image not found", e);
@@ -401,7 +398,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
                     this.changeViewImage(this.im);
 
                     this.clearListPlayer();
-                    this.readAllUser(this.fileManager.getDefPathUser()
+                    this.readAllUser(FileManagerImpl.getDefPathUser()
                             .toString() + ControllerFolderPaths.PATH_SEP.getPath());
 
                     this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
@@ -425,18 +422,18 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.actualStats = this.readStatsFile(nickname);
         this.actualUser = user;
 
-        if (new File(this.fileManager.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
+        if (new File(FileManagerImpl.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
                 + ControllerFolderPaths.PATH_SEP.getPath()
                 + ControllerFileName.SAVE_IMG_NAME.getName()
                 + ControllerFileName.IMAGE_EXTENSION.getName()).exists()) {
             try {
-                this.im = this.fileManager.readImage(nickname);
+                this.im = FileManagerImpl.readImage(nickname);
             } catch (final IOException e) {
                 this.strangeIOExp();
                 LOG.error("Error load User Image!", e);
             }
         } else {
-            this.im = new Image(this.fileManager.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
+            this.im = new Image(FileManagerImpl.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
                     + ControllerFileName.IMAGE_EXTENSION.getName());
         }
 
@@ -461,11 +458,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
     @Override
     public void deletePlayer(final String nickname) {
-        final File dir = new File(this.fileManager.getDefPathUser()
+        final File dir = new File(FileManagerImpl.getDefPathUser()
                 .toString() + ControllerFolderPaths.PATH_SEP.getPath() + nickname);
 
         try {
-            this.fileManager.cancelDirectory(dir);
+            FileManagerImpl.cancelDirectory(dir);
             LOG.info("User " + nickname + "deleate");
             this.showPopUp("", "User Delete", Duration.MEDIUM, NotificationType.SUCCESS, null);
         } catch (final IOException e) {
@@ -474,9 +471,9 @@ public final class ControllerLogicImpl implements ControllerLogic {
         }
 
         this.clearListPlayer();
-        this.readAllUser(this.fileManager.getDefPathUser()
+        this.readAllUser(FileManagerImpl.getDefPathUser()
                 .toString() + ControllerFolderPaths.PATH_SEP.getPath());
-        this.changeViewImage(new Image(this.fileManager.getDefPathImag() + ControllerFileName.DEFAULT_IMG_NAME.getName()
+        this.changeViewImage(new Image(FileManagerImpl.getDefPathImag() + ControllerFileName.DEFAULT_IMG_NAME.getName()
                 + ControllerFileName.IMAGE_EXTENSION.getName()));
         this.upViewPersonStats(this.defaultUser, "");
         this.actualUser = null;

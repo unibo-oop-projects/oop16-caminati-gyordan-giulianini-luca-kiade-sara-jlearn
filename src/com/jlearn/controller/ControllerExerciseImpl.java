@@ -17,7 +17,6 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.exercise.Parser;
 import com.jlearn.controller.exercise.ParserImpl;
-import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.controller.sound.AudioAgentImpl;
 import com.jlearn.controller.timer.TimerAgentImpl;
@@ -54,9 +53,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private int                      actualUnit;
     private final List<ExerciseType> exerciseSequence;
     private static final String      COMPLETE_QUESTION_REGEX = ",";
-    private final FileManager        fileManager;
-    private Unit                     unit;
-    private final ControllerLogic    controllerLogic;
+
+    private Unit                  unit;
+    private final ControllerLogic controllerLogic;
 
     private UnitChecker checker;
 
@@ -73,7 +72,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
      */
     private ControllerExerciseImpl() {
         // LOG.setLevel(Level.OFF);
-        this.fileManager = FileManagerImpl.getInstance();
+
         this.exerciseSequence = new ArrayList<>();
         this.agentAudioExercise = new AudioAgentImpl();
 
@@ -287,7 +286,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     private void initAudio(final int selectedIndex) throws URISyntaxException {
         this.agentAudioExercise.changeTrack(this.getClass()
-                .getResource(this.fileManager.getPathAud(Integer.toString(selectedIndex)))
+                .getResource(FileManagerImpl.getPathAud(Integer.toString(selectedIndex)))
                 .toURI()
                 .toString());
 

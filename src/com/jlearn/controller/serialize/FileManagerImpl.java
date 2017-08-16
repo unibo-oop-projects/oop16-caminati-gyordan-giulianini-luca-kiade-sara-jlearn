@@ -58,8 +58,7 @@ public final class FileManagerImpl implements FileManager {
         LOG.setLevel(Level.OFF);
     }
 
-    @Override
-    public void cancelDirectory(final File dir) throws IOException {
+    public static void cancelDirectory(final File dir) throws IOException {
 
         final File[] fileInsideDir = dir.listFiles();
         if (fileInsideDir != null) {
@@ -75,29 +74,20 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
-    @Override
-    public void constructDirApp() {
+    public static void constructDirApp() {
 
         try {
 
             try {
-                Files.createDirectory(this.getDefPath());
+                Files.createDirectory(getDefPath());
             } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e);
+                fileExist(e);
             }
 
             try {
-                Files.createDirectory(this.getDefPathUser());
+                Files.createDirectory(getDefPathUser());
             } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e);
-            }
-
-            try {
-                Files.createFile(Paths.get(this.getDefPath()
-                        .toString(),
-                        ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName()));
-            } catch (final FileAlreadyExistsException e) {
-                this.fileExist(e);
+                fileExist(e);
             }
 
         } catch (final IOException e) {
@@ -105,33 +95,31 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
-    @Override
-    public void createStats() throws IOException {
+    public static void createStats() throws IOException {
         try {
-            Files.createFile(Paths.get(this.getDefPath()
+            Files.createFile(Paths.get(getDefPath()
                     .toString(),
                     ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName()));
         } catch (final FileAlreadyExistsException e) {
-            this.fileExist(e);
+            fileExist(e);
         }
     }
 
-    @Override
-    public void createUserFolder(final String nickname) throws IOException {
-        Files.createDirectory(Paths.get(this.getDefPathUser()
+    public static void createUserFolder(final String nickname) throws IOException {
+        Files.createDirectory(Paths.get(getDefPathUser()
                 .toString(), nickname));
     }
 
-    private void fileExist(final FileAlreadyExistsException e) {
+    private static void fileExist(final FileAlreadyExistsException e) {
         LOG.info(e.getMessage() + "Alredy exists! ");
     }
 
-    private ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
+    private static ObjectInputStream genImputStream(final String path) throws FileNotFoundException, IOException {
         return new ObjectInputStream(new BufferedInputStream(new FileInputStream(path)));
 
     }
 
-    private ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
+    private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
         return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
 
     }
@@ -144,18 +132,16 @@ public final class FileManagerImpl implements FileManager {
                                 + ControllerFileName.EXERCISE_EXT.getName())));
     }
 
-    private java.nio.file.Path getDefPath() {
+    private static java.nio.file.Path getDefPath() {
         return Paths.get(ControllerFolderPaths.HOME.getPath(), ControllerFolderPaths.STD_NAME_DIR_UT.getPath());
     }
 
-    @Override
-    public String getDefPathImag() {
+    public static String getDefPathImag() {
         return ControllerFolderPaths.STD_DIR_DEF_IMG.getPath();
     }
 
-    @Override
-    public java.nio.file.Path getDefPathUser() {
-        return Paths.get(this.getDefPath()
+    public static java.nio.file.Path getDefPathUser() {
+        return Paths.get(getDefPath()
                 .toString(), ControllerFolderPaths.DEF_USER_DIR_NAME.getPath());
     }
 
@@ -192,7 +178,7 @@ public final class FileManagerImpl implements FileManager {
                     .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
                     .forEach(remainingPath -> {
                         try {
-                            nameList.add(Files.lines(remainingPath).findFirst().orElse("").trim());
+                            nameList.add(Files.lines(remainingPath).findFirst().orElse("").replace("`", "").trim());
                         } catch (final IOException e) {
                             LOG.error("I/O Error :", e);
                         }
@@ -205,54 +191,47 @@ public final class FileManagerImpl implements FileManager {
         return nameList;
     }
 
-    @Override
-    public String getPathAud(final String num) {
+    public static String getPathAud(final String num) {
         return ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
                 + ControllerFileName.AUD_EXT.getName();
     }
 
-    @Override
-    public String getPathAudFx(final SoundFX path) {
+    public static String getPathAudFx(final SoundFX path) {
         return ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath();
     }
 
-    private String getPathStats(final String nickname) {
-        return this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
+    private static String getPathStats(final String nickname) {
+        return getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
                 + ControllerFolderPaths.PATH_SEP.getPath()
                 + ControllerFileName.STATS_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName();
     }
 
-    private String getPathUser(final String nickname) {
-        return this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
+    private static String getPathUser(final String nickname) {
+        return getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
                 + ControllerFolderPaths.PATH_SEP.getPath()
                 + ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName();
     }
 
-    @Override
-    public ObjectInputStream getStatsInpObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genImputStream(this.getPathStats(nickname));
+    public static ObjectInputStream getStatsInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return genImputStream(getPathStats(nickname));
     }
 
-    @Override
-    public ObjectOutputStream getStatsOutObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genOutputStream(this.getPathStats(nickname));
+    public static ObjectOutputStream getStatsOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return genOutputStream(getPathStats(nickname));
 
     }
 
-    @Override
-    public ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genImputStream(this.getPathUser(nickname));
+    public static ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
+        return genImputStream(getPathUser(nickname));
     }
 
-    @Override
-    public ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
-        return this.genOutputStream(this.getPathUser(nickname));
+    public static ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
+        return genOutputStream(getPathUser(nickname));
     }
 
-    @Override
-    public Image readImage(final String nickname) throws FileNotFoundException, IOException {
+    public static Image readImage(final String nickname) throws FileNotFoundException, IOException {
         try (InputStream inps = new FileInputStream(
-                new File(this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath()
+                new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath()
                         + nickname + ControllerFolderPaths.PATH_SEP.getPath()
                         + ControllerFileName.SAVE_IMG_NAME.getName()
                         + ControllerFileName.IMAGE_EXTENSION.getName()))) {
@@ -260,8 +239,7 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
-    @Override
-    public Boolean saveImagefromWebcam(final String nickName) {
+    public static Boolean saveImagefromWebcam(final String nickName) {
         Boolean result;
         final Webcam webcam = Webcam.getDefault();
         if (webcam != null) {
@@ -269,7 +247,7 @@ public final class FileManagerImpl implements FileManager {
 
             try {
                 result = ImageIO.write(webcam.getImage(), ControllerFileName.IMAGE_FORMAT.getName(),
-                        new File(this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
+                        new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
                                 + ControllerFolderPaths.PATH_SEP.getPath() + ControllerFileName.SAVE_IMG_NAME.getName()
                                 + ControllerFileName.IMAGE_EXTENSION.getName()));
             } catch (final IOException e) {

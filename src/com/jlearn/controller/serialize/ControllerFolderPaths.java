@@ -3,7 +3,7 @@ package com.jlearn.controller.serialize;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
- * Rappresent all paths used from JLearn App.
+ * Represent all paths used from JLearn App.
  */
 public enum ControllerFolderPaths {
 
