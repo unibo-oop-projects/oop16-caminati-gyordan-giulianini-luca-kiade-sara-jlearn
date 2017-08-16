@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.sound;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -7,6 +7,13 @@ import javafx.scene.media.MediaPlayer;
  * Interface represent an audioPlayer.
  */
 public interface AudioAgent {
+
+    /**
+     * Return if {@link AudioAgent} can start.
+     *
+     * @return true if {@link AudioAgent} can start.
+     */
+    boolean canStart();
 
     /**
      * Set the {@link Media} for {@link AudioAgent}.
@@ -22,43 +29,11 @@ public interface AudioAgent {
     void cleanTrack();
 
     /**
-     * Return if {@link AudioAgent} can start.
+     * Retrieves the total {@link Media} duration.
      *
-     * @return true if {@link AudioAgent} can start.
+     * @return the total duration
      */
-    boolean canStart();
-
-    /**
-     * Pauses the {@link MediaPlayer}.
-     *
-     */
-    void pausePlayer();
-
-    /**
-     * Starts the {@link MediaPlayer}.
-     *
-     */
-    void startPlayer();
-
-    /**
-     * Stops playing the {@link MediaPlayer}. This operation resets {@link Media} to startTime.
-     *
-     */
-    void stopPlayer();
-
-    /**
-     * Return the {@link Media} starting time,default is 0.
-     *
-     * @return the start time.
-     */
-    double getStartTime();
-
-    /**
-     * Return the {@link Media} stop time.
-     *
-     * @return the stop time.
-     */
-    double getStopTime();
+    double getAudioDuration();
 
     /**
      * Return the {@link Media} current time.
@@ -75,15 +50,40 @@ public interface AudioAgent {
     double getRemainingTime();
 
     /**
-     * Retrieves the total {@link Media} duration.
+     * Return the {@link Media} starting time,default is 0.
      *
-     * @return the total duration
+     * @return the start time.
      */
-    double getAudioDuration();
+    double getStartTime();
+
+    /**
+     * Return the {@link Media} stop time.
+     *
+     * @return the stop time.
+     */
+    double getStopTime();
+
+    /**
+     * Pauses the {@link MediaPlayer}.
+     *
+     */
+    void pausePlayer();
 
     /**
      * Set the cycle count.
      */
     void setCycleCount();
+
+    /**
+     * Starts the {@link MediaPlayer}.
+     *
+     */
+    void startPlayer();
+
+    /**
+     * Stops playing the {@link MediaPlayer}. This operation resets {@link Media} to startTime.
+     *
+     */
+    void stopPlayer();
 
 }

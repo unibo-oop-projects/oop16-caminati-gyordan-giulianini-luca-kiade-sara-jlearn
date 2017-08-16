@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.timer;
 
 /**
  * Simple Timer.
@@ -15,15 +15,15 @@ public interface SimpleTimer {
     void dec() throws OutOfTimeException;
 
     /**
-     * Reset the {@link SimpleTimerImpl}.
-     */
-    void reset();
-
-    /**
      * Return the {@link SimpleTimerImpl} remaining time.
      * 
      * @return the {@link SimpleTimerImpl} remaining time.
      */
     int remainingTime();
+
+    /**
+     * Reset the {@link SimpleTimerImpl}.
+     */
+    void reset();
 
 }

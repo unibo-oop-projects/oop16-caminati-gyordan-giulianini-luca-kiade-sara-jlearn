@@ -4,8 +4,8 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.TimerAgentImpl;
+import com.jlearn.controller.sound.AudioAgent;
+import com.jlearn.controller.timer.TimerAgentImpl;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.view.ui.UIExercise;

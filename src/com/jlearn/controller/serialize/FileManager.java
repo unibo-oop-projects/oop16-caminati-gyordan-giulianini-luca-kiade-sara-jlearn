@@ -20,19 +20,6 @@ import javafx.scene.media.Media;
 public interface FileManager {
 
     /**
-     * the standard name of {@link User} {@link Image}.
-     */
-    String SAVE_IMG_NAME    = "profile.png";
-    /**
-     * the default unselected {@link User} {@link Image}.
-     */
-    String DEFAULT_IMG_NAME = "Default_User.png";
-    /**
-     * the {@link File} System separator.
-     */
-    String PATH_SEP         = System.getProperty("file.separator");
-
-    /**
      *
      * @param dir
      *            The {@link File} directory to delete.

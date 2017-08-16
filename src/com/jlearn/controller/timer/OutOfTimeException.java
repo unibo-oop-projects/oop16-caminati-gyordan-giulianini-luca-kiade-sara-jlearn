@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.timer;
 
 /**
  * Represents an exception occurring when you try to decrement below 0.

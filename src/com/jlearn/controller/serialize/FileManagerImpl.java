@@ -35,21 +35,8 @@ import javafx.scene.image.Image;
  */
 public final class FileManagerImpl implements FileManager {
 
-    private static final String STD_NAME_DIR_UT   = "Jlearn";
-    private static final String HOME              = "user.home";
-    private static final String USER_F            = "User.txt";
-    private static final String EXERCISE_NAME     = "Es";
-    private static final String AUD_EXT           = ".wav";
-    private static final String EXERCISE_EXT      = ".csv";
-    private static final String STATS_F           = "Stats.txt";
-    private static final String STD_DIR_ES_AUD    = "/file/audio/";
-    private static final String STD_DIR_AUD_FX    = "/audioFX/";
-    private static final String STD_DIR_ES        = "/file/";
-    private static final String STD_DIR_DEF_IMG   = "/images/";
-    private static final String IMAGE_FORMAT      = "PNG";
-    private static final String DEF_USER_DIR_NAME = "User";
     private static FileManager  fileManagerObj;
-    private static final Logger LOG               = Logger.getLogger(FileManagerImpl.class);
+    private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
 
     /**
      *
@@ -107,7 +94,8 @@ public final class FileManagerImpl implements FileManager {
 
             try {
                 Files.createFile(Paths.get(this.getDefPath()
-                        .toString(), USER_F));
+                        .toString(),
+                        ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName()));
             } catch (final FileAlreadyExistsException e) {
                 this.fileExist(e);
             }
@@ -121,7 +109,8 @@ public final class FileManagerImpl implements FileManager {
     public void createStats() throws IOException {
         try {
             Files.createFile(Paths.get(this.getDefPath()
-                    .toString(), USER_F));
+                    .toString(),
+                    ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName()));
         } catch (final FileAlreadyExistsException e) {
             this.fileExist(e);
         }
@@ -150,22 +139,24 @@ public final class FileManagerImpl implements FileManager {
     @Override
     public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
         return new BufferedReader(new InputStreamReader(this.getClass()
-                .getResourceAsStream(FileManagerImpl.STD_DIR_ES + EXERCISE_NAME + num + FileManagerImpl.EXERCISE_EXT)));
+                .getResourceAsStream(
+                        ControllerFolderPaths.STD_DIR_ES.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
+                                + ControllerFileName.EXERCISE_EXT.getName())));
     }
 
     private java.nio.file.Path getDefPath() {
-        return Paths.get(System.getProperty(HOME), STD_NAME_DIR_UT);
+        return Paths.get(ControllerFolderPaths.HOME.getPath(), ControllerFolderPaths.STD_NAME_DIR_UT.getPath());
     }
 
     @Override
     public String getDefPathImag() {
-        return FileManagerImpl.STD_DIR_DEF_IMG;
+        return ControllerFolderPaths.STD_DIR_DEF_IMG.getPath();
     }
 
     @Override
     public java.nio.file.Path getDefPathUser() {
         return Paths.get(this.getDefPath()
-                .toString(), DEF_USER_DIR_NAME);
+                .toString(), ControllerFolderPaths.DEF_USER_DIR_NAME.getPath());
     }
 
     /**
@@ -175,8 +166,9 @@ public final class FileManagerImpl implements FileManager {
      */
     public static int getNumberUnit() {
         try {
-            return (int) Files.list(Paths.get(FileManagerImpl.class.getResource(STD_DIR_ES).toURI()))
-                    .filter(path -> path.toString().endsWith(EXERCISE_EXT))
+            return (int) Files.list(
+                    Paths.get(FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()))
+                    .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
                     .count();
         } catch (final IOException e) {
             LOG.error("I/O Error :", e);
@@ -196,8 +188,8 @@ public final class FileManagerImpl implements FileManager {
         final List<String> nameList = new ArrayList<>();
         try {
 
-            Files.list(Paths.get(FileManagerImpl.class.getResource(STD_DIR_ES).toURI()))
-                    .filter(path -> path.toString().endsWith(EXERCISE_EXT))
+            Files.list(Paths.get(FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()))
+                    .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
                     .forEach(remainingPath -> {
                         try {
                             nameList.add(Files.lines(remainingPath).findFirst().orElse("").trim());
@@ -215,22 +207,25 @@ public final class FileManagerImpl implements FileManager {
 
     @Override
     public String getPathAud(final String num) {
-        return STD_DIR_ES_AUD + EXERCISE_NAME + num + AUD_EXT;
+        return ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
+                + ControllerFileName.AUD_EXT.getName();
     }
 
     @Override
     public String getPathAudFx(final SoundFX path) {
-        return STD_DIR_AUD_FX + path.getPath();
+        return ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath();
     }
 
     private String getPathStats(final String nickname) {
-        return this.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
-                + STATS_F;
+        return this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
+                + ControllerFolderPaths.PATH_SEP.getPath()
+                + ControllerFileName.STATS_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName();
     }
 
     private String getPathUser(final String nickname) {
-        return this.getDefPathUser() + FileManager.PATH_SEP + nickname + FileManager.PATH_SEP
-                + USER_F;
+        return this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
+                + ControllerFolderPaths.PATH_SEP.getPath()
+                + ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName();
     }
 
     @Override
@@ -256,8 +251,11 @@ public final class FileManagerImpl implements FileManager {
 
     @Override
     public Image readImage(final String nickname) throws FileNotFoundException, IOException {
-        try (InputStream inps = new FileInputStream(new File(this.getDefPathUser() + FileManager.PATH_SEP
-                + nickname + FileManager.PATH_SEP + SAVE_IMG_NAME))) {
+        try (InputStream inps = new FileInputStream(
+                new File(this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath()
+                        + nickname + ControllerFolderPaths.PATH_SEP.getPath()
+                        + ControllerFileName.SAVE_IMG_NAME.getName()
+                        + ControllerFileName.IMAGE_EXTENSION.getName()))) {
             return new Image(inps);
         }
     }
@@ -270,9 +268,10 @@ public final class FileManagerImpl implements FileManager {
             webcam.open();
 
             try {
-                result = ImageIO.write(webcam.getImage(), IMAGE_FORMAT,
-                        new File(this.getDefPathUser() + FileManager.PATH_SEP + nickName
-                                + FileManager.PATH_SEP + FileManager.SAVE_IMG_NAME));
+                result = ImageIO.write(webcam.getImage(), ControllerFileName.IMAGE_FORMAT.getName(),
+                        new File(this.getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
+                                + ControllerFolderPaths.PATH_SEP.getPath() + ControllerFileName.SAVE_IMG_NAME.getName()
+                                + ControllerFileName.IMAGE_EXTENSION.getName()));
             } catch (final IOException e) {
                 result = false;
             }

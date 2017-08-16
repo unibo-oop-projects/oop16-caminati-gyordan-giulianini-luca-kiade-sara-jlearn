@@ -15,13 +15,13 @@ import java.util.stream.Collectors;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.exercise.AudioAgentImpl;
 import com.jlearn.controller.exercise.Parser;
 import com.jlearn.controller.exercise.ParserImpl;
-import com.jlearn.controller.exercise.TimerAgentImpl;
-import com.jlearn.controller.exercise.TimerEventImpl;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.sound.AudioAgentImpl;
+import com.jlearn.controller.timer.TimerAgentImpl;
+import com.jlearn.controller.timer.TimerEventImpl;
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.checker.UnitCheckerImpl;
 import com.jlearn.model.exercises.BooleanExerciseBuilder;

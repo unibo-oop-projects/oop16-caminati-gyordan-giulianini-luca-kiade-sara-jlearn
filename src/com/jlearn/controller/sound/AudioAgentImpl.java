@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.sound;
 
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
@@ -11,9 +11,9 @@ import javafx.scene.media.MediaPlayer;
  */
 public class AudioAgentImpl implements AudioAgent {
 
-    private MediaPlayer mediaPlayer;
-
     private static final Logger LOG = Logger.getLogger(AudioAgentImpl.class);
+
+    private MediaPlayer mediaPlayer;
 
     /**
      * The {@link AudioAgentImpl} constructor.
@@ -22,6 +22,12 @@ public class AudioAgentImpl implements AudioAgent {
 
         LOG.setLevel(Level.OFF);
         LOG.debug("Create audio thread");
+    }
+
+    @Override
+    public boolean canStart() {
+        return this.mediaPlayer != null;
+
     }
 
     @Override
@@ -34,28 +40,25 @@ public class AudioAgentImpl implements AudioAgent {
     }
 
     @Override
-    public void setCycleCount() {
-        this.mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-    }
-
-    @Override
-    public void pausePlayer() {
-        this.mediaPlayer.pause();
-    }
-
-    @Override
-    public void startPlayer() {
-        this.mediaPlayer.play();
-    }
-
-    @Override
     public void cleanTrack() {
         this.mediaPlayer = null;
     }
 
     @Override
-    public void stopPlayer() {
-        this.mediaPlayer.stop();
+    public double getAudioDuration() {
+        return this.mediaPlayer.getTotalDuration()
+                .toSeconds();
+    }
+
+    @Override
+    public double getCurrentTime() {
+        return this.mediaPlayer.getCurrentTime()
+                .toSeconds();
+    }
+
+    @Override
+    public double getRemainingTime() {
+        return this.getAudioDuration() - this.getCurrentTime();
     }
 
     @Override
@@ -71,26 +74,23 @@ public class AudioAgentImpl implements AudioAgent {
     }
 
     @Override
-    public boolean canStart() {
-        return this.mediaPlayer != null;
-
+    public void pausePlayer() {
+        this.mediaPlayer.pause();
     }
 
     @Override
-    public double getCurrentTime() {
-        return this.mediaPlayer.getCurrentTime()
-                .toSeconds();
+    public void setCycleCount() {
+        this.mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
     }
 
     @Override
-    public double getRemainingTime() {
-        return this.getAudioDuration() - this.getCurrentTime();
+    public void startPlayer() {
+        this.mediaPlayer.play();
     }
 
     @Override
-    public double getAudioDuration() {
-        return this.mediaPlayer.getTotalDuration()
-                .toSeconds();
+    public void stopPlayer() {
+        this.mediaPlayer.stop();
     }
 
 }

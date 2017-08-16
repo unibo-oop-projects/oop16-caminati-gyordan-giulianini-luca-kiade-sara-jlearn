@@ -10,7 +10,7 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerExerciseImpl;
-import com.jlearn.controller.exercise.TimerEventImpl;
+import com.jlearn.controller.timer.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
 import com.jlearn.view.utilities.ExerciseListViewOperations;

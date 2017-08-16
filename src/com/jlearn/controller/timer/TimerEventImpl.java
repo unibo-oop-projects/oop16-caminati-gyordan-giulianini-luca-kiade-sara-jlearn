@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.timer;
 
 /**
  * The {@link TimerEventImpl}, contains the effective number of the {@link SimpleTimerImpl}.
