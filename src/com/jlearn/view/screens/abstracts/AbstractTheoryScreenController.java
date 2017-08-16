@@ -163,7 +163,8 @@ public abstract class AbstractTheoryScreenController {
     }
 
     private void initDrawerListView() {
-        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, FileManagerImpl.getNumberUnit());
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView,
+                FileManagerImpl.getAllUnitName().size());
         // ACTION HANDLER
         this.drawerListView.setOnMouseClicked(t -> {
             if (this.drawerListView.getSelectionModel().getSelectedIndex() == -1) {

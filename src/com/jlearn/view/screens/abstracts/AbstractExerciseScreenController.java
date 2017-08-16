@@ -177,7 +177,8 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     }
 
     private void initListDrawerView() {
-        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView, FileManagerImpl.getNumberUnit());
+        ListViewFactory.buildDrawerListView(this.drawerLevels, this.drawerListView,
+                FileManagerImpl.getAllUnitName().size());
         JFXDepthManager.setDepth(this.drawerListView, 10);
     }
 
