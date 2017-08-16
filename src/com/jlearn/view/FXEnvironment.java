@@ -8,8 +8,8 @@ import com.jfoenix.controls.JFXDialog;
 import com.jlearn.controller.ControllerEnvironment;
 import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
-import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
+import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.SoundFX;
@@ -158,7 +158,7 @@ public final class FXEnvironment extends Application {
      */
     public void showDialog(final String title, final String description, final DimDialogs size,
             final EventHandler<? super MouseEvent> ev) {
-        GeneralFactory.showDialog(this.mainPane, title, description, size, ev);
+        ViewUtilities.showDialog(this.mainPane, title, description, size, ev);
         this.playAudioFX(SoundFX.POP);
     }
 
@@ -180,7 +180,7 @@ public final class FXEnvironment extends Application {
     public void showNotificationPopup(final String title, final String message,
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) {
-        GeneralFactory.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+        ViewUtilities.showNotificationPopup(title, message, secondsDuration, notiType, false, ev);
         this.playAudioFX(SoundFX.POP);
     }
 
