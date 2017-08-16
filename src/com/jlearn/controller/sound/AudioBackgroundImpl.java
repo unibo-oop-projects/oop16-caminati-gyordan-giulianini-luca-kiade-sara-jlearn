@@ -4,7 +4,7 @@ import java.util.InputMismatchException;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.fileIO.FileManagerImpl;
 
 import javafx.scene.media.AudioClip;
 
@@ -12,13 +12,8 @@ import javafx.scene.media.AudioClip;
  * This class Is for All background sound.
  */
 public final class AudioBackgroundImpl implements AudioBackground {
-    private AudioClip              audioClip;
     private static AudioBackground audioBack;
     private static final Logger    LOG = Logger.getLogger(AudioBackgroundImpl.class);
-
-    private AudioBackgroundImpl() {
-    }
-
     /**
      *
      * @return The only instance of {@link FileManagerImpl}.
@@ -34,6 +29,11 @@ public final class AudioBackgroundImpl implements AudioBackground {
             }
         }
         return audioBack;
+    }
+
+    private AudioClip              audioClip;
+
+    private AudioBackgroundImpl() {
     }
 
     @Override

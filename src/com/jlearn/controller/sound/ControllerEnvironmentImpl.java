@@ -1,11 +1,9 @@
-package com.jlearn.controller;
+package com.jlearn.controller.sound;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.serialize.FileManager;
-import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.controller.sound.AudioBackground;
-import com.jlearn.controller.sound.AudioBackgroundImpl;
+import com.jlearn.controller.fileIO.FileManager;
+import com.jlearn.controller.fileIO.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.enums.SoundFX;
 
@@ -14,16 +12,10 @@ import com.jlearn.view.utilities.enums.SoundFX;
  *
  */
 public final class ControllerEnvironmentImpl implements ControllerEnvironment {
-
-    private static ControllerEnvironment controllerEnv;
-    private static final Logger          LOG = Logger.getLogger(ControllerEnvironmentImpl.class);
     private final AudioBackground        aud;
     private final FileManager            filemanager;
-
-    private ControllerEnvironmentImpl() {
-        this.filemanager = FileManagerImpl.getInstance();
-        this.aud = AudioBackgroundImpl.getInstance();
-    }
+    private static ControllerEnvironment controllerEnv;
+    private static final Logger          LOG = Logger.getLogger(ControllerEnvironmentImpl.class);
 
     /**
      *
@@ -38,6 +30,11 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
             }
         }
         return controllerEnv;
+    }
+
+    private ControllerEnvironmentImpl() {
+        this.filemanager = FileManagerImpl.getInstance();
+        this.aud = AudioBackgroundImpl.getInstance();
     }
 
     @Override

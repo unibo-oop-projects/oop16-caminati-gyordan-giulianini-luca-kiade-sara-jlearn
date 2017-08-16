@@ -1,4 +1,4 @@
-package com.jlearn.controller;
+package com.jlearn.controller.sound;
 
 import java.nio.file.Path;
 

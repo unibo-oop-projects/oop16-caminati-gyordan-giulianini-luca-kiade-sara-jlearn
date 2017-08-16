@@ -1,4 +1,4 @@
-package com.jlearn.controller.serialize;
+package com.jlearn.controller.fileIO;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -25,8 +25,22 @@ public interface FileManager {
      */
     BufferedReader getCsvExerciseReader(int selectedIndex) throws FileNotFoundException, IOException;
 
-    public String getPathAud(final String num);
+    /**
+     * Return the media whit this num this class is not static for the classloader.
+     *
+     * @param num
+     *            the number of Audiofile.
+     * @return The jar file path.
+     */
+    String getPathAud(String num);
 
-    public String getPathAudFx(final SoundFX path);
+    /**
+     * Return the media whit this num this class is not static for the classloader.
+     *
+     * @param path
+     *            one instance of the Enum raoppresent the bacground file path.
+     * @return The jar file path.
+     */
+    String getPathAudFx(SoundFX path);
 
 }

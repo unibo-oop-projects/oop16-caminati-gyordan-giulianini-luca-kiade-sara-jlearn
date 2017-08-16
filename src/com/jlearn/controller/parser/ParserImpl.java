@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.parser;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -11,8 +11,8 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.serialize.FileManager;
-import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.fileIO.FileManager;
+import com.jlearn.controller.fileIO.FileManagerImpl;
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
@@ -27,13 +27,13 @@ public class ParserImpl implements Parser {
     private static final String                                              EXERCISE_DELIMITER    = "----";
     private static final String                                              EXERCISE_DELIMITER_RE = "-";
     private static final String                                              UNIT_NAME_IDENTIFIER  = "``";
+    private static final Logger                                              LOG                   = Logger
+            .getLogger(ParserImpl.class);
     private int                                                              index;
     private String                                                           unitName;
     private final List<List<String>>                                         listaCombo;
     private final List<Pair<ExerciseType, List<Pair<String, List<String>>>>> lisModule;
     private final FileManager                                                fileManager;
-    private static final Logger                                              LOG                   = Logger
-            .getLogger(ParserImpl.class);
 
     /**
      * Initialize the parser.
@@ -50,6 +50,28 @@ public class ParserImpl implements Parser {
         this.lisModule.clear();
         this.listaCombo.clear();
         this.unitName = "";
+    }
+
+    @Override
+    public List<ExerciseType> exerciseSequence() {
+        return this.lisModule.isEmpty() ? new ArrayList<>()
+                : this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
+    }
+
+    @Override
+
+    public List<List<String>> getMultiExRisp() {
+        return new ArrayList<>(this.listaCombo);
+    }
+
+    @Override
+    public String getUnitName() {
+        return this.unitName;
+    }
+
+    @Override
+    public boolean hasNext() {
+        return this.lisModule.isEmpty() ? false : this.index < (ExerciseType.values().length);
     }
 
     @Override
@@ -120,16 +142,6 @@ public class ParserImpl implements Parser {
     }
 
     @Override
-    public void resetParserIterator() {
-        this.index = 0;
-    }
-
-    @Override
-    public boolean hasNext() {
-        return this.lisModule.isEmpty() ? false : this.index < (ExerciseType.values().length);
-    }
-
-    @Override
     public Pair<ExerciseType, List<Pair<String, List<String>>>> next() {
         if (!this.hasNext()) {
             throw new NoSuchElementException();
@@ -144,20 +156,8 @@ public class ParserImpl implements Parser {
     }
 
     @Override
-
-    public List<List<String>> getMultiExRisp() {
-        return new ArrayList<>(this.listaCombo);
-    }
-
-    @Override
-    public List<ExerciseType> exerciseSequence() {
-        return this.lisModule.isEmpty() ? new ArrayList<>()
-                : this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
-    }
-
-    @Override
-    public String getUnitName() {
-        return this.unitName;
+    public void resetParserIterator() {
+        this.index = 0;
     }
 
 }

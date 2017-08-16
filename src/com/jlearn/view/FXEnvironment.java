@@ -5,9 +5,9 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
-import com.jlearn.controller.ControllerEnvironment;
-import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
+import com.jlearn.controller.sound.ControllerEnvironment;
+import com.jlearn.controller.sound.ControllerEnvironmentImpl;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;

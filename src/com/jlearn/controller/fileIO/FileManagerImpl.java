@@ -1,4 +1,4 @@
-package com.jlearn.controller.serialize;
+package com.jlearn.controller.fileIO;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -28,6 +28,7 @@ import org.apache.log4j.Logger;
 
 import com.github.sarxos.webcam.Webcam;
 import com.jlearn.model.exercises.Unit;
+import com.jlearn.model.users.User;
 import com.jlearn.view.utilities.enums.SoundFX;
 
 import javafx.scene.image.Image;
@@ -42,25 +43,13 @@ public final class FileManagerImpl implements FileManager {
     private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
 
     /**
+     * Try to cancel directory whit all inside file.
      *
-     * @return The only instance of {@link FileManagerImpl}.
+     * @param dir
+     *            the {@link File} dir want deleate.
+     * @throws IOException
+     *             if fails.
      */
-
-    public static FileManager getInstance() {
-
-        synchronized (FileManagerImpl.class) {
-            if (fileManagerObj == null) {
-
-                fileManagerObj = new FileManagerImpl();
-            }
-        }
-        return fileManagerObj;
-    }
-
-    private FileManagerImpl() {
-        LOG.setLevel(Level.OFF);
-    }
-
     public static void cancelDirectory(final File dir) throws IOException {
 
         final File[] fileInsideDir = dir.listFiles();
@@ -77,6 +66,9 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
+    /**
+     * Prepare The standard dir JLearn in user.
+     */
     public static void constructDirApp() {
 
         try {
@@ -98,6 +90,12 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
+    /**
+     * Create.
+     *
+     * @throws IOException
+     *             if fails.
+     */
     public static void createStats() throws IOException {
         try {
             Files.createFile(Paths.get(getDefPath()
@@ -108,6 +106,14 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
+    /**
+     * Create new {@link User} folder whit this nickname, inside JLearn def directory.
+     *
+     * @param nickname
+     *            the name of the {@link User} and folder.
+     * @throws IOException
+     *             if fails.
+     */
     public static void createUserFolder(final String nickname) throws IOException {
         Files.createDirectory(Paths.get(getDefPathUser()
                 .toString(), nickname));
@@ -124,49 +130,6 @@ public final class FileManagerImpl implements FileManager {
 
     private static ObjectOutputStream genOutputStream(final String path) throws FileNotFoundException, IOException {
         return new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(path)));
-
-    }
-
-    @Override
-    public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
-        return new BufferedReader(new InputStreamReader(this.getClass()
-                .getResourceAsStream(
-                        ControllerFolderPaths.STD_DIR_ES.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
-                                + ControllerFileName.EXERCISE_EXT.getName())));
-    }
-
-    private static java.nio.file.Path getDefPath() {
-        return Paths.get(ControllerFolderPaths.HOME.getPath(), ControllerFolderPaths.STD_NAME_DIR_UT.getPath());
-    }
-
-    public static String getDefPathImag() {
-        return ControllerFolderPaths.STD_DIR_DEF_IMG.getPath();
-    }
-
-    public static java.nio.file.Path getDefPathUser() {
-        return Paths.get(getDefPath()
-                .toString(), ControllerFolderPaths.DEF_USER_DIR_NAME.getPath());
-    }
-
-    /**
-     * Get the number of units.
-     *
-     * @return the number of units
-     */
-    public static int getNumberUnit() {
-
-        File[] fileContentList = null;
-        try {
-            fileContentList = new File(
-                    FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()).listFiles();
-        } catch (final URISyntaxException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        return fileContentList != null ? (int) Arrays.asList(fileContentList)
-                .stream()
-                .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
-                .count() : 0;
 
     }
 
@@ -212,20 +175,63 @@ public final class FileManagerImpl implements FileManager {
         return nameList;
     }
 
-    @Override
-    public String getPathAud(final String num) {
-        return this.getClass()
-                .getResource(ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName()
-                        + num
-                        + ControllerFileName.AUD_EXT.getName())
-                .toString();
+    private static java.nio.file.Path getDefPath() {
+        return Paths.get(ControllerFolderPaths.HOME.getPath(), ControllerFolderPaths.STD_NAME_DIR_UT.getPath());
     }
 
-    @Override
-    public String getPathAudFx(final SoundFX path) {
-        return this.getClass()
-                .getResource(ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath())
-                .toString();
+    /**
+     *
+     * @return the default jar directory image.
+     */
+    public static String getDefPathImag() {
+        return ControllerFolderPaths.STD_DIR_DEF_IMG.getPath();
+    }
+
+    /**
+     *
+     * @return The default path of User inside JLearn directory.
+     */
+    public static java.nio.file.Path getDefPathUser() {
+        return Paths.get(getDefPath()
+                .toString(), ControllerFolderPaths.DEF_USER_DIR_NAME.getPath());
+    }
+
+    /**
+     *
+     * @return The only instance of {@link FileManagerImpl}.
+     */
+
+    public static FileManager getInstance() {
+
+        synchronized (FileManagerImpl.class) {
+            if (fileManagerObj == null) {
+
+                fileManagerObj = new FileManagerImpl();
+            }
+        }
+        return fileManagerObj;
+    }
+
+    /**
+     * Get the number of units.
+     *
+     * @return the number of units
+     */
+    public static int getNumberUnit() {
+
+        File[] fileContentList = null;
+        try {
+            fileContentList = new File(
+                    FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()).listFiles();
+        } catch (final URISyntaxException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        return fileContentList != null ? (int) Arrays.asList(fileContentList)
+                .stream()
+                .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
+                .count() : 0;
+
     }
 
     private static String getPathStats(final String nickname) {
@@ -240,23 +246,77 @@ public final class FileManagerImpl implements FileManager {
                 + ControllerFileName.USER_F.getName() + ControllerFileName.SERIALIZED_FILE_EXTENSION.getName();
     }
 
+    /**
+     *
+     * @param nickname
+     *            of the {@link User} holder stats.
+     * @return new {@link ObjectInputStream}.
+     *
+     * @throws FileNotFoundException
+     *             if don't found the specified {@link File}.
+     * @throws IOException
+     *             if fails.
+     */
     public static ObjectInputStream getStatsInpObj(final String nickname) throws FileNotFoundException, IOException {
         return genImputStream(getPathStats(nickname));
     }
 
+    /**
+     *
+     * @param nickname
+     *            of the {@link User} holder stats.
+     * @return new {@link ObjectOutputStream}.
+     *
+     * @throws FileNotFoundException
+     *             if don't found the specified {@link File}.
+     * @throws IOException
+     *             if fails.
+     */
     public static ObjectOutputStream getStatsOutObj(final String nickname) throws FileNotFoundException, IOException {
         return genOutputStream(getPathStats(nickname));
 
     }
 
+    /**
+     *
+     * @param nickname
+     *            of the {@link User} holder stats.
+     * @return new {@link ObjectInputStream}.
+     *
+     * @throws FileNotFoundException
+     *             if don't found the specified {@link File}.
+     * @throws IOException
+     *             if fails.
+     */
     public static ObjectInputStream getUserInpObj(final String nickname) throws FileNotFoundException, IOException {
         return genImputStream(getPathUser(nickname));
     }
 
+    /**
+     *
+     * @param nickname
+     *            of the {@link User} holder stats.
+     * @return new {@link ObjectOutputStream}.
+     *
+     * @throws FileNotFoundException
+     *             if don't found the specified {@link File}.
+     * @throws IOException
+     *             if fails.
+     */
     public static ObjectOutputStream getUserOutObj(final String nickname) throws FileNotFoundException, IOException {
         return genOutputStream(getPathUser(nickname));
     }
 
+    /**
+     *
+     * @param nickname
+     *            of the {@link User} owner of image.
+     * @return new {@link Image} selected.
+     * @throws FileNotFoundException
+     *             if don't found image.
+     * @throws IOException
+     *             if fails.
+     */
     public static Image readImage(final String nickname) throws FileNotFoundException, IOException {
         try (InputStream inps = new FileInputStream(
                 new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath()
@@ -267,6 +327,12 @@ public final class FileManagerImpl implements FileManager {
         }
     }
 
+    /**
+     *
+     * @param nickName
+     *            of the {@link User} owner of image.
+     * @return true if the operation going fine.
+     */
     public static Boolean saveImagefromWebcam(final String nickName) {
         Boolean result;
         final Webcam webcam = Webcam.getDefault();
@@ -287,6 +353,34 @@ public final class FileManagerImpl implements FileManager {
             return false;
         }
 
+    }
+
+    private FileManagerImpl() {
+        LOG.setLevel(Level.OFF);
+    }
+
+    @Override
+    public BufferedReader getCsvExerciseReader(final int num) throws FileNotFoundException, IOException {
+        return new BufferedReader(new InputStreamReader(this.getClass()
+                .getResourceAsStream(
+                        ControllerFolderPaths.STD_DIR_ES.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
+                                + ControllerFileName.EXERCISE_EXT.getName())));
+    }
+
+    @Override
+    public String getPathAud(final String num) {
+        return this.getClass()
+                .getResource(ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName()
+                        + num
+                        + ControllerFileName.AUD_EXT.getName())
+                .toString();
+    }
+
+    @Override
+    public String getPathAudFx(final SoundFX path) {
+        return this.getClass()
+                .getResource(ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath())
+                .toString();
     }
 
 }

@@ -1,9 +1,10 @@
-package com.jlearn.controller;
+package com.jlearn.controller.checker;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import com.jlearn.controller.ControllerExerciseImpl;
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.users.User;
@@ -18,23 +19,20 @@ import javafx.application.Platform;
  * Check input form view to controller.
  *
  */
-public final class ControllerInputCheckImpl {
+public final class ControllerInputCheckImpl implements ControllerInputCheck {
 
     private static final int MAX_AGE          = 120;
     private static final int MIN_AGE          = 1;
     private static final int INPUT_MAX_LENGTH = 20;
     private static final int NUMBER_LENGTH    = 10;
 
-    private static ControllerInputCheckImpl controllerInpCheckIn;
-
-    private ControllerInputCheckImpl() {
-    }
+    private static ControllerInputCheck controllerInpCheckIn;
 
     /**
      *
-     * @return The only instance of {@link ControllerExercise}
+     * @return The only instance of {@link ControllerInputCheckImpl}
      */
-    public static ControllerInputCheckImpl getInstance() {
+    public static ControllerInputCheck getInstance() {
 
         synchronized (ControllerExerciseImpl.class) {
             if (controllerInpCheckIn == null) {
@@ -45,6 +43,10 @@ public final class ControllerInputCheckImpl {
         return controllerInpCheckIn;
     }
 
+    private ControllerInputCheckImpl() {
+    }
+
+    @Override
     public boolean checkInputView(final List<String[]> listUserAnsw,
             final List<Integer> answerErrorPos, final Unit unit) {
 
@@ -60,46 +62,7 @@ public final class ControllerInputCheckImpl {
 
     }
 
-    /**
-     * Return all position of the wrong answer.
-     *
-     * @return the position of wrong answer.
-     */
-    public List<List<Integer>> getWrongAnswerPosition(final Unit unit, final UnitChecker checker,
-            final List<ExerciseType> exerciseSequence) {
-        final List<Integer> listAnsw = unit.getExercisesByType(ExerciseType.COMPLETE)
-                .get(0)
-                .getNumAnswersForEachQuestion();
-
-        final List<List<Integer>> listExercisePositionError = new ArrayList<>();
-
-        checker.getUnitCheckLogs().forEach(listWrongWord -> {
-            listExercisePositionError
-                    .add(listWrongWord.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
-
-        });
-
-        final List<Integer> lis = new ArrayList<>();
-        listExercisePositionError.get(exerciseSequence.indexOf(ExerciseType.COMPLETE)).forEach(wrongWord -> {
-            int pos = 0;
-            int val = 0;
-            while (pos < listAnsw.size()) {
-                val += listAnsw.get(pos);
-                if ((val > wrongWord) && !lis.contains(pos)) {
-
-                    lis.add(pos);
-                    break;
-
-                }
-                pos++;
-            }
-        });
-
-        listExercisePositionError.set(exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
-
-        return listExercisePositionError;
-    }
-
+    @Override
     public Boolean checkUserInput(final User user, final Collection<UIStatistics> ser) {
 
         if (!((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE))) {
@@ -158,6 +121,42 @@ public final class ControllerInputCheckImpl {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public List<List<Integer>> getWrongAnswerPosition(final Unit unit, final UnitChecker checker,
+            final List<ExerciseType> exerciseSequence) {
+        final List<Integer> listAnsw = unit.getExercisesByType(ExerciseType.COMPLETE)
+                .get(0)
+                .getNumAnswersForEachQuestion();
+
+        final List<List<Integer>> listExercisePositionError = new ArrayList<>();
+
+        checker.getUnitCheckLogs().forEach(listWrongWord -> {
+            listExercisePositionError
+                    .add(listWrongWord.getAnswersIDsByResult(com.jlearn.model.checker.Checker.Result.WRONG_ANSWER));
+
+        });
+
+        final List<Integer> lis = new ArrayList<>();
+        listExercisePositionError.get(exerciseSequence.indexOf(ExerciseType.COMPLETE)).forEach(wrongWord -> {
+            int pos = 0;
+            int val = 0;
+            while (pos < listAnsw.size()) {
+                val += listAnsw.get(pos);
+                if ((val > wrongWord) && !lis.contains(pos)) {
+
+                    lis.add(pos);
+                    break;
+
+                }
+                pos++;
+            }
+        });
+
+        listExercisePositionError.set(exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
+
+        return listExercisePositionError;
     }
 
 }

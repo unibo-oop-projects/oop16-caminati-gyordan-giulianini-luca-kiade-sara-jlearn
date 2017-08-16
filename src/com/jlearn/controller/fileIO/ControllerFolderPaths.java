@@ -1,4 +1,4 @@
-package com.jlearn.controller.serialize;
+package com.jlearn.controller.fileIO;
 
 import com.jlearn.view.utilities.enums.ExerciseType;
 
@@ -24,12 +24,7 @@ public enum ControllerFolderPaths {
      * The paths inside jar of JLearn.
      */
     STD_DIR_ES_AUD("/file/audio/"), STD_DIR_AUD_FX("/audioFX/"), STD_DIR_ES("/file/"), STD_DIR_DEF_IMG("/images/");
-
     private String path;
-
-    ControllerFolderPaths(final String path) {
-        this.path = path;
-    }
 
     /**
      *
@@ -46,6 +41,10 @@ public enum ControllerFolderPaths {
         }
 
         return false;
+    }
+
+    ControllerFolderPaths(final String path) {
+        this.path = path;
     }
 
     /**

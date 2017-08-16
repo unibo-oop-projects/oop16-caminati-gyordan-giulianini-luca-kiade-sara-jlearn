@@ -1,4 +1,4 @@
-package com.jlearn.controller.serialize;
+package com.jlearn.controller.fileIO;
 
 import java.io.File;
 
@@ -17,13 +17,7 @@ public enum ControllerFileName {
      * All name extension and format used.
      */
     SERIALIZED_FILE_EXTENSION(".ser"), IMAGE_EXTENSION(".png"), AUD_EXT(".wav"), EXERCISE_EXT(".csv"), IMAGE_FORMAT("PNG"), GIF_FORMAT(".gif");
-
     private String path;
-
-    ControllerFileName(final String path) {
-        this.path = path;
-
-    }
 
     /**
      *
@@ -40,6 +34,11 @@ public enum ControllerFileName {
         }
 
         return false;
+    }
+
+    ControllerFileName(final String path) {
+        this.path = path;
+
     }
 
     /**

@@ -40,36 +40,6 @@ public interface ControllerExercise {
     int getActualUnitId();
 
     /**
-     * The module number is selected.
-     *
-     * @param selectedIndex
-     *            the index of the csv {@link File} for the {@link Exercise}.
-     * @return true if is possible select module.
-     */
-    boolean moduleSelected(int selectedIndex);
-
-    /**
-     * Stop playing audio {@link ExerciseType} audio.
-     *
-     * @return true {@link AudioAgent} can be stopped.
-     */
-    Boolean stopAudioExercise();
-
-    /**
-     * Pause playing {@link ExerciseType} audio.
-     *
-     * @return true {@link AudioAgent} can be paused.
-     */
-    Boolean pauseAudioExercise();
-
-    /**
-     * Play {@link ExerciseType} audio.
-     *
-     * @return true {@link AudioAgent} can be played.
-     */
-    Boolean playAudioExercise();
-
-    /**
      * Get the answers of the from view.
      *
      * @param mappaOut
@@ -86,4 +56,34 @@ public interface ControllerExercise {
      *
      */
     void loadPdf(int level);
+
+    /**
+     * The module number is selected.
+     *
+     * @param selectedIndex
+     *            the index of the csv {@link File} for the {@link Exercise}.
+     * @return true if is possible select module.
+     */
+    boolean moduleSelected(int selectedIndex);
+
+    /**
+     * Pause playing {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be paused.
+     */
+    Boolean pauseAudioExercise();
+
+    /**
+     * Play {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be played.
+     */
+    Boolean playAudioExercise();
+
+    /**
+     * Stop playing audio {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be stopped.
+     */
+    Boolean stopAudioExercise();
 }
