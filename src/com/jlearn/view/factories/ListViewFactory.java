@@ -9,6 +9,7 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
+import com.jlearn.controller.serialize.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.utilities.ViewUtilities;
@@ -49,7 +50,7 @@ public final class ListViewFactory {
 
         for (int i = 0; i < levels; i++) {
             final int k = i + 1;
-            final Label label = new Label("Level: " + k);
+            final Label label = new Label(k + ") " + FileManagerImpl.getAllUnitName().get(i));
             listView.getItems().add(label);
         }
         listView.setId("list-view");
