@@ -39,7 +39,7 @@ public final class FileManagerImpl implements FileManager {
     private static final String HOME = "user.home";
     private static final String USER_F = "User.txt";
     private static final String EXERCISE_NAME = "Es";
-    private static final String AUD_EXT = ".wav";
+    private static final String AUD_EXT = ".mp3";
     private static final String EXERCISE_EXT = ".csv";
     private static final String STATS_F = "Stats.txt";
     private static final String STD_DIR_ES_AUD = "/file/audio/";
