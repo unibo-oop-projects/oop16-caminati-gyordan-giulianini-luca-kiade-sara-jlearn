@@ -57,7 +57,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private static ControllerLogic controllerLogicObj;
     private UserStatistics actualStats;
     private final Set<UIStatistics> uisStatistic;
-    private static final String UNIT_NAME = "Level";
 
     private final FileManager fileManager;
     private final Set<UIMenu> uisMenu;
@@ -483,7 +482,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
 
                 final List<Pair<String, Integer>> temp = new ArrayList<>();
                 this.actualStats.getUnitsTopScore(diff).forEach((unitID, score) -> {
-                    temp.add(new Pair<>(UNIT_NAME + unitID, score));
+                    temp.add(new Pair<>(FileManagerImpl.getAllUnitName().get(unitID), score));
                 });
                 series.add(new Pair<>(diff.getName(), temp));
             }
@@ -551,7 +550,8 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 });
                 Collections.reverse(temp);
                 Platform.runLater(() -> this.uisStatistic
-                        .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp, UNIT_NAME + level)));
+                        .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp,
+                                FileManagerImpl.getAllUnitName().get(level))));
             } else {
                 LOG.warn("update linechart Wrong input LELEL EMPTY:");
                 this.showPopUp("", "Never Play this level", Duration.MEDIUM, NotificationType.INFO, null);
