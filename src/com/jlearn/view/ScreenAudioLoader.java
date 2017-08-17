@@ -1,4 +1,4 @@
-package com.jlearn.controller;
+package com.jlearn.view;
 
 import java.net.URISyntaxException;
 import java.util.HashMap;
@@ -9,7 +9,6 @@ import org.apache.log4j.Logger;
 import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.controller.serialize.FileManager;
 import com.jlearn.controller.serialize.FileManagerImpl;
-import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.enums.SoundFX;
 
@@ -19,28 +18,28 @@ import javafx.scene.media.AudioClip;
  * {@link ControllerEnvironment} for {@link FXEnvironment}.
  *
  */
-public final class ControllerEnvironmentImpl {
+public final class ScreenAudioLoader {
 
-    private static ControllerEnvironmentImpl controllerEnv;
+    private static ScreenAudioLoader controllerEnv;
     private final FileManager fileManager;
-    private static final Logger LOG = Logger.getLogger(ControllerEnvironmentImpl.class);
+    private static final Logger LOG = Logger.getLogger(ScreenAudioLoader.class);
     private final Map<FXMLScreens, AudioAgent> agents;
 
-    private ControllerEnvironmentImpl() {
+    private ScreenAudioLoader() {
         this.fileManager = FileManagerImpl.getInstance();
         this.agents = new HashMap<>();
     }
 
     /**
-     * Get the {@link ControllerEnvironmentImpl}.
+     * Get the {@link ScreenAudioLoader}.
      *
-     * @return The only instance of {@link ControllerEnvironmentImpl}
+     * @return The only instance of {@link ScreenAudioLoader}
      */
-    public static ControllerEnvironmentImpl getInstance() {
+    public static ScreenAudioLoader getInstance() {
 
-        synchronized (ControllerEnvironmentImpl.class) {
+        synchronized (ScreenAudioLoader.class) {
             if (controllerEnv == null) {
-                controllerEnv = new ControllerEnvironmentImpl();
+                controllerEnv = new ScreenAudioLoader();
             }
         }
         return controllerEnv;

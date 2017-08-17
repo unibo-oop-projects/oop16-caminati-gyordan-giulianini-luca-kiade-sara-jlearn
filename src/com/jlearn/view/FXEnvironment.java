@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
-import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
 import com.jlearn.controller.exercise.AudioAgent;
 import com.jlearn.controller.exercise.AudioAgentImpl;
@@ -43,7 +42,7 @@ public final class FXEnvironment extends Application {
     private boolean isMuted;
     private double volume = 1;
 
-    private final ControllerEnvironmentImpl audioLoader;
+    private final ScreenAudioLoader audioLoader;
     private final ScreenLoader loader;
     private final StackPane mainPane;
     private final Scene mainScene;
@@ -69,7 +68,7 @@ public final class FXEnvironment extends Application {
     private FXEnvironment() {
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
-        this.audioLoader = ControllerEnvironmentImpl.getInstance();
+        this.audioLoader = ScreenAudioLoader.getInstance();
         this.loader = ScreenLoader.getScreenLoader();
 
         this.fade = new FadeTransition();
