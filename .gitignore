@@ -1,6 +1,5 @@
 bin/
 doc/
-*.pdf
 *.DS_Store
 log/LogCritic.log
 /bin/
