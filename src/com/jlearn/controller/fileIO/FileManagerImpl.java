@@ -20,6 +20,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
 
@@ -173,6 +174,22 @@ public final class FileManagerImpl implements FileManager {
                     });
         }
         return nameList;
+    }
+
+    /**
+     * Get all {@link Unit} name.
+     *
+     * @return return {@link List} contains all {@link Unit} name.
+     * @throws URISyntaxException
+     */
+    public static List<String> getA3llUnitName() {
+        List<String> lista = new ArrayList<>();
+        final BufferedReader reader = new BufferedReader(
+                new InputStreamReader(FileManagerImpl.class.getResourceAsStream("/file/UnitName.txt")));
+
+        lista = reader.lines().collect(Collectors.toList());
+
+        return lista;
     }
 
     private static java.nio.file.Path getDefPath() {

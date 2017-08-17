@@ -116,7 +116,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
         this.initPopup();
         this.initGraphicTab();
         this.initScrollPane();
-        this.initCombos(FileManagerImpl.getNumberUnit());
+        this.initCombos(FileManagerImpl.getAllUnitName().size());
 
     }
 
