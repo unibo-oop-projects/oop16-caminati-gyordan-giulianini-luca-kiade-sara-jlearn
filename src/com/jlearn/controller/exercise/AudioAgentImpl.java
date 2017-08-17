@@ -1,5 +1,7 @@
 package com.jlearn.controller.exercise;
 
+import java.net.URISyntaxException;
+
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
@@ -24,13 +26,40 @@ public class AudioAgentImpl implements AudioAgent {
         LOG.debug("Create audio thread");
     }
 
+    /**
+     * The {@link AudioAgentImpl} constructor.
+     *
+     * @param filename
+     *            the {@link String} filename
+     */
+    public AudioAgentImpl(final String filename) {
+        LOG.setLevel(Level.OFF);
+        LOG.debug("Create audio thread");
+        try {
+            this.mediaPlayer = new MediaPlayer(new Media(this.getClass()
+                    .getResource(filename)
+                    .toURI()
+                    .toString()));
+        } catch (final URISyntaxException e) {
+            e.printStackTrace();
+        }
+        this.mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+    }
+
     @Override
     public void changeTrack(final String filename) {
         if (this.mediaPlayer != null) {
             this.stopPlayer();
         }
 
-        this.mediaPlayer = new MediaPlayer(new Media(filename));
+        try {
+            this.mediaPlayer = new MediaPlayer(new Media(this.getClass()
+                    .getResource(filename)
+                    .toURI()
+                    .toString()));
+        } catch (final URISyntaxException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

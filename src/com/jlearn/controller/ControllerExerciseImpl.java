@@ -47,23 +47,23 @@ import javafx.event.EventHandler;
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
 
     private final Set<UIExercise> uiExercise;
-    private final Set<UITheory>   uiTheory;
-    private final TimerAgentImpl  agentTimer;
-    private final AudioAgentImpl  agentAudioExercise;
+    private final Set<UITheory> uiTheory;
+    private final TimerAgentImpl agentTimer;
+    private final AudioAgentImpl agentAudioExercise;
 
-    private int                      actualUnit;
+    private int actualUnit;
     private final List<ExerciseType> exerciseSequence;
-    private static final String      COMPLETE_QUESTION_REGEX = ",";
-    private final FileManager        fileManager;
-    private Unit                     unit;
-    private final ControllerLogic    controllerLogic;
+    private static final String COMPLETE_QUESTION_REGEX = ",";
+    private final FileManager fileManager;
+    private Unit unit;
+    private final ControllerLogic controllerLogic;
 
     private UnitChecker checker;
 
     private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
 
     private static ControllerExercise controllerExObj;
-    private final ParserImpl          pars = new ParserImpl();
+    private final ParserImpl pars = new ParserImpl();
 
     /**
      * The constructor.
@@ -286,10 +286,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     private void initAudio(final int selectedIndex) throws URISyntaxException {
-        this.agentAudioExercise.changeTrack(this.getClass()
-                .getResource(this.fileManager.getPathAud(Integer.toString(selectedIndex)))
-                .toURI()
-                .toString());
+        this.agentAudioExercise.changeTrack(this.fileManager.getPathAud(Integer.toString(selectedIndex)));
 
     }
 

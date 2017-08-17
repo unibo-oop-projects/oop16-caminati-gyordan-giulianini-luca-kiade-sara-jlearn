@@ -8,6 +8,8 @@ import com.jfoenix.controls.JFXDialog;
 import com.jlearn.controller.ControllerEnvironment;
 import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
+import com.jlearn.controller.exercise.AudioAgent;
+import com.jlearn.controller.exercise.AudioAgentImpl;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
@@ -37,6 +39,7 @@ import javafx.util.Duration;
  *
  */
 public final class FXEnvironment extends Application {
+    private static final String AUDIO_PATH = "/audioFX/";
     private final ControllerEnvironment controller;
     private static FXEnvironment singleton;
     private boolean isMuted;
@@ -83,6 +86,11 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.EXERCISE_TAB);
         this.chargeSceneSheets(FXMLScreens.THEORY);
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
+
+        this.controller.addAgentSong(FXMLScreens.STATISTICS, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.controller.addAgentSong(FXMLScreens.EXERCISE, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.controller.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.controller.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
     }
 
     private void chargeSceneSheets(final FXMLScreens screen) {
@@ -206,6 +214,17 @@ public final class FXEnvironment extends Application {
         Platform.runLater(() -> this.translate.play());
     }
 
+    /**
+     * Get the {@link AudioAgent}.
+     *
+     * @param screen
+     *            the {@link FXMLScreens}
+     * @return the {@link AudioAgent}
+     */
+    public AudioAgent getAudioAgent(final FXMLScreens screen) {
+        return this.controller.getAgentsMap(screen);
+    }
+
     @Override
     public void start(final Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -251,6 +270,7 @@ public final class FXEnvironment extends Application {
         try {
             this.loader.loadScreen(screen, this.mainPane);
             this.show();
+            this.controller.startAndPauseOtherPlayers(screen);
         } catch (final IOException e) {
             System.out.println("Unable to display screen " + screen);
             e.printStackTrace();

@@ -255,7 +255,6 @@ public abstract class AbstractTheoryScreenController {
             this.playAudio(SoundFX.SWIPE);
         });
     }
-
     // ########################################### GETTERS AND ABSTRACT ###########################################
 
     /**
