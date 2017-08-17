@@ -195,7 +195,7 @@ public final class FXEnvironment extends Application {
     public void showNotificationPopup(final String title, final String message,
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) {
-        ViewUtilities.showNotificationPopup(title, message, secondsDuration, notiType, false, ev);
+        ViewUtilities.showNotificationPopup(title, message, secondsDuration, notiType, ev);
         this.playAudioFXClip(SoundFX.POP);
     }
 

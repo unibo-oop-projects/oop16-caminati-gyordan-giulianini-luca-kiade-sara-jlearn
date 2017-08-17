@@ -1,6 +1,5 @@
 package com.jlearn.view.voice_recognition;
 
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -8,6 +7,9 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.view.screens.MenuScreenController;
+import com.jlearn.view.utilities.ViewUtilities;
+import com.jlearn.view.utilities.enums.NotificationType;
+import com.jlearn.view.utilities.enums.NotificationType.Duration;
 import com.jlearn.view.utilities.enums.SoundFX;
 
 import edu.cmu.sphinx.api.Configuration;
@@ -36,23 +38,24 @@ public final class VoiceRecognition implements ESource<String> { // NOPMD //DEVO
     private VoiceRecognition() {
         this.observer = new HashSet<>();
         this.cmRootLogger.setLevel(java.util.logging.Level.OFF);
-        // Configuration
-        final Configuration configuration = new Configuration();
-        // Load model from the jar
-        configuration.setAcousticModelPath("resource:/edu/cmu/sphinx/models/en-us/en-us");
-        configuration.setDictionaryPath("resource:/edu/cmu/sphinx/models/en-us/cmudict-en-us.dict");
-        // Grammar
-        configuration.setGrammarPath("resource:/grammars");
-        configuration.setGrammarName("grammar");
-        configuration.setUseGrammar(true);
-
         try {
+            // Configuration
+            final Configuration configuration = new Configuration();
+            // Load model from the jar
+            configuration.setAcousticModelPath("resource:/edu/cmu/sphinx/models/en-us/en-us");
+            configuration.setDictionaryPath("resource:/edu/cmu/sphinx/models/en-us/cmudict-en-us.dict");
+            // Grammar
+            configuration.setGrammarPath("resource:/grammars");
+            configuration.setGrammarName("grammar");
+            configuration.setUseGrammar(true);
+
             this.recognizer = new LiveSpeechRecognizer(configuration);
-        } catch (final IOException ex) {
-            System.out.println("error");
+            this.recognizer.startRecognition(true);
+            this.startSpeechThread();
+        } catch (final Exception e) {
+            Platform.runLater(() -> ViewUtilities.showNotificationPopup("Error", "Error ON MIC", Duration.MEDIUM,
+                    NotificationType.ERROR, null));
         }
-        this.recognizer.startRecognition(true);
-        this.startSpeechThread();
     }
 
     /**

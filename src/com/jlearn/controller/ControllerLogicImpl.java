@@ -32,7 +32,6 @@ import com.jlearn.model.utilities.Levels;
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.ui.UIStatistics;
-import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
 
@@ -135,11 +134,11 @@ public final class ControllerLogicImpl implements ControllerLogic {
             this.actualStats.registerNewUnitCheckLogs(unitID, this.actualDiff, check.getUnitCheckLogs());
         }
 
-        ViewUtilities.showNotificationPopup("Your Score", "Score:" + check.getUnitTotalScore()
+        this.showPopUp("Your Score", "Score:" + check.getUnitTotalScore()
                 + System.lineSeparator() + "Correct:" + check.totalAnswersByResult(Result.RIGHT_ANSWER)
                 + " Null:" + check.totalAnswersByResult(Result.NULL_ANSWER)
                 + " Wrong:" + check.totalAnswersByResult(Result.WRONG_ANSWER), Duration.VERY_LONG,
-                NotificationType.SUCCESS, true, null);
+                NotificationType.SUCCESS, null);
         Platform.runLater(() -> this.uisStatistic
                 .forEach(
                         (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),

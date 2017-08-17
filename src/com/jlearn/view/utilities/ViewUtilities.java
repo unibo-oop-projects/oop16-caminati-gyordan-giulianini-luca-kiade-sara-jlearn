@@ -10,11 +10,9 @@ import com.jlearn.view.utilities.enums.IconDim;
 import com.jlearn.view.utilities.enums.NotificationType;
 
 import eu.hansolo.enzo.notification.Notification;
-import eu.hansolo.enzo.notification.Notification.Notifier;
 import eu.hansolo.enzo.notification.NotificationEvent;
 import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
-import javafx.geometry.Pos;
 import javafx.scene.CacheHint;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -129,20 +127,15 @@ public final class ViewUtilities {
      *            {@link Notification}
      * @param notiType
      *            the {@link NotificationType} of the {@link Notification}
-     * @param showCenter
-     *            condition for showing on center
      * @param ev
      *            the {@link EventHandler} ev, lalmba
      */
     public static void showNotificationPopup(final String title, final String message,
-            final NotificationType.Duration secondsDuration, final NotificationType notiType, final boolean showCenter,
+            final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) { // _____________________________PATTERN STRATEGY
 
         final Notification notification = new Notification(title, message);
         final Notification.Notifier no = Notification.Notifier.INSTANCE;
-        if (showCenter) {
-            Notifier.setPopupLocation(null, Pos.CENTER);
-        }
 
         no.setOnNotificationPressed(ev);
         no.setPopupLifetime(Duration.seconds(secondsDuration.getValue()));
