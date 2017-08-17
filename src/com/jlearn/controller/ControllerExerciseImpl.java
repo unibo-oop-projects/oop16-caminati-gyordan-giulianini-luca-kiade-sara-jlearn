@@ -17,8 +17,8 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.checker.ControllerInputCheck;
 import com.jlearn.controller.checker.ControllerInputCheckImpl;
-import com.jlearn.controller.fileIO.FileManager;
-import com.jlearn.controller.fileIO.FileManagerImpl;
+import com.jlearn.controller.fileio.FileManager;
+import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.controller.parser.Parser;
 import com.jlearn.controller.parser.ParserImpl;
 import com.jlearn.controller.sound.ControllerSoudImpl;
@@ -293,7 +293,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     public boolean moduleSelected(final int selectedIndex) {
 
         if (this.controllerLogic.checkUser()) {
-            if (this.controllerLogic.getUnitReachd(this.controllerLogic.getActualDiff()) >= selectedIndex) {
+            if (this.controllerLogic.getUnitReached(this.controllerLogic.getActualDiff()) >= selectedIndex) {
 
                 final Map<ExerciseType, List<String>> mapViewDom = new HashMap<>();
 

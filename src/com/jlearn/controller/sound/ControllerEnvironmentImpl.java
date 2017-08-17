@@ -2,8 +2,8 @@ package com.jlearn.controller.sound;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.fileIO.FileManager;
-import com.jlearn.controller.fileIO.FileManagerImpl;
+import com.jlearn.controller.fileio.FileManager;
+import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.utilities.enums.SoundFX;
 

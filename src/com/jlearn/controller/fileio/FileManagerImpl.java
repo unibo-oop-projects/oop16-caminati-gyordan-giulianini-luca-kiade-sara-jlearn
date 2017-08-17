@@ -1,4 +1,4 @@
-package com.jlearn.controller.fileIO;
+package com.jlearn.controller.fileio;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -140,7 +140,7 @@ public final class FileManagerImpl implements FileManager {
      * @return return {@link List} contains all {@link Unit} name.
      * @throws URISyntaxException
      */
-    public static List<String> getAllUnitName() {
+    public static List<String> getAll4UnitName() {
         final List<String> nameList = new ArrayList<>();
         File[] fileContentList1 = null;
 
@@ -182,14 +182,15 @@ public final class FileManagerImpl implements FileManager {
      * @return return {@link List} contains all {@link Unit} name.
      * @throws URISyntaxException
      */
-    public static List<String> getA3llUnitName() {
-        List<String> lista = new ArrayList<>();
-        final BufferedReader reader = new BufferedReader(
-                new InputStreamReader(FileManagerImpl.class.getResourceAsStream("/file/UnitName.txt")));
+    public static List<String> getAllUnitName() {
 
-        lista = reader.lines().collect(Collectors.toList());
-
-        return lista;
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(FileManagerImpl.class.getResourceAsStream("/file/UnitName.txt")))) {
+            return reader.lines().collect(Collectors.toList());
+        } catch (final IOException e) {
+            LOG.error("Error to acces in jar : ", e);
+        }
+        return null;
     }
 
     private static java.nio.file.Path getDefPath() {
@@ -234,22 +235,17 @@ public final class FileManagerImpl implements FileManager {
      *
      * @return the number of units
      */
-    public static int getNumberUnit() {
-
-        File[] fileContentList = null;
-        try {
-            fileContentList = new File(
-                    FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()).listFiles();
-        } catch (final URISyntaxException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        return fileContentList != null ? (int) Arrays.asList(fileContentList)
-                .stream()
-                .filter(path -> path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
-                .count() : 0;
-
-    }
+    /*
+     * public static int getNumberUnit() {
+     *
+     * File[] fileContentList = null; try { fileContentList = new File(
+     * FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()).listFiles(); } catch
+     * (final URISyntaxException e) { // TODO Auto-generated catch block e.printStackTrace(); } return fileContentList
+     * != null ? (int) Arrays.asList(fileContentList) .stream() .filter(path ->
+     * path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName())) .count() : 0;
+     *
+     * }
+     */
 
     private static String getPathStats(final String nickname) {
         return getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname

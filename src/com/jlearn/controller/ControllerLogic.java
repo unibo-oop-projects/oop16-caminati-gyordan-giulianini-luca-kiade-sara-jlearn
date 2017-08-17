@@ -73,7 +73,7 @@ public interface ControllerLogic {
      *            the {@link Levels} of difficult .
      * @return the index reached.
      */
-    int getUnitReachd(Levels diff);
+    int getUnitReached(Levels diff);
 
     /**
      *

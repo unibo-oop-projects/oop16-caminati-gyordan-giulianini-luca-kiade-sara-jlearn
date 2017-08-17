@@ -17,7 +17,7 @@ import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
-import com.jlearn.controller.fileIO.FileManagerImpl;
+import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;

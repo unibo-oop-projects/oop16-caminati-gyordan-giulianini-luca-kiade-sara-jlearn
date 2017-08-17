@@ -18,11 +18,11 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.checker.ControllerInputCheck;
 import com.jlearn.controller.checker.ControllerInputCheckImpl;
-import com.jlearn.controller.fileIO.ControllerFileName;
-import com.jlearn.controller.fileIO.ControllerFolderPaths;
-import com.jlearn.controller.fileIO.ControllerIOObjectImpl;
-import com.jlearn.controller.fileIO.ControllertIOOobject;
-import com.jlearn.controller.fileIO.FileManagerImpl;
+import com.jlearn.controller.fileio.ControllerFileName;
+import com.jlearn.controller.fileio.ControllerFolderPaths;
+import com.jlearn.controller.fileio.ControllerIOObjectImpl;
+import com.jlearn.controller.fileio.ControllertIOOobject;
+import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.Checker.Result;
 import com.jlearn.model.checker.UnitChecker;
@@ -197,7 +197,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public int getUnitReachd(final Levels diff) {
+    public int getUnitReached(final Levels diff) {
         if (this.checkUser()) {
             return this.actualUser.getReachedUnitID(diff);
         } else {

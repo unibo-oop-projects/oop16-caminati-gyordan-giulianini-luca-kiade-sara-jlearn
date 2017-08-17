@@ -1,4 +1,4 @@
-package com.jlearn.controller.fileIO;
+package com.jlearn.controller.fileio;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;

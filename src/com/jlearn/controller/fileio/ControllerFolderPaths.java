@@ -1,4 +1,4 @@
-package com.jlearn.controller.fileIO;
+package com.jlearn.controller.fileio;
 
 import com.jlearn.view.utilities.enums.ExerciseType;
 
