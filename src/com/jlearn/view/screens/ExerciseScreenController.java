@@ -43,17 +43,17 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXButton               doneButton;
+    private JFXButton doneButton;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXRadioButton          radioButtonDrawer;
+    private JFXRadioButton radioButtonDrawer;
     @FXML
-    private Lcd                     timer;
+    private Lcd timer;
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment             environment;
-    private final ControllerExercise        controller;
+    private final FXEnvironment environment;
+    private final ControllerExercise controller;
     private static ExerciseScreenController singleton;
 
     /**
@@ -201,6 +201,11 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     @Override
     public void playAudio(final SoundFX sound) {
         this.environment.playAudioFXClip(sound);
+    }
+
+    @Override
+    protected void notifyBack() {
+        this.controller.notifyBack();
     }
 
 }
