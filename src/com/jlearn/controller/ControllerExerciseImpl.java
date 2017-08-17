@@ -49,24 +49,22 @@ import javafx.event.EventHandler;
  * Exercises controller,controls timer and other features.
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
-    private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final FileManager filemanager;
-    private int actualUnit;
-    private final List<ExerciseType> exerciseSequence;
+    private final Set<UIExercise>      uiExercise;
+    private final Set<UITheory>        uiTheory;
+    private final FileManager          filemanager;
+    private int                        actualUnit;
+    private final List<ExerciseType>   exerciseSequence;
     private final ControllerInputCheck controllerInpCheckIn;
-    private Unit unit;
-    private final ControllerLogic controllerLogic;
-    private final ControllerTimer controllerTimer;
-
-    private final ControllerSound controllerSound;
-    private UnitChecker checker;
-
-    private final ParserImpl pars = new ParserImpl();
-    private static final String COMPLETE_QUESTION_REGEX = ",";
-    private static final String AUDIO_THREAD_NAME = "AudioThread";
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
-    private static ControllerExercise controllerExObj;
+    private Unit                       unit;
+    private final ControllerLogic      controllerLogic;
+    private final ControllerTimer      controllerTimer;
+    private final ControllerSound      controllerSound;
+    private UnitChecker                checker;
+    private final ParserImpl           pars                    = new ParserImpl();
+    private static final String        COMPLETE_QUESTION_REGEX = ",";
+    private static final String        AUDIO_THREAD_NAME       = "AudioThread";
+    private static final Logger        LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
+    private static ControllerExercise  controllerExObj;
 
     /**
      *
@@ -373,7 +371,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                 .forEach(t -> {
                     switch (level) {
                     case 1:
-                        t.showPdf("https://drive.google.com/file/d/0B90uDSLdz6TgZmlfT2ZZVFA2dFk/preview");
+                        t.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentSimple.pdf");
                         break;
                     case 2:
                         t.showPdf("https://drive.google.com/file/d/0B90uDSLdz6TgZmlfT2ZZVFA2dFk/preview");

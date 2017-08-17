@@ -47,19 +47,16 @@ import javafx.scene.image.Image;
  * Class that manages all the logic of the application.
  */
 public final class ControllerLogicImpl implements ControllerLogic {
-    private Levels actualDiff;
-    private UserStatistics actualStats;
-
+    private Levels                     actualDiff;
+    private UserStatistics             actualStats;
     private final ControllertIOOobject controllerIO;
-    private final Set<UIStatistics> uisStatistic;
+    private final Set<UIStatistics>    uisStatistic;
     private final ControllerInputCheck controllerInpCheckIn;
-    private final Set<UIMenu> uisMenu;
-    // private final AudioAgent aud;
-    private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image im;
-
-    private User actualUser;
-    private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
+    private final Set<UIMenu>          uisMenu;
+    private final User                 defaultUser = new UserImpl("", "", "", 0, "", "");
+    private Image                      im;
+    private User                       actualUser;
+    private static final Logger        LOG         = Logger.getLogger(ControllerLogicImpl.class);
 
     private static ControllerLogic controllerLogicObj;
 
@@ -87,7 +84,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         FileManagerImpl.constructDirApp();
         this.actualUser = null;
         this.actualDiff = Levels.EASY;
-        // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
         this.controllerIO = ControllerIOObjectImpl.getInstance(this.uisStatistic);
@@ -374,7 +370,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 final List<Pair<String, Integer>> temp = new ArrayList<>();
 
                 this.actualStats.getUnitRates(level, Levels.values()[modality]).forEach((type, score) -> {
-                    temp.add(new Pair<>(type.getName(), score));
+                    temp.add(new Pair<>(type.getName() + " :" + score, score));
                 });
 
                 Platform.runLater(
