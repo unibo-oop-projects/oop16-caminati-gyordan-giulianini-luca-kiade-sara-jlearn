@@ -6,8 +6,8 @@ import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
 import com.jlearn.controller.Main;
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.AudioAgentImpl;
+import com.jlearn.controller.sound.AudioAgent;
+import com.jlearn.controller.sound.AudioAgentImpl;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;

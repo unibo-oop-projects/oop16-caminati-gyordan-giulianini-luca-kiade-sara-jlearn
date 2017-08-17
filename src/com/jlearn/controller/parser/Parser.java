@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.parser;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,15 +14,6 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 public interface Parser extends Iterator<Pair<ExerciseType, List<Pair<String, List<String>>>>> {
 
     /**
-     *
-     * @param selectedIndex
-     *            index of the selected exercise.
-     * @throws IOException
-     *             can't Access find or read csv file.
-     */
-    void inizializeParser(int selectedIndex) throws IOException;
-
-    /**
      * @return List<ExerciseType> return the list of {@link ExerciseType} for the order.
      */
     List<ExerciseType> exerciseSequence();
@@ -35,14 +26,23 @@ public interface Parser extends Iterator<Pair<ExerciseType, List<Pair<String, Li
     List<List<String>> getMultiExRisp();
 
     /**
-     * Reset the Iterator to the starting index whit the same data.
-     */
-    void resetParserIterator();
-
-    /**
      *
      * @return The name of the unit read.
      */
     String getUnitName();
+
+    /**
+     *
+     * @param selectedIndex
+     *            index of the selected exercise.
+     * @throws IOException
+     *             can't Access find or read csv file.
+     */
+    void inizializeParser(int selectedIndex) throws IOException;
+
+    /**
+     * Reset the Iterator to the starting index whit the same data.
+     */
+    void resetParserIterator();
 
 }

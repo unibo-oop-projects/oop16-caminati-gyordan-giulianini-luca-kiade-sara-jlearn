@@ -1,7 +1,7 @@
 package com.jlearn.controller;
 
-import com.jlearn.controller.exercise.TimerAgentImpl;
-import com.jlearn.controller.exercise.TimerEventImpl;
+import com.jlearn.controller.timer.TimerAgentImpl;
+import com.jlearn.controller.timer.TimerEventImpl;
 
 /**
  * Pattern Observer for the {@link TimerAgentImpl}.

@@ -10,7 +10,7 @@ import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXRadioButton;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.ControllerExerciseImpl;
-import com.jlearn.controller.exercise.TimerEventImpl;
+import com.jlearn.controller.timer.TimerEventImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.screens.abstracts.AbstractExerciseScreenController;
 import com.jlearn.view.utilities.ExerciseListViewOperations;
@@ -43,17 +43,17 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXButton doneButton;
+    private JFXButton               doneButton;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXRadioButton radioButtonDrawer;
+    private JFXRadioButton          radioButtonDrawer;
     @FXML
-    private Lcd timer;
+    private Lcd                     timer;
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment environment;
-    private final ControllerExercise controller;
+    private final FXEnvironment             environment;
+    private final ControllerExercise        controller;
     private static ExerciseScreenController singleton;
 
     /**

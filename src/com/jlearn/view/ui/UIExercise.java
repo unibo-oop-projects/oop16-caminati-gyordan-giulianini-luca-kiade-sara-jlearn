@@ -1,7 +1,7 @@
 package com.jlearn.view.ui;
 
 import com.jfoenix.controls.JFXListView;
-import com.jlearn.controller.exercise.TimerEventImpl;
+import com.jlearn.controller.timer.TimerEventImpl;
 import com.jlearn.view.screens.ExerciseScreenController;
 import com.jlearn.view.utilities.QuestionToView;
 import com.jlearn.view.utilities.ViewUtilities;

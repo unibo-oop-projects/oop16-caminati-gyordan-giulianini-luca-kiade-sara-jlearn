@@ -6,9 +6,9 @@ import java.util.Map;
 
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.serialize.FileManager;
-import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.fileio.FileManager;
+import com.jlearn.controller.fileio.FileManagerImpl;
+import com.jlearn.controller.sound.AudioAgent;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.enums.SoundFX;
 

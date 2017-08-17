@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.timer;
 
 /**
  * Represent a single event, contains the seconds of {@link SimpleTimerImpl}.

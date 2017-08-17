@@ -17,7 +17,7 @@ import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.effects.JFXDepthManager;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
-import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.view.FXEnvironment;
 import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.factories.ListViewFactory;
@@ -64,35 +64,35 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ################################################ FXML VAR ###############################################
 
     @FXML
-    private BorderPane toolbarBorder, mainBorderPanel;
+    private BorderPane              toolbarBorder, mainBorderPanel;
     @FXML
-    private JFXButton menuButton, doneButton;
+    private JFXButton               menuButton, doneButton;
     @FXML
-    private JFXTabPane tabPane;
+    private JFXTabPane              tabPane;
     @FXML
-    private JFXHamburger hamburgerMenu;
+    private JFXHamburger            hamburgerMenu;
     @FXML
-    private JFXRadioButton radioButtonDrawer;
+    private JFXRadioButton          radioButtonDrawer;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXScrollPane scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
+    private JFXScrollPane           scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
 
     // ################################################ DRAWER VAR ###############################################
     @FXML
-    private JFXDrawer drawerLevels; // DRAWER FOR LEVELS
+    private JFXDrawer                drawerLevels;                        // DRAWER FOR LEVELS
     private final JFXListView<Label> drawerListView = new JFXListView<>();
 
     // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ################################################ POPUP VAR ###############################################
-    private final JFXPopup popup = new JFXPopup();
+    private final JFXPopup           popup        = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
-    private int listViewSize;
+    private int                 listViewSize;
 
     /**
      * The constructor of the controller.

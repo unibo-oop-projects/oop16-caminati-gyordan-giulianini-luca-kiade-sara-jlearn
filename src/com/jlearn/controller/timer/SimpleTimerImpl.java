@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.timer;
 
 import java.util.Set;
 
@@ -38,12 +38,6 @@ public class SimpleTimerImpl implements SimpleTimer {
         }
     }
 
-    @Override
-    public void reset() {
-        this.num = this.startNum;
-        this.notifyChange(new TimerEventImpl(this.num));
-    }
-
     private void notifyChange(final TimerEventImpl ev) {
         this.controller.forEach((e) -> e.timerChanged(ev));
     }
@@ -52,6 +46,12 @@ public class SimpleTimerImpl implements SimpleTimer {
     public int remainingTime() {
 
         return this.num;
+    }
+
+    @Override
+    public void reset() {
+        this.num = this.startNum;
+        this.notifyChange(new TimerEventImpl(this.num));
     }
 
 }

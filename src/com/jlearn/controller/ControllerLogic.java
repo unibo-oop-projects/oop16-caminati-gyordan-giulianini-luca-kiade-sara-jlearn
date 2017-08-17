@@ -18,57 +18,6 @@ import javafx.scene.chart.PieChart;
  */
 public interface ControllerLogic {
     /**
-     * Attache the {@link UIStatistics}.
-     *
-     * @param observedUI
-     *            the {@link UIStatistics} to change.
-     */
-    void attacheStatisticsUI(UIStatistics observedUI);
-
-    /**
-     * Return the last {@link Unit} index reached
-     *
-     * in one {@link Levels}.
-     *
-     * @param diff
-     *            the {@link Levels} of difficult .
-     * @return the index reached.
-     */
-    int getUnitReachd(Levels diff);
-
-    /**
-     * This method return if {@link User} is selected.
-     *
-     * @return return true if one {@link User} is selected, return 0 if no one user is selected.
-     */
-    boolean checkUser();
-
-    /**
-     *
-     * @param check
-     *            the {@link UnitChecker}.
-     *
-     * @param unitID
-     *            the {@link Unit} represent unit.
-     * @return
-     *
-     *
-     */
-    void updateStats(int unitID, UnitChecker check);
-
-    /**
-     * Return the actual difficult.
-     *
-     * @return the actual selected difficult {@link Levels}.
-     */
-    Levels getActualDiff();
-
-    /**
-     * Save the actual user Stats.
-     */
-    void saveChanges();
-
-    /**
      * Attache the {@link UIMenu}.
      *
      * @param observedUI
@@ -77,17 +26,19 @@ public interface ControllerLogic {
     void attacheMenuUI(UIMenu observedUI);
 
     /**
-     * Get photo from {@link Webcam}.
+     * Attache the {@link UIStatistics}.
+     *
+     * @param observedUI
+     *            the {@link UIStatistics} to change.
      */
-    void webCamPhoto();
+    void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
-     * Sign {@link User}.
+     * This method return if {@link User} is selected.
      *
-     * @param user
-     *            the {@link User}.
+     * @return return true if one {@link User} is selected, return 0 if no one user is selected.
      */
-    void signUser(User user);
+    boolean checkUser();
 
     /**
      *
@@ -99,14 +50,6 @@ public interface ControllerLogic {
     void choosenUser(String nickname);
 
     /**
-     *
-     * @param path
-     *            the {@link User} folder.
-     *
-     */
-    void readAllUser(String path);
-
-    /**
      * Delete the selected {@link User}.
      *
      * @param string
@@ -115,14 +58,59 @@ public interface ControllerLogic {
     void deletePlayer(String string);
 
     /**
-     * Give the BufferedReader of the User file.
+     * Return the actual difficult.
      *
-     *
-     * @param nickname
-     *            the name of the user to read.
-     * @return {@link User}, return {@link <code>null</code>} if IO error occur.
+     * @return the actual selected difficult {@link Levels}.
      */
-    User readUserFile(String nickname);
+    Levels getActualDiff();
+
+    /**
+     * Return the last {@link Unit} index reached
+     *
+     * in one {@link Levels}.
+     *
+     * @param diff
+     *            the {@link Levels} of difficult .
+     * @return the index reached.
+     */
+    int getUnitReached(Levels diff);
+
+    /**
+     *
+     * @param path
+     *            the {@link User} folder.
+     *
+     */
+    void readAllUser(String path);
+
+    /**
+     * Save the actual user Stats.
+     */
+    void saveChanges();
+
+    /**
+     * Set the Modality.
+     *
+     * @param selectedIndex
+     *            the index. -1 if no selection
+     */
+    void setMode(int selectedIndex);
+
+    /**
+     * Sign {@link User}.
+     *
+     * @param user
+     *            the {@link User}.
+     */
+    void signUser(User user);
+
+    /**
+     * Update the {@link LineChart}.
+     *
+     * @param selectedIndex
+     *            the level
+     */
+    void updateLineChart(int selectedIndex);
 
     /**
      * Update the Stats for the Easy Medium Hard mode. Graphic 1.
@@ -140,19 +128,21 @@ public interface ControllerLogic {
     void updatePieChart(int level, int modality);
 
     /**
-     * Update the {@link LineChart}.
      *
-     * @param selectedIndex
-     *            the level
+     * @param check
+     *            the {@link UnitChecker}.
+     *
+     * @param unitID
+     *            the {@link Unit} represent unit.
+     * @return
+     *
+     *
      */
-    void updateLineChart(int selectedIndex);
+    void updateStats(int unitID, UnitChecker check);
 
     /**
-     * Set the Modality.
-     *
-     * @param selectedIndex
-     *            the index. -1 if no selection
+     * Get photo from {@link Webcam}.
      */
-    void setMode(int selectedIndex);
+    void webCamPhoto();
 
 }

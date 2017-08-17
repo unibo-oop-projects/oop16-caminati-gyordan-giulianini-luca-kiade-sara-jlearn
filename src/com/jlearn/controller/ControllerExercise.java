@@ -4,8 +4,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import com.jlearn.controller.exercise.AudioAgent;
-import com.jlearn.controller.exercise.TimerAgentImpl;
+import com.jlearn.controller.sound.AudioAgent;
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.view.ui.UIExercise;
@@ -26,13 +25,6 @@ public interface ControllerExercise {
     void attacheExerciseUI(UIExercise observedUI);
 
     /**
-     * Return all position of the wrong answer.
-     *
-     * @return the position of wrong answer.
-     */
-    List<List<Integer>> getWrongAnswerPosition();
-
-    /**
      * Attache the Theory UI.
      *
      * @param observedUI
@@ -41,62 +33,11 @@ public interface ControllerExercise {
     void attacheTheoryUI(UITheory observedUI);
 
     /**
-     * Pause the {@link TimerAgentImpl}.
-     */
-    void pauseTimer();
-
-    /**
      * Give the actual {@link Unit} ID.
      *
      * @return the actual {@link Unit} ID.
      */
     int getActualUnitId();
-
-    /**
-     * Resume the {@link TimerAgentImpl}.
-     */
-    void resumeTimer();
-
-    /**
-     * Start {@link TimerAgentImpl} and initialize it.
-     *
-     */
-    void startTimer();
-
-    /**
-     * Reset the second in {@link TimerAgentImpl}.
-     */
-    void resetTimer();
-
-    /**
-     * The module number is selected.
-     *
-     * @param selectedIndex
-     *            the index of the csv {@link File} for the {@link Exercise}.
-     * @return true if is possible select module.
-     */
-    boolean moduleSelected(int selectedIndex);
-
-    /**
-     * Stop playing audio {@link ExerciseType} audio.
-     *
-     * @return true {@link AudioAgent} can be stopped.
-     */
-    Boolean stopAudioExercise();
-
-    /**
-     * Pause playing {@link ExerciseType} audio.
-     *
-     * @return true {@link AudioAgent} can be paused.
-     */
-    Boolean pauseAudioExercise();
-
-    /**
-     * Play {@link ExerciseType} audio.
-     *
-     * @return true {@link AudioAgent} can be played.
-     */
-    Boolean playAudioExercise();
 
     /**
      * Get the answers of the from view.
@@ -115,4 +56,34 @@ public interface ControllerExercise {
      *
      */
     void loadPdf(int level);
+
+    /**
+     * The module number is selected.
+     *
+     * @param selectedIndex
+     *            the index of the csv {@link File} for the {@link Exercise}.
+     * @return true if is possible select module.
+     */
+    boolean moduleSelected(int selectedIndex);
+
+    /**
+     * Pause playing {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be paused.
+     */
+    Boolean pauseAudioExercise();
+
+    /**
+     * Play {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be played.
+     */
+    Boolean playAudioExercise();
+
+    /**
+     * Stop playing audio {@link ExerciseType} audio.
+     *
+     * @return true {@link AudioAgent} can be stopped.
+     */
+    Boolean stopAudioExercise();
 }

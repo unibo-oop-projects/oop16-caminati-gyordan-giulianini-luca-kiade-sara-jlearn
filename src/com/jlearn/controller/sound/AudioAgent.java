@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.sound;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;

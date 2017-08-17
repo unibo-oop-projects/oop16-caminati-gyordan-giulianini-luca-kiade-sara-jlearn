@@ -1,4 +1,4 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.timer;
 
 import com.jlearn.controller.UpdatableUi;
 
@@ -21,7 +21,12 @@ public interface TimerAgent {
      * @param sec
      *            the new start timer.
      */
-    void changeStartTime(int sec);
+    void setStartTime(int sec);
+
+    /**
+     * @return the {@link SimpleTimer} remaining Time.
+     */
+    int getTimerRemainingTime();
 
     /**
      * Stop {@link TimerAgentImpl}.
@@ -34,18 +39,13 @@ public interface TimerAgent {
     void pauseTimer();
 
     /**
-     * Resume the {@link TimerAgentImpl}.
-     */
-    void resumeTimer();
-
-    /**
      * Reset the {@link SimpleTimerImpl}.
      */
     void resetTimer();
 
     /**
-     * @return the {@link SimpleTimer} remaining Time.
+     * Resume the {@link TimerAgentImpl}.
      */
-    int getTimerRemainingTime();
+    void resumeTimer();
 
 }

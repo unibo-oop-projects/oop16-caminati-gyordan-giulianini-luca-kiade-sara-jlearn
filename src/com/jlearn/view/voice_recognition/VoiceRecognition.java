@@ -53,7 +53,7 @@ public final class VoiceRecognition implements ESource<String> { // NOPMD //DEVO
             this.recognizer.startRecognition(true);
             this.startSpeechThread();
         } catch (final Exception e) {
-            Platform.runLater(() -> ViewUtilities.showNotificationPopup("Error", "Error ON MIC", Duration.MEDIUM,
+            Platform.runLater(() -> ViewUtilities.showNotificationPopup("Error: MIC", "No mic found", Duration.MEDIUM,
                     NotificationType.ERROR, null));
         }
     }

@@ -1,6 +1,8 @@
-package com.jlearn.controller.exercise;
+package com.jlearn.controller.parser;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,8 +13,10 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.serialize.FileManager;
-import com.jlearn.controller.serialize.FileManagerImpl;
+import com.jlearn.controller.fileio.ControllerFileName;
+import com.jlearn.controller.fileio.ControllerFolderPaths;
+import com.jlearn.controller.fileio.FileManager;
+import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
@@ -26,14 +30,13 @@ public class ParserImpl implements Parser {
     private static final char                                                WORD_REGEX            = '#';
     private static final String                                              EXERCISE_DELIMITER    = "----";
     private static final String                                              EXERCISE_DELIMITER_RE = "-";
-    private static final String                                              UNIT_NAME_IDENTIFIER  = "``";
+    private static final Logger                                              LOG                   = Logger
+            .getLogger(ParserImpl.class);
     private int                                                              index;
     private String                                                           unitName;
     private final List<List<String>>                                         listaCombo;
     private final List<Pair<ExerciseType, List<Pair<String, List<String>>>>> lisModule;
     private final FileManager                                                fileManager;
-    private static final Logger                                              LOG                   = Logger
-            .getLogger(ParserImpl.class);
 
     /**
      * Initialize the parser.
@@ -50,6 +53,28 @@ public class ParserImpl implements Parser {
         this.lisModule.clear();
         this.listaCombo.clear();
         this.unitName = "";
+    }
+
+    @Override
+    public List<ExerciseType> exerciseSequence() {
+        return this.lisModule.isEmpty() ? new ArrayList<>()
+                : this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
+    }
+
+    @Override
+
+    public List<List<String>> getMultiExRisp() {
+        return new ArrayList<>(this.listaCombo);
+    }
+
+    @Override
+    public String getUnitName() {
+        return this.unitName;
+    }
+
+    @Override
+    public boolean hasNext() {
+        return this.lisModule.isEmpty() ? false : this.index < (ExerciseType.values().length);
     }
 
     @Override
@@ -101,12 +126,6 @@ public class ParserImpl implements Parser {
                         } else if (field.contains(ANSWER_REGEX)) {
                             listaRisp.add(field.replace(ANSWER_REGEX, "")
                                     .trim());
-                        } else if (field.contains(UNIT_NAME_IDENTIFIER)) {
-                            if (this.unitName.isEmpty()) {
-                                this.unitName = field.replace(UNIT_NAME_IDENTIFIER, "").trim();
-                            } else {
-                                LOG.warn("The name of unit is set 2 time!");
-                            }
                         } else {
                             listaRispPoss.add(field.trim());
                         }
@@ -115,18 +134,19 @@ public class ParserImpl implements Parser {
                 }
 
             }
+
         }
 
-    }
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                        FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
+                                + ControllerFileName.UNIT_NAME_F.getName()
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName())))) {
+            this.unitName = reader.lines().collect(Collectors.toList()).get(selectedIndex);
+        } catch (final IOException e) {
+            LOG.error("Error to acces in jar : ", e);
+        }
 
-    @Override
-    public void resetParserIterator() {
-        this.index = 0;
-    }
-
-    @Override
-    public boolean hasNext() {
-        return this.lisModule.isEmpty() ? false : this.index < (ExerciseType.values().length);
     }
 
     @Override
@@ -144,20 +164,8 @@ public class ParserImpl implements Parser {
     }
 
     @Override
-
-    public List<List<String>> getMultiExRisp() {
-        return new ArrayList<>(this.listaCombo);
-    }
-
-    @Override
-    public List<ExerciseType> exerciseSequence() {
-        return this.lisModule.isEmpty() ? new ArrayList<>()
-                : this.lisModule.stream().map(pair -> pair.getX()).collect(Collectors.toList());
-    }
-
-    @Override
-    public String getUnitName() {
-        return this.unitName;
+    public void resetParserIterator() {
+        this.index = 0;
     }
 
 }
