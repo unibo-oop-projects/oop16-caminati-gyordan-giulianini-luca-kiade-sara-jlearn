@@ -138,8 +138,8 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
     }
 
     @Override
-    protected void stopAudioExercise() {
-        if (this.controller.stopAudioExercise()) {
+    protected void pauseAudioExercise() {
+        if (this.controller.pauseAudioExercise()) {
             this.environment.showNotificationPopup("STOP", "Audio stopped", Duration.MEDIUM, NotificationType.WARNING,
                     null);
         }

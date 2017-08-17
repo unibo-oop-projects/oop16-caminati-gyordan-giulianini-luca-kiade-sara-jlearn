@@ -109,7 +109,7 @@ public final class ScreenAudioLoader {
             agent.stopPlayer();
             agent.startPlayer();
         }
-        agent.setVolume(this.volume);
+        // agent.setVolume(this.volume);
         agent.startPlayer();
         this.agents.entrySet()
                 .stream()
@@ -205,6 +205,6 @@ public final class ScreenAudioLoader {
         this.volume = volume;
         this.agents.entrySet()
                 .stream()
-                .forEach(t -> t.getValue().setVolume(volume - DELTA_VOLUME));
+                .forEach(t -> t.getValue().setVolume(this.volume - DELTA_VOLUME));
     }
 }
