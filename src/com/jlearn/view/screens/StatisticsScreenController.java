@@ -245,7 +245,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
     @Override
     public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
+        this.environment.playAudioFXClip(sound);
     }
 
     // ###################################################___PERSON___################################################à
@@ -330,7 +330,7 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
 
         @Override
         public void playAudio(final SoundFX sound) {
-            this.environment.playAudioFX(sound);
+            this.environment.playAudioFXClip(sound);
         }
     }
 }

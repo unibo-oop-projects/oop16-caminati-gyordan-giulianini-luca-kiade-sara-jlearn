@@ -39,8 +39,6 @@ import javafx.util.Duration;
 public final class FXEnvironment extends Application {
     private static final String AUDIO_PATH = "/audioFX/";
     private static FXEnvironment singleton;
-    private boolean isMuted;
-    private double volume = 1;
 
     private final ScreenAudioLoader audioLoader;
     private final ScreenLoader loader;
@@ -85,9 +83,11 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.THEORY);
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
 
-        this.audioLoader.addAgentSong(FXMLScreens.STATISTICS, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
-        this.audioLoader.addAgentSong(FXMLScreens.EXERCISE, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
-        this.audioLoader.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.STATISTICS,
+                new AudioAgentImpl(AUDIO_PATH + SoundFX.STATISTICS.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.EXERCISE,
+                new AudioAgentImpl(AUDIO_PATH + SoundFX.EXERCISE.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.THEORY.getPath()));
         this.audioLoader.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
     }
 
@@ -116,17 +116,26 @@ public final class FXEnvironment extends Application {
      * @param sound
      *            the {@link SoundFX}
      */
-    public void playAudioFX(final SoundFX sound) {
-        if (!this.isMuted) {
-            this.audioLoader.playAudio(sound, this.volume);
-        }
+    public void playAudioFXClip(final SoundFX sound) {
+        this.audioLoader.playLowLatencyAudio(sound);
+    }
+
+    /**
+     * Get the {@link AudioAgent}.
+     *
+     * @param screen
+     *            the {@link FXMLScreens}
+     * @return the {@link AudioAgent}
+     */
+    public AudioAgent getAudioAgent(final FXMLScreens screen) {
+        return this.audioLoader.getAgent(screen);
     }
 
     /**
      * Mute/Unmute the audio.
      */
     public void muteAudio() {
-        this.isMuted = !this.isMuted;
+        this.audioLoader.muteAll();
     }
 
     /**
@@ -136,7 +145,7 @@ public final class FXEnvironment extends Application {
      *            the double volume
      */
     public void setAudioVolume(final double volume) {
-        this.volume = volume;
+        this.audioLoader.setVolume(volume);
     }
 
     private void setDrag() {
@@ -165,7 +174,7 @@ public final class FXEnvironment extends Application {
     public void showDialog(final String title, final String description, final DimDialogs size,
             final EventHandler<? super MouseEvent> ev) {
         ViewUtilities.showDialog(this.mainPane, title, description, size, ev);
-        this.playAudioFX(SoundFX.POP);
+        this.playAudioFXClip(SoundFX.POP);
     }
 
     /**
@@ -187,7 +196,7 @@ public final class FXEnvironment extends Application {
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) {
         ViewUtilities.showNotificationPopup(title, message, secondsDuration, notiType, false, ev);
-        this.playAudioFX(SoundFX.POP);
+        this.playAudioFXClip(SoundFX.POP);
     }
 
     /**
@@ -210,17 +219,6 @@ public final class FXEnvironment extends Application {
         this.translate.setFromX(this.primaryStage.getWidth());
         this.translate.setToX(0);
         Platform.runLater(() -> this.translate.play());
-    }
-
-    /**
-     * Get the {@link AudioAgent}.
-     *
-     * @param screen
-     *            the {@link FXMLScreens}
-     * @return the {@link AudioAgent}
-     */
-    public AudioAgent getAudioAgent(final FXMLScreens screen) {
-        return this.audioLoader.getAgentsMap(screen);
     }
 
     @Override
@@ -268,11 +266,12 @@ public final class FXEnvironment extends Application {
         try {
             this.loader.loadScreen(screen, this.mainPane);
             this.show();
-            this.audioLoader.startAndPauseOtherPlayers(screen);
         } catch (final IOException e) {
             System.out.println("Unable to display screen " + screen);
             e.printStackTrace();
         }
+        // AUDIO
+        this.audioLoader.startAndPauseOtherPlayers(screen, false);
     }
 
     /**

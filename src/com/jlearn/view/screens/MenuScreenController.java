@@ -139,7 +139,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
     @Override
     public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
+        this.environment.playAudioFXClip(sound);
     }
 
     // ################################################ DRAWER ###############################################
@@ -321,7 +321,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
 
         @Override
         public void playAudio(final SoundFX sound) {
-            this.environment.playAudioFX(sound);
+            this.environment.playAudioFXClip(sound);
         }
 
     }

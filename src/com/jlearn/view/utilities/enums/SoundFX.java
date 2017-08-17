@@ -82,7 +82,19 @@ public enum SoundFX {
     /**
     *
     */
-    SWIPE("SwipeFX.wav");
+    SWIPE("SwipeFX.wav"),
+    /**
+     *
+     */
+    THEORY("kaelyn-the-mood.mp3"),
+    /**
+     *
+     */
+    STATISTICS("olmos-hold-me.mp3"),
+    /**
+     *
+     */
+    EXERCISE("tonton-bon-voyage.mp3");
 
     private String path;
 

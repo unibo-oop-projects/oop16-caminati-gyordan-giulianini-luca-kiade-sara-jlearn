@@ -200,7 +200,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     @Override
     public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
+        this.environment.playAudioFXClip(sound);
     }
 
 }

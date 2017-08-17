@@ -7,13 +7,15 @@ import org.apache.log4j.Logger;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 /**
  * The {@link Thread} for the AudioAgent.
  */
 public class AudioAgentImpl implements AudioAgent {
-
     private MediaPlayer mediaPlayer;
+    private boolean isMuted;
+    private boolean playing;
 
     private static final Logger LOG = Logger.getLogger(AudioAgentImpl.class);
 
@@ -21,7 +23,6 @@ public class AudioAgentImpl implements AudioAgent {
      * The {@link AudioAgentImpl} constructor.
      */
     public AudioAgentImpl() {
-
         LOG.setLevel(Level.OFF);
         LOG.debug("Create audio thread");
     }
@@ -70,16 +71,19 @@ public class AudioAgentImpl implements AudioAgent {
     @Override
     public void pausePlayer() {
         this.mediaPlayer.pause();
+        this.playing = false;
     }
 
     @Override
     public void startPlayer() {
         this.mediaPlayer.play();
+        this.playing = true;
     }
 
     @Override
     public void cleanTrack() {
         this.mediaPlayer = null;
+        this.playing = false;
     }
 
     @Override
@@ -88,15 +92,13 @@ public class AudioAgentImpl implements AudioAgent {
     }
 
     @Override
-    public double getStartTime() {
-        return this.mediaPlayer.getStartTime()
-                .toSeconds();
+    public Duration getStartTime() {
+        return this.mediaPlayer.getStartTime();
     }
 
     @Override
-    public double getStopTime() {
-        return this.mediaPlayer.getStopTime()
-                .toSeconds();
+    public Duration getStopTime() {
+        return this.mediaPlayer.getStopTime();
     }
 
     @Override
@@ -106,20 +108,38 @@ public class AudioAgentImpl implements AudioAgent {
     }
 
     @Override
-    public double getCurrentTime() {
-        return this.mediaPlayer.getCurrentTime()
-                .toSeconds();
+    public Duration getCurrentTime() {
+        return this.mediaPlayer.getCurrentTime();
     }
 
     @Override
-    public double getRemainingTime() {
-        return this.getAudioDuration() - this.getCurrentTime();
+    public Duration getRemainingTime() {
+        return Duration.seconds(this.getAudioDuration().toSeconds() - this.getCurrentTime().toSeconds());
     }
 
     @Override
-    public double getAudioDuration() {
-        return this.mediaPlayer.getTotalDuration()
-                .toSeconds();
+    public Duration getAudioDuration() {
+        return this.mediaPlayer.getTotalDuration();
+    }
+
+    @Override
+    public void setVolume(final double volume) {
+        this.mediaPlayer.setVolume(volume);
+    }
+
+    @Override
+    public void toggleMute() {
+        if (this.isMuted) {
+            this.mediaPlayer.setMute(false);
+        } else {
+            this.mediaPlayer.setMute(true);
+        }
+        this.isMuted = !this.isMuted;
+    }
+
+    @Override
+    public boolean isPlaying() {
+        return this.playing;
     }
 
 }

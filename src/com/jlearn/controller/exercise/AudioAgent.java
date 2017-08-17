@@ -2,6 +2,7 @@ package com.jlearn.controller.exercise;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 /**
  * Interface represent an audioPlayer.
@@ -51,39 +52,58 @@ public interface AudioAgent {
      *
      * @return the start time.
      */
-    double getStartTime();
+    Duration getStartTime();
 
     /**
      * Return the {@link Media} stop time.
      *
      * @return the stop time.
      */
-    double getStopTime();
+    Duration getStopTime();
 
     /**
      * Return the {@link Media} current time.
      *
      * @return the current media time
      */
-    double getCurrentTime();
+    Duration getCurrentTime();
 
     /**
      * Return the remaining {@link Media} time.
      *
      * @return the remain duration.
      */
-    double getRemainingTime();
+    Duration getRemainingTime();
 
     /**
      * Retrieves the total {@link Media} duration.
      *
      * @return the total duration
      */
-    double getAudioDuration();
+    Duration getAudioDuration();
 
     /**
      * Set the cycle count.
      */
     void setCycleCount();
 
+    /**
+     * Set the voluime of the {@link AudioAgent}.
+     *
+     * @param volume
+     *            the volume
+     */
+    void setVolume(double volume);
+
+    /**
+     * Mute the track.
+     */
+    void toggleMute();
+
+    /**
+     * If is playing.
+     *
+     * @return <code>true</code> if it is playing
+     */
+    boolean isPlaying();
 }
