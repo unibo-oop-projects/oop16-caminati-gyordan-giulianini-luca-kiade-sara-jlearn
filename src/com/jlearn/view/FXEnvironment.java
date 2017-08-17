@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
-import com.jlearn.controller.ControllerEnvironment;
 import com.jlearn.controller.ControllerEnvironmentImpl;
 import com.jlearn.controller.Main;
 import com.jlearn.controller.exercise.AudioAgent;
@@ -40,11 +39,11 @@ import javafx.util.Duration;
  */
 public final class FXEnvironment extends Application {
     private static final String AUDIO_PATH = "/audioFX/";
-    private final ControllerEnvironment controller;
     private static FXEnvironment singleton;
     private boolean isMuted;
     private double volume = 1;
 
+    private final ControllerEnvironmentImpl audioLoader;
     private final ScreenLoader loader;
     private final StackPane mainPane;
     private final Scene mainScene;
@@ -62,15 +61,15 @@ public final class FXEnvironment extends Application {
      * <p>
      * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
      *
-     * @param controller
+     * @param audioLoader
      *            the {@link ControllerEnvironment}
      *
      */
 
     private FXEnvironment() {
-        this.controller = ControllerEnvironmentImpl.getInstance();
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
+        this.audioLoader = ControllerEnvironmentImpl.getInstance();
         this.loader = ScreenLoader.getScreenLoader();
 
         this.fade = new FadeTransition();
@@ -87,10 +86,10 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.THEORY);
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
 
-        this.controller.addAgentSong(FXMLScreens.STATISTICS, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
-        this.controller.addAgentSong(FXMLScreens.EXERCISE, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
-        this.controller.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
-        this.controller.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.STATISTICS, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.EXERCISE, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.CLOCK.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
     }
 
     private void chargeSceneSheets(final FXMLScreens screen) {
@@ -120,7 +119,7 @@ public final class FXEnvironment extends Application {
      */
     public void playAudioFX(final SoundFX sound) {
         if (!this.isMuted) {
-            this.controller.playAudio(sound, this.volume);
+            this.audioLoader.playAudio(sound, this.volume);
         }
     }
 
@@ -222,7 +221,7 @@ public final class FXEnvironment extends Application {
      * @return the {@link AudioAgent}
      */
     public AudioAgent getAudioAgent(final FXMLScreens screen) {
-        return this.controller.getAgentsMap(screen);
+        return this.audioLoader.getAgentsMap(screen);
     }
 
     @Override
@@ -270,7 +269,7 @@ public final class FXEnvironment extends Application {
         try {
             this.loader.loadScreen(screen, this.mainPane);
             this.show();
-            this.controller.startAndPauseOtherPlayers(screen);
+            this.audioLoader.startAndPauseOtherPlayers(screen);
         } catch (final IOException e) {
             System.out.println("Unable to display screen " + screen);
             e.printStackTrace();

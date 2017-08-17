@@ -40,7 +40,6 @@ public final class Main {
         });
         final VoiceRecognition recog = VoiceRecognition.getInstance();
         // ############################## ENVIRONMENT ################################
-        final ControllerEnvironment environmentCtrl = ControllerEnvironmentImpl.getInstance();
         final FXEnvironment environment = FXEnvironment.getInstance();
 
         // ########################### EXERCISE AND THEORY ##############################
@@ -72,7 +71,5 @@ public final class Main {
         });
         LOG.debug("Stage lauched");
         recog.getClass();
-        environmentCtrl.getClass();
-
     }
 }

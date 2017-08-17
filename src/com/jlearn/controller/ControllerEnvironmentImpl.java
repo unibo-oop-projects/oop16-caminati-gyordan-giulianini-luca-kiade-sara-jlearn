@@ -19,9 +19,9 @@ import javafx.scene.media.AudioClip;
  * {@link ControllerEnvironment} for {@link FXEnvironment}.
  *
  */
-public final class ControllerEnvironmentImpl implements ControllerEnvironment {
+public final class ControllerEnvironmentImpl {
 
-    private static ControllerEnvironment controllerEnv;
+    private static ControllerEnvironmentImpl controllerEnv;
     private final FileManager fileManager;
     private static final Logger LOG = Logger.getLogger(ControllerEnvironmentImpl.class);
     private final Map<FXMLScreens, AudioAgent> agents;
@@ -31,30 +31,12 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
         this.agents = new HashMap<>();
     }
 
-    @Override
-    public void addAgentSong(final FXMLScreens screen, final AudioAgent agent) {
-        this.agents.put(screen, agent);
-    }
-
-    @Override
-    public AudioAgent getAgentsMap(final FXMLScreens screen) {
-        return this.agents.get(screen);
-    }
-
-    @Override
-    public void startAndPauseOtherPlayers(final FXMLScreens screen) {
-        this.agents.get(screen).startPlayer();
-        this.agents.entrySet()
-                .stream()
-                .filter(t -> !t.getKey().equals(screen))
-                .forEach(t -> t.getValue().pausePlayer());
-    }
-
     /**
+     * Get the {@link ControllerEnvironmentImpl}.
      *
      * @return The only instance of {@link ControllerEnvironmentImpl}
      */
-    public static ControllerEnvironment getInstance() {
+    public static ControllerEnvironmentImpl getInstance() {
 
         synchronized (ControllerEnvironmentImpl.class) {
             if (controllerEnv == null) {
@@ -64,7 +46,51 @@ public final class ControllerEnvironmentImpl implements ControllerEnvironment {
         return controllerEnv;
     }
 
-    @Override
+    /**
+     * Add {@link AudioAgent}.
+     *
+     * @param screen
+     *            the {@link FXMLScreens}
+     * @param agent
+     *            the {@link AudioAgent}
+     */
+    public void addAgentSong(final FXMLScreens screen, final AudioAgent agent) {
+        this.agents.put(screen, agent);
+    }
+
+    /**
+     * Get the {@link AudioAgent}.
+     *
+     * @param screen
+     *            the {@link FXMLScreens}
+     * @return the {@link AudioAgent}
+     */
+    public AudioAgent getAgentsMap(final FXMLScreens screen) {
+        return this.agents.get(screen);
+    }
+
+    /**
+     * Play and pause other players.
+     *
+     * @param screen
+     *            the {@link FXMLScreens}
+     */
+    public void startAndPauseOtherPlayers(final FXMLScreens screen) {
+        this.agents.get(screen).startPlayer();
+        this.agents.entrySet()
+                .stream()
+                .filter(t -> !t.getKey().equals(screen))
+                .forEach(t -> t.getValue().pausePlayer());
+    }
+
+    /**
+     * Play low latency audio.
+     *
+     * @param path
+     *            the paht of audio
+     * @param volume
+     *            the double volume
+     */
     public void playAudio(final SoundFX path, final double volume) {
         AudioClip aud1;
         try {
