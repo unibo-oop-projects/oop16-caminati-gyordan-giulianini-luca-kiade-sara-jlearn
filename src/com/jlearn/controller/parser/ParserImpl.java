@@ -1,6 +1,8 @@
 package com.jlearn.controller.parser;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +13,8 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
+import com.jlearn.controller.fileio.ControllerFileName;
+import com.jlearn.controller.fileio.ControllerFolderPaths;
 import com.jlearn.controller.fileio.FileManager;
 import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.model.utilities.Pair;
@@ -26,7 +30,6 @@ public class ParserImpl implements Parser {
     private static final char                                                WORD_REGEX            = '#';
     private static final String                                              EXERCISE_DELIMITER    = "----";
     private static final String                                              EXERCISE_DELIMITER_RE = "-";
-    private static final String                                              UNIT_NAME_IDENTIFIER  = "``";
     private static final Logger                                              LOG                   = Logger
             .getLogger(ParserImpl.class);
     private int                                                              index;
@@ -123,12 +126,6 @@ public class ParserImpl implements Parser {
                         } else if (field.contains(ANSWER_REGEX)) {
                             listaRisp.add(field.replace(ANSWER_REGEX, "")
                                     .trim());
-                        } else if (field.contains(UNIT_NAME_IDENTIFIER)) {
-                            if (this.unitName.isEmpty()) {
-                                this.unitName = field.replace(UNIT_NAME_IDENTIFIER, "").trim();
-                            } else {
-                                LOG.warn("The name of unit is set 2 time!");
-                            }
                         } else {
                             listaRispPoss.add(field.trim());
                         }
@@ -137,6 +134,17 @@ public class ParserImpl implements Parser {
                 }
 
             }
+
+        }
+
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                        FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
+                                + ControllerFileName.UNIT_NAME_F.getName()
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName())))) {
+            this.unitName = reader.lines().collect(Collectors.toList()).get(selectedIndex);
+        } catch (final IOException e) {
+            LOG.error("Error to acces in jar : ", e);
         }
 
     }

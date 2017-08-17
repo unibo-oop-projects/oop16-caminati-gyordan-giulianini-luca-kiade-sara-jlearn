@@ -11,12 +11,12 @@ public enum ControllerFileName {
     /**
      * All name {@link File} used.
      */
-    USER_F("User"), STATS_F("Stats"), SAVE_IMG_NAME("profile"), DEFAULT_IMG_NAME("Default_User"), EXERCISE_NAME("Es"), LOADING_GIF_NAME("Preloader2"),
+    USER_F("User"), UNIT_NAME_F("UnitName"), STATS_F("Stats"), SAVE_IMG_NAME("profile"), DEFAULT_IMG_NAME("Default_User"), EXERCISE_NAME("Es"), LOADING_GIF_NAME("Preloader2"),
 
     /**
      * All name extension and format used.
      */
-    SERIALIZED_FILE_EXTENSION(".ser"), IMAGE_EXTENSION(".png"), AUD_EXT(".wav"), EXERCISE_EXT(".csv"), IMAGE_FORMAT("PNG"), GIF_FORMAT(".gif");
+    SERIALIZED_FILE_EXTENSION(".ser"), UNIT_NAME_F_EXTENSION(".txt"), IMAGE_EXTENSION(".png"), AUD_EXT(".mp3"), EXERCISE_EXT(".csv"), IMAGE_FORMAT("PNG"), GIF_FORMAT(".gif");
     private String path;
 
     /**

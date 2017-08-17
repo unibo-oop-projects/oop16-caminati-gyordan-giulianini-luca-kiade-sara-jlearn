@@ -7,7 +7,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -17,8 +16,6 @@ import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -140,52 +137,12 @@ public final class FileManagerImpl implements FileManager {
      * @return return {@link List} contains all {@link Unit} name.
      * @throws URISyntaxException
      */
-    public static List<String> getAll4UnitName() {
-        final List<String> nameList = new ArrayList<>();
-        File[] fileContentList1 = null;
-
-        try {
-            fileContentList1 = new File(
-                    FileManagerImpl.class.getResource("/file/").toURI())
-                            .listFiles();
-        } catch (final URISyntaxException e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
-        }
-        if (fileContentList1 != null) {
-
-            Arrays.asList(fileContentList1)
-                    .stream()
-                    .filter(file -> file.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName()))
-                    .forEach(remainingFile -> {
-
-                        try (BufferedReader fileReader = new BufferedReader(new FileReader(remainingFile))) {
-                            nameList.add(
-
-                                    fileReader.lines()
-                                            .findFirst()
-                                            .orElse("")
-                                            .replace("`", "")
-                                            .trim());
-
-                        } catch (final IOException e) {
-                            LOG.error("I/O Error :", e);
-                        }
-                    });
-        }
-        return nameList;
-    }
-
-    /**
-     * Get all {@link Unit} name.
-     *
-     * @return return {@link List} contains all {@link Unit} name.
-     * @throws URISyntaxException
-     */
     public static List<String> getAllUnitName() {
-
         try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(FileManagerImpl.class.getResourceAsStream("/file/UnitName.txt")))) {
+                new InputStreamReader(
+                        FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
+                                + ControllerFileName.UNIT_NAME_F.getName()
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName())))) {
             return reader.lines().collect(Collectors.toList());
         } catch (final IOException e) {
             LOG.error("Error to acces in jar : ", e);
