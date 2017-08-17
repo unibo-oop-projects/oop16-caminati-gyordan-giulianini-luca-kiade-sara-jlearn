@@ -8,7 +8,6 @@ import java.io.ObjectOutputStream;
 import java.nio.file.FileAlreadyExistsException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -548,7 +547,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 this.actualStats.getLevelsTopScore(level).forEach((diff, score) -> {
                     temp.add(new Pair<>(diff.getName(), score));
                 });
-                Collections.reverse(temp);
                 Platform.runLater(() -> this.uisStatistic
                         .forEach((jfxcontroller) -> jfxcontroller.updateLineChart(temp,
                                 FileManagerImpl.getAllUnitName().get(level))));

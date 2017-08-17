@@ -231,7 +231,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     void updatePie(final ActionEvent event) {
         this.controller.updatePieChart(this.comboPieLevel.getSelectionModel().getSelectedIndex(),
                 this.comboPieModality.getSelectionModel().getSelectedIndex());
-        System.out.println(this.comboPieModality.getSelectionModel().getSelectedIndex());
     }
 
     private void tabChangedListener() {
