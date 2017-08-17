@@ -91,7 +91,8 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
 
     @Override
     public void showPdf(final String path) {
-        super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + path);
+        // super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + path);
+        super.getEngine().load(path);
     }
 
     // ################################################ TO CONTROLLER ###############################################

@@ -490,6 +490,16 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void loadPdf(final int level) {
         Platform.runLater(() -> this.uiTheory
-                .forEach(t -> t.showPdf("http://www.adobe.com/devnet/acrobat/pdfs/pdf_open_parameters.pdf")));
+                .forEach(t -> {
+                    switch (level) {
+                    case 1:
+                        t.showPdf("https://drive.google.com/file/d/0B90uDSLdz6TgZmlfT2ZZVFA2dFk/preview");
+                        break;
+                    case 2:
+                        t.showPdf("https://drive.google.com/file/d/0B90uDSLdz6TgZmlfT2ZZVFA2dFk/preview");
+                    default:
+                        break;
+                    }
+                }));
     }
 }
