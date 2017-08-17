@@ -86,4 +86,9 @@ public interface ControllerExercise {
      * @return true {@link AudioAgent} can be stopped.
      */
     Boolean stopAudioExercise();
+
+    /**
+     * Notify the controller coming back.
+     */
+    void notifyBack();
 }

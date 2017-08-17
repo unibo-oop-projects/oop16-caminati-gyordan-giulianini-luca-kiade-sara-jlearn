@@ -64,35 +64,35 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
     // ################################################ FXML VAR ###############################################
 
     @FXML
-    private BorderPane              toolbarBorder, mainBorderPanel;
+    private BorderPane toolbarBorder, mainBorderPanel;
     @FXML
-    private JFXButton               menuButton, doneButton;
+    private JFXButton menuButton, doneButton;
     @FXML
-    private JFXTabPane              tabPane;
+    private JFXTabPane tabPane;
     @FXML
-    private JFXHamburger            hamburgerMenu;
+    private JFXHamburger hamburgerMenu;
     @FXML
-    private JFXRadioButton          radioButtonDrawer;
+    private JFXRadioButton radioButtonDrawer;
     @FXML
     private JFXListView<BorderPane> trueFalseListView, compListView, audioListView, multiListView;
     @FXML
-    private JFXScrollPane           scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
+    private JFXScrollPane scrollTrueFalse, scrollMultiple, scrollComplete, scrollAudio;
 
     // ################################################ DRAWER VAR ###############################################
     @FXML
-    private JFXDrawer                drawerLevels;                        // DRAWER FOR LEVELS
+    private JFXDrawer drawerLevels; // DRAWER FOR LEVELS
     private final JFXListView<Label> drawerListView = new JFXListView<>();
 
     // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ################################################ POPUP VAR ###############################################
-    private final JFXPopup           popup        = new JFXPopup();
+    private final JFXPopup popup = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
-    private int                 listViewSize;
+    private int listViewSize;
 
     /**
      * The constructor of the controller.
@@ -277,6 +277,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
         if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
             this.environment.displayScreen(FXMLScreens.MENU);
             this.environment.translateTransition();
+            this.notifyBack();
         } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
                 || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
             if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
@@ -348,5 +349,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
      * Play the audio exercise.
      */
     protected abstract void pauseAudioExercise();
+
+    /**
+     * Notify coming back.
+     */
+    protected abstract void notifyBack();
 
 }

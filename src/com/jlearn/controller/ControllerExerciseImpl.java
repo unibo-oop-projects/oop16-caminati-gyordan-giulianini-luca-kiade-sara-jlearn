@@ -385,4 +385,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     public void timerChanged(final TimerEventImpl ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
     }
+
+    @Override
+    public void notifyBack() {
+        // TODO Auto-generated method stub
+
+    }
 }
