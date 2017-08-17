@@ -2,18 +2,12 @@ package com.jlearn.controller.sound;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 /**
  * Interface represent an audioPlayer.
  */
 public interface AudioAgent {
-
-    /**
-     * Return if {@link AudioAgent} can start.
-     *
-     * @return true if {@link AudioAgent} can start.
-     */
-    boolean canStart();
 
     /**
      * Set the {@link Media} for {@link AudioAgent}.
@@ -29,50 +23,17 @@ public interface AudioAgent {
     void cleanTrack();
 
     /**
-     * Retrieves the total {@link Media} duration.
+     * Return if {@link AudioAgent} can start.
      *
-     * @return the total duration
+     * @return true if {@link AudioAgent} can start.
      */
-    double getAudioDuration();
-
-    /**
-     * Return the {@link Media} current time.
-     *
-     * @return the current media time
-     */
-    double getCurrentTime();
-
-    /**
-     * Return the remaining {@link Media} time.
-     *
-     * @return the remain duration.
-     */
-    double getRemainingTime();
-
-    /**
-     * Return the {@link Media} starting time,default is 0.
-     *
-     * @return the start time.
-     */
-    double getStartTime();
-
-    /**
-     * Return the {@link Media} stop time.
-     *
-     * @return the stop time.
-     */
-    double getStopTime();
+    boolean canStart();
 
     /**
      * Pauses the {@link MediaPlayer}.
      *
      */
     void pausePlayer();
-
-    /**
-     * Set the cycle count.
-     */
-    void setCycleCount();
 
     /**
      * Starts the {@link MediaPlayer}.
@@ -86,4 +47,63 @@ public interface AudioAgent {
      */
     void stopPlayer();
 
+    /**
+     * Return the {@link Media} starting time,default is 0.
+     *
+     * @return the start time.
+     */
+    Duration getStartTime();
+
+    /**
+     * Return the {@link Media} stop time.
+     *
+     * @return the stop time.
+     */
+    Duration getStopTime();
+
+    /**
+     * Return the {@link Media} current time.
+     *
+     * @return the current media time
+     */
+    Duration getCurrentTime();
+
+    /**
+     * Return the remaining {@link Media} time.
+     *
+     * @return the remain duration.
+     */
+    Duration getRemainingTime();
+
+    /**
+     * Retrieves the total {@link Media} duration.
+     *
+     * @return the total duration
+     */
+    Duration getAudioDuration();
+
+    /**
+     * Set the cycle count.
+     */
+    void setCycleCount();
+
+    /**
+     * Set the voluime of the {@link AudioAgent}.
+     *
+     * @param volume
+     *            the volume
+     */
+    void setVolume(double volume);
+
+    /**
+     * Mute the track.
+     */
+    void toggleMute();
+
+    /**
+     * If is playing.
+     *
+     * @return <code>true</code> if it is playing
+     */
+    boolean isPlaying();
 }

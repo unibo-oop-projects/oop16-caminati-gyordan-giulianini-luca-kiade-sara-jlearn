@@ -339,18 +339,13 @@ public final class FileManagerImpl implements FileManager {
 
     @Override
     public String getPathAud(final String num) {
-        return this.getClass()
-                .getResource(ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName()
-                        + num
-                        + ControllerFileName.AUD_EXT.getName())
-                .toString();
+        return ControllerFolderPaths.STD_DIR_ES_AUD.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
+                + ControllerFileName.AUD_EXT.getName();
     }
 
     @Override
     public String getPathAudFx(final SoundFX path) {
-        return this.getClass()
-                .getResource(ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath())
-                .toString();
+        return ControllerFolderPaths.STD_DIR_AUD_FX.getPath() + path.getPath();
     }
 
 }

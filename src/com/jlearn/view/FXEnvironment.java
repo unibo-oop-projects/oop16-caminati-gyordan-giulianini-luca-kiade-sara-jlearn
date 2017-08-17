@@ -6,8 +6,8 @@ import java.util.Map;
 
 import com.jfoenix.controls.JFXDialog;
 import com.jlearn.controller.Main;
-import com.jlearn.controller.sound.ControllerEnvironment;
-import com.jlearn.controller.sound.ControllerEnvironmentImpl;
+import com.jlearn.controller.sound.AudioAgent;
+import com.jlearn.controller.sound.AudioAgentImpl;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.utilities.ViewUtilities;
 import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
@@ -37,17 +37,16 @@ import javafx.util.Duration;
  *
  */
 public final class FXEnvironment extends Application {
-    private final ControllerEnvironment controller;
+    private static final String  AUDIO_PATH = "/audioFX/";
     private static FXEnvironment singleton;
-    private boolean isMuted;
-    private double volume = 1;
 
-    private final ScreenLoader loader;
-    private final StackPane mainPane;
-    private final Scene mainScene;
-    private Stage primaryStage;
+    private final ScreenAudioLoader audioLoader;
+    private final ScreenLoader      loader;
+    private final StackPane         mainPane;
+    private final Scene             mainScene;
+    private Stage                   primaryStage;
 
-    private final FadeTransition fade;
+    private final FadeTransition      fade;
     private final TranslateTransition translate;
 
     private double xOffset;
@@ -59,15 +58,15 @@ public final class FXEnvironment extends Application {
      * <p>
      * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
      *
-     * @param controller
+     * @param audioLoader
      *            the {@link ControllerEnvironment}
      *
      */
 
     private FXEnvironment() {
-        this.controller = ControllerEnvironmentImpl.getInstance();
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
+        this.audioLoader = ScreenAudioLoader.getInstance();
         this.loader = ScreenLoader.getScreenLoader();
 
         this.fade = new FadeTransition();
@@ -83,6 +82,13 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.EXERCISE_TAB);
         this.chargeSceneSheets(FXMLScreens.THEORY);
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
+
+        this.audioLoader.addAgentSong(FXMLScreens.STATISTICS,
+                new AudioAgentImpl(AUDIO_PATH + SoundFX.STATISTICS.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.EXERCISE,
+                new AudioAgentImpl(AUDIO_PATH + SoundFX.EXERCISE.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.THEORY.getPath()));
+        this.audioLoader.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
     }
 
     private void chargeSceneSheets(final FXMLScreens screen) {
@@ -110,17 +116,26 @@ public final class FXEnvironment extends Application {
      * @param sound
      *            the {@link SoundFX}
      */
-    public void playAudioFX(final SoundFX sound) {
-        if (!this.isMuted) {
-            this.controller.playAudio(sound, this.volume);
-        }
+    public void playAudioFXClip(final SoundFX sound) {
+        this.audioLoader.playLowLatencyAudio(sound);
+    }
+
+    /**
+     * Get the {@link AudioAgent}.
+     *
+     * @param screen
+     *            the {@link FXMLScreens}
+     * @return the {@link AudioAgent}
+     */
+    public AudioAgent getAudioAgent(final FXMLScreens screen) {
+        return this.audioLoader.getAgent(screen);
     }
 
     /**
      * Mute/Unmute the audio.
      */
     public void muteAudio() {
-        this.isMuted = !this.isMuted;
+        this.audioLoader.muteAll();
     }
 
     /**
@@ -130,7 +145,7 @@ public final class FXEnvironment extends Application {
      *            the double volume
      */
     public void setAudioVolume(final double volume) {
-        this.volume = volume;
+        this.audioLoader.setVolume(volume);
     }
 
     private void setDrag() {
@@ -159,7 +174,7 @@ public final class FXEnvironment extends Application {
     public void showDialog(final String title, final String description, final DimDialogs size,
             final EventHandler<? super MouseEvent> ev) {
         ViewUtilities.showDialog(this.mainPane, title, description, size, ev);
-        this.playAudioFX(SoundFX.POP);
+        this.playAudioFXClip(SoundFX.POP);
     }
 
     /**
@@ -181,7 +196,7 @@ public final class FXEnvironment extends Application {
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) {
         ViewUtilities.showNotificationPopup(title, message, secondsDuration, notiType, false, ev);
-        this.playAudioFX(SoundFX.POP);
+        this.playAudioFXClip(SoundFX.POP);
     }
 
     /**
@@ -255,6 +270,8 @@ public final class FXEnvironment extends Application {
             System.out.println("Unable to display screen " + screen);
             e.printStackTrace();
         }
+        // AUDIO
+        this.audioLoader.startAndPauseOtherPlayers(screen, false);
     }
 
     /**

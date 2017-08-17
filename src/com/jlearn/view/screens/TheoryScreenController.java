@@ -79,7 +79,7 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
 
     @Override
     public void playAudio(final SoundFX sound) {
-        this.environment.playAudioFX(sound);
+        this.environment.playAudioFXClip(sound);
     }
     // ################################################ FROM CONTROLLER ###############################################
 
@@ -91,7 +91,8 @@ public final class TheoryScreenController extends AbstractTheoryScreenController
 
     @Override
     public void showPdf(final String path) {
-        super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + path);
+        // super.getEngine().load("http://drive.google.com/viewerng/viewer?embedded=true&url=" + path);
+        super.getEngine().load(path);
     }
 
     // ################################################ TO CONTROLLER ###############################################

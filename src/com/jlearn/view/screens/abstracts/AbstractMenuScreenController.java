@@ -284,6 +284,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     }
 
     // #################################### PUBLIC METHODS ####################################
+
     /**
      * Slider screen popup.
      *

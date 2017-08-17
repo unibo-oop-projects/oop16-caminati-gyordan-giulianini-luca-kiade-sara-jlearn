@@ -55,21 +55,21 @@ public abstract class AbstractTheoryScreenController {
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXButton menuButton;
+    private JFXButton      menuButton;
     @FXML
-    private BorderPane toolbarBorder;
+    private BorderPane     toolbarBorder;
     @FXML
-    private JFXHamburger hamburgerMenu;
+    private JFXHamburger   hamburgerMenu;
     @FXML
-    private JFXDrawer drawerLevels;
+    private JFXDrawer      drawerLevels;
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
-    private JFXTabPane tabPane;
+    private JFXTabPane     tabPane;
     @FXML
-    private BorderPane mainBorderPanel;
+    private BorderPane     mainBorderPanel;
     @FXML
-    private BorderPane borderTheory;
+    private BorderPane     borderTheory;
 
     // ################################################ DRAWER VAR ###############################################
     private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
@@ -78,12 +78,12 @@ public abstract class AbstractTheoryScreenController {
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ################################################ POPUP VAR ###############################################
-    private final JFXPopup popup = new JFXPopup();
+    private final JFXPopup           popup        = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
 
     // ################################################ BROWSER VAR ###############################################
     private WebEngine engine;
-    private WebView browser;
+    private WebView   browser;
 
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
@@ -255,7 +255,6 @@ public abstract class AbstractTheoryScreenController {
             this.playAudio(SoundFX.SWIPE);
         });
     }
-
     // ########################################### GETTERS AND ABSTRACT ###########################################
 
     /**
