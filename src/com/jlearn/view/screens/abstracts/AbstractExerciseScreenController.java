@@ -214,8 +214,10 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
             this.playAudio(SoundFX.SWIPE);
             if (this.tabPane.getTabs().get(3).equals(newValue) && !oldValue.equals(newValue)) {
                 this.playPauseAudioExercise();
+                this.environment.getAudioAgent(FXMLScreens.EXERCISE).pausePlayer();
             } else if (this.tabPane.getTabs().get(3).equals(oldValue) && !newValue.equals(oldValue)) {
                 this.stopAudioExercise();
+                this.environment.getAudioAgent(FXMLScreens.EXERCISE).startPlayer();
             }
         });
     }
