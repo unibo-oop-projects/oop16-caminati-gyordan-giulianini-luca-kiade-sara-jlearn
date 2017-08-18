@@ -15,6 +15,7 @@ import java.util.Set;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
+import com.github.sarxos.webcam.Webcam;
 import com.jlearn.controller.checker.ControllerInputCheck;
 import com.jlearn.controller.checker.ControllerInputCheckImpl;
 import com.jlearn.controller.fileio.ControllerFileName;
@@ -47,19 +48,16 @@ import javafx.scene.image.Image;
  * Class that manages all the logic of the application.
  */
 public final class ControllerLogicImpl implements ControllerLogic {
-    private Levels actualDiff;
-    private UserStatistics actualStats;
-
+    private Levels                     actualDiff;
+    private UserStatistics             actualStats;
     private final ControllertIOOobject controllerIO;
-    private final Set<UIStatistics> uisStatistic;
+    private final Set<UIStatistics>    uisStatistic;
     private final ControllerInputCheck controllerInpCheckIn;
-    private final Set<UIMenu> uisMenu;
-    // private final AudioAgent aud;
-    private final User defaultUser = new UserImpl("", "", "", 0, "", "");
-    private Image im;
-
-    private User actualUser;
-    private static final Logger LOG = Logger.getLogger(ControllerLogicImpl.class);
+    private final Set<UIMenu>          uisMenu;
+    private final User                 defaultUser = new UserImpl("", "", "", 0, "", "");
+    private Image                      im;
+    private User                       actualUser;
+    private static final Logger        LOG         = Logger.getLogger(ControllerLogicImpl.class);
 
     private static ControllerLogic controllerLogicObj;
 
@@ -87,7 +85,6 @@ public final class ControllerLogicImpl implements ControllerLogic {
         FileManagerImpl.constructDirApp();
         this.actualUser = null;
         this.actualDiff = Levels.EASY;
-        // this.aud = new AudioAgentImpl();
         this.uisStatistic = new HashSet<>();
         this.uisMenu = new HashSet<>();
         this.controllerIO = ControllerIOObjectImpl.getInstance(this.uisStatistic);
@@ -138,19 +135,19 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 + ControllerFileName.IMAGE_EXTENSION.getName()).exists()) {
             try {
                 this.im = FileManagerImpl.readImage(nickname);
+
             } catch (final IOException e) {
                 this.controllerIO.strangeIOExp(this.uisStatistic);
                 LOG.error("Error load User Image!", e);
             }
         } else {
+            this.showPopUp("User change", "User changed correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
             this.im = new Image(FileManagerImpl.getDefPathImag() + ControllerFileName.SAVE_IMG_NAME.getName()
                     + ControllerFileName.IMAGE_EXTENSION.getName());
         }
 
         this.changeViewImage(this.im);
         this.upViewPersonStats(user, nickname);
-
-        this.showPopUp("User change", "User changed correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
 
         Platform.runLater(() -> this.uisStatistic
                 .forEach(
@@ -374,7 +371,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
                 final List<Pair<String, Integer>> temp = new ArrayList<>();
 
                 this.actualStats.getUnitRates(level, Levels.values()[modality]).forEach((type, score) -> {
-                    temp.add(new Pair<>(type.getName(), score));
+                    temp.add(new Pair<>(type.getName() + " :" + score, score));
                 });
 
                 Platform.runLater(
@@ -445,38 +442,45 @@ public final class ControllerLogicImpl implements ControllerLogic {
         if (this.actualUser == null) {
             this.showSelectUser();
         } else {
-            Platform.runLater(() -> {
-                this.uisMenu
-                        .forEach((jfxcontroller) -> jfxcontroller
-                                .setProfileImageView(new Image("/images/Preloader2.gif")));
-            });
-
             new Thread(() -> {
 
-                if (FileManagerImpl.saveImagefromWebcam(this.actualUser.getNickname())) {
+                if (Webcam.getDefault() != null) {
 
-                    try {
-                        this.im = FileManagerImpl.readImage(this.actualUser.getNickname());
-                    } catch (final FileNotFoundException e) {
-                        this.controllerIO.fileNotFoundExp(this.uisStatistic);
-                        LOG.error("Image not found", e);
+                    Platform.runLater(() -> {
+                        this.uisMenu
+                                .forEach((jfxcontroller) -> jfxcontroller
+                                        .setProfileImageView(new Image((ControllerFolderPaths.STD_DIR_DEF_IMG.getPath()
+                                                + ControllerFileName.LOADING_GIF_NAME.getName())
+                                                + ControllerFileName.GIF_FORMAT.getName())));
+                    });
+                    if (FileManagerImpl.saveImagefromWebcam(this.actualUser.getNickname())) {
 
-                    } catch (final IOException e) {
-                        this.controllerIO.strangeIOExp(this.uisStatistic);
-                        LOG.error("I/O exeption image reading", e);
+                        try {
+                            this.im = FileManagerImpl.readImage(this.actualUser.getNickname());
+                        } catch (final FileNotFoundException e) {
+                            this.controllerIO.fileNotFoundExp(this.uisStatistic);
+                            LOG.error("Image not found", e);
+
+                        } catch (final IOException e) {
+                            this.controllerIO.strangeIOExp(this.uisStatistic);
+                            LOG.error("I/O exeption image reading", e);
+                        }
+                        this.changeViewImage(this.im);
+
+                        this.clearListPlayer();
+                        this.readAllUser(FileManagerImpl.getDefPathUser()
+                                .toString() + ControllerFolderPaths.PATH_SEP.getPath());
+
+                        this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
+                    } else {
+
+                        this.showPopUp("Webcam error", "Error whit webcam see log.", Duration.MEDIUM,
+                                NotificationType.ERROR, null);
+                        LOG.error("Webcam Error, webcam not found or writer not found.:");
                     }
-                    this.changeViewImage(this.im);
-
-                    this.clearListPlayer();
-                    this.readAllUser(FileManagerImpl.getDefPathUser()
-                            .toString() + ControllerFolderPaths.PATH_SEP.getPath());
-
-                    this.showPopUp("", "Photo taken correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
                 } else {
-
-                    this.showPopUp("Webcam error", "Error whit webcam see log.", Duration.MEDIUM,
+                    this.showPopUp("Webcam error", "Webcam Not found!", Duration.MEDIUM,
                             NotificationType.ERROR, null);
-                    LOG.error("Webcam Error, webcam not found or writer not found.:");
                 }
             }).start();
 

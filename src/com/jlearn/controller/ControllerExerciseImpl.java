@@ -49,24 +49,22 @@ import javafx.event.EventHandler;
  * Exercises controller,controls timer and other features.
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
-    private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final FileManager filemanager;
-    private int actualUnit;
-    private final List<ExerciseType> exerciseSequence;
+    private final Set<UIExercise>      uiExercise;
+    private final Set<UITheory>        uiTheory;
+    private final FileManager          filemanager;
+    private int                        actualUnit;
+    private final List<ExerciseType>   exerciseSequence;
     private final ControllerInputCheck controllerInpCheckIn;
-    private Unit unit;
-    private final ControllerLogic controllerLogic;
-    private final ControllerTimer controllerTimer;
-
-    private final ControllerSound controllerSound;
-    private UnitChecker checker;
-
-    private final ParserImpl pars = new ParserImpl();
-    private static final String COMPLETE_QUESTION_REGEX = ",";
-    private static final String AUDIO_THREAD_NAME = "AudioThread";
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
-    private static ControllerExercise controllerExObj;
+    private Unit                       unit;
+    private final ControllerLogic      controllerLogic;
+    private final ControllerTimer      controllerTimer;
+    private final ControllerSound      controllerSound;
+    private UnitChecker                checker;
+    private final ParserImpl           pars                    = new ParserImpl();
+    private static final String        COMPLETE_QUESTION_REGEX = ",";
+    private static final String        AUDIO_THREAD_NAME       = "AudioThread";
+    private static final Logger        LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
+    private static ControllerExercise  controllerExObj;
 
     /**
      *
@@ -185,22 +183,15 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
         if (this.controllerInpCheckIn.checkInputView(listUserAnsw, answerErrorPos, this.unit)) {
 
-            this.controllerTimer.pauseTimer();
+            this.notifyBack();
+
             this.checker = new UnitCheckerImpl(this.unit, listAns,
                     this.controllerTimer.timeLeft(),
                     this.controllerLogic.getActualDiff());
-
             this.controllerLogic.updateStats(this.actualUnit, this.checker);
             this.controllerLogic.saveChanges();
-
             ///// controlla la posizione delle domande sbagliate
             this.controllerInpCheckIn.getWrongAnswerPosition(this.unit, this.checker, this.exerciseSequence);
-            this.controllerSound.cleanTrack();
-            Platform.runLater(() -> {
-                this.uiExercise.forEach((jfxcontroller) -> {
-                    jfxcontroller.resetScreen();
-                });
-            });
 
         } else {
             LOG.debug("Wrong input exercice form user");
@@ -303,6 +294,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     });
 
                     this.unit = this.initUnit(this.pars);
+
                     Platform.runLater(() -> {
                         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                                 .setViewModule(QuestionToView.getQuestionToView(mapViewDom,
@@ -370,14 +362,25 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void loadPdf(final int level) {
         Platform.runLater(() -> this.uiTheory
-                .forEach(t -> {
+                .forEach((jfxcontroller) -> {
                     switch (level) {
+                    case 0:
+                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentSimple.pdf");
+                        break;
                     case 1:
-                        t.showPdf("https://drive.google.com/file/d/0B90uDSLdz6TgZmlfT2ZZVFA2dFk/preview");
+                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PastSimple.pdf");
                         break;
                     case 2:
-                        t.showPdf("https://drive.google.com/file/d/0B90uDSLdz6TgZmlfT2ZZVFA2dFk/preview");
+                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentandPastPerfect.pdf");
+                        break;
+                    case 3:
+                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentandPastContinuous.pdf");
+                        break;
+                    case 4:
+                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/Future.pdf");
+                        break;
                     default:
+                        LOG.warn("Error enter default case!");
                         break;
                     }
                 }));
@@ -390,7 +393,12 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     @Override
     public void notifyBack() {
-        // TODO Auto-generated method stub
-
+        this.controllerTimer.pauseTimer();
+        this.controllerSound.cleanTrack();
+        Platform.runLater(() -> {
+            this.uiExercise.forEach((jfxcontroller) -> {
+                jfxcontroller.resetScreen();
+            });
+        });
     }
 }

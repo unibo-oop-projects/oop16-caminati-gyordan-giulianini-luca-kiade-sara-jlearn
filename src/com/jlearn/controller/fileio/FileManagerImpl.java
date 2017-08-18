@@ -142,7 +142,8 @@ public final class FileManagerImpl implements FileManager {
                 new InputStreamReader(
                         FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
                                 + ControllerFileName.UNIT_NAME_F.getName()
-                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName())))) {
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName()),
+                        "UTF-8"))) {
             return reader.lines().collect(Collectors.toList());
         } catch (final IOException e) {
             LOG.error("Error to acces in jar : ", e);
@@ -306,22 +307,21 @@ public final class FileManagerImpl implements FileManager {
     public static Boolean saveImagefromWebcam(final String nickName) {
         Boolean result;
         final Webcam webcam = Webcam.getDefault();
-        if (webcam != null) {
+        try {
+
             webcam.open();
 
-            try {
-                result = ImageIO.write(webcam.getImage(), ControllerFileName.IMAGE_FORMAT.getName(),
-                        new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
-                                + ControllerFolderPaths.PATH_SEP.getPath() + ControllerFileName.SAVE_IMG_NAME.getName()
-                                + ControllerFileName.IMAGE_EXTENSION.getName()));
-            } catch (final IOException e) {
-                result = false;
-            }
+            result = ImageIO.write(webcam.getImage(), ControllerFileName.IMAGE_FORMAT.getName(),
+                    new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
+                            + ControllerFolderPaths.PATH_SEP.getPath() + ControllerFileName.SAVE_IMG_NAME.getName()
+                            + ControllerFileName.IMAGE_EXTENSION.getName()));
+        } catch (final Exception e) {
+            result = false;
+        } finally {
             webcam.close();
-            return result;
-        } else {
-            return false;
         }
+
+        return result;
 
     }
 
@@ -334,7 +334,8 @@ public final class FileManagerImpl implements FileManager {
         return new BufferedReader(new InputStreamReader(this.getClass()
                 .getResourceAsStream(
                         ControllerFolderPaths.STD_DIR_ES.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
-                                + ControllerFileName.EXERCISE_EXT.getName())));
+                                + ControllerFileName.EXERCISE_EXT.getName()),
+                "UTF-8"));
     }
 
     @Override
