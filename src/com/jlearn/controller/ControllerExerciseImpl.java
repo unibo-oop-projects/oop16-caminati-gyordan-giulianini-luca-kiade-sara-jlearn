@@ -294,6 +294,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     });
 
                     this.unit = this.initUnit(this.pars);
+
                     Platform.runLater(() -> {
                         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller
                                 .setViewModule(QuestionToView.getQuestionToView(mapViewDom,

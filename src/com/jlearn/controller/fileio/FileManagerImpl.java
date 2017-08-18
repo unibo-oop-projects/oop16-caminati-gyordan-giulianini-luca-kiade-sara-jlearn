@@ -142,7 +142,8 @@ public final class FileManagerImpl implements FileManager {
                 new InputStreamReader(
                         FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
                                 + ControllerFileName.UNIT_NAME_F.getName()
-                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName())))) {
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName()),
+                        "UTF-8"))) {
             return reader.lines().collect(Collectors.toList());
         } catch (final IOException e) {
             LOG.error("Error to acces in jar : ", e);
@@ -333,7 +334,8 @@ public final class FileManagerImpl implements FileManager {
         return new BufferedReader(new InputStreamReader(this.getClass()
                 .getResourceAsStream(
                         ControllerFolderPaths.STD_DIR_ES.getPath() + ControllerFileName.EXERCISE_NAME.getName() + num
-                                + ControllerFileName.EXERCISE_EXT.getName())));
+                                + ControllerFileName.EXERCISE_EXT.getName()),
+                "UTF-8"));
     }
 
     @Override

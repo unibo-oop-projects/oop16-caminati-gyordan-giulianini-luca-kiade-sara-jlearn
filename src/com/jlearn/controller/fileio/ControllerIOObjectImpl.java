@@ -57,6 +57,7 @@ public final class ControllerIOObjectImpl implements ControllertIOOobject {
 
     @Override
     public UserStatistics readStatsFile(final String nickname) {
+
         try (ObjectInputStream obj = FileManagerImpl.getStatsInpObj(nickname)) {
             return (UserStatistics) obj.readObject();
         } catch (final FileNotFoundException e) {

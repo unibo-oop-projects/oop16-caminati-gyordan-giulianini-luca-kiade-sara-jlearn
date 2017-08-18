@@ -3,7 +3,6 @@ package com.jlearn.controller.parser;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -81,7 +80,8 @@ public class ParserImpl implements Parser {
     public void inizializeParser(final int selectedIndex) throws IOException {
         this.clearData();
         this.resetParserIterator();
-        try (Reader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
+
+        try (BufferedReader reader = this.fileManager.getCsvExerciseReader(selectedIndex)) {
 
             final List<String> listaRisp = new ArrayList<>();
             final List<String> listaDom = new ArrayList<>();
@@ -141,7 +141,8 @@ public class ParserImpl implements Parser {
                 new InputStreamReader(
                         FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
                                 + ControllerFileName.UNIT_NAME_F.getName()
-                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName())))) {
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName()),
+                        "UTF-8"))) {
             this.unitName = reader.lines().collect(Collectors.toList()).get(selectedIndex);
         } catch (final IOException e) {
             LOG.error("Error to acces in jar : ", e);
