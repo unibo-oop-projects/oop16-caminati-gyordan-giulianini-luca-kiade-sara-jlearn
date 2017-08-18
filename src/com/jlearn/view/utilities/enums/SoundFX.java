@@ -34,7 +34,7 @@ public enum SoundFX {
     /**
     *
     */
-    MENU_ANTH("KAASI-maybe Monday.mp3"),
+    MENU_ANTH("Menu.mp3"),
     /**
     *
     */
