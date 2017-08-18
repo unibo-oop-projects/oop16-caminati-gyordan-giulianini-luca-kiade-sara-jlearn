@@ -237,6 +237,10 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (this.tabPane.getTabs().get(1).equals(newValue)) {
                 this.controller.updateModalityStats();
+            } else if (this.tabPane.getTabs().get(2).equals(newValue)) {
+                this.lineChart.getData().clear();
+            } else if (this.tabPane.getTabs().get(3).equals(newValue)) {
+                this.pieChart.getData().clear();
             }
             this.playAudio(SoundFX.SWIPE);
         });
