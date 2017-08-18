@@ -89,6 +89,27 @@ public final class FileManagerImpl implements FileManager {
     }
 
     /**
+     *
+     * @param index
+     *            The index of exercise.
+     * @return null if some error occurred like {@link IOException}.
+     *
+     */
+    public static String getEsName(final int index) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                        FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
+                                + ControllerFileName.UNIT_NAME_F.getName()
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName()),
+                        "UTF-8"))) {
+            return reader.lines().collect(Collectors.toList()).get(index);
+        } catch (final IOException e) {
+            LOG.error("Error to acces in jar : ", e);
+        }
+        return null;
+    }
+
+    /**
      * Create.
      *
      * @throws IOException

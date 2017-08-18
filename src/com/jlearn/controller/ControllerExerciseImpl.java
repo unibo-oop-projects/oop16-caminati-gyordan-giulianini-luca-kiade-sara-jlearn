@@ -17,6 +17,8 @@ import org.apache.log4j.Logger;
 
 import com.jlearn.controller.checker.ControllerInputCheck;
 import com.jlearn.controller.checker.ControllerInputCheckImpl;
+import com.jlearn.controller.fileio.ControllerFileName;
+import com.jlearn.controller.fileio.ControllerFolderPaths;
 import com.jlearn.controller.fileio.FileManager;
 import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.controller.parser.Parser;
@@ -361,29 +363,28 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     @Override
     public void loadPdf(final int level) {
-        Platform.runLater(() -> this.uiTheory
-                .forEach((jfxcontroller) -> {
-                    switch (level) {
-                    case 0:
-                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentSimple.pdf");
-                        break;
-                    case 1:
-                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PastSimple.pdf");
-                        break;
-                    case 2:
-                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentandPastPerfect.pdf");
-                        break;
-                    case 3:
-                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/PresentandPastContinuous.pdf");
-                        break;
-                    case 4:
-                        jfxcontroller.showPdf("https://ilserverdiguardo.duckdns.org/nini/Future.pdf");
-                        break;
-                    default:
-                        LOG.warn("Error enter default case!");
-                        break;
-                    }
-                }));
+
+        try {
+            final String urlJarResTheory = this.getClass()
+                    .getResource(ControllerFolderPaths.STD_DIR_THEORY.getPath()
+                            + ControllerFileName.EXERCISE_NAME.getName() + level
+                            + ControllerFolderPaths.DEF_JAR_DIR_SEP.getPath()
+                            + FileManagerImpl.getEsName(level) + ControllerFileName.THEORY_FILE_EXT.getName())
+                    .toURI()
+                    .toString();
+
+            Platform.runLater(() -> {
+
+                this.uiTheory.forEach((jfxcontroller) -> {
+                    jfxcontroller
+                            .showPdf(urlJarResTheory);
+                });
+            });
+
+        } catch (final URISyntaxException e) {
+            LOG.error("Uri Wrong ", e);
+        }
+
     }
 
     @Override

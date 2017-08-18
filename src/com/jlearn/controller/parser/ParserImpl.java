@@ -2,7 +2,6 @@ package com.jlearn.controller.parser;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -12,8 +11,6 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.apache.log4j.Logger;
 
-import com.jlearn.controller.fileio.ControllerFileName;
-import com.jlearn.controller.fileio.ControllerFolderPaths;
 import com.jlearn.controller.fileio.FileManager;
 import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.model.utilities.Pair;
@@ -137,30 +134,20 @@ public class ParserImpl implements Parser {
 
         }
 
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(
-                        FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
-                                + ControllerFileName.UNIT_NAME_F.getName()
-                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName()),
-                        "UTF-8"))) {
-            this.unitName = reader.lines().collect(Collectors.toList()).get(selectedIndex);
-        } catch (final IOException e) {
-            LOG.error("Error to acces in jar : ", e);
-        }
+        this.unitName = FileManagerImpl.getEsName(selectedIndex);
 
     }
 
     @Override
     public Pair<ExerciseType, List<Pair<String, List<String>>>> next() {
         if (!this.hasNext()) {
+            LOG.warn("No More element in Parser!");
             throw new NoSuchElementException();
         }
 
-        final Pair<ExerciseType, List<Pair<String, List<String>>>> pair = new Pair<>(
+        return new Pair<>(
                 this.lisModule.get(this.index).getX(),
-                this.lisModule.get(this.index).getY());
-        this.index++;
-        return pair;
+                this.lisModule.get(this.index++).getY());
 
     }
 

@@ -36,6 +36,7 @@ public class AudioAgentImpl implements AudioAgent {
     public AudioAgentImpl(final String filename) {
         LOG.setLevel(Level.OFF);
         LOG.debug("Create audio thread");
+
         try {
             this.mediaPlayer = new MediaPlayer(new Media(this.getClass()
                     .getResource(filename)

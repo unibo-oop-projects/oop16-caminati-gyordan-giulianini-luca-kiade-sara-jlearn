@@ -16,7 +16,7 @@ public enum ControllerFileName {
     /**
      * All name extension and format used.
      */
-    SERIALIZED_FILE_EXTENSION(".ser"), UNIT_NAME_F_EXTENSION(".txt"), IMAGE_EXTENSION(".png"), AUD_EXT(".mp3"), EXERCISE_EXT(".csv"), IMAGE_FORMAT("PNG"), GIF_FORMAT(".gif");
+    SERIALIZED_FILE_EXTENSION(".ser"), THEORY_FILE_EXT(".html"), UNIT_NAME_F_EXTENSION(".txt"), IMAGE_EXTENSION(".png"), AUD_EXT(".mp3"), EXERCISE_EXT(".csv"), IMAGE_FORMAT("PNG"), GIF_FORMAT(".gif");
     private String path;
 
     /**

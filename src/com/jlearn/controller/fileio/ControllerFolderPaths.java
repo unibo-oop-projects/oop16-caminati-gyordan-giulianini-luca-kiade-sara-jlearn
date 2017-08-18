@@ -16,6 +16,11 @@ public enum ControllerFolderPaths {
      */
     DEF_USER_DIR_NAME("User"),
     /**
+     * Separator Used in jar.
+     */
+    DEF_JAR_DIR_SEP("/"),
+
+    /**
      * Separator and home for portable App.
      */
     HOME(System.getProperty("user.home")), PATH_SEP(System.getProperty("file.separator")),
@@ -23,7 +28,7 @@ public enum ControllerFolderPaths {
     /**
      * The paths inside jar of JLearn.
      */
-    STD_DIR_ES_AUD("/file/audio/"), STD_DIR_AUD_FX("/audioFX/"), STD_DIR_ES("/file/"), STD_DIR_DEF_IMG("/images/");
+    STD_DIR_ES_AUD("/file/audio/"), STD_DIR_THEORY("/pdf/"), STD_DIR_AUD_FX("/audioFX/"), STD_DIR_ES("/file/"), STD_DIR_DEF_IMG("/images/");
     private String path;
 
     /**
