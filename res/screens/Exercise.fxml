@@ -26,7 +26,7 @@
             </HBox>
          </left>
          <right>
-            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Levels" BorderPane.alignment="CENTER">
+            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Units" BorderPane.alignment="CENTER">
                <padding>
                   <Insets right="20.0" />
                </padding>

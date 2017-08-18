@@ -4,6 +4,7 @@
 <?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXRadioButton?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import com.lynden.gmapsfx.GoogleMapView?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Tab?>
@@ -24,7 +25,7 @@
             </HBox>
          </left>
          <right>
-            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Levels" BorderPane.alignment="CENTER">
+            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Units" BorderPane.alignment="CENTER">
                <padding>
                   <Insets right="20.0" />
                </padding>
@@ -40,7 +41,7 @@
       </BorderPane>
    </bottom>
    <center>
-      <TabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>
@@ -60,7 +61,7 @@
                </content>
             </Tab>
         </tabs>
-      </TabPane>
+      </JFXTabPane>
    </center>
    <right>
       <JFXDrawer fx:id="drawerLevels" cache="true" cacheHint="SPEED" direction="RIGHT" BorderPane.alignment="CENTER" />

@@ -10,6 +10,7 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXListView;
 import com.jfoenix.controls.JFXPopup;
 import com.jfoenix.controls.JFXRadioButton;
+import com.jfoenix.controls.JFXTabPane;
 import com.jfoenix.transitions.hamburger.HamburgerBackArrowBasicTransition;
 import com.jlearn.controller.ControllerExercise;
 import com.jlearn.controller.fileio.FileManagerImpl;
@@ -42,7 +43,6 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -73,7 +73,7 @@ public abstract class AbstractTheoryScreenController implements MapComponentInit
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
-    private TabPane tabPane;
+    private JFXTabPane tabPane;
     @FXML
     private BorderPane mainBorderPanel;
     @FXML
