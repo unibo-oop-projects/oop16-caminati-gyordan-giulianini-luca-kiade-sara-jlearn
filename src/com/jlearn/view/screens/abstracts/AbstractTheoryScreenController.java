@@ -26,6 +26,14 @@ import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.NotificationType.Duration;
 import com.jlearn.view.utilities.enums.SoundFX;
 import com.jlearn.view.voice_recognition.VoiceRecognition;
+import com.lynden.gmapsfx.GoogleMapView;
+import com.lynden.gmapsfx.MapComponentInitializedListener;
+import com.lynden.gmapsfx.javascript.object.GoogleMap;
+import com.lynden.gmapsfx.javascript.object.LatLong;
+import com.lynden.gmapsfx.javascript.object.MapOptions;
+import com.lynden.gmapsfx.javascript.object.MapTypeIdEnum;
+import com.lynden.gmapsfx.javascript.object.Marker;
+import com.lynden.gmapsfx.javascript.object.MarkerOptions;
 import com.sun.xml.internal.ws.api.pipe.Engine;
 
 import javafx.animation.FadeTransition;
@@ -51,25 +59,25 @@ import javafx.scene.web.WebView;
  * This controller is connected to a {@link ControllerExercise} to implement a MVC design.
  *
  */
-public abstract class AbstractTheoryScreenController {
+public abstract class AbstractTheoryScreenController implements MapComponentInitializedListener {
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private JFXButton      menuButton;
+    private JFXButton menuButton;
     @FXML
-    private BorderPane     toolbarBorder;
+    private BorderPane toolbarBorder;
     @FXML
-    private JFXHamburger   hamburgerMenu;
+    private JFXHamburger hamburgerMenu;
     @FXML
-    private JFXDrawer      drawerLevels;
+    private JFXDrawer drawerLevels;
     @FXML
     private JFXRadioButton radioButtonDrawer;
     @FXML
-    private JFXTabPane     tabPane;
+    private JFXTabPane tabPane;
     @FXML
-    private BorderPane     mainBorderPanel;
+    private BorderPane mainBorderPanel;
     @FXML
-    private BorderPane     borderTheory;
+    private BorderPane borderTheory;
 
     // ################################################ DRAWER VAR ###############################################
     private final JFXListView<Label> drawerListView = new JFXListView<>(); // THE LIST OF LEVELS //NOPMD
@@ -78,13 +86,19 @@ public abstract class AbstractTheoryScreenController {
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ################################################ POPUP VAR ###############################################
-    private final JFXPopup           popup        = new JFXPopup();
+    private final JFXPopup popup = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
 
     // ################################################ BROWSER VAR ###############################################
     private WebEngine engine;
-    private WebView   browser;
+    private WebView browser;
+    // ################################################ MAP VIEW ###############################################
+    @FXML
+    private GoogleMapView googleMapView;
 
+    private static final double LAT = 51.509865;
+    private static final double LONG = -0.118092;
+    private static final double ZOOM = 10;
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
 
@@ -98,6 +112,7 @@ public abstract class AbstractTheoryScreenController {
      */
     public AbstractTheoryScreenController(final FXEnvironment environment) {
         this.environment = environment;
+
     }
 
     /**
@@ -114,9 +129,34 @@ public abstract class AbstractTheoryScreenController {
         this.initTabPane();
         this.initDrawerListView();
         this.initBrowser();
+        this.googleMapView.addMapInializedListener(this);
     }
 
     // ################################################ INIT ###################################################
+
+    @Override
+    public void mapInitialized() {
+        final MapOptions mapOptions = new MapOptions();
+        mapOptions.center(new LatLong(LAT, LONG))
+                .mapType(MapTypeIdEnum.ROADMAP)
+                .overviewMapControl(false)
+                .panControl(false)
+                .rotateControl(false)
+                .scaleControl(false)
+                .streetViewControl(false)
+                .zoomControl(false)
+                .zoom(ZOOM);
+        final GoogleMap map;
+        map = this.googleMapView.createMap(mapOptions);
+        // Add a marker to the map
+        final MarkerOptions markerOptions = new MarkerOptions();
+        markerOptions.position(new LatLong(LAT, LONG))
+                .visible(Boolean.TRUE)
+                .title("My Marker");
+        final Marker marker = new Marker(markerOptions);
+        map.addMarker(marker);
+    }
+
     private void initButtons() {
 
         // MENU BUTTON
@@ -249,8 +289,7 @@ public abstract class AbstractTheoryScreenController {
     private void initTabPane() {
         // TABS
         this.tabPane.getTabs().get(0).setGraphic(ViewUtilities.iconSetter(Material.BOOK, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.VIEW_QUILT, IconDim.MEDIUM));
-        this.tabPane.getTabs().get(2).setGraphic(ViewUtilities.iconSetter(Material.HEARING, IconDim.MEDIUM));
+        this.tabPane.getTabs().get(1).setGraphic(ViewUtilities.iconSetter(Material.MAP, IconDim.MEDIUM));
         this.tabPane.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             this.playAudio(SoundFX.SWIPE);
         });

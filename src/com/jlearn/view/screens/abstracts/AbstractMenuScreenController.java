@@ -99,19 +99,19 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     private JFXSlider volumeSlider;
 
     // ################################################ LOCAL VAR ###############################################
-    private final FXEnvironment envirolment;
+    private final FXEnvironment environment;
     private int easterEgg;
 
     /**
      * The constructor of the controller.
      *
-     * @param envirolment
+     * @param environment
      *            the {@link FXEnvironment}
      * @throws IOException
      *             the exception cause by the loading of the {@link FXMLLoader}
      */
-    public AbstractMenuScreenController(final FXEnvironment envirolment) {
-        this.envirolment = envirolment;
+    public AbstractMenuScreenController(final FXEnvironment environment) {
+        this.environment = environment;
         VoiceRecognition.getInstance().addEObserver(this);
 
     }
@@ -145,7 +145,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         this.menuListView.setOnMouseClicked(e -> {
             this.menuPopup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
-                this.envirolment.showDialog("HELP",
+                this.environment.showDialog("HELP",
                         "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
                         null);
                 this.easterEgg++;
@@ -159,12 +159,12 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
                 this.fullScreenOff();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
-                this.envirolment.muteAudio();
+                this.environment.muteAudio();
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
                 this.showVolumePopup(this.nodeBorderMenu);
             } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
                 VoiceRecognition.getInstance().toggleRecognize();
-                this.envirolment.showNotificationPopup("Recognizer On",
+                this.environment.showNotificationPopup("Recognizer On",
                         "Words: menu, theory, exercise, \n voice off, menu, exit application",
                         com.jlearn.view.utilities.enums.NotificationType.Duration.VERY_LONG,
                         NotificationType.INFO, null);
@@ -178,7 +178,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     private void initVolumeListener() {
         this.volumeSlider.setValue(100);
         this.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            this.envirolment.setAudioVolume(newValue.doubleValue() / 100);
+            this.environment.setAudioVolume(newValue.doubleValue() / 100);
         });
     }
 
@@ -254,24 +254,24 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     }
 
     private void buildDrawer() throws IOException {
-        this.menuDrawer.setSidePane((BorderPane) this.envirolment.getNode(FXMLScreens.DRAWER));
+        this.menuDrawer.setSidePane((BorderPane) this.environment.getNode(FXMLScreens.DRAWER));
     }
 
     // INIT THE SCALE ENGINE IT'S A LAMBDA THREAD THAT BIND AND MANAGE STAGE DIMENSIONS
     private void scaleEngine() {
         Platform.runLater(() -> {
-            this.horRightSlider.setValue((int) this.envirolment.getMainStage().getWidth() + DELTA);
+            this.horRightSlider.setValue((int) this.environment.getMainStage().getWidth() + DELTA);
 
             this.horRightSlider.valueProperty().addListener((observable, newValue, oldValue) -> {
                 if ((newValue.intValue() < (this.horRightSlider.getMax() - FULL_SCREEN_TRIGGER))) {
-                    if ((((int) this.envirolment.getMainStage()
+                    if ((((int) this.environment.getMainStage()
                             .getHeight()) >= ((int) (PRIMARY_SCREEN_BOUNDS.getHeight() - FULL_SCREEN_TRIGGER)))
-                            && (((int) this.envirolment.getMainStage().getWidth()
+                            && (((int) this.environment.getMainStage().getWidth()
                                     * SCALING_CONSTANT) > (int) PRIMARY_SCREEN_BOUNDS.getHeight())) {
-                        this.envirolment.getMainStage().setWidth(newValue.intValue());
+                        this.environment.getMainStage().setWidth(newValue.intValue());
                     } else {
-                        this.envirolment.getMainStage().setWidth(newValue.intValue());
-                        this.envirolment.getMainStage().setHeight((int) (newValue.intValue() * SCALING_CONSTANT));
+                        this.environment.getMainStage().setWidth(newValue.intValue());
+                        this.environment.getMainStage().setHeight((int) (newValue.intValue() * SCALING_CONSTANT));
                     }
                 } else {
                     this.fullScreenOn();
@@ -317,18 +317,18 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     @Override
     public void update(final ESource<? extends String> src, final String arg) {
         if (arg.equals(VoiceCommands.EXERCISE.getVoiceCommand())) {
-            this.envirolment.fadeTransition();
-            this.envirolment.displayScreen(FXMLScreens.EXERCISE);
+            this.environment.fadeTransition();
+            this.environment.displayScreen(FXMLScreens.EXERCISE);
         } else if (arg.equals(VoiceCommands.THEORY.getVoiceCommand())) {
-            this.envirolment.fadeTransition();
-            this.envirolment.displayScreen(FXMLScreens.THEORY);
+            this.environment.fadeTransition();
+            this.environment.displayScreen(FXMLScreens.THEORY);
         } else if (arg.equals(VoiceCommands.STATISTICS.getVoiceCommand())) {
-            this.envirolment.fadeTransition();
+            this.environment.fadeTransition();
             this.playAudio(SoundFX.STATS_LOAD);
-            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
+            this.environment.displayScreen(FXMLScreens.STATISTICS);
         } else if (arg.equals(VoiceCommands.HOME.getVoiceCommand())) {
-            this.envirolment.fadeTransition();
-            this.envirolment.displayScreen(FXMLScreens.MENU);
+            this.environment.fadeTransition();
+            this.environment.displayScreen(FXMLScreens.MENU);
         } else if (arg.equals(VoiceCommands.VOICE_OFF.getVoiceCommand())) {
             VoiceRecognition.getInstance().toggleRecognize();
         } else if (arg.equals(VoiceCommands.MENU.getVoiceCommand())) {
@@ -367,14 +367,14 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         final Object obj = event.getSource();
 
         if (obj.equals(this.menuTheory)) {
-            this.envirolment.displayScreen(FXMLScreens.THEORY);
-            this.envirolment.fadeTransition();
+            this.environment.displayScreen(FXMLScreens.THEORY);
+            this.environment.fadeTransition();
         } else if (obj.equals(this.menuPractice)) {
-            this.envirolment.displayScreen(FXMLScreens.EXERCISE);
-            this.envirolment.fadeTransition();
+            this.environment.displayScreen(FXMLScreens.EXERCISE);
+            this.environment.fadeTransition();
         } else if (obj.equals(this.menuSettings)) {
-            this.envirolment.displayScreen(FXMLScreens.STATISTICS);
-            this.envirolment.fadeTransition();
+            this.environment.displayScreen(FXMLScreens.STATISTICS);
+            this.environment.fadeTransition();
             this.playAudio(SoundFX.STATS_LOAD);
         }
     }
@@ -405,12 +405,12 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      * Toggle the full screen off.
      */
     public void fullScreenOff() {
-        this.envirolment.fadeTransition();
+        this.environment.fadeTransition();
         Platform.runLater(() -> {
-            this.envirolment.getMainStage().setHeight(APP_HEIGHT);
-            this.envirolment.getMainStage().setWidth(APP_WIDTH);
-            this.envirolment.getMainStage().setX((PRIMARY_SCREEN_BOUNDS.getMaxX() / 2) - (APP_WIDTH / 2));
-            this.envirolment.getMainStage().setY((PRIMARY_SCREEN_BOUNDS.getMaxY() / 2) - (APP_HEIGHT / 2));
+            this.environment.getMainStage().setHeight(APP_HEIGHT);
+            this.environment.getMainStage().setWidth(APP_WIDTH);
+            this.environment.getMainStage().setX((PRIMARY_SCREEN_BOUNDS.getMaxX() / 2) - (APP_WIDTH / 2));
+            this.environment.getMainStage().setY((PRIMARY_SCREEN_BOUNDS.getMaxY() / 2) - (APP_HEIGHT / 2));
         });
         this.playAudio(SoundFX.SELECTION2);
     }
@@ -419,12 +419,12 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      * Toggle the full screen on.
      */
     public void fullScreenOn() {
-        this.envirolment.fadeTransition();
+        this.environment.fadeTransition();
         Platform.runLater(() -> {
-            this.envirolment.getMainStage().setHeight(PRIMARY_SCREEN_BOUNDS.getHeight());
-            this.envirolment.getMainStage().setWidth(PRIMARY_SCREEN_BOUNDS.getWidth());
-            this.envirolment.getMainStage().setX(0);
-            this.envirolment.getMainStage().setY(0);
+            this.environment.getMainStage().setHeight(PRIMARY_SCREEN_BOUNDS.getHeight());
+            this.environment.getMainStage().setWidth(PRIMARY_SCREEN_BOUNDS.getWidth());
+            this.environment.getMainStage().setX(0);
+            this.environment.getMainStage().setY(0);
         });
         this.playAudio(SoundFX.SELECTION1);
     }

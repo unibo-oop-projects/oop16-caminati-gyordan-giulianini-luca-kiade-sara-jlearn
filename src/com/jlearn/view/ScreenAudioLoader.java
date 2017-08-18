@@ -81,6 +81,7 @@ public final class ScreenAudioLoader {
      *            the {@link AudioAgent}
      */
     public void addAgentSong(final FXMLScreens screen, final AudioAgent agent) {
+        agent.setVolume(1 - DELTA_VOLUME);
         this.agents.put(screen, agent);
     }
 

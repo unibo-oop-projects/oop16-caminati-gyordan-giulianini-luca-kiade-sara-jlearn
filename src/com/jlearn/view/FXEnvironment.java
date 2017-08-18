@@ -28,6 +28,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import netscape.javascript.JSException;
 
 /**
  * The environlment; this class if the core of the the framework for cahrging new screens. All the javafx application
@@ -89,6 +90,8 @@ public final class FXEnvironment extends Application {
                 new AudioAgentImpl(AUDIO_PATH + SoundFX.EXERCISE.getPath()));
         this.audioLoader.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.THEORY.getPath()));
         this.audioLoader.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
+
+        this.handleExceptions();
     }
 
     private void chargeSceneSheets(final FXMLScreens screen) {
@@ -156,6 +159,19 @@ public final class FXEnvironment extends Application {
         this.mainPane.setOnMouseDragged(event -> {
             FXEnvironment.this.primaryStage.setX(event.getScreenX() - FXEnvironment.this.xOffset);
             FXEnvironment.this.primaryStage.setY(event.getScreenY() - FXEnvironment.this.yOffset);
+        });
+    }
+
+    private void handleExceptions() {
+        Platform.runLater(() -> {
+            Thread.currentThread().setUncaughtExceptionHandler((t, e) -> {
+                if (e.getClass().equals(JSException.class)) {
+                    this.showNotificationPopup("Maps Error", "Check Internet Connection",
+                            NotificationType.Duration.MEDIUM, NotificationType.WARNING, null);
+                } else {
+                    e.printStackTrace();
+                }
+            });
         });
     }
 

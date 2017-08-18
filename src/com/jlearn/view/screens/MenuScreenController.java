@@ -107,6 +107,9 @@ public final class MenuScreenController extends AbstractMenuScreenController {
      */
     public void show() {
         this.environment.displayScreen(FXMLScreens.MENU);
+        this.environment.showNotificationPopup("Hey, Welcome!", "Wear Headphones for \n a better experience",
+                Duration.LONG,
+                NotificationType.INFO, null);
     }
 
     // ################################################ FROM CONTROLLER ###############################################

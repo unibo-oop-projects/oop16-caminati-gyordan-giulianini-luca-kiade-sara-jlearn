@@ -34,7 +34,7 @@ public enum SoundFX {
     /**
     *
     */
-    MENU_ANTH("Menu_Anthem.mp3"),
+    MENU_ANTH("Menu.mp3"),
     /**
     *
     */
@@ -94,7 +94,7 @@ public enum SoundFX {
     /**
      *
      */
-    EXERCISE("tonton-bon-voyage.mp3");
+    EXERCISE("rare-pure-ft-zeina.mp3");
 
     private String path;
 

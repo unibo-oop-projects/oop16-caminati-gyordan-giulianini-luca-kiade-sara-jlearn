@@ -5,9 +5,10 @@
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXRadioButton?>
 <?import com.jfoenix.controls.JFXTabPane?>
-<?import com.jfoenix.controls.JFXTextArea?>
+<?import com.lynden.gmapsfx.GoogleMapView?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import jfxtras.scene.layout.HBox?>
@@ -24,7 +25,7 @@
             </HBox>
          </left>
          <right>
-            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Levels" BorderPane.alignment="CENTER">
+            <JFXRadioButton id="exercise-levels-button" fx:id="radioButtonDrawer" cache="true" cacheHint="SPEED" contentDisplay="CENTER" nodeOrientation="RIGHT_TO_LEFT" onAction="#showDrawerModules" text="Units" BorderPane.alignment="CENTER">
                <padding>
                   <Insets right="20.0" />
                </padding>
@@ -53,25 +54,10 @@
             </Tab>
           <Tab text="">
                <content>
-                  <VBox id="exercise-title-level" alignment="CENTER" />
-               </content>
-            </Tab>
-          <Tab text="">
-               <content>
-                  <VBox id="exercise-title-level" alignment="CENTER">
-                     <children>
-                        <JFXTextArea fx:id="textArea3" VBox.vgrow="ALWAYS" />
-                     </children>
-                  </VBox>
-               </content>
-            </Tab>
-            <Tab text="">
-               <content>
-                  <VBox id="exercise-title-level" alignment="CENTER">
-                     <children>
-                        <JFXTextArea fx:id="textArea4" VBox.vgrow="ALWAYS" />
-                     </children>
-                  </VBox>
+                  <BorderPane fx:id="borderMaps" prefHeight="200.0" prefWidth="200.0">
+                     <center>
+                        <GoogleMapView fx:id="googleMapView" BorderPane.alignment="CENTER" />
+                     </center></BorderPane>
                </content>
             </Tab>
         </tabs>
