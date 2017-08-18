@@ -47,6 +47,7 @@ Headphones use is reccomended, for a better experience.
 - [BridJ](https://github.com/nativelibs4java/BridJ) - WebCam Dependency Library
 - [SL4J](https://www.slf4j.org) - WebCam Logs
 - [SL4J-NOOP](https://www.slf4j.org) - WebCam Logs
+- [Sphinx4](https://cmusphinx.github.io) - Voice Recognition
 
 ## JavaFX Libraries
 - [ControlsFX](http://fxexperience.com/controlsfx/) - JavaFX UI Controls
@@ -59,6 +60,7 @@ Headphones use is reccomended, for a better experience.
 - [GUAVA](https://github.com/google/guava) - Google Core Libraries for Java
 - [JavaFX](http://docs.oracle.com/javase/8/javafx/get-started-tutorial/jfx-overview.htm#JFXST784)
 - [JFoenix](https://github.com/jfoenixadmin/JFoenix) - Material Design for JavaFX
+- [GMaps](http://rterp.github.io/GMapsFX/) - GoogleMaps for JavaFX
 
 ## License
 
