@@ -12,6 +12,7 @@
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -24,7 +25,7 @@
             <HBox id="exercise-menu-bar" alignment="CENTER" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
                <children>
                   <JFXHamburger id="exercise-hamburger" fx:id="hamburgerMenu" cache="true" cacheHint="SPEED" onMouseClicked="#handleBackMenu" onMouseEntered="#handleBackMenu" onMouseExited="#handleBackMenu" />
-                  <JFXButton id="exercise-menu-button" fx:id="menuButton" />
+                  <JFXButton id="exercise-menu-button" fx:id="menuButton" cache="true" cacheHint="SPEED" />
                </children>
             </HBox>
          </left>
@@ -42,14 +43,14 @@
         <tabs>
             <Tab text="">
                <content>
-                  <JFXScrollPane id="scroll-pane-stats" fx:id="scrollo" />
+                  <JFXScrollPane id="scroll-pane-stats" fx:id="scrollo" cache="true" cacheHint="SPEED" />
                </content>
             </Tab>
           <Tab text="">
                <content>
-                  <VBox alignment="TOP_RIGHT">
+                  <VBox alignment="TOP_RIGHT" cache="true" cacheHint="SPEED">
                      <children>
-                        <BarChart fx:id="barChart" title="Score by mode">
+                        <BarChart fx:id="barChart" cache="true" cacheHint="SPEED" title="Score by mode">
                           <xAxis>
                             <CategoryAxis side="BOTTOM" />
                           </xAxis>
@@ -63,18 +64,18 @@
             </Tab>
             <Tab>
                <content>
-                  <VBox alignment="TOP_RIGHT">
+                  <VBox alignment="TOP_RIGHT" cache="true" cacheHint="SPEED">
                      <children>
-                        <StackPane maxHeight="50.0" VBox.vgrow="ALWAYS">
+                        <StackPane cache="true" cacheHint="SPEED" maxHeight="50.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <HBox id="lineChartHBox" fx:id="lineHBox" alignment="CENTER" maxHeight="45.0" maxWidth="200.0" nodeOrientation="LEFT_TO_RIGHT" spacing="10.0" StackPane.alignment="CENTER">
+                              <HBox id="lineChartHBox" fx:id="lineHBox" alignment="CENTER" cache="true" cacheHint="SPEED" maxHeight="45.0" maxWidth="200.0" nodeOrientation="LEFT_TO_RIGHT" spacing="10.0" StackPane.alignment="CENTER">
                                  <children>
-                                    <JFXComboBox id="exercise-combo-box" fx:id="comboLineLevels" focusColor="#405aa800" onAction="#lineChartComboLevelSelected" promptText="Choose the level" unFocusColor="#ffffff00">
+                                    <JFXComboBox id="exercise-combo-box" fx:id="comboLineLevels" cache="true" cacheHint="SPEED" focusColor="#405aa800" onAction="#lineChartComboLevelSelected" promptText="Choose the level" unFocusColor="#ffffff00">
                                        <padding>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </padding>
                                     </JFXComboBox>
-                                    <JFXButton id="lineChartButton" fx:id="buttonClearLineChart" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#clearLineChart" prefHeight="40.0" prefWidth="40.0" />
+                                    <JFXButton id="lineChartButton" fx:id="buttonClearLineChart" alignment="CENTER" cache="true" cacheHint="SPEED" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#clearLineChart" prefHeight="40.0" prefWidth="40.0" />
                                  </children>
                               </HBox>
                            </children>
@@ -82,7 +83,7 @@
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </padding>
                         </StackPane>
-                        <LineChart fx:id="lineChart" title="Scores">
+                        <LineChart fx:id="lineChart" cache="true" cacheHint="SPEED" title="Scores">
                           <xAxis>
                             <CategoryAxis side="BOTTOM" />
                           </xAxis>
@@ -96,23 +97,23 @@
             </Tab>
           <Tab text="">
                <content>
-                  <VBox alignment="TOP_RIGHT">
+                  <VBox alignment="TOP_RIGHT" cache="true" cacheHint="SPEED">
                      <children>
-                        <StackPane maxHeight="50.0" VBox.vgrow="ALWAYS">
+                        <StackPane cache="true" cacheHint="SPEED" maxHeight="50.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <HBox id="lineChartHBox" fx:id="pieHBox" alignment="CENTER" maxHeight="45.0" maxWidth="320.0" nodeOrientation="LEFT_TO_RIGHT" spacing="10.0" StackPane.alignment="CENTER">
+                              <HBox id="lineChartHBox" fx:id="pieHBox" alignment="CENTER" cache="true" cacheHint="SPEED" maxHeight="45.0" maxWidth="320.0" nodeOrientation="LEFT_TO_RIGHT" spacing="10.0" StackPane.alignment="CENTER">
                                  <children>
-                                    <JFXComboBox id="exercise-combo-box" fx:id="comboPieModality" focusColor="#405aa800" minWidth="120.0" nodeOrientation="LEFT_TO_RIGHT" onAction="#updatePie" promptText="Mode" unFocusColor="#4d4d4d00">
+                                    <JFXComboBox id="exercise-combo-box" fx:id="comboPieModality" cache="true" cacheHint="SPEED" focusColor="#405aa800" minWidth="120.0" nodeOrientation="LEFT_TO_RIGHT" onAction="#updatePie" promptText="Mode" unFocusColor="#4d4d4d00">
                                        <padding>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </padding>
                                     </JFXComboBox>
-                                    <JFXComboBox id="exercise-combo-box" fx:id="comboPieLevel" focusColor="#405aa800" nodeOrientation="LEFT_TO_RIGHT" onAction="#updatePie" promptText="Choose level" unFocusColor="#4d4d4d00">
+                                    <JFXComboBox id="exercise-combo-box" fx:id="comboPieLevel" cache="true" cacheHint="SPEED" focusColor="#405aa800" nodeOrientation="LEFT_TO_RIGHT" onAction="#updatePie" promptText="Choose level" unFocusColor="#4d4d4d00">
                                        <padding>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </padding>
                                     </JFXComboBox>
-                                    <JFXButton id="lineChartButton" fx:id="buttonPieChart" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#clearPieChart" prefHeight="40.0" prefWidth="40.0" />
+                                    <JFXButton id="lineChartButton" fx:id="buttonPieChart" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#clearPieChart" prefHeight="40.0" prefWidth="40.0" cache="true" cacheHint="SPEED" />
                                  </children>
                               </HBox>
                            </children>
@@ -120,7 +121,7 @@
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </padding>
                         </StackPane>
-                        <PieChart fx:id="pieChart" prefWidth="500.0" VBox.vgrow="ALWAYS" />
+                        <PieChart fx:id="pieChart" cache="true" cacheHint="SPEED" prefWidth="500.0" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </content>
