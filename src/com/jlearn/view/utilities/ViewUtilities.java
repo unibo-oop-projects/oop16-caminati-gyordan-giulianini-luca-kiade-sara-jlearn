@@ -134,10 +134,9 @@ public final class ViewUtilities {
             final NotificationType.Duration secondsDuration, final NotificationType notiType,
             final EventHandler<NotificationEvent> ev) { // _____________________________PATTERN STRATEGY
 
-        final Notification notification = new Notification(title, message);
         final Notification.Notifier no = Notification.Notifier.INSTANCE;
+        final Notification notification = new Notification(title, message);
 
-        no.setOnNotificationPressed(ev);
         no.setPopupLifetime(Duration.seconds(secondsDuration.getValue()));
         switch (notiType) {
         case ERROR:
@@ -156,5 +155,6 @@ public final class ViewUtilities {
             no.notify(notification);
             break;
         }
+        no.setOnNotificationPressed(ev);
     }
 }

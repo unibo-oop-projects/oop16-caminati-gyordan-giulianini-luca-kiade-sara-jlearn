@@ -4,10 +4,10 @@
 <?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXRadioButton?>
-<?import com.jfoenix.controls.JFXTabPane?>
-<?import com.jfoenix.controls.JFXTextArea?>
+<?import com.lynden.gmapsfx.GoogleMapView?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import jfxtras.scene.layout.HBox?>
@@ -40,7 +40,7 @@
       </BorderPane>
    </bottom>
    <center>
-      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <TabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>
@@ -53,29 +53,14 @@
             </Tab>
           <Tab text="">
                <content>
-                  <VBox id="exercise-title-level" alignment="CENTER" />
-               </content>
-            </Tab>
-          <Tab text="">
-               <content>
-                  <VBox id="exercise-title-level" alignment="CENTER">
-                     <children>
-                        <JFXTextArea fx:id="textArea3" VBox.vgrow="ALWAYS" />
-                     </children>
-                  </VBox>
-               </content>
-            </Tab>
-            <Tab text="">
-               <content>
-                  <VBox id="exercise-title-level" alignment="CENTER">
-                     <children>
-                        <JFXTextArea fx:id="textArea4" VBox.vgrow="ALWAYS" />
-                     </children>
-                  </VBox>
+                  <BorderPane fx:id="borderMaps" prefHeight="200.0" prefWidth="200.0">
+                     <center>
+                        <GoogleMapView fx:id="googleMapView" BorderPane.alignment="CENTER" />
+                     </center></BorderPane>
                </content>
             </Tab>
         </tabs>
-      </JFXTabPane>
+      </TabPane>
    </center>
    <right>
       <JFXDrawer fx:id="drawerLevels" cache="true" cacheHint="SPEED" direction="RIGHT" BorderPane.alignment="CENTER" />
