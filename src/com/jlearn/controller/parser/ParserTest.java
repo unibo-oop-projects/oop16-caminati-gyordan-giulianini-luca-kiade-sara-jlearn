@@ -9,6 +9,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import org.junit.Test;
+
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
@@ -18,7 +20,8 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 public class ParserTest {
     private Parser pars;
 
-    private void createAndTestParser() {
+    @Test
+    private void createAndTestParser() { // NOPMD
         this.pars = new ParserImpl();
         try {
             org.junit.Assert.assertTrue(this.pars.getUnitName().isEmpty());
@@ -32,7 +35,8 @@ public class ParserTest {
 
     }
 
-    private void initAndTestParser() {
+    @Test
+    private void initAndTestParser() { // NOPMD
         try {
             this.pars.inizializeParser(0);
             org.junit.Assert.assertTrue(this.pars.hasNext());
@@ -43,7 +47,7 @@ public class ParserTest {
                             Arrays.asList("write", "writes", "writs"), Arrays.asList("gos", "go", "goes"),
                             Arrays.asList("laik", "like", "likes"), Arrays.asList("his", "is", "are"),
                             Arrays.asList("am", "ham", "is"), Arrays.asList("his", "is", "are"),
-                            Arrays.asList("don’t play", "don’t plays", "doesn’t play"))));
+                            Arrays.asList("donï¿½t play", "donï¿½t plays", "doesnï¿½t play"))));
 
             org.junit.Assert.assertEquals(this.pars.exerciseSequence(), new ArrayList<>(Arrays
                     .asList(ExerciseType.TRUE_FALSE, ExerciseType.COMPLETE, ExerciseType.MULTI, ExerciseType.AUDIO)));
@@ -51,7 +55,7 @@ public class ParserTest {
             org.junit.Assert.assertEquals(this.pars.next(),
                     new Pair<ExerciseType, List<Pair<String, List<String>>>>(ExerciseType.TRUE_FALSE,
                             new ArrayList<>(Arrays.asList(
-                                    new Pair<String, List<String>>("The cat is on the table” is a simple present form",
+                                    new Pair<String, List<String>>("The cat is on the tableï¿½ is a simple present form",
                                             new ArrayList<>(Arrays.asList("T")))))));
 
         } catch (final IOException e) {
