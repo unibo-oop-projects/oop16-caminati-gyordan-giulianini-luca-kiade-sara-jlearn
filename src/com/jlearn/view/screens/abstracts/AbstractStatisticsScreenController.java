@@ -60,31 +60,31 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
 
     // ################################################ FXML VAR ###############################################
     @FXML
-    private BorderPane                 mainBorderPanel, toolbarBorder;
+    private BorderPane mainBorderPanel, toolbarBorder;
     @FXML
-    private JFXTabPane                 tabPane;
+    private JFXTabPane tabPane;
     @FXML
-    private JFXButton                  menuButton, buttonClearLineChart, buttonPieChart;
+    private JFXButton menuButton, buttonClearLineChart, buttonPieChart;
     @FXML
-    private JFXHamburger               hamburgerMenu;
+    private JFXHamburger hamburgerMenu;
     @FXML
-    private BarChart<String, Integer>  barChart;
+    private BarChart<String, Integer> barChart;
     @FXML
     private LineChart<String, Integer> lineChart;
     @FXML
-    private PieChart                   pieChart;
+    private PieChart pieChart;
     @FXML
-    private JFXScrollPane              scrollo;
+    private JFXScrollPane scrollo;
     @FXML
-    private HBox                       lineHBox, pieHBox;
+    private HBox lineHBox, pieHBox;
     @FXML
-    private JFXComboBox<String>        comboLineLevels, comboPieLevel, comboPieModality;
+    private JFXComboBox<String> comboLineLevels, comboPieLevel, comboPieModality;
 
     // ################################################ HAMBURGER VAR ###############################################
     private HamburgerBackArrowBasicTransition hambTrans;
 
     // ################################################ POPUP VAR ###############################################
-    private final JFXPopup           popup        = new JFXPopup();
+    private final JFXPopup popup = new JFXPopup();
     private final JFXListView<Label> menuListView = new JFXListView<>();
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
@@ -228,7 +228,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
     }
 
     private void initChart() {
-        HBox.setHgrow(this.lineChart, Priority.ALWAYS);
+        VBox.setVgrow(this.lineChart, Priority.ALWAYS);
         VBox.setVgrow(this.barChart, Priority.ALWAYS);
         VBox.setVgrow(this.pieChart, Priority.ALWAYS);
         JFXDepthManager.setDepth(this.lineHBox, 1);
