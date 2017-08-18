@@ -51,22 +51,23 @@ import javafx.event.EventHandler;
  * Exercises controller,controls timer and other features.
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
-    private final Set<UIExercise>      uiExercise;
-    private final Set<UITheory>        uiTheory;
-    private final FileManager          filemanager;
-    private int                        actualUnit;
-    private final List<ExerciseType>   exerciseSequence;
+    private final Set<UIExercise> uiExercise;
+    private final Set<UITheory> uiTheory;
+    private final FileManager filemanager;
+    private int actualUnit;
+    private final List<ExerciseType> exerciseSequence;
     private final ControllerInputCheck controllerInpCheckIn;
-    private Unit                       unit;
-    private final ControllerLogic      controllerLogic;
-    private final ControllerTimer      controllerTimer;
-    private final ControllerSound      controllerSound;
-    private UnitChecker                checker;
-    private final ParserImpl           pars                    = new ParserImpl();
-    private static final String        COMPLETE_QUESTION_REGEX = ",";
-    private static final String        AUDIO_THREAD_NAME       = "AudioThread";
-    private static final Logger        LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
-    private static ControllerExercise  controllerExObj;
+    private Unit unit;
+    private final ControllerLogic controllerLogic;
+    private final ControllerTimer controllerTimer;
+    private final ControllerSound controllerSound;
+    private UnitChecker checker;
+    private final ParserImpl pars = new ParserImpl();
+    private static final String COMPLETE_QUESTION_REGEX = ",";
+    private static final String TIMER_THREAD = "Timer Thread";
+    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
+    private static ControllerExercise controllerExObj;
+    private boolean timerThreadStarted = false;
 
     /**
      *
@@ -98,9 +99,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         this.actualUnit = 0;
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.controllerTimer = new ControllerTimerImpl(AUDIO_THREAD_NAME);
+        this.controllerTimer = new ControllerTimerImpl(TIMER_THREAD);
         this.controllerTimer.attacheController(this);
-        this.controllerTimer.startTimer();
 
     }
 
@@ -322,8 +322,11 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     this.showPopUp("Strange Error", "Some Error occured, see log.", Duration.VERY_VERY_LONG,
                             NotificationType.ERROR, null);
                 }
+                if (!this.timerThreadStarted) {
+                    this.controllerTimer.startTimer();
+                    this.timerThreadStarted = true;
+                }
                 this.controllerTimer.setTimer(this.controllerLogic.getActualDiff().getSecs());
-
                 this.controllerTimer.resumeTimer();
                 return true;
             } else {
