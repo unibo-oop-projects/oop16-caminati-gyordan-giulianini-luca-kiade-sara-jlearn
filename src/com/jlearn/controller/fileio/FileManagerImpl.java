@@ -306,22 +306,21 @@ public final class FileManagerImpl implements FileManager {
     public static Boolean saveImagefromWebcam(final String nickName) {
         Boolean result;
         final Webcam webcam = Webcam.getDefault();
-        if (webcam != null) {
+        try {
+
             webcam.open();
 
-            try {
-                result = ImageIO.write(webcam.getImage(), ControllerFileName.IMAGE_FORMAT.getName(),
-                        new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
-                                + ControllerFolderPaths.PATH_SEP.getPath() + ControllerFileName.SAVE_IMG_NAME.getName()
-                                + ControllerFileName.IMAGE_EXTENSION.getName()));
-            } catch (final IOException e) {
-                result = false;
-            }
+            result = ImageIO.write(webcam.getImage(), ControllerFileName.IMAGE_FORMAT.getName(),
+                    new File(getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickName
+                            + ControllerFolderPaths.PATH_SEP.getPath() + ControllerFileName.SAVE_IMG_NAME.getName()
+                            + ControllerFileName.IMAGE_EXTENSION.getName()));
+        } catch (final Exception e) {
+            result = false;
+        } finally {
             webcam.close();
-            return result;
-        } else {
-            return false;
         }
+
+        return result;
 
     }
 
