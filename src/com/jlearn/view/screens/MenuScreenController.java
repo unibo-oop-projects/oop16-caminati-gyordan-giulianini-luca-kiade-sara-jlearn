@@ -36,6 +36,7 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -58,7 +59,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
     private final FXEnvironment environment;
     private final ControllerLogic controller; // NOPMD
     private static MenuScreenController singleton;
-    private final DrawerScreenController drawerController; // NOPMD
+    private final DrawerScreenController drawerController;
 
     /**
      * The constructor of the controller.
@@ -76,8 +77,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         this.controller = ControllerLogicImpl.getInstance();
         this.drawerController = new DrawerScreenController(this.environment, this.controller);
         this.environment.loadScreen(FXMLScreens.MENU, this);
-        this.controller.toString();
-        this.drawerController.toString();
+        this.controller.getClass(); // TOGLIAMO IL WARNING
 
     }
 
@@ -295,7 +295,7 @@ public final class MenuScreenController extends AbstractMenuScreenController {
         }
 
         /**
-         * ciao .
+         * Create the user {@link Border} in {@link JFXListView}.
          *
          * @param nickname
          *            the {@link String} nickname

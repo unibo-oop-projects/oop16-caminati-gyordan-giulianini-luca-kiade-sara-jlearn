@@ -12,7 +12,7 @@ import com.jlearn.view.utilities.enums.IconDim;
 import javafx.scene.control.Label;
 
 /**
- * The {@link GeneralFactory} create general components.
+ * {@link GeneralFactory} that creates general components.
  */
 public final class GeneralFactory {
     private static final int DIM_LIST_VIEW_WIDTH = 100;

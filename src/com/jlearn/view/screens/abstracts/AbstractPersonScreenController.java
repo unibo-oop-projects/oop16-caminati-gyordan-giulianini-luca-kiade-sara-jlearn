@@ -21,6 +21,7 @@ import javafx.scene.layout.Pane;
 /**
  * Abstract Controller..
  */
+
 public abstract class AbstractPersonScreenController {
     // ################################################ FXML VAR ###############################################
     @FXML

@@ -3,6 +3,7 @@ package com.jlearn.model.exercises;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.utilities.Pair;
@@ -18,9 +19,9 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
 
     private final List<Pair<String, List<X>>> questAndAns;
-    private boolean                           built;
-    private final ExerciseType                type;
-    private static final Logger               LOG = Logger.getLogger(AbstractExerciseBuilder.class);
+    private boolean built;
+    private final ExerciseType type;
+    private static final Logger LOG = Logger.getLogger(AbstractExerciseBuilder.class);
 
     /**
      *
@@ -31,6 +32,7 @@ public abstract class AbstractExerciseBuilder<X> implements ExerciseBuilder<X> {
      *
      */
     public AbstractExerciseBuilder(final ExerciseType type) {
+        LOG.setLevel(Level.WARN);
         this.built = false;
         this.questAndAns = new ArrayList<>();
         this.type = type;

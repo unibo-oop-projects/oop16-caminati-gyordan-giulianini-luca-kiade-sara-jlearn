@@ -4,6 +4,8 @@ import java.awt.Frame;
 import java.io.IOException;
 import java.util.Map;
 
+import org.omg.CORBA.Environment;
+
 import com.jfoenix.controls.JFXDialog;
 import com.jlearn.controller.Main;
 import com.jlearn.controller.sound.AudioAgent;
@@ -31,45 +33,45 @@ import javafx.util.Duration;
 import netscape.javascript.JSException;
 
 /**
- * The environlment; this class if the core of the the framework for cahrging new screens. All the javafx application
- * relie to this class, this is a only instace classs(singleton).
+ * The {@link Environment}; this class if the core of the the framework for charging new screens. All the javafx
+ * {@link Application} relie to this class, this is a only instace classs(singleton).
  * <p>
- * This environment has all the Nodes of the application: Stages Scenese and Panels.
+ * This environment has all the {@link Node} of the application: {@link Stage}, {@link Scene} and {@link StackPane}.
  *
  */
 public final class FXEnvironment extends Application {
     private static final String AUDIO_PATH = "/audioFX/";
+    // SINGLETON
     private static FXEnvironment singleton;
-
+    // MINI FRAMEWORK
     private final ScreenAudioLoader audioLoader;
     private final ScreenLoader loader;
+    // ENVIRONMENT
     private final StackPane mainPane;
     private final Scene mainScene;
     private Stage primaryStage;
-
+    // TRANSITIONS
     private final FadeTransition fade;
     private final TranslateTransition translate;
-
+    // MOVE APP
     private double xOffset;
     private double yOffset;
 
     /**
-     * This retur an instance of the environment, it builds so the Stage the Scene, charge all the sheets and set the
+     * This return an instance of the environment, it builds so the Stage the Scene, charge all the sheets and set the
      * main pane.
      * <p>
      * Initiallize also a {@link ScreenLoader} that implements all the cache for the {@link Node}.
      *
-     * @param audioLoader
-     *            the {@link ControllerEnvironment}
-     *
      */
 
     private FXEnvironment() {
+        // INIT ENVIRONMENT
         this.mainPane = new StackPane();
         this.mainScene = new Scene(this.mainPane);
         this.audioLoader = ScreenAudioLoader.getInstance();
         this.loader = ScreenLoader.getScreenLoader();
-
+        // INIT FADE
         this.fade = new FadeTransition();
         this.translate = new TranslateTransition();
         this.setDrag();
@@ -83,14 +85,14 @@ public final class FXEnvironment extends Application {
         this.chargeSceneSheets(FXMLScreens.EXERCISE_TAB);
         this.chargeSceneSheets(FXMLScreens.THEORY);
         this.chargeSceneSheets(FXMLScreens.STATISTICS);
-
+        // AUDIO
         this.audioLoader.addAgentSong(FXMLScreens.STATISTICS,
                 new AudioAgentImpl(AUDIO_PATH + SoundFX.STATISTICS.getPath()));
         this.audioLoader.addAgentSong(FXMLScreens.EXERCISE,
                 new AudioAgentImpl(AUDIO_PATH + SoundFX.EXERCISE.getPath()));
         this.audioLoader.addAgentSong(FXMLScreens.THEORY, new AudioAgentImpl(AUDIO_PATH + SoundFX.THEORY.getPath()));
         this.audioLoader.addAgentSong(FXMLScreens.MENU, new AudioAgentImpl(AUDIO_PATH + SoundFX.MENU_ANTH.getPath()));
-
+        // HANDLE ALL EXCEPTION THROUGH JAVAFX
         this.handleExceptions();
     }
 
@@ -227,7 +229,7 @@ public final class FXEnvironment extends Application {
     }
 
     /**
-     *
+     * Translate transition.
      */
     public void translateTransition() {
         this.translate.setDuration(Duration.seconds(NotificationType.Duration.SHORTEST.getValue()));

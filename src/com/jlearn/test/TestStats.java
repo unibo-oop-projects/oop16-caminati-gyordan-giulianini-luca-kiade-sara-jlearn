@@ -1,4 +1,4 @@
-package com.jlearn.model.statistics;
+package com.jlearn.test;
 
 import static org.junit.Assert.assertEquals;
 
@@ -12,6 +12,8 @@ import org.junit.Test;
 import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.CheckLogImpl;
 import com.jlearn.model.checker.Checker;
+import com.jlearn.model.statistics.Statistics;
+import com.jlearn.model.statistics.StatisticsImpl;
 import com.jlearn.model.utilities.Levels;
 
 /**

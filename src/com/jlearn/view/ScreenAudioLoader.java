@@ -4,6 +4,7 @@ import java.net.URISyntaxException;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.fileio.FileManager;
@@ -19,10 +20,13 @@ import javafx.scene.media.AudioClip;
  *
  */
 public final class ScreenAudioLoader {
-
-    private static ScreenAudioLoader controllerEnv;
+    // SINGLETON
+    private static ScreenAudioLoader singleton;
+    // FILE MANAGER
     private final FileManager fileManager;
+    // CACHE
     private final Map<FXMLScreens, AudioAgent> agents;
+    // AUDIO FLAGS
     private boolean isAudioClipMuted;
     private double volume = 1;
 
@@ -33,6 +37,7 @@ public final class ScreenAudioLoader {
     private ScreenAudioLoader() {
         this.fileManager = FileManagerImpl.getInstance();
         this.agents = new HashMap<>();
+        LOG.setLevel(Level.WARN);
     }
 
     /**
@@ -41,13 +46,12 @@ public final class ScreenAudioLoader {
      * @return The only instance of {@link ScreenAudioLoader}
      */
     public static ScreenAudioLoader getInstance() {
-
         synchronized (ScreenAudioLoader.class) {
-            if (controllerEnv == null) {
-                controllerEnv = new ScreenAudioLoader();
+            if (singleton == null) {
+                singleton = new ScreenAudioLoader();
             }
         }
-        return controllerEnv;
+        return singleton;
     }
 
     /**

@@ -3,6 +3,7 @@ package com.jlearn.model.checker;
 import java.util.List;
 import java.util.Optional;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.exercises.Exercise;
@@ -13,7 +14,15 @@ import com.jlearn.model.exercises.Exercise;
  *
  */
 public class CheckerImpl implements Checker {
+
     private static final Logger LOG = Logger.getLogger(CheckerImpl.class);
+
+    /**
+     * Build Checker.
+     */
+    public CheckerImpl() {
+        LOG.setLevel(Level.WARN);
+    }
 
     @Override
     public CheckLog check(final Exercise<?> ex, final List<Optional<?>> givenAnswers) {

@@ -1,5 +1,6 @@
 package com.jlearn.model.exercises;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.view.utilities.enums.ExerciseType;
@@ -20,6 +21,7 @@ public class StringExerciseBuilder extends AbstractExerciseBuilder<String> {
      */
     public StringExerciseBuilder(final ExerciseType type) {
         super(type);
+        LOG.setLevel(Level.WARN);
         if (!type.getAnswersType().equals(String.class)) {
             LOG.warn("Can not build a String exercise, because the ExerciseType answer type is not String.class");
             throw new IllegalArgumentException("Wrong Exercise type. You must "

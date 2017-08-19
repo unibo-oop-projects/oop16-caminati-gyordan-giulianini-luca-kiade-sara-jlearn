@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.utilities.Pair;
@@ -20,8 +21,8 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 public class ExerciseImpl<X> implements Exercise<X> {
 
     private final List<Pair<String, List<X>>> questAndAns;
-    private final ExerciseType                type;
-    private static final Logger               LOG = Logger.getLogger(ExerciseImpl.class);
+    private final ExerciseType type;
+    private static final Logger LOG = Logger.getLogger(ExerciseImpl.class);
 
     /**
      *
@@ -31,6 +32,7 @@ public class ExerciseImpl<X> implements Exercise<X> {
      *            the exercise type
      */
     public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type) {
+        LOG.setLevel(Level.WARN);
         this.questAndAns = questAndAns;
         this.type = type;
         LOG.info("Exercice initialized");

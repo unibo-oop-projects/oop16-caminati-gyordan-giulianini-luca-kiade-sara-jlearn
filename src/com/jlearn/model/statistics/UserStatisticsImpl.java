@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.checker.CheckLog;
@@ -17,10 +18,10 @@ import com.jlearn.model.utilities.Levels;
  */
 public class UserStatisticsImpl implements UserStatistics {
 
-    private static final long      serialVersionUID = 6525975195158473509L;
-    private final String           userNickname;
+    private static final long serialVersionUID = 6525975195158473509L;
+    private final String userNickname;
     private final List<Statistics> unitsStatistics;
-    private static final Logger    LOG              = Logger.getLogger(UserStatisticsImpl.class);
+    private static final Logger LOG = Logger.getLogger(UserStatisticsImpl.class);
 
     /**
      * @param userNickname
@@ -36,7 +37,7 @@ public class UserStatisticsImpl implements UserStatistics {
 
     @Override
     public String getUser() {
-
+        LOG.setLevel(Level.WARN);
         return this.userNickname;
     }
 

@@ -115,7 +115,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     }
 
     // ################################################ FROM CONTROLLER ###############################################
-
     /**
      * Update the first {@link BarChart}.
      *

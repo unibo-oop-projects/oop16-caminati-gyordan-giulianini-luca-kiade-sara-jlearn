@@ -3,6 +3,7 @@ package com.jlearn.model.checker;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.checker.Checker.Result;
@@ -13,8 +14,8 @@ import com.jlearn.model.checker.Checker.Result;
 public class CheckLogBuilderImpl implements CheckLogBuilder {
 
     private final Map<Integer, Checker.Result> log;
-    private boolean                            built;
-    private static final Logger                LOG = Logger.getLogger(CheckLogBuilderImpl.class);
+    private boolean built;
+    private static final Logger LOG = Logger.getLogger(CheckLogBuilderImpl.class);
 
     /**
      * The constructor.
@@ -22,6 +23,7 @@ public class CheckLogBuilderImpl implements CheckLogBuilder {
     public CheckLogBuilderImpl() {
         this.log = new HashMap<>();
         this.built = false;
+        LOG.setLevel(Level.WARN);
         LOG.info("Initialized CheckLog builder");
     }
 

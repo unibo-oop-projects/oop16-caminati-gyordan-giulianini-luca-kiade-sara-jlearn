@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.checker.CheckLog;
@@ -18,11 +19,11 @@ import com.jlearn.model.utilities.Levels;
  */
 public class StatisticsImpl implements Statistics {
 
-    private static final long                 serialVersionUID = 6267518254046669453L;
-    private final int                         unitID;
+    private static final long serialVersionUID = 6267518254046669453L;
+    private final int unitID;
     private final Map<Levels, List<CheckLog>> lastLogs;
-    private final Map<Levels, Integer>        maxScores;
-    private static final Logger               LOG              = Logger.getLogger(StatisticsImpl.class);
+    private final Map<Levels, Integer> maxScores;
+    private static final Logger LOG = Logger.getLogger(StatisticsImpl.class);
 
     /**
      *
@@ -39,6 +40,7 @@ public class StatisticsImpl implements Statistics {
      */
     public StatisticsImpl(final int unitID, final Map<Levels, Integer> maxScores,
             final Map<Levels, List<CheckLog>> lastLogs) {
+        LOG.setLevel(Level.WARN);
         this.unitID = unitID;
         this.maxScores = maxScores;
         this.lastLogs = lastLogs;
