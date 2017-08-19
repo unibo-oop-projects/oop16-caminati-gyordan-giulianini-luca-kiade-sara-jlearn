@@ -52,7 +52,22 @@ public class ParserTest {
                     new Pair<ExerciseType, List<Pair<String, List<String>>>>(ExerciseType.TRUE_FALSE,
                             new ArrayList<>(Arrays.asList(
                                     new Pair<String, List<String>>("The cat is on the table” is a simple present form",
-                                            new ArrayList<>(Arrays.asList("T")))))));
+                                            new ArrayList<>(Arrays.asList("T"))),
+                                    new Pair<String, List<String>>(
+                                            "He wrote a letter for her” is a simple present form",
+                                            new ArrayList<>(Arrays.asList("F"))),
+                                    new Pair<String, List<String>>(
+                                            "You aren’t a fireman” is a negative form",
+                                            new ArrayList<>(Arrays.asList("F"))),
+                                    new Pair<String, List<String>>(
+                                            "He wrote a letter for her” is a simple present form",
+                                            new ArrayList<>(Arrays.asList("F"))),
+                                    new Pair<String, List<String>>(
+                                            "He wrote a letter for her” is a simple present form",
+                                            new ArrayList<>(Arrays.asList("F"))),
+                                    new Pair<String, List<String>>(
+                                            "He wrote a letter for her” is a simple present form",
+                                            new ArrayList<>(Arrays.asList("F")))))));
 
         } catch (final IOException e) {
             fail("Error IO,control if file exist and is readable.");
