@@ -25,6 +25,7 @@ import com.jlearn.view.voice_recognition.EObserver;
 import com.jlearn.view.voice_recognition.ESource;
 import com.jlearn.view.voice_recognition.VoiceCommands;
 import com.jlearn.view.voice_recognition.VoiceRecognition;
+import com.sun.javafx.perf.PerformanceTracker;
 
 import eu.hansolo.enzo.common.SymbolType;
 import eu.hansolo.enzo.radialmenu.RadialMenu;
@@ -48,6 +49,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.util.Duration;
 
@@ -83,6 +85,8 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     private HBox hboxCenter;
     @FXML
     private JFXButton menuButton;
+    @FXML
+    private Label fpsLabel;
 
     // ################################################ MENU VAR ###############################################
     private RadialMenu menu;
@@ -131,9 +135,26 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         this.initPopup();
         this.initVolumeListener();
         this.buildDrawer();
+        this.fpsLog();
     }
 
     // ################################################ INIT ###############################################
+
+    private void fpsLog() {
+        final PerformanceTracker tracker = PerformanceTracker
+                .getSceneTracker(this.environment.getMainScene());
+        this.fpsLabel.setTextFill(Color.LIGHTGREY);
+        new Thread(() -> {
+            while (true) {
+                Platform.runLater(() -> this.fpsLabel.setText(" " + (int) tracker.getAverageFPS()));
+                try {
+                    Thread.sleep(1000);
+                } catch (final InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }).start();
+    }
 
     private void initPopup() {
         GeneralFactory.buildPopup(this.menuButton, this.menuPopup, this.menuListView, FXMLScreens.MENU);

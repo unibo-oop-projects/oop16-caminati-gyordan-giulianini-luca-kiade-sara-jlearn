@@ -5,6 +5,7 @@
 <?import com.jfoenix.controls.JFXToggleButton?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -40,5 +41,6 @@
          </opaqueInsets>
       </BorderPane>
       <JFXButton fx:id="menuButton" AnchorPane.leftAnchor="5.0" AnchorPane.topAnchor="10.0" />
+      <Label fx:id="fpsLabel" text="Label" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" />
    </children>
 </AnchorPane>
