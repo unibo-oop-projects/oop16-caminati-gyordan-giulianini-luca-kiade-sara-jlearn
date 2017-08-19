@@ -2,6 +2,7 @@ package com.jlearn.controller.timer;
 
 import java.util.Set;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.UpdatableUi;
@@ -25,6 +26,7 @@ public class SimpleTimerImpl implements SimpleTimer {
      */
 
     public SimpleTimerImpl(final int start, final Set<UpdatableUi> controller) {
+        LOG.setLevel(Level.WARN);
         this.num = start;
         this.startNum = start;
         this.controller = controller;

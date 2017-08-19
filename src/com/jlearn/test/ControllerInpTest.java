@@ -1,7 +1,9 @@
-package com.jlearn.controller.checker;
+package com.jlearn.test;
 
 import org.junit.Test;
 
+import com.jlearn.controller.checker.ControllerInputCheck;
+import com.jlearn.controller.checker.ControllerInputCheckImpl;
 import com.jlearn.model.users.UserImpl;
 
 /**

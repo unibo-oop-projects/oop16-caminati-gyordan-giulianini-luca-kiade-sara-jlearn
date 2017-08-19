@@ -19,11 +19,17 @@ public class AudioAgentImpl implements AudioAgent {
 
     private static final Logger LOG = Logger.getLogger(AudioAgentImpl.class);
 
+    @Override
+    public String toString() {
+        return "AudioAgentImpl [mediaPlayer=" + this.mediaPlayer + ", isMuted=" + this.isMuted + ", playing="
+                + this.playing + "]";
+    }
+
     /**
      * The {@link AudioAgentImpl} constructor.
      */
     public AudioAgentImpl() {
-        LOG.setLevel(Level.OFF);
+        LOG.setLevel(Level.WARN);
         LOG.debug("Create audio thread");
     }
 

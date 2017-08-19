@@ -1,5 +1,6 @@
 package com.jlearn.controller.sound;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 /**
@@ -10,10 +11,16 @@ public class ControllerSoudImpl implements ControllerSound {
     private static final Logger LOG = Logger.getLogger(ControllerSoudImpl.class);
     private final AudioAgent    agentAudioExercise;
 
+    @Override
+    public String toString() {
+        return "ControllerSoudImpl [agentAudioExercise=" + this.agentAudioExercise + "]";
+    }
+
     /**
      * Return an new IstaNCE OF {@link ControllerSoud}.
      */
     public ControllerSoudImpl() {
+        LOG.setLevel(Level.WARN);
         this.agentAudioExercise = new AudioAgentImpl();
     }
 

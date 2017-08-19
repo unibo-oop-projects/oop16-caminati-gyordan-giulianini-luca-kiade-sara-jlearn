@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.fileio.FileManager;
@@ -38,6 +39,7 @@ public class ParserImpl implements Parser {
      * Initialize the parser.
      */
     public ParserImpl() {
+        LOG.setLevel(Level.WARN);
         this.fileManager = FileManagerImpl.getInstance();
         this.index = 0;
         this.unitName = "";
@@ -154,6 +156,13 @@ public class ParserImpl implements Parser {
     @Override
     public void resetParserIterator() {
         this.index = 0;
+    }
+
+    @Override
+    public String toString() {
+        return "ParserImpl [index=" + this.index + ", unitName=" + this.unitName + ", listaCombo=" + this.listaCombo
+                + ", lisModule="
+                + this.lisModule + ", fileManager=" + this.fileManager + "]";
     }
 
 }

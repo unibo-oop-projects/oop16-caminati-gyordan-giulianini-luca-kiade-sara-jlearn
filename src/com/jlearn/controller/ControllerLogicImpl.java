@@ -54,7 +54,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private final Set<UIStatistics>    uisStatistic;
     private final ControllerInputCheck controllerInpCheckIn;
     private final Set<UIMenu>          uisMenu;
-    private final User                 defaultUser = new UserImpl("", "", "", 0, "", "");
+    private final User                 defaultUser = new UserImpl("NO", "USER", "", 0, "", "");
     private Image                      im;
     private User                       actualUser;
     private static final Logger        LOG         = Logger.getLogger(ControllerLogicImpl.class);
@@ -81,7 +81,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     private ControllerLogicImpl() {
 
         this.controllerInpCheckIn = ControllerInputCheckImpl.getInstance();
-        LOG.setLevel(Level.OFF);
+        LOG.setLevel(Level.WARN);
         FileManagerImpl.constructDirApp();
         this.actualUser = null;
         this.actualDiff = Levels.EASY;
@@ -122,7 +122,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void choosenUser(final String nickname) {
+    public boolean choosenUser(final String nickname) {
 
         LOG.debug("Utente selezionato : " + nickname);
         final User user = this.controllerIO.readUserFile(nickname);
@@ -139,6 +139,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
             } catch (final IOException e) {
                 this.controllerIO.strangeIOExp(this.uisStatistic);
                 LOG.error("Error load User Image!", e);
+                return false;
             }
         } else {
             this.showPopUp("User change", "User changed correctly", Duration.MEDIUM, NotificationType.SUCCESS, null);
@@ -154,6 +155,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
                         (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),
                                 (this.actualUser.getReachedUnitID(Levels.MEDIUM)),
                                 (this.actualUser.getReachedUnitID(Levels.HARD)))));
+        return true;
     }
 
     private void clearListPlayer() {
@@ -164,15 +166,16 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void deletePlayer(final String nickname) {
+    public boolean deletePlayer(final String nickname) {
         try {
             FileManagerImpl.cancelDirectory(new File(FileManagerImpl.getDefPathUser()
                     .toString() + ControllerFolderPaths.PATH_SEP.getPath() + nickname));
             LOG.info("User " + nickname + "deleate");
             this.showPopUp("", "User Delete", Duration.MEDIUM, NotificationType.SUCCESS, null);
         } catch (final IOException e) {
-            LOG.warn("Can't deleate User", e);
+            LOG.error("Can't deleate User", e);
             this.controllerIO.strangeIOExp(this.uisStatistic);
+            return false;
         }
 
         this.clearListPlayer();
@@ -183,7 +186,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
         this.upViewPersonStats(this.defaultUser, "");
         this.actualUser = null;
         this.im = null;
-
+        return true;
     }
 
     @Override
@@ -266,7 +269,7 @@ public final class ControllerLogicImpl implements ControllerLogic {
     }
 
     @Override
-    public void signUser(final User user) {
+    public boolean signUser(final User user) {
 
         if (this.controllerInpCheckIn.checkUserInput(user, this.uisStatistic)) {
 
@@ -294,13 +297,16 @@ public final class ControllerLogicImpl implements ControllerLogic {
             } catch (final FileAlreadyExistsException e) {
                 this.showPopUp("Error", "NickName alredy used change it!", Duration.MEDIUM, NotificationType.WARNING,
                         null);
-
+                return false;
             } catch (final IOException e) {
                 this.controllerIO.strangeIOExp(this.uisStatistic);
                 LOG.error("I/O exeption", e);
+                return false;
             }
+        } else {
+            return false;
         }
-
+        return true;
     }
 
     @Override

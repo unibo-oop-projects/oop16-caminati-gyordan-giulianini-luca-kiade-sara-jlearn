@@ -40,25 +40,25 @@ public interface ControllerExercise {
     int getActualUnitId();
 
     /**
-     * Get the answers of the from view.
+     * Get the answers from User and return a unmodifiable list of input error answer.
      *
      * @param mappaOut
      *            the {@link Map} of {@link List} of answers.
-     * @return An unmodifiable {@link List} of the wrong answer.
+     * @return An unmodifiable {@link List} of the wrong input answer.
      */
     List<Integer> getViewModule(Map<ExerciseType, List<?>> mappaOut);
 
     /**
-     * Tell the number of pdf to be retrived.
+     * Load the html page for theory and send it to view.
      *
      * @param level
-     *            the level
+     *            the index of the theory to load inside jar.
      *
      */
     void loadPdf(int level);
 
     /**
-     * The module number is selected.
+     * Check if the module can be selected, and if is possible load it and send to view.
      *
      * @param selectedIndex
      *            the index of the csv {@link File} for the {@link Exercise}.
@@ -88,7 +88,7 @@ public interface ControllerExercise {
     Boolean stopAudioExercise();
 
     /**
-     * Notify the controller coming back.
+     * If User go back to menu, clean all {@link ControllerExerciseImpl} and notify to view.
      */
     void notifyBack();
 }

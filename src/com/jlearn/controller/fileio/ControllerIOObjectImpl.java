@@ -6,6 +6,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Collection;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.ControllerExercise;
@@ -43,6 +44,7 @@ public final class ControllerIOObjectImpl implements ControllertIOOobject {
     }
 
     private ControllerIOObjectImpl(final Collection<UIStatistics> collection) {
+        LOG.setLevel(Level.WARN);
         this.collUi = collection;
     }
 

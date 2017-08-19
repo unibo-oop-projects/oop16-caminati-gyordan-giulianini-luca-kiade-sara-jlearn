@@ -1,7 +1,6 @@
 package com.jlearn.controller;
 
 import com.github.sarxos.webcam.Webcam;
-import com.jfoenix.controls.JFXListView;
 import com.jlearn.model.checker.UnitChecker;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.users.User;
@@ -18,7 +17,7 @@ import javafx.scene.chart.PieChart;
  */
 public interface ControllerLogic {
     /**
-     * Attache the {@link UIMenu}.
+     * Attaches the {@link UIMenu} with the observer.
      *
      * @param observedUI
      *            the {@link UIMenu} to change.
@@ -26,7 +25,7 @@ public interface ControllerLogic {
     void attacheMenuUI(UIMenu observedUI);
 
     /**
-     * Attache the {@link UIStatistics}.
+     * Attaches the {@link UIStatistics} with the observer.
      *
      * @param observedUI
      *            the {@link UIStatistics} to change.
@@ -34,78 +33,80 @@ public interface ControllerLogic {
     void attacheStatisticsUI(UIStatistics observedUI);
 
     /**
-     * This method return if {@link User} is selected.
+     * This method returns if a {@link User} is selected.
      *
-     * @return return true if one {@link User} is selected, return 0 if no one user is selected.
+     * @return returns <code>true</code> if a {@link User} is selected, returns <code>false</code> otherwise.
      */
     boolean checkUser();
 
     /**
-     *
-     * The {@link User} choose from the {@link JFXListView}.
+     * Loads the user's nickname, then updates the view.
      *
      * @param nickname
-     *            the {@link String} nickname for choose one {@link User}.
+     *            the {@link String} nickname to choose a {@link User} inside standard dir app.
+     *
+     * @return <code>true</code> if everything is O.K. and loads the user.
      */
-    void choosenUser(String nickname);
+    boolean choosenUser(String nickname);
 
     /**
-     * Delete the selected {@link User}.
+     * Deletes the selected {@link User}, and updates controller if everything goes fine.
      *
      * @param string
-     *            the {@link String} nickname for delete selected {@link User}.
+     *            the {@link String} nickname to delete selected {@link User}.
+     * @return <code>true</code> if the player is deleted correctly.
      */
-    void deletePlayer(String string);
+    boolean deletePlayer(String string);
 
     /**
-     * Return the actual difficult.
-     *
      * @return the actual selected difficult {@link Levels}.
      */
     Levels getActualDiff();
 
     /**
-     * Return the last {@link Unit} index reached
+     * Returna the last {@link Unit} index reached by actual user.
      *
-     * in one {@link Levels}.
+     * in a {@link Levels}(difficult).
      *
      * @param diff
      *            the {@link Levels} of difficult .
-     * @return the index reached.
+     * @return the index reached by the {@link User}.
      */
     int getUnitReached(Levels diff);
 
     /**
      *
+     * Tries loading all {@link} (image,nickname) and update view.
+     *
      * @param path
      *            the {@link User} folder.
-     *
      */
     void readAllUser(String path);
 
     /**
-     * Save the actual user Stats.
+     * Overwrites the old {@link User} with new Stats.
      */
     void saveChanges();
 
     /**
-     * Set the Modality.
+     * Sets the Modality(difficult).
      *
      * @param selectedIndex
-     *            the index. -1 if no selection
+     *            the index. -1 if no selection.
      */
     void setMode(int selectedIndex);
 
     /**
-     * Sign {@link User}.
+     * Registers a new {@link User} if the input is right.
      *
      * @param user
-     *            the {@link User}.
+     *            the {@link User} to register in app.
+     * @return <code>true</code> if is correctly registered.
      */
-    void signUser(User user);
+    boolean signUser(User user);
 
     /**
-     * Update the {@link LineChart}.
+     * Updates the {@link LineChart}.
      *
      * @param selectedIndex
      *            the level
@@ -113,12 +114,12 @@ public interface ControllerLogic {
     void updateLineChart(int selectedIndex);
 
     /**
-     * Update the Stats for the Easy Medium Hard mode. Graphic 1.
+     * Updates the Stats of the Easy Medium Hard mode. Graphic 1.
      */
     void updateModalityStats();
 
     /**
-     * Update the {@link PieChart}.
+     * Updates the {@link PieChart}.
      *
      * @param level
      *            the level
@@ -141,7 +142,7 @@ public interface ControllerLogic {
     void updateStats(int unitID, UnitChecker check);
 
     /**
-     * Get photo from {@link Webcam}.
+     * Gets a picture from {@link Webcam}.
      */
     void webCamPhoto();
 

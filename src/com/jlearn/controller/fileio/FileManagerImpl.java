@@ -40,6 +40,10 @@ public final class FileManagerImpl implements FileManager {
 
     private static final Logger LOG = Logger.getLogger(FileManagerImpl.class);
 
+    private FileManagerImpl() {
+        LOG.setLevel(Level.WARN);
+    }
+
     /**
      * Try to cancel directory whit all inside file.
      *
@@ -324,10 +328,6 @@ public final class FileManagerImpl implements FileManager {
             webcam.close();
         }
         return result;
-    }
-
-    private FileManagerImpl() {
-        LOG.setLevel(Level.OFF);
     }
 
     @Override
