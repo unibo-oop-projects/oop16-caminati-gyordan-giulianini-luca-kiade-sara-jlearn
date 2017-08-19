@@ -26,7 +26,7 @@
       <Blend />
    </effect>
    <center>
-      <JFXTabPane fx:id="tabPane" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER">
+      <JFXTabPane fx:id="tabPane" BorderPane.alignment="CENTER">
          <tabs>
             <Tab closable="false" text="">
               <content>

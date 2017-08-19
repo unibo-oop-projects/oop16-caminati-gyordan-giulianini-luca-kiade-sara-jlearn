@@ -98,6 +98,7 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
     private JFXSlider horRightSlider;
     private JFXSlider volumeSlider;
 
+    private boolean started;
     // ################################################ LOCAL VAR ###############################################
     private final FXEnvironment environment;
     private int easterEgg;
@@ -124,12 +125,12 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      */
     @FXML
     protected void initialize() throws IOException { // NOPMD
-        this.buildDrawer();
         this.createMenu();
         this.initSliderPopup();
         this.initButtons();
         this.initPopup();
         this.initVolumeListener();
+        this.buildDrawer();
     }
 
     // ################################################ INIT ###############################################
@@ -255,6 +256,8 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
 
     private void buildDrawer() throws IOException {
         this.menuDrawer.setSidePane((BorderPane) this.environment.getNode(FXMLScreens.DRAWER));
+        this.menuDrawer.open();
+        this.buttonCredits.fire();
     }
 
     // INIT THE SCALE ENGINE IT'S A LAMBDA THREAD THAT BIND AND MANAGE STAGE DIMENSIONS
@@ -398,7 +401,12 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         } else {
             this.menuDrawer.close();
         }
-        this.playAudio(SoundFX.DRAWER);
+
+        if (this.started) {
+            this.playAudio(SoundFX.DRAWER);
+        } else {
+            this.started = true;
+        }
     }
 
     /**

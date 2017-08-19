@@ -69,6 +69,26 @@ public final class ViewUtilities {
     }
 
     /**
+     * Cache deeply.
+     *
+     * @param node
+     *            the {@link Node}
+     */
+    public static void cacheDeeply(final Node node) {
+        if (!node.isCache()) {
+            node.setCache(true);
+            node.setCacheHint(CacheHint.SPEED);
+        }
+        if (node instanceof Parent) {
+            final Parent parent = (Parent) node;
+            final ObservableList<Node> children = parent.getChildrenUnmodifiable();
+            for (final Node child : children) {
+                cacheDeeply(child);
+            }
+        }
+    }
+
+    /**
      * Show a {@link JFXDialog} into the main {@link Pane}.
      *
      * @param mainPane
