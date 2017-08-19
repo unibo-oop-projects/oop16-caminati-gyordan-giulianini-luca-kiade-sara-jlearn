@@ -28,7 +28,7 @@ Headphones use is reccomended, for a better experience.
 
 
 ## Testing
-Tested and developped on Linux Mint Sarah Kde (18) and , Mac OSX Sierra and Windows7/10.
+Tested and developed on Linux Mint Sarah Kde (18), Mac OSX Sierra and Windows7/10.
 
 ## Issues
 Pdf Encoding -> sometimes do not show well. Tried to fix that without good result.
