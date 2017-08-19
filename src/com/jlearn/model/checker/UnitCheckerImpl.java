@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.Logger;
+
 import com.jlearn.model.exercises.Exercise;
 import com.jlearn.model.exercises.Unit;
 import com.jlearn.model.utilities.Levels;
@@ -14,11 +16,12 @@ import com.jlearn.model.utilities.Levels;
  */
 public class UnitCheckerImpl implements UnitChecker {
 
-    private final Unit unit;
-    private final List<CheckLog> logs;
-    private final Checker checker;
+    private final Unit                    unit;
+    private final List<CheckLog>          logs;
+    private final Checker                 checker;
     private final List<List<Optional<?>>> exAns;
-    private final Double rightAnsCoefficient;
+    private final Double                  rightAnsCoefficient;
+    private static final Logger           LOG = Logger.getLogger(UnitCheckerImpl.class);
 
     /**
      * The constructor.
@@ -39,7 +42,9 @@ public class UnitCheckerImpl implements UnitChecker {
         this.checker = new CheckerImpl();
         this.exAns = exAns;
         this.rightAnsCoefficient = (double) ((timeLeft / level.getSecs()) + 1);
+        LOG.info("Unit checker initialized");
         this.check();
+        LOG.info("End of checking");
 
     }
 
