@@ -36,10 +36,10 @@ Pdf Encoding -> sometimes do not show well. Tried to fix that without good resul
 
 ## Resources
 - Copyright free music from [Majestic Casual](https://www.youtube.com/channel/UCXIyz409s7bNWVcM-vjfdVA)
-     [Kaelyn - The Mood](https://www.youtube.com/watch?v=dCPGb-UQzV4)
-     [Olmos - Hold Me](https://www.youtube.com/watch?v=vf_S0-V6wTE)
-     [Rare - Pure ft. Zeina](https://www.youtube.com/watch?v=ruHk8z_PoWI)
-     [KAASI - Maybe Monday](https://www.youtube.com/watch?v=bSKo1b_r3L8)
+- [Kaelyn - The Mood](https://www.youtube.com/watch?v=dCPGb-UQzV4)
+- [Olmos - Hold Me](https://www.youtube.com/watch?v=vf_S0-V6wTE)
+- [Rare - Pure ft. Zeina](https://www.youtube.com/watch?v=ruHk8z_PoWI)
+- [KAASI - Maybe Monday](https://www.youtube.com/watch?v=bSKo1b_r3L8)
 - Button sounds by [Luca Giulianini](https://bitbucket.org/NiNi94/)
 
 
@@ -120,7 +120,7 @@ Here are some screenshots:
 ![picture](pics/statsBar.png)
 ![picture](pics/statsCake.png)
 ![picture](pics/statsLine.png)
-![picture](pics/popup.png)
+![picture](pics/Popup.png)
 
 
 
