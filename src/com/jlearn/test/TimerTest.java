@@ -1,8 +1,12 @@
-package com.jlearn.controller.timer;
+package com.jlearn.test;
 
 import static org.junit.Assert.fail;
 
 import org.junit.Test;
+
+import com.jlearn.controller.timer.OutOfTimeException;
+import com.jlearn.controller.timer.SimpleTimer;
+import com.jlearn.controller.timer.SimpleTimerImpl;
 
 /**
  * {@link Parser} tester.

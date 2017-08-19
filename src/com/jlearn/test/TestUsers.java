@@ -1,8 +1,11 @@
-package com.jlearn.model.users;
+package com.jlearn.test;
 
 import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
+
+import com.jlearn.model.users.User;
+import com.jlearn.model.users.UserImpl;
 
 /**
  *

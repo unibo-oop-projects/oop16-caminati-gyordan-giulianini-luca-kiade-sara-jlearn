@@ -1,4 +1,4 @@
-package com.jlearn.controller.parser;
+package com.jlearn.test;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.fail;
@@ -11,6 +11,8 @@ import java.util.NoSuchElementException;
 
 import org.junit.Test;
 
+import com.jlearn.controller.parser.Parser;
+import com.jlearn.controller.parser.ParserImpl;
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 

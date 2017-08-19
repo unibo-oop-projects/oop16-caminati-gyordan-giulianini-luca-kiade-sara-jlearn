@@ -397,5 +397,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     @Override
     public void timerChanged(final TimerEventImpl ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
+        if (ev.getValue() == 0) {
+            this.notifyBack();
+        }
     }
 }
