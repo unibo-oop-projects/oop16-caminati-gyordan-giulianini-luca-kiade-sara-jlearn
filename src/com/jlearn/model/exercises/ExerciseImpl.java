@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.Logger;
+
 import com.jlearn.model.utilities.Pair;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
@@ -18,7 +20,8 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 public class ExerciseImpl<X> implements Exercise<X> {
 
     private final List<Pair<String, List<X>>> questAndAns;
-    private final ExerciseType type;
+    private final ExerciseType                type;
+    private static final Logger               LOG = Logger.getLogger(ExerciseImpl.class);
 
     /**
      *
@@ -30,7 +33,7 @@ public class ExerciseImpl<X> implements Exercise<X> {
     public ExerciseImpl(final List<Pair<String, List<X>>> questAndAns, final ExerciseType type) {
         this.questAndAns = questAndAns;
         this.type = type;
-
+        LOG.info("Exercice initialized");
     }
 
     @Override
@@ -61,6 +64,7 @@ public class ExerciseImpl<X> implements Exercise<X> {
     @Override
     public List<X> getAnswer(final String question) {
         if (!this.getQuestions().contains(question)) {
+            LOG.warn("Can not retrieve the answer to this question, because this question doesn't exist");
             throw new IllegalArgumentException("The entered question doesn't exist.");
         }
         return this.questAndAns.stream().filter(x -> x.getX().equals(question)).findAny().get().getY();
