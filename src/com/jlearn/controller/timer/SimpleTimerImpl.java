@@ -2,6 +2,8 @@ package com.jlearn.controller.timer;
 
 import java.util.Set;
 
+import org.apache.log4j.Logger;
+
 import com.jlearn.controller.UpdatableUi;
 
 /**
@@ -12,6 +14,7 @@ public class SimpleTimerImpl implements SimpleTimer {
     private int                    num;
     private final int              startNum;
     private final Set<UpdatableUi> controller;
+    private static final Logger    LOG = Logger.getLogger(SimpleTimerImpl.class);
 
     /**
      *
@@ -39,12 +42,16 @@ public class SimpleTimerImpl implements SimpleTimer {
     }
 
     private void notifyChange(final TimerEventImpl ev) {
-        this.controller.forEach((e) -> e.timerChanged(ev));
+        if ((this.controller != null) && !this.controller.isEmpty()) {
+            this.controller.forEach((e) -> e.timerChanged(ev));
+        } else {
+            LOG.warn("No Uis ATTACHED!");
+        }
+
     }
 
     @Override
     public int remainingTime() {
-
         return this.num;
     }
 

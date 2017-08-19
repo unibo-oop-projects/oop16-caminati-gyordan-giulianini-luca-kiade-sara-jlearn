@@ -51,23 +51,23 @@ import javafx.event.EventHandler;
  * Exercises controller,controls timer and other features.
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
-    private final Set<UIExercise> uiExercise;
-    private final Set<UITheory> uiTheory;
-    private final FileManager filemanager;
-    private int actualUnit;
-    private final List<ExerciseType> exerciseSequence;
+    private final Set<UIExercise>      uiExercise;
+    private final Set<UITheory>        uiTheory;
+    private final FileManager          filemanager;
+    private int                        actualUnit;
+    private final List<ExerciseType>   exerciseSequence;
     private final ControllerInputCheck controllerInpCheckIn;
-    private Unit unit;
-    private final ControllerLogic controllerLogic;
-    private final ControllerTimer controllerTimer;
-    private final ControllerSound controllerSound;
-    private UnitChecker checker;
-    private final ParserImpl pars = new ParserImpl();
-    private static final String COMPLETE_QUESTION_REGEX = ",";
-    private static final String TIMER_THREAD = "Timer Thread";
-    private static final Logger LOG = Logger.getLogger(ControllerExerciseImpl.class);
-    private static ControllerExercise controllerExObj;
-    private boolean timerThreadStarted = false;
+    private Unit                       unit;
+    private final ControllerLogic      controllerLogic;
+    private final ControllerTimer      controllerTimer;
+    private final ControllerSound      controllerSound;
+    private UnitChecker                checker;
+    private final ParserImpl           pars                    = new ParserImpl();
+    private static final String        COMPLETE_QUESTION_REGEX = ",";
+    private static final String        TIMER_THREAD            = "Timer Thread";
+    private static final Logger        LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
+    private static ControllerExercise  controllerExObj;
+    private boolean                    timerThreadStarted;
 
     /**
      *
@@ -192,8 +192,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     this.controllerLogic.getActualDiff());
             this.controllerLogic.updateStats(this.actualUnit, this.checker);
             this.controllerLogic.saveChanges();
-            ///// controlla la posizione delle domande sbagliate
-            this.controllerInpCheckIn.getWrongAnswerPosition(this.unit, this.checker, this.exerciseSequence);
 
         } else {
             LOG.debug("Wrong input exercice form user");

@@ -21,11 +21,11 @@ import javafx.application.Platform;
  */
 public final class ControllerInputCheckImpl implements ControllerInputCheck {
 
-    private static final int MAX_AGE          = 120;
-    private static final int MIN_AGE          = 1;
-    private static final int INPUT_MAX_LENGTH = 20;
-    private static final int NUMBER_LENGTH    = 10;
-
+    private static final int            MAX_AGE          = 120;
+    private static final int            MIN_AGE          = 1;
+    private static final int            INPUT_MAX_LENGTH = 20;
+    private static final int            NUMBER_LENGTH    = 10;
+    private static final String         CHECK_INP_STR    = "[a-zA-Z.?]*";
     private static ControllerInputCheck controllerInpCheckIn;
 
     /**
@@ -65,62 +65,10 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
     @Override
     public Boolean checkUserInput(final User user, final Collection<UIStatistics> ser) {
 
-        if (!((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE))) {
-            ser.forEach((jfxcontroller) -> jfxcontroller.showNotificationPopup("Age Error!", "Age between  1 and 120",
-                    Duration.MEDIUM,
-                    NotificationType.WARNING, null));
-            return false;
-        } else if (user.getName()
-                .matches(".*\\d.*") && (user.getName().length() > INPUT_MAX_LENGTH)) {
-            Platform.runLater(() -> {
-                ser.forEach(
-                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Name Error!",
-                                "No number, name less than 20 letters",
-                                Duration.MEDIUM,
-                                NotificationType.WARNING, null));
-            });
-            return false;
-        } else if (user.getSurname()
-                .matches(".*\\d.*") && (user.getSurname().length() > INPUT_MAX_LENGTH)) {
-            Platform.runLater(() -> {
-                ser.forEach(
-                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Surname Error!",
-                                "No number, surname less than 20 letters",
-                                Duration.MEDIUM,
-                                NotificationType.WARNING,
-                                null));
-            });
+        return this.checkNickNam(user, ser) && this.checkAge(user, ser) && this.checkEmail(user, ser)
+                && this.checkPhone(user, ser)
+                && this.checkSurNam(user, ser) && this.checkName(user, ser);
 
-            return false;
-        } else if (!user.getTel().isEmpty()) {
-            if (!(user.getTel()
-                    .matches("[0-9]+"))
-                    || (user.getTel()
-                            .length() != NUMBER_LENGTH)) {
-                Platform.runLater(() -> {
-                    ser.forEach(
-                            (jfxcontroller) -> jfxcontroller.showNotificationPopup("Incorrect Format",
-                                    "Only 10-digit numbers!", Duration.MEDIUM,
-                                    NotificationType.WARNING,
-                                    null));
-                });
-
-                return false;
-            }
-
-        } else if (user.getNickname()
-                .isEmpty() && (user.getNickname().length() > INPUT_MAX_LENGTH)) {
-            Platform.runLater(() -> {
-                ser.forEach(
-                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Error Nickname",
-                                "Can not be empty, less than 20 letters",
-                                Duration.MEDIUM,
-                                NotificationType.WARNING,
-                                null));
-            });
-            return false;
-        }
-        return true;
     }
 
     @Override
@@ -157,6 +105,96 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
         listExercisePositionError.set(exerciseSequence.indexOf(ExerciseType.COMPLETE), lis);
 
         return listExercisePositionError;
+    }
+
+    private void informUis(final Collection<UIStatistics> ser) {
+        if ((ser != null) && (!ser.isEmpty())) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Error mail",
+                                "Less than 20 letters, and no special char, and need @",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+        }
+    }
+
+    private boolean checkName(final User user, final Collection<UIStatistics> ser) {
+        if (user.getName().matches(CHECK_INP_STR)
+                && ((user.getName().length() < INPUT_MAX_LENGTH))) {
+            return true;
+        }
+        this.informUis(ser);
+
+        return false;
+    }
+
+    private boolean checkSurNam(final User user, final Collection<UIStatistics> ser) {
+
+        if (user.getSurname().matches(CHECK_INP_STR)
+                && ((user.getSurname().length() < INPUT_MAX_LENGTH))) {
+            return true;
+        }
+
+        this.informUis(ser);
+
+        return false;
+
+    }
+
+    private boolean checkNickNam(final User user, final Collection<UIStatistics> ser) {
+
+        if (!user.getNickname().isEmpty() && ((user.getNickname().length() < INPUT_MAX_LENGTH)
+                && user.getNickname().matches("[a-zA-Z.?0-9]*"))) {
+
+            return true;
+        }
+
+        this.informUis(ser);
+
+        return false;
+
+    }
+
+    private boolean checkEmail(final User user, final Collection<UIStatistics> ser) {
+
+        if ((user.getEmail().length() < INPUT_MAX_LENGTH)
+                && (user.getEmail().matches("[a-zA-Z.@? ]*"))) {
+            return true;
+        }
+
+        this.informUis(ser);
+
+        return false;
+
+    }
+
+    private boolean checkPhone(final User user, final Collection<UIStatistics> ser) {
+
+        if (user.getTel().isEmpty()) {
+            return true;
+        } else if ((user.getTel()
+                .matches("[0-9]+"))
+                && (user.getTel()
+                        .length() == NUMBER_LENGTH)) {
+            return true;
+        }
+
+        this.informUis(ser);
+
+        return false;
+
+    }
+
+    private boolean checkAge(final User user, final Collection<UIStatistics> ser) {
+
+        if ((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE)) {
+            return true;
+        }
+        this.informUis(ser);
+
+        return false;
     }
 
 }

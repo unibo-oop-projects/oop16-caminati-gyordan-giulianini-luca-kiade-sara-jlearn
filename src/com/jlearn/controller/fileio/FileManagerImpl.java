@@ -209,23 +209,6 @@ public final class FileManagerImpl implements FileManager {
         return fileManagerObj;
     }
 
-    /**
-     * Get the number of units.
-     *
-     * @return the number of units
-     */
-    /*
-     * public static int getNumberUnit() {
-     *
-     * File[] fileContentList = null; try { fileContentList = new File(
-     * FileManagerImpl.class.getResource(ControllerFolderPaths.STD_DIR_ES.getPath()).toURI()).listFiles(); } catch
-     * (final URISyntaxException e) { // TODO Auto-generated catch block e.printStackTrace(); } return fileContentList
-     * != null ? (int) Arrays.asList(fileContentList) .stream() .filter(path ->
-     * path.toString().endsWith(ControllerFileName.EXERCISE_EXT.getName())) .count() : 0;
-     *
-     * }
-     */
-
     private static String getPathStats(final String nickname) {
         return getDefPathUser() + ControllerFolderPaths.PATH_SEP.getPath() + nickname
                 + ControllerFolderPaths.PATH_SEP.getPath()
