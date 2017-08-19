@@ -179,7 +179,7 @@ public final class ListViewFactory {
      * @param nickname
      *            the {@link String} nickname
      */
-    // CHECKSTYLE:OFF
+    // CHECKSTYLE:OFF AH DI MI TOCCA FARE COSI
     public static void addPlayersToListView(final JFXListView<BorderPane> listView, final Image imageProfile,
             final String nickname) {
         final BorderPane pane = new BorderPane();

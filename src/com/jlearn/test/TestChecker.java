@@ -1,4 +1,4 @@
-package com.jlearn.model.checker;
+package com.jlearn.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
@@ -11,6 +11,10 @@ import java.util.Optional;
 
 import org.junit.Test;
 
+import com.jlearn.model.checker.CheckLog;
+import com.jlearn.model.checker.Checker;
+import com.jlearn.model.checker.UnitChecker;
+import com.jlearn.model.checker.UnitCheckerImpl;
 import com.jlearn.model.checker.Checker.Result;
 import com.jlearn.model.exercises.BooleanExerciseBuilder;
 import com.jlearn.model.exercises.Exercise;

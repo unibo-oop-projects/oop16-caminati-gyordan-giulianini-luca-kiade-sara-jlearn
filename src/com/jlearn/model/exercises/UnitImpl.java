@@ -3,6 +3,9 @@ package com.jlearn.model.exercises;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.Level;
+import org.apache.log4j.Logger;
+
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
@@ -16,6 +19,7 @@ public class UnitImpl implements Unit {
     private final List<Exercise<?>> exercises;
     private final int unitID;
     private final String title;
+    private static final Logger LOG = Logger.getLogger(UnitImpl.class);
 
     /**
      *
@@ -30,9 +34,11 @@ public class UnitImpl implements Unit {
      *
      */
     public UnitImpl(final List<Exercise<?>> exercises, final int unitID, final String title) {
+        LOG.setLevel(Level.WARN);
         this.exercises = exercises;
         this.unitID = unitID;
         this.title = title;
+        LOG.info("Unit initialized");
     }
 
     @Override

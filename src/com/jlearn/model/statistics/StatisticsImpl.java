@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.log4j.Level;
+import org.apache.log4j.Logger;
+
 import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.Checker;
 import com.jlearn.model.checker.Checker.Result;
@@ -20,6 +23,7 @@ public class StatisticsImpl implements Statistics {
     private final int unitID;
     private final Map<Levels, List<CheckLog>> lastLogs;
     private final Map<Levels, Integer> maxScores;
+    private static final Logger LOG = Logger.getLogger(StatisticsImpl.class);
 
     /**
      *
@@ -36,21 +40,29 @@ public class StatisticsImpl implements Statistics {
      */
     public StatisticsImpl(final int unitID, final Map<Levels, Integer> maxScores,
             final Map<Levels, List<CheckLog>> lastLogs) {
+        LOG.setLevel(Level.WARN);
         this.unitID = unitID;
         this.maxScores = maxScores;
         this.lastLogs = lastLogs;
+        LOG.info("Initialized Stats");
     }
 
     @Override
     public void updateScores(final Levels level, final int score) {
         if (this.maxScores.get(level) < score) {
+            LOG.info("This now is the max score registered for this level");
             this.maxScores.put(level, score);
+        } else {
+            LOG.info("This score didn't affect max scores");
         }
+
+        LOG.info("Score updated successfully");
     }
 
     @Override
     public void updateCheckLogs(final Levels level, final List<CheckLog> logs) {
         this.lastLogs.put(level, logs);
+        LOG.info("CheckLogs updated successfully");
     }
 
     @Override

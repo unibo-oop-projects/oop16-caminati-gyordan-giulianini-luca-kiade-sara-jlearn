@@ -28,8 +28,8 @@ public final class ScrollPaneFactory {
      * @param titleString
      *            the {@link String} title
      */
+    // CHECKSTYLE:OFF Magicnumber AH DI MI TOCCA
     public static void wrapListViewOnScrollPane(final JFXScrollPane pane, final JFXListView<BorderPane> list,
-            // CHECKSTYLE:OFF Magicnumber
             final String titleString, final String cssId) {
         list.setMaxHeight(3400);
         final StackPane container = new StackPane(list);

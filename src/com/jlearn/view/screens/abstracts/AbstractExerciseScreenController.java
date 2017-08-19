@@ -56,11 +56,6 @@ import javafx.scene.paint.Color;
  *
  */
 public abstract class AbstractExerciseScreenController implements UIExercise {
-
-    /**
-     * Number of question per level.
-     */
-
     // ################################################ FXML VAR ###############################################
 
     @FXML

@@ -22,7 +22,7 @@ import javafx.scene.layout.Pane;
 public final class ScreenLoader {
 
     private final ObservableMap<FXMLScreens, Node> cache;
-    private static final ScreenLoader SINGLETON = new ScreenLoader();
+    private static ScreenLoader singleton;
 
     private ScreenLoader() {
         this.cache = FXCollections.observableHashMap();
@@ -34,7 +34,12 @@ public final class ScreenLoader {
      * @return the {@link ScreenLoader}
      */
     public static ScreenLoader getScreenLoader() {
-        return SINGLETON;
+        synchronized (ScreenLoader.class) {
+            if (singleton == null) {
+                singleton = new ScreenLoader();
+            }
+        }
+        return singleton;
     }
 
     /**

@@ -1,4 +1,4 @@
-package com.jlearn.model.exercises;
+package com.jlearn.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -11,6 +11,10 @@ import java.util.Collections;
 
 import org.junit.Test;
 
+import com.jlearn.model.exercises.BooleanExerciseBuilder;
+import com.jlearn.model.exercises.Exercise;
+import com.jlearn.model.exercises.ExerciseBuilder;
+import com.jlearn.model.exercises.StringExerciseBuilder;
 import com.jlearn.view.utilities.enums.ExerciseType;
 
 /**
