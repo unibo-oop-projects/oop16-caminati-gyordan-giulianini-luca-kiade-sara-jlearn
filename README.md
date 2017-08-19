@@ -120,6 +120,7 @@ Here are some screenshots:
 ![picture](pics/statsBar.png)
 ![picture](pics/statsCake.png)
 ![picture](pics/statsLine.png)
+![picture](pics/popup.png)
 
 
 
