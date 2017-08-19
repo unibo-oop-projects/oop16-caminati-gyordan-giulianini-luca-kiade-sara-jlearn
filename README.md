@@ -21,10 +21,17 @@ If you want to support our work and contribute to this project, click on the Pul
 
 - Java 64-bit
 - last JavaFX version
-- RAM: minimum 1 Gb, reccomended 2 Gb or more 
-- CPU: at least i3 7th, reccomended i5 6th or more
+- RAM: minimum 4 Gb, reccomended 8 Gb or more 
+- CPU: at least i5 3th, reccomended i7 or more
 
 Headphones use is reccomended, for a better experience.
+
+
+## Testing
+Tested and developped on Linux Mint Sarah Kde (18) and , Mac OSX Sierra and Windows7/10.
+
+## Issues
+Pdf Encoding -> sometimes do not show well. Tried to fix that without good result.
 
 
 ## Resources
