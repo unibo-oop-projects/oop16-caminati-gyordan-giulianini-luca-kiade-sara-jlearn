@@ -62,7 +62,7 @@ public final class GeneralFactory {
 
         switch (screen) {
         case MENU:
-            menu1 = new Label(help);
+            menu1 = new Label("About");
             menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
             menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7, menu8);
             break;

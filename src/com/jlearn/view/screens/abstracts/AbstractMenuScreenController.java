@@ -1,8 +1,12 @@
 package com.jlearn.view.screens.abstracts;
 
+import java.awt.Desktop;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.Random;
 
+import org.apache.log4j.Logger;
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
@@ -18,7 +22,6 @@ import com.jlearn.view.factories.GeneralFactory;
 import com.jlearn.view.screens.FXMLScreens;
 import com.jlearn.view.ui.UIMenu;
 import com.jlearn.view.utilities.ViewUtilities;
-import com.jlearn.view.utilities.enums.DialogsType.DimDialogs;
 import com.jlearn.view.utilities.enums.IconDim;
 import com.jlearn.view.utilities.enums.NotificationType;
 import com.jlearn.view.utilities.enums.SoundFX;
@@ -66,6 +69,7 @@ import javafx.util.Duration;
  */
 public abstract class AbstractMenuScreenController implements UIMenu, EObserver<String> {
 
+    private static final Logger LOG = Logger.getLogger(AbstractMenuScreenController.class);
     private static final double MENU_ITEM_SIZE = 50;
     private static final Rectangle2D PRIMARY_SCREEN_BOUNDS = Screen.getPrimary().getVisualBounds();
     private static final int APP_WIDTH = 500;
@@ -169,9 +173,16 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         this.menuListView.setOnMouseClicked(e -> {
             this.menuPopup.hide();
             if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
-                this.environment.showDialog("HELP",
-                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
-                        null);
+                if (Desktop.isDesktopSupported()) {
+                    try {
+                        Desktop.getDesktop().browse(new URI("https://bitbucket.org/NiNi94/oop16-jlearn"));
+                    } catch (IOException | URISyntaxException e1) {
+                        LOG.error("Internet Error");
+                    }
+                } else {
+                    this.environment.showNotificationPopup("Internet Error", "Browser not found",
+                            NotificationType.Duration.MEDIUM, NotificationType.WARNING, null);
+                }
                 this.easterEgg++;
                 if (this.easterEgg == 3) {
                     this.easterEggTransition();
