@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.model.checker.Checker.Result;
@@ -17,9 +18,9 @@ public class CheckLogImpl implements CheckLog {
     /**
      *
      */
-    private static final long                  serialVersionUID = 5781585993112827730L;
+    private static final long serialVersionUID = 5781585993112827730L;
     private final Map<Integer, Checker.Result> log;
-    private static final Logger                LOG              = Logger.getLogger(CheckLogImpl.class);
+    private static final Logger LOG = Logger.getLogger(CheckLogImpl.class);
 
     /**
      * The constructor.
@@ -28,6 +29,7 @@ public class CheckLogImpl implements CheckLog {
      *            a map having a question ID as key and the related result as value
      */
     public CheckLogImpl(final Map<Integer, Checker.Result> log) {
+        LOG.setLevel(Level.WARN);
         this.log = log;
         LOG.info("Initialized CheckLog");
     }

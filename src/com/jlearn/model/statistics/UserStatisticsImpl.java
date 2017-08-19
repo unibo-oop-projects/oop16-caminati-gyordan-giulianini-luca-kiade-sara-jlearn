@@ -1,7 +1,6 @@
 package com.jlearn.model.statistics;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -30,6 +29,7 @@ public class UserStatisticsImpl implements UserStatistics {
      *            a list of statistics. Each element of this list is a statistic related to a unit
      */
     public UserStatisticsImpl(final String userNickname, final List<Statistics> unitsStatistics) {
+        LOG.setLevel(Level.WARN);
         this.userNickname = userNickname;
         this.unitsStatistics = unitsStatistics;
         LOG.info("Initialized user stats");
@@ -65,7 +65,7 @@ public class UserStatisticsImpl implements UserStatistics {
             throw new IllegalArgumentException("Invalid unit ID");
         }
         final Statistics stats = this.findStats(unitID);
-        final Map<Levels, Integer> levelsTopScore = new HashMap<>();
+        final Map<Levels, Integer> levelsTopScore = new TreeMap<>();
         Arrays.asList(Levels.values())
                 .stream()
                 .forEach(x -> levelsTopScore.put(x, stats.getMaxScoreByLevel(x)));

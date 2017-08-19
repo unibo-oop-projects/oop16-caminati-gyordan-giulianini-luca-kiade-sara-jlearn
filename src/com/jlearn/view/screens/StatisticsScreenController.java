@@ -1,7 +1,6 @@
 package com.jlearn.view.screens;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 
 import com.jfoenix.controls.JFXComboBox;
@@ -157,7 +156,6 @@ public final class StatisticsScreenController extends AbstractStatisticsScreenCo
     public void updateLineChart(final List<Pair<String, Integer>> lista, final String level) {
         final XYChart.Series<String, Integer> serie = new XYChart.Series<>();
         final ObservableList<Data<String, Integer>> list = FXCollections.observableArrayList();
-        Collections.reverse(lista);
         lista.stream().forEach(t -> {
             list.add(new Data<>(t.getX(), t.getY()));
         });

@@ -10,7 +10,7 @@ public enum Levels {
     /**
      *
      */
-    EASY("Easy", 15), MEDIUM("Medium", 10), HARD("Hard", 5);
+    EASY("Easy", 10), MEDIUM("Medium", 6), HARD("Hard", 3);
 
     private static final int SECS_IN_MINUTE = 60;
     private final int minutes;
