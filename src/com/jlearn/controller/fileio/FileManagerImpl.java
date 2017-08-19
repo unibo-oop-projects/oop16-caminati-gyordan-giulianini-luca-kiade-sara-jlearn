@@ -60,7 +60,6 @@ public final class FileManagerImpl implements FileManager {
         }
         if (!dir.delete()) {
             throw new IOException();
-
         }
     }
 
@@ -324,9 +323,7 @@ public final class FileManagerImpl implements FileManager {
         } finally {
             webcam.close();
         }
-
         return result;
-
     }
 
     private FileManagerImpl() {

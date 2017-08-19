@@ -7,14 +7,14 @@ import org.junit.Test;
 /**
  * {@link Parser} tester.
  */
-public class ParserTest {
+public class TimerTest {
 
     /**
-     * Try to create new parser without init and show if all error is throwed correctly.
+     * Test the simple Timer..
      */
     // CHECKSTYLE:OFF
     @Test
-    public void createAndTestParser() {
+    public void testSimpleTimer() {
         final SimpleTimer tim = new SimpleTimerImpl(5, null);
 
         org.junit.Assert.assertEquals(tim.remainingTime(), 5);
@@ -34,13 +34,4 @@ public class ParserTest {
         }
 
     }
-
-    /**
-     * Reinit Parser and test if get return the all right, i don't apply all next test too long.
-     */
-    @Test
-    public void initAndTestParser() {
-
-    }
-
 }

@@ -61,7 +61,7 @@ public class AudioAgentImpl implements AudioAgent {
                     .toURI()
                     .toString()));
         } catch (final URISyntaxException e) {
-            e.printStackTrace();
+            LOG.warn("Ivalid Uri of Media", e);
         }
     }
 

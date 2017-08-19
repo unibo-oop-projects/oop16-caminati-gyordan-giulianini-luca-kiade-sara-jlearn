@@ -10,7 +10,7 @@ import com.jlearn.model.users.UserImpl;
 public class ControllerInpTest {
 
     /**
-     * Test the method for input user
+     * Test the method for input user.
      */
     // CHECKSTYLE:OFF
     @Test
