@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.checker.ControllerInputCheck;
@@ -51,6 +52,11 @@ import javafx.event.EventHandler;
  * Exercises controller,controls timer and other features.
  */
 public final class ControllerExerciseImpl implements ControllerExercise, UpdatableUi {
+    private static final String       COMPLETE_QUESTION_REGEX = ",";
+    private static final String       TIMER_THREAD            = "Timer Thread";
+    private static final Logger       LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
+    private static ControllerExercise controllerExObj;
+
     private final Set<UIExercise>      uiExercise;
     private final Set<UITheory>        uiTheory;
     private final FileManager          filemanager;
@@ -62,12 +68,9 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private final ControllerTimer      controllerTimer;
     private final ControllerSound      controllerSound;
     private UnitChecker                checker;
-    private final ParserImpl           pars                    = new ParserImpl();
-    private static final String        COMPLETE_QUESTION_REGEX = ",";
-    private static final String        TIMER_THREAD            = "Timer Thread";
-    private static final Logger        LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
-    private static ControllerExercise  controllerExObj;
-    private boolean                    timerThreadStarted;
+    private final ParserImpl           pars = new ParserImpl();
+
+    private boolean timerThreadStarted;
 
     /**
      *
@@ -84,13 +87,13 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     /**
-     * The constructor.
+     * The constructor of {@link ControllerExerciseImpl}.
      *
      * @throws IOException
      *             Input/Output Exception
      */
     private ControllerExerciseImpl() {
-        // LOG.setLevel(Level.OFF);
+        LOG.setLevel(Level.WARN);
         this.controllerSound = new ControllerSoudImpl();
         this.controllerInpCheckIn = ControllerInputCheckImpl.getInstance();
         this.exerciseSequence = new ArrayList<>();
@@ -272,6 +275,32 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     }
 
+    @Override
+    public void loadPdf(final int level) {
+
+        try {
+            final String urlJarResTheory = this.getClass()
+                    .getResource(ControllerFolderPaths.STD_DIR_THEORY.getPath()
+                            + ControllerFileName.EXERCISE_NAME.getName() + level
+                            + ControllerFolderPaths.DEF_JAR_DIR_SEP.getPath()
+                            + FileManagerImpl.getEsName(level) + ControllerFileName.THEORY_FILE_EXT.getName())
+                    .toURI()
+                    .toString();
+
+            Platform.runLater(() -> {
+
+                this.uiTheory.forEach((jfxcontroller) -> {
+                    jfxcontroller
+                            .showPdf(urlJarResTheory);
+                });
+            });
+
+        } catch (final URISyntaxException e) {
+            LOG.error("Uri Wrong ", e);
+        }
+
+    }
+
     // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public boolean moduleSelected(final int selectedIndex) {
@@ -340,6 +369,17 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     @Override
+    public void notifyBack() {
+        this.controllerTimer.pauseTimer();
+        this.controllerSound.cleanTrack();
+        Platform.runLater(() -> {
+            this.uiExercise.forEach((jfxcontroller) -> {
+                jfxcontroller.resetScreen();
+            });
+        });
+    }
+
+    @Override
     public Boolean pauseAudioExercise() {
         return this.controllerSound.pauseAudioExercise();
     }
@@ -363,44 +403,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     }
 
     @Override
-    public void loadPdf(final int level) {
-
-        try {
-            final String urlJarResTheory = this.getClass()
-                    .getResource(ControllerFolderPaths.STD_DIR_THEORY.getPath()
-                            + ControllerFileName.EXERCISE_NAME.getName() + level
-                            + ControllerFolderPaths.DEF_JAR_DIR_SEP.getPath()
-                            + FileManagerImpl.getEsName(level) + ControllerFileName.THEORY_FILE_EXT.getName())
-                    .toURI()
-                    .toString();
-
-            Platform.runLater(() -> {
-
-                this.uiTheory.forEach((jfxcontroller) -> {
-                    jfxcontroller
-                            .showPdf(urlJarResTheory);
-                });
-            });
-
-        } catch (final URISyntaxException e) {
-            LOG.error("Uri Wrong ", e);
-        }
-
-    }
-
-    @Override
     public void timerChanged(final TimerEventImpl ev) {
         this.uiExercise.forEach((jfxcontroller) -> jfxcontroller.updateTimerView(ev));
-    }
-
-    @Override
-    public void notifyBack() {
-        this.controllerTimer.pauseTimer();
-        this.controllerSound.cleanTrack();
-        Platform.runLater(() -> {
-            this.uiExercise.forEach((jfxcontroller) -> {
-                jfxcontroller.resetScreen();
-            });
-        });
     }
 }
