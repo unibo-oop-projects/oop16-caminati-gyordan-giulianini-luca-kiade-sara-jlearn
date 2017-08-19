@@ -1,12 +1,12 @@
 package com.jlearn.view;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 
 import com.jlearn.controller.Main;
 import com.jlearn.view.screens.FXMLScreens;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableMap;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
@@ -21,11 +21,11 @@ import javafx.scene.layout.Pane;
  */
 public final class ScreenLoader {
 
-    private final Map<FXMLScreens, Node> cache;
+    private final ObservableMap<FXMLScreens, Node> cache;
     private static final ScreenLoader SINGLETON = new ScreenLoader();
 
     private ScreenLoader() {
-        this.cache = new HashMap<>();
+        this.cache = FXCollections.observableHashMap();
     }
 
     /**

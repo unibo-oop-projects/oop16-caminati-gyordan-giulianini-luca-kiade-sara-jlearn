@@ -5,11 +5,35 @@ Copyright (C) 2017 Luca Giulianini Copyright (C) 2017 Gyordan Caminati Copyright
 
 ## Overview
 
-In the last years learing a language has became a fundamental skill, globalisation is everywhere and a single language is not enough now.
-JLearn as a Language Learning Application, it configure itself as your saviour, making you understand English in a fantastic way.
-JLearn is also a good looking application that embrace completely Material Design by Google.
-JLearn is one of the first LLA written in java and we are proud of it, if you want to contribute to this project Pull Request button is your friend.
+In the past few years speaking more than a language has became an essential skill, so people are now interested in learning languages.
+This is where JLearn comes into play.
+JLearn is a Language Learning Application (LLA), written in Java, which is now configured for English learning (but it can be set up to fit every exercise-based use).
+The application aims at leading users through a language learning, mixing business with pleasure.  That's why it's a good looking application, which embraces Material Design by Google.
+
+JLearn has also features which lift user experience to another level, such as Undecorated Windows style, speech recognition, webcam pictures acquisition, and maps consultation.
+
+If you want to support our work and contribute to this project, click on the Pull Request button.
+
 # We look towards future not past, towards style not rubbish.
+
+
+## System Requirements
+
+- Java 64-bit
+- last JavaFX version
+- RAM: minimum 1 Gb, reccomended 2 Gb or more 
+- CPU: at least i3 7th, reccomended i5 6th or more
+
+Headphones use is reccomended, for a better experience.
+
+
+## Resources
+- Copyright free music from [Majestic Casual](https://www.youtube.com/channel/UCXIyz409s7bNWVcM-vjfdVA)
+     [Kaelyn - The Mood](https://www.youtube.com/watch?v=dCPGb-UQzV4)
+     [Olmos - Hold Me](https://www.youtube.com/watch?v=vf_S0-V6wTE)
+     [Rare - Pure ft. Zeina](https://www.youtube.com/watch?v=ruHk8z_PoWI)
+     [KAASI - Maybe Monday](https://www.youtube.com/watch?v=bSKo1b_r3L8)
+- Button sounds by [Luca Giulianini](https://bitbucket.org/NiNi94/)
 
 
 ## Java Libraries
@@ -23,6 +47,8 @@ JLearn is one of the first LLA written in java and we are proud of it, if you wa
 - [BridJ](https://github.com/nativelibs4java/BridJ) - WebCam Dependency Library
 - [SL4J](https://www.slf4j.org) - WebCam Logs
 - [SL4J-NOOP](https://www.slf4j.org) - WebCam Logs
+- [Sphinx4](https://cmusphinx.github.io) - Voice Recognition
+
 
 ## JavaFX Libraries
 - [ControlsFX](http://fxexperience.com/controlsfx/) - JavaFX UI Controls
@@ -35,6 +61,7 @@ JLearn is one of the first LLA written in java and we are proud of it, if you wa
 - [GUAVA](https://github.com/google/guava) - Google Core Libraries for Java
 - [JavaFX](http://docs.oracle.com/javase/8/javafx/get-started-tutorial/jfx-overview.htm#JFXST784)
 - [JFoenix](https://github.com/jfoenixadmin/JFoenix) - Material Design for JavaFX
+- [GMaps](http://rterp.github.io/GMapsFX/) - GoogleMaps for JavaFX
 
 ## License
 
@@ -44,6 +71,49 @@ You should have received a copy of the GNU General Public License along with thi
 
 ## Developers
 
-- Luca Giulianini (IT)
+- Luca Giulianini (IT) : 
+
+    Part: View
+
+    e-mail: luca.giulianini2@studio.unibo.it
+
 - Sara Kiade (IT)
+
+
+    Part: Model  
+
+    
+    e-mail: sara.kiade@studio.unibo.it
+
 - Jordan Caminati (IT)
+    
+    
+    Part: Controller
+    
+    
+    e-mail: gyordan.caminati@studio.unibo.it
+
+
+    
+
+Here are some screenshots:
+
+![picture](pics/menu.png)
+![picture](pics/player.png)
+![picture](pics/signIn.png)
+![picture](pics/chooseUser.png)
+![picture](pics/groupPhoto.png)
+![picture](pics/home.png)
+![picture](pics/theoryPDF.png)
+![picture](pics/maps.png)
+![picture](pics/completeEx.png)
+![picture](pics/tfEx.png)
+![picture](pics/multiEx.png)
+![picture](pics/statsHome.png)
+![picture](pics/statsBar.png)
+![picture](pics/statsCake.png)
+![picture](pics/statsLine.png)
+
+
+
+

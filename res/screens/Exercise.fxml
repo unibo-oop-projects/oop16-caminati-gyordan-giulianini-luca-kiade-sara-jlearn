@@ -4,12 +4,13 @@
 <?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXListView?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import com.jfoenix.controls.JFXRadioButton?>
 <?import com.jfoenix.controls.JFXScrollPane?>
-<?import com.jfoenix.controls.JFXTabPane?>
 <?import eu.hansolo.enzo.lcd.Lcd?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 <?import jfxtras.scene.layout.HBox?>
@@ -21,7 +22,7 @@
             <HBox id="exercise-menu-bar" alignment="CENTER" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
                <children>
                   <JFXHamburger id="exercise-hamburger" fx:id="hamburgerMenu" cache="true" cacheHint="SPEED" onMouseClicked="#handleBackMenu" onMouseEntered="#handleBackMenu" onMouseExited="#handleBackMenu" />
-                  <JFXButton id="exercise-menu-button" fx:id="menuButton" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" prefHeight="40.0" prefWidth="40.0" />
+                  <JFXButton id="exercise-menu-button" fx:id="menuButton" alignment="CENTER" cache="true" cacheHint="SPEED" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" prefHeight="40.0" prefWidth="40.0" />
                </children>
             </HBox>
          </left>
@@ -44,7 +45,7 @@
             </HBox>
          </center>
          <left>
-            <JFXButton id="done-button" fx:id="doneButton" alignment="CENTER" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#sendDataToConroller" prefHeight="40.0" prefWidth="40.0" BorderPane.alignment="CENTER">
+            <JFXButton id="done-button" fx:id="doneButton" alignment="CENTER" cache="true" cacheHint="SPEED" contentDisplay="CENTER" ellipsisString="" graphicTextGap="0.0" onAction="#sendDataToConroller" prefHeight="40.0" prefWidth="40.0" BorderPane.alignment="CENTER">
                <padding>
                   <Insets left="10.0" />
                </padding>
@@ -59,40 +60,40 @@
       </BorderPane>
    </bottom>
    <center>
-      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>
-                  <JFXScrollPane fx:id="scrollTrueFalse">
+                  <JFXScrollPane fx:id="scrollTrueFalse" cache="true" cacheHint="SPEED">
                      <children>
-                        <JFXListView id="exercise-listView" fx:id="trueFalseListView" />
+                        <JFXListView id="exercise-listView" fx:id="trueFalseListView" cache="true" cacheHint="SPEED" />
                      </children>
                   </JFXScrollPane>
                </content> 
             </Tab>
           <Tab text="">
                <content>
-                  <JFXScrollPane fx:id="scrollMultiple">
+                  <JFXScrollPane fx:id="scrollMultiple" cache="true" cacheHint="SPEED">
                      <children>
-                        <JFXListView id="exercise-listView" fx:id="multiListView" />
+                        <JFXListView id="exercise-listView" fx:id="multiListView" cache="true" cacheHint="SPEED" />
                      </children>
                   </JFXScrollPane>
                </content>
             </Tab>
           <Tab text="">
                <content>
-                  <JFXScrollPane fx:id="scrollComplete">
+                  <JFXScrollPane fx:id="scrollComplete" cache="true" cacheHint="SPEED">
                      <children>
-                        <JFXListView id="exercise-listView" fx:id="compListView" />
+                        <JFXListView id="exercise-listView" fx:id="compListView" cache="true" cacheHint="SPEED" />
                      </children>
                   </JFXScrollPane>
                </content>
             </Tab>
             <Tab text="">
                <content>
-                  <JFXScrollPane fx:id="scrollAudio">
+                  <JFXScrollPane fx:id="scrollAudio" cache="true" cacheHint="SPEED">
                      <children>
-                       	<JFXListView id="exercise-listView" fx:id="audioListView" />
+                       	<JFXListView id="exercise-listView" fx:id="audioListView" cache="true" cacheHint="SPEED" />
                      </children>
                   </JFXScrollPane>
                </content></Tab>
