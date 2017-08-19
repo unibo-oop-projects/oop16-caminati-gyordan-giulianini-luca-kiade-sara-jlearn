@@ -89,8 +89,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     /**
      * The constructor of {@link ControllerExerciseImpl}.
      *
-     * @throws IOException
-     *             Input/Output Exception
      */
     private ControllerExerciseImpl() {
         LOG.setLevel(Level.WARN);
@@ -124,7 +122,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     @Override
     public List<Integer> getViewModule(final Map<ExerciseType, List<?>> mappaOut) {
-        // LOG.debug(mappaOut);
         final List<Integer> answerErrorPos = new ArrayList<>();
         final List<List<Optional<?>>> listAns = new ArrayList<>();
         final List<String[]> listUserAnsw = new ArrayList<>();
@@ -225,7 +222,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
             this.exerciseSequence.add(ex);
             switch (ex) {
             case AUDIO:
-                // RIGUARDA ORA NON ESISTE TIPO AUDIO
                 exercise.getY().forEach(pair -> {
                     audBuilder.addQuestion(pair.getX(),
                             pair.getY()
@@ -301,7 +297,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
     }
 
-    // LA VIEW MI CHIAMA NON APPENA L'UTENTE SELEZIONA IL LIVELLO
     @Override
     public boolean moduleSelected(final int selectedIndex) {
 
@@ -316,7 +311,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     this.initAudio(selectedIndex);
                     this.pars.inizializeParser(selectedIndex);
 
-                    // PREPARO MAPPA PER NINI
                     this.pars.forEachRemaining(exercise -> {
                         mapViewDom.put(exercise.getX(),
                                 exercise.getY().stream().map(pair -> pair.getX()).collect(Collectors.toList()));
@@ -332,9 +326,7 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
 
                     });
                     this.actualUnit = selectedIndex;
-                } catch (
-
-                final FileNotFoundException e) {
+                } catch (final FileNotFoundException e) {
                     this.showPopUp("I/O Error", "Error File not found, see log.", Duration.VERY_VERY_LONG,
                             NotificationType.ERROR,
                             null);

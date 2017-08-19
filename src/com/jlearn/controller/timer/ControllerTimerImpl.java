@@ -1,5 +1,6 @@
 package com.jlearn.controller.timer;
 
+import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 import com.jlearn.controller.UpdatableUi;
@@ -13,12 +14,18 @@ public class ControllerTimerImpl implements ControllerTimer {
 
     private static final Logger LOG = Logger.getLogger(ControllerTimerImpl.class);
 
+    @Override
+    public String toString() {
+        return "ControllerTimerImpl [agentTimer=" + this.agentTimer + "]";
+    }
+
     /**
      *
      * @param name
      *            The name for the thread.
      */
     public ControllerTimerImpl(final String name) {
+        LOG.setLevel(Level.WARN);
         this.agentTimer = new TimerAgentImpl(name);
     }
 

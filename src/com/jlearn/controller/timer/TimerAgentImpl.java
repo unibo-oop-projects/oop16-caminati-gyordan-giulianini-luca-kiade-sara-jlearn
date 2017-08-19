@@ -12,6 +12,7 @@ import com.jlearn.controller.UpdatableUi;
  * The {@link Thread} {@link SimpleTimerImpl}, called {@link TimerAgentImpl}.
  */
 public class TimerAgentImpl extends Thread implements TimerAgent {
+
     private static final Logger LOG = Logger.getLogger(TimerAgentImpl.class);
     // THREAD VARIABLES
     private volatile boolean suspended;
@@ -29,12 +30,18 @@ public class TimerAgentImpl extends Thread implements TimerAgent {
      */
 
     public TimerAgentImpl(final String threadName) {
+        LOG.setLevel(Level.WARN);
         this.setName(threadName);
-        LOG.setLevel(Level.OFF);
         this.controller = new HashSet<>();
         this.suspended = false;
         this.stopped = false;
 
+    }
+
+    @Override
+    public String toString() {
+        return "TimerAgentImpl [suspended=" + this.suspended + ", stopped=" + this.stopped + ", timer=" + this.timer
+                + "]";
     }
 
     /**

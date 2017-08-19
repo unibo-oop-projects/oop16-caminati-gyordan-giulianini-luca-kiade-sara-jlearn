@@ -19,11 +19,11 @@ import com.jlearn.model.utilities.Levels;
  */
 public class StatisticsImpl implements Statistics {
 
-    private static final long serialVersionUID = 6267518254046669453L;
-    private final int unitID;
+    private static final long                 serialVersionUID = 6267518254046669453L;
+    private final int                         unitID;
     private final Map<Levels, List<CheckLog>> lastLogs;
-    private final Map<Levels, Integer> maxScores;
-    private static final Logger LOG = Logger.getLogger(StatisticsImpl.class);
+    private final Map<Levels, Integer>        maxScores;
+    private static final Logger               LOG              = Logger.getLogger(StatisticsImpl.class);
 
     /**
      *
