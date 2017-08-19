@@ -161,8 +161,10 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
         Platform.runLater(() -> this.timer.setValue(ev.getValue()));
         if (ev.getValue() == 0) {
             Platform.runLater(() -> {
-                this.environment.showDialog("Time is up", "Ops time is up, i'm sorry and fuck you ", DimDialogs.MEDIUM,
+                this.environment.showDialog("GAME OVER", "Time is up", DimDialogs.MEDIUM,
                         null);
+                this.environment.getAudioAgent(FXMLScreens.EXERCISE).pausePlayer();
+                this.playAudio(SoundFX.GAME_OVER);
             });
         }
     }
