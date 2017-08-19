@@ -64,9 +64,10 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
     private UnitChecker                checker;
     private final ParserImpl           pars                    = new ParserImpl();
     private static final String        COMPLETE_QUESTION_REGEX = ",";
-    private static final String        AUDIO_THREAD_NAME       = "AudioThread";
+    private static final String        TIMER_THREAD            = "Timer Thread";
     private static final Logger        LOG                     = Logger.getLogger(ControllerExerciseImpl.class);
     private static ControllerExercise  controllerExObj;
+    private boolean                    timerThreadStarted;
 
     /**
      *
@@ -98,9 +99,8 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
         this.actualUnit = 0;
         this.uiExercise = new HashSet<>();
         this.uiTheory = new HashSet<>();
-        this.controllerTimer = new ControllerTimerImpl(AUDIO_THREAD_NAME);
+        this.controllerTimer = new ControllerTimerImpl(TIMER_THREAD);
         this.controllerTimer.attacheController(this);
-        this.controllerTimer.startTimer();
 
     }
 
@@ -192,8 +192,6 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     this.controllerLogic.getActualDiff());
             this.controllerLogic.updateStats(this.actualUnit, this.checker);
             this.controllerLogic.saveChanges();
-            ///// controlla la posizione delle domande sbagliate
-            this.controllerInpCheckIn.getWrongAnswerPosition(this.unit, this.checker, this.exerciseSequence);
 
         } else {
             LOG.debug("Wrong input exercice form user");
@@ -322,8 +320,11 @@ public final class ControllerExerciseImpl implements ControllerExercise, Updatab
                     this.showPopUp("Strange Error", "Some Error occured, see log.", Duration.VERY_VERY_LONG,
                             NotificationType.ERROR, null);
                 }
+                if (!this.timerThreadStarted) {
+                    this.controllerTimer.startTimer();
+                    this.timerThreadStarted = true;
+                }
                 this.controllerTimer.setTimer(this.controllerLogic.getActualDiff().getSecs());
-
                 this.controllerTimer.resumeTimer();
                 return true;
             } else {

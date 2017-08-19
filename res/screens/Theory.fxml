@@ -2,9 +2,9 @@
 
 <?import com.jfoenix.controls.JFXButton?>
 <?import com.jfoenix.controls.JFXDrawer?>
+<?import com.jfoenix.controls.JFXTabPane?>
 <?import com.jfoenix.controls.JFXHamburger?>
 <?import com.jfoenix.controls.JFXRadioButton?>
-<?import com.jfoenix.controls.JFXTabPane?>
 <?import com.lynden.gmapsfx.GoogleMapView?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Tab?>
@@ -20,7 +20,7 @@
             <HBox id="exercise-menu-bar" alignment="CENTER" cache="true" cacheHint="SPEED" focusTraversable="true" BorderPane.alignment="CENTER">
                <children>
                   <JFXHamburger id="exercise-hamburger" fx:id="hamburgerMenu" cache="true" cacheHint="SPEED" onMouseClicked="#handleBackMenu" onMouseEntered="#handleBackMenu" onMouseExited="#handleBackMenu" />
-                  <JFXButton id="exercise-menu-button" fx:id="menuButton" />
+                  <JFXButton id="exercise-menu-button" fx:id="menuButton" cache="true" cacheHint="SPEED" />
                </children>
             </HBox>
          </left>
@@ -41,22 +41,22 @@
       </BorderPane>
    </bottom>
    <center>
-      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" cache="true" cacheHint="SPEED" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
+      <JFXTabPane id="exercise-tabPane" fx:id="tabPane" nodeOrientation="LEFT_TO_RIGHT" onMouseClicked="#tabPaneClicked" rotateGraphic="true" tabClosingPolicy="UNAVAILABLE">
         <tabs>
             <Tab text="">
                <content>
-                  <VBox id="exercise-title-level" alignment="CENTER">
+                  <VBox id="exercise-title-level" alignment="CENTER" cache="true" cacheHint="SPEED">
                      <children>
-                        <BorderPane fx:id="borderTheory" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+                        <BorderPane fx:id="borderTheory" cache="true" cacheHint="SPEED" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </content>
             </Tab>
           <Tab text="">
                <content>
-                  <BorderPane fx:id="borderMaps" prefHeight="200.0" prefWidth="200.0">
+                  <BorderPane fx:id="borderMaps" cache="true" cacheHint="SPEED" prefHeight="200.0" prefWidth="200.0">
                      <center>
-                        <GoogleMapView fx:id="googleMapView" BorderPane.alignment="CENTER" />
+                        <GoogleMapView fx:id="googleMapView" cache="true" cacheHint="SPEED" BorderPane.alignment="CENTER" />
                      </center></BorderPane>
                </content>
             </Tab>

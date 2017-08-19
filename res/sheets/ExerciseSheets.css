@@ -64,6 +64,7 @@
     -jfx-vertical-gap: 10;
     -jfx-expanded: false;
     -fx-min-width: 200;
+    -fx-min-height: 290;
 }
 .jfx-popup-container {
 	-fx-background-radius: 5 5 10 5;

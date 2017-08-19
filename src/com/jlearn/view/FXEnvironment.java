@@ -255,6 +255,15 @@ public final class FXEnvironment extends Application {
     }
 
     /**
+     * The main {@link Scene} of the application.
+     *
+     * @return The main application {@link Scene}
+     */
+    public Scene getMainScene() {
+        return this.mainScene;
+    }
+
+    /**
      * All the node are charged in a {@link Map}, this method return the {@link Node} stored.
      *
      * @param screen
