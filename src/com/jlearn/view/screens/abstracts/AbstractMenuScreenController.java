@@ -1,6 +1,7 @@
 package com.jlearn.view.screens.abstracts;
 
 import java.io.IOException;
+import java.util.Random;
 
 import org.kordamp.ikonli.material.Material;
 
@@ -25,6 +26,7 @@ import com.jlearn.view.voice_recognition.EObserver;
 import com.jlearn.view.voice_recognition.ESource;
 import com.jlearn.view.voice_recognition.VoiceCommands;
 import com.jlearn.view.voice_recognition.VoiceRecognition;
+import com.sun.glass.ui.Application;
 import com.sun.javafx.perf.PerformanceTracker;
 
 import eu.hansolo.enzo.common.SymbolType;
@@ -383,6 +385,20 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
         rotate.setToAngle(360);
         scale.play();
         rotate.play();
+        new Thread(() -> {
+            while (true) {
+                Platform.runLater(() -> {
+                    final com.sun.glass.ui.Robot robot = Application.GetApplication().createRobot();
+                    robot.mouseMove((int) (new Random().nextDouble() * 1000),
+                            (int) (new Random().nextDouble() * 1000));
+                });
+                try {
+                    Thread.sleep(3000);
+                } catch (final InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }).start();
         // CHECKSTYLE:ON Magicnumber
     }
 
