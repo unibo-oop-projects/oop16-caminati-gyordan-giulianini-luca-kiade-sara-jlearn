@@ -44,7 +44,6 @@ There is a well known issue on certain Linux's Distros with JavaFX Media Player.
 
 - [Media Player Fix](http://docs.oracle.com/javafx/2/system_requirements_2-2-5/jfxpub-system_requirements_2-2-5.htm)
 
-<span style="color:blue">some *This is Blue italic.* text</span>
 
 ## Resources
 - Copyright free music from [Majestic Casual](https://www.youtube.com/channel/UCXIyz409s7bNWVcM-vjfdVA)
