@@ -38,11 +38,10 @@ Tested and developed on Linux Mint Sarah Kde (18), Mac OSX Sierra and Windows7/1
 
 ## Issues
 
+#Mac
 Pdf Encoding on Mac OSX Sierra -> sometimes do not show well. Tried to fix that without good result.
 
-## Linux
-
-
+# Linux
 There is a well known issue on certain Linux's Distros with JavaFX Media Player. If you encount this bug please follow this guide.
 
 - [Media Player Fix](http://docs.oracle.com/javafx/2/system_requirements_2-2-5/jfxpub-system_requirements_2-2-5.htm)
