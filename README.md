@@ -16,6 +16,12 @@ If you want to support our work and contribute to this project, click on the Pul
 
 # We look towards future not past, towards style not rubbish.
 
+##Downloads
+
+- JLearn 1.0.1 [Download](https://bbuseruploads.s3.amazonaws.com/338ec1e5-f654-4a05-af86-06c859cab4fa/downloads/1c17401e-c4a9-4ac0-835f-60e1220b2293/JLearn.jar?Signature=ncr6Ox%2BCGvQdim4sVJ0mDri7JLw%3D&Expires=1503343698&AWSAccessKeyId=AKIAIQWXW6WLXMB5QZAQ&versionId=TRhpJBthcj6S.TE_GD9Ew1AZAruNrDFu&response-content-disposition=attachment%3B%20filename%3D%22JLearn.jar%22)
+- JLearn 1.0.1 [Javadoc](https://bbuseruploads.s3.amazonaws.com/338ec1e5-f654-4a05-af86-06c859cab4fa/downloads/b87e0d93-5bb3-4285-996b-0dd919c99510/JLearn_1.0.0_javadoc.jar?Signature=GlrFQ7MVyy2fcSlsok9GuxzsJWU%3D&Expires=1503344317&AWSAccessKeyId=AKIAIQWXW6WLXMB5QZAQ&versionId=wWyj_zMCjkpS2obOJ1R0MHJj_VEBRYor&response-content-disposition=attachment%3B%20filename%3D%22JLearn_1.0.0_javadoc.jar%22) 
+- JLearn [Paper](https://bbuseruploads.s3.amazonaws.com/338ec1e5-f654-4a05-af86-06c859cab4fa/downloads/82801bc0-7a55-480b-9acd-0c0b8fa503a8/JLearn_Relazione.pdf?Signature=lA%2FUAzygi5rgM2BesreUu4cnC4w%3D&Expires=1503344316&AWSAccessKeyId=AKIAIQWXW6WLXMB5QZAQ&versionId=prFpMZmiSczpIZj1oCbM33xcEgVqzHHr&response-content-disposition=attachment%3B%20filename%3D%22JLearn_Relazione.pdf%22
+)
 
 ## System Requirements
 
@@ -30,9 +36,15 @@ Headphones use is reccomended, for a better experience.
 ## Testing
 Tested and developed on Linux Mint Sarah Kde (18), Mac OSX Sierra and Windows7/10.
 
-## Issues
-Pdf Encoding -> sometimes do not show well. Tried to fix that without good result.
+#Mac
+Pdf Encoding on Mac OSX Sierra -> sometimes do not show well. Tried to fix that without good result.
 
+# Linux
+There is a well known issue on certain Linux's Distros with JavaFX Media Player. If you encount this bug please follow this guide.
+
+- [Media Player Fix](http://docs.oracle.com/javafx/2/system_requirements_2-2-5/jfxpub-system_requirements_2-2-5.htm)
+
+<span style="color:blue">some *This is Blue italic.* text</span>
 
 ## Resources
 - Copyright free music from [Majestic Casual](https://www.youtube.com/channel/UCXIyz409s7bNWVcM-vjfdVA)
