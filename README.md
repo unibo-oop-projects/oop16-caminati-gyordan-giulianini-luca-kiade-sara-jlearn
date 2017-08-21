@@ -36,22 +36,18 @@ Headphones use is reccomended, for a better experience.
 ## Testing
 Tested and developed on Linux Mint Sarah Kde (18), Mac OSX Sierra and Windows7/10.
 
-```javascript
 ## Issues
-alert(s);
-```
 
 Pdf Encoding on Mac OSX Sierra -> sometimes do not show well. Tried to fix that without good result.
 
-```javascript
 ## Linux
-alert(s);
-```
+
 
 There is a well known issue on certain Linux's Distros with JavaFX Media Player. If you encount this bug please follow this guide.
 
 - [Media Player Fix](http://docs.oracle.com/javafx/2/system_requirements_2-2-5/jfxpub-system_requirements_2-2-5.htm)
 
+<span style="color:blue">some *This is Blue italic.* text</span>
 
 ## Resources
 - Copyright free music from [Majestic Casual](https://www.youtube.com/channel/UCXIyz409s7bNWVcM-vjfdVA)
