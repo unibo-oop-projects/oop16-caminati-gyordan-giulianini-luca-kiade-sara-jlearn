@@ -9,7 +9,7 @@ import org.apache.log4j.Logger;
 public class ControllerSoudImpl implements ControllerSound {
 
     private static final Logger LOG = Logger.getLogger(ControllerSoudImpl.class);
-    private final AudioAgent    agentAudioExercise;
+    private final AudioAgent agentAudioExercise;
 
     @Override
     public String toString() {
@@ -17,7 +17,7 @@ public class ControllerSoudImpl implements ControllerSound {
     }
 
     /**
-     * Return an new IstaNCE OF {@link ControllerSoud}.
+     * Return an new IstaNCE OF {@link ControllerSoudImpl}.
      */
     public ControllerSoudImpl() {
         LOG.setLevel(Level.WARN);

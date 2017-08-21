@@ -1,7 +1,5 @@
 package com.jlearn.view.screens.abstracts;
 
-import java.io.IOException;
-
 import org.kordamp.ikonli.material.Material;
 
 import com.jfoenix.controls.JFXButton;
@@ -107,8 +105,7 @@ public abstract class AbstractTheoryScreenController implements MapComponentInit
      *
      * @param environment
      *            the {@link FXEnvironment}
-     * @throws IOException
-     *             the exception cause by the loading of the {@link FXMLLoader}
+     * 
      */
     public AbstractTheoryScreenController(final FXEnvironment environment) {
         this.environment = environment;
@@ -118,8 +115,6 @@ public abstract class AbstractTheoryScreenController implements MapComponentInit
     /**
      * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
      *
-     * @throws IOException
-     *             Expception
      */
     @FXML
     public void initialize() {

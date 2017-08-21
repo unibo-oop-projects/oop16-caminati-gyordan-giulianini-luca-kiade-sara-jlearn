@@ -1,6 +1,5 @@
 package com.jlearn.view.screens.abstracts;
 
-import java.io.IOException;
 import java.util.List;
 
 import org.kordamp.ikonli.material.Material;
@@ -94,8 +93,6 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
      *
      * @param environment
      *            the {@link FXEnvironment}
-     * @throws IOException
-     *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public AbstractExerciseScreenController(final FXEnvironment environment) {
         this.environment = environment;
@@ -103,9 +100,7 @@ public abstract class AbstractExerciseScreenController implements UIExercise {
 
     /**
      * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
-     *
-     * @throws IOException
-     *             Expception
+     * 
      */
     @FXML
     protected void initialize() { // NOPMD

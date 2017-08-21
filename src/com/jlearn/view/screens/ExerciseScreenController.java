@@ -89,9 +89,7 @@ public final class ExerciseScreenController extends AbstractExerciseScreenContro
 
     /**
      * Init method to be called after the constructor. This is a symple method of the {@link FXML}.
-     *
-     * @throws IOException
-     *             Expception
+     * 
      */
     @Override
     @FXML

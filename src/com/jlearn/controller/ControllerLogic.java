@@ -135,9 +135,9 @@ public interface ControllerLogic {
      *
      * @param unitID
      *            the {@link Unit} represent unit.
-     * @return
      *
      *
+     * 
      */
     void updateStats(int unitID, UnitChecker check);
 

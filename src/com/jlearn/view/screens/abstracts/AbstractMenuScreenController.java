@@ -118,8 +118,6 @@ public abstract class AbstractMenuScreenController implements UIMenu, EObserver<
      *
      * @param environment
      *            the {@link FXEnvironment}
-     * @throws IOException
-     *             the exception cause by the loading of the {@link FXMLLoader}
      */
     public AbstractMenuScreenController(final FXEnvironment environment) {
         this.environment = environment;

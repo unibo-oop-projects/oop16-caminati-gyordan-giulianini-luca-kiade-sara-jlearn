@@ -14,7 +14,7 @@ import com.jlearn.view.utilities.enums.ExerciseType;
 public interface Parser extends Iterator<Pair<ExerciseType, List<Pair<String, List<String>>>>> {
 
     /**
-     * @return List<ExerciseType> return the list of {@link ExerciseType} for the order.
+     * @return {@link ExerciseType} return the list of {@link ExerciseType} for the order.
      */
     List<ExerciseType> exerciseSequence();
 

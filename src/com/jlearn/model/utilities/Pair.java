@@ -1,7 +1,7 @@
 package com.jlearn.model.utilities;
 
 /**
- * An umodifiable, generic Pair<X,Y>, with getters, hashCode, equals, and toString well implemented.
+ * An umodifiable, generic {@link Pair}, with getters, hashCode, equals, and toString well implemented.
  *
  * @param <X>
  *            the type of the first element
@@ -51,7 +51,7 @@ public final class Pair<X, Y> {
 
     /**
      * changes second value.
-     * 
+     *
      * @param y
      *            the second value
      */

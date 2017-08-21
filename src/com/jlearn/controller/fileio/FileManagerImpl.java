@@ -12,7 +12,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.URISyntaxException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -159,7 +158,6 @@ public final class FileManagerImpl implements FileManager {
      * Get all {@link Unit} name.
      *
      * @return return {@link List} contains all {@link Unit} name.
-     * @throws URISyntaxException
      */
     public static List<String> getAllUnitName() {
         try (BufferedReader reader = new BufferedReader(

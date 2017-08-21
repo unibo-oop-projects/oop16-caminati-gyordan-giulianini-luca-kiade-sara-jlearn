@@ -9,7 +9,7 @@ import com.jlearn.controller.timer.SimpleTimer;
 import com.jlearn.controller.timer.SimpleTimerImpl;
 
 /**
- * {@link Parser} tester.
+ * {@link ParserTest} tester.
  */
 public class TimerTest {
 

@@ -16,8 +16,7 @@ import com.jlearn.view.utilities.enums.SoundFX;
 import javafx.scene.media.AudioClip;
 
 /**
- * {@link ControllerEnvironment} for {@link FXEnvironment}.
- *
+ * Screen Audio loader that give sound behaviour to {@link FXEnvironment}.
  */
 public final class ScreenAudioLoader {
     // SINGLETON

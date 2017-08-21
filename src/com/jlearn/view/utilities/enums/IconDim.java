@@ -1,7 +1,7 @@
 package com.jlearn.view.utilities.enums;
 
 /**
- * Enum for text {@link DimDialogs}. You can set all the dimensions.
+ * Enum for text. You can set all the dimensions.
  *
  */
 public enum IconDim {

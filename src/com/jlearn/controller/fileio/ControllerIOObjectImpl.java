@@ -19,13 +19,13 @@ import com.jlearn.view.utilities.enums.NotificationType.Duration;
 import javafx.application.Platform;
 
 /**
- * One of the Possible Implementation of {@link ControllerIOObject}.
+ * One of the Possible Implementation of {@link ControllerIOOobject}.
  */
 public final class ControllerIOObjectImpl implements ControllerIOOobject {
     private final Collection<UIStatistics> collUi;
 
     private static ControllerIOOobject controllerIO;
-    private static final Logger         LOG = Logger.getLogger(ControllerIOObjectImpl.class);
+    private static final Logger LOG = Logger.getLogger(ControllerIOObjectImpl.class);
 
     /**
      * @return The only instance of {@link ControllerExercise}

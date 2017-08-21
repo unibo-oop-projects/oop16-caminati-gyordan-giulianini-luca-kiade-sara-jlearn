@@ -94,8 +94,7 @@ public abstract class AbstractStatisticsScreenController implements UIStatistics
      *
      * @param environment
      *            the {@link FXEnvironment}
-     * @throws IOException
-     *             the exception cause by the loading of the {@link FXMLLoader}
+     * 
      */
     public AbstractStatisticsScreenController(final FXEnvironment environment) {
         this.environment = environment;

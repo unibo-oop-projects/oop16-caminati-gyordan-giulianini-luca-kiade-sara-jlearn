@@ -5,6 +5,7 @@ package com.jlearn.view.voice_recognition;
  * This interface models the concept of observer of the Observer pattern.
  *
  * @param <T>
+ *            the param
  *
  */
 public interface EObserver<T> {
