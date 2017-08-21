@@ -21,7 +21,6 @@ If you want to support our work and contribute to this project, click on the Pul
 - JLearn 1.0.1 [App](https://sourceforge.net/projects/jlearn-material/files/JLearn.jar/download)
 - JLearn 1.0.1 [Javadoc](https://sourceforge.net/projects/jlearn-material/files/JLearn_1.0.0_javadoc.jar/download)
 - JLearn [Paper](https://sourceforge.net/projects/jlearn-material/files/JLearn_Relazione.pdf/download)
-)
 
 ## System Requirements
 
