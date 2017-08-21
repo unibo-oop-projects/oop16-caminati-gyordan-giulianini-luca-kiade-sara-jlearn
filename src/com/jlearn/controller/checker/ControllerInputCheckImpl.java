@@ -21,11 +21,13 @@ import javafx.application.Platform;
  */
 public final class ControllerInputCheckImpl implements ControllerInputCheck {
 
-    private static final int            MAX_AGE          = 120;
-    private static final int            MIN_AGE          = 1;
-    private static final int            INPUT_MAX_LENGTH = 20;
-    private static final int            NUMBER_LENGTH    = 10;
-    private static final String         CHECK_INP_STR    = "[a-zA-Z.?]*";
+    private static final int    MAX_AGE          = 120;
+    private static final int    MIN_AGE          = 1;
+    private static final int    INPUT_MAX_LENGTH = 30;
+    private static final int    NUMBER_LENGTH    = 10;
+    private static final String CHECK_INP_STR    = "[a-zA-Z.?]*";
+    private static final String ERROR_STR        = "Error ";
+
     private static ControllerInputCheck controllerInpCheckIn;
 
     /**
@@ -107,12 +109,64 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
         return listExercisePositionError;
     }
 
-    private void informUis(final Collection<UIStatistics> ser) {
+    private void informUis1(final Collection<UIStatistics> ser, final String str) {
         if ((ser != null) && (!ser.isEmpty())) {
             Platform.runLater(() -> {
                 ser.forEach(
-                        (jfxcontroller) -> jfxcontroller.showNotificationPopup("Error mail",
-                                "Less than 20 letters, and no special char, and need @",
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup(ERROR_STR + str,
+                                "Less than 30 letters, and no special char",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+        }
+    }
+
+    private void informUis2(final Collection<UIStatistics> ser, final String str) {
+        if ((ser != null) && (!ser.isEmpty())) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup(ERROR_STR + str,
+                                "Less than 30 letter,only spec char @",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+        }
+    }
+
+    private void informUis3(final Collection<UIStatistics> ser, final String str) {
+        if ((ser != null) && (!ser.isEmpty())) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup(ERROR_STR + str,
+                                "Age ranging from 1 to 120 years",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+        }
+    }
+
+    private void informUis4(final Collection<UIStatistics> ser, final String str) {
+        if ((ser != null) && (!ser.isEmpty())) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup(ERROR_STR + str,
+                                "Your phone must have 10 numbers!",
+                                Duration.MEDIUM,
+                                NotificationType.WARNING,
+                                null));
+            });
+        }
+    }
+
+    private void informUis5(final Collection<UIStatistics> ser, final String str) {
+        if ((ser != null) && (!ser.isEmpty())) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup(ERROR_STR + str,
+                                "Less than 30,No number and spec char",
                                 Duration.MEDIUM,
                                 NotificationType.WARNING,
                                 null));
@@ -121,11 +175,12 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
     }
 
     private boolean checkName(final User user, final Collection<UIStatistics> ser) {
+
         if (user.getName().matches(CHECK_INP_STR)
                 && ((user.getName().length() < INPUT_MAX_LENGTH))) {
             return true;
         }
-        this.informUis(ser);
+        this.informUis5(ser, "Name");
 
         return false;
     }
@@ -137,7 +192,7 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
             return true;
         }
 
-        this.informUis(ser);
+        this.informUis5(ser, "Surname");
 
         return false;
 
@@ -151,7 +206,7 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
             return true;
         }
 
-        this.informUis(ser);
+        this.informUis1(ser, "Nickname");
 
         return false;
 
@@ -164,7 +219,7 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
             return true;
         }
 
-        this.informUis(ser);
+        this.informUis2(ser, "Email");
 
         return false;
 
@@ -181,7 +236,7 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
             return true;
         }
 
-        this.informUis(ser);
+        this.informUis4(ser, "Phone");
 
         return false;
 
@@ -192,7 +247,7 @@ public final class ControllerInputCheckImpl implements ControllerInputCheck {
         if ((user.getAge() >= MIN_AGE) && (user.getAge() <= MAX_AGE)) {
             return true;
         }
-        this.informUis(ser);
+        this.informUis3(ser, "Age");
 
         return false;
     }
