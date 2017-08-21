@@ -36,7 +36,7 @@ Headphones use is reccomended, for a better experience.
 ## Testing
 Tested and developed on Linux Mint Sarah Kde (18), Mac OSX Sierra and Windows7/10.
 
-## Issues
+## **Issues**
 
 #Mac
 Pdf Encoding on Mac OSX Sierra -> sometimes do not show well. Tried to fix that without good result.
