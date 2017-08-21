@@ -21,10 +21,10 @@ import javafx.application.Platform;
 /**
  * One of the Possible Implementation of {@link ControllerIOObject}.
  */
-public final class ControllerIOObjectImpl implements ControllertIOOobject {
+public final class ControllerIOObjectImpl implements ControllerIOOobject {
     private final Collection<UIStatistics> collUi;
 
-    private static ControllertIOOobject controllerIO;
+    private static ControllerIOOobject controllerIO;
     private static final Logger         LOG = Logger.getLogger(ControllerIOObjectImpl.class);
 
     /**
@@ -32,7 +32,7 @@ public final class ControllerIOObjectImpl implements ControllertIOOobject {
      * @param collection
      *            The pattern observer for Update {@link UIStatistics}.
      */
-    public static ControllertIOOobject getInstance(final Collection<UIStatistics> collection) {
+    public static ControllerIOOobject getInstance(final Collection<UIStatistics> collection) {
 
         synchronized (ControllerIOObjectImpl.class) {
             if (controllerIO == null) {

@@ -21,7 +21,7 @@ import com.jlearn.controller.checker.ControllerInputCheckImpl;
 import com.jlearn.controller.fileio.ControllerFileName;
 import com.jlearn.controller.fileio.ControllerFolderPaths;
 import com.jlearn.controller.fileio.ControllerIOObjectImpl;
-import com.jlearn.controller.fileio.ControllertIOOobject;
+import com.jlearn.controller.fileio.ControllerIOOobject;
 import com.jlearn.controller.fileio.FileManagerImpl;
 import com.jlearn.model.checker.CheckLog;
 import com.jlearn.model.checker.Checker.Result;
@@ -50,7 +50,7 @@ import javafx.scene.image.Image;
 public final class ControllerLogicImpl implements ControllerLogic {
     private Levels                     actualDiff;
     private UserStatistics             actualStats;
-    private final ControllertIOOobject controllerIO;
+    private final ControllerIOOobject controllerIO;
     private final Set<UIStatistics>    uisStatistic;
     private final ControllerInputCheck controllerInpCheckIn;
     private final Set<UIMenu>          uisMenu;

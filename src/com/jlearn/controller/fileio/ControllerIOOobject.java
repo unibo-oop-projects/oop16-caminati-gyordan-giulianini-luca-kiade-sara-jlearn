@@ -12,7 +12,7 @@ import com.sun.org.glassfish.external.statistics.Statistic;
 /**
  * This part of controller is for read and serialize {@link User} and {@link Statistic}.
  */
-public interface ControllertIOOobject {
+public interface ControllerIOOobject {
 
     /**
      * Only for clean code, Representing a generic IO {@link FileNotFoundException}.
