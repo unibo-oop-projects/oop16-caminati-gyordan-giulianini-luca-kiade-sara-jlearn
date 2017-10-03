@@ -1,0 +1,548 @@
+Found a 36 line (316 tokens) duplication in the following files: 
+Starting at line 134 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 192 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+
+        this.tabPane.getTabs().get(3).setGraphic(ViewUtilities.iconSetter(Material.AUDIOTRACK, IconDim.MEDIUM));
+    }
+
+    private void initPopup() {
+        GeneralFactory.buildPopup(this.menuButton, this.popup, this.menuListView, FXMLScreens.EXERCISE);
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
+        });
+        // CHECKSTYLE:OFF
+        this.menuListView.setOnMouseClicked(e -> {
+            this.popup.hide();
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.environment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
+                MenuScreenController.getInstance().showResizeScreenPopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
+                MenuScreenController.getInstance().fullScreenOn();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
+                MenuScreenController.getInstance().fullScreenOff();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
+                this.environment.muteAudio();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
+                MenuScreenController.getInstance().showVolumePopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
+                VoiceRecognition.getInstance().toggleRecognize();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
+                System.exit(0);
+                // CHECKSTYLE:ON
+            }
+        });
+    }
+
+    private void initListDrawerView() {
+=====================================================================
+Found a 42 line (316 tokens) duplication in the following files: 
+Starting at line 270 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 240 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractTheoryScreenController.java
+
+            this.notifyBack();
+        } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
+                || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
+            this.hambTrans.setRate(this.hambTrans.getRate() * -1);
+            this.hambTrans.play();
+        }
+    }
+
+    @FXML
+    private void showDrawerModules() { // NOPMD
+        if (this.radioButtonDrawer.isSelected()) {
+            this.drawerLevels.open();
+        } else {
+            this.drawerLevels.close();
+        }
+        this.playAudio(SoundFX.DRAWER);
+    }
+
+    @FXML
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
+        final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
+                this.mainBorderPanel);
+        fade.setFromValue(0.5);
+        fade.setToValue(1);
+        fade.setAutoReverse(true);
+        if (this.drawerLevels.isShown()) {
+            this.drawerLevels.close();
+            this.radioButtonDrawer.fire();
+        }
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION1);
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION2);
+        }
+    }
+=====================================================================
+Found a 31 line (274 tokens) duplication in the following files: 
+Starting at line 139 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 198 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+Starting at line 170 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractTheoryScreenController.java
+
+        this.menuButton.setOnMouseClicked((e) -> {
+            this.popup.show(this.menuButton);
+            this.playAudio(SoundFX.OPEN_MENU_POPUP);
+        });
+        // CHECKSTYLE:OFF
+        this.menuListView.setOnMouseClicked(e -> {
+            this.popup.hide();
+            if (this.menuListView.getSelectionModel().getSelectedIndex() == 0) {
+                this.environment.showDialog("HELP",
+                        "1) Right click opens toolbar\n2) Click on Levels\n3) Choose the level", DimDialogs.MEDIUM,
+                        null);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 1) {
+                MenuScreenController.getInstance().showResizeScreenPopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 2) {
+                MenuScreenController.getInstance().fullScreenOn();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 3) {
+                MenuScreenController.getInstance().fullScreenOff();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 4) {
+                this.environment.muteAudio();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 5) {
+                MenuScreenController.getInstance().showVolumePopup(this.mainBorderPanel);
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 6) {
+                VoiceRecognition.getInstance().toggleRecognize();
+            } else if (this.menuListView.getSelectionModel().getSelectedIndex() == 7) {
+                System.exit(0);
+                // CHECKSTYLE:ON
+            }
+        });
+    }
+
+    private void initListDrawerView() {
+=====================================================================
+Found a 21 line (161 tokens) duplication in the following files: 
+Starting at line 241 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+Starting at line 230 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractTheoryScreenController.java
+
+        this.hambTrans.setRate(-1);
+    }
+
+    @FXML
+    private void handleBackMenu(final Event event) { // NOPMD
+        final Object obj = event.getSource();
+        if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
+            this.environment.displayScreen(FXMLScreens.MENU);
+            this.environment.translateTransition();
+        } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
+                || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
+            this.hambTrans.setRate(this.hambTrans.getRate() * -1);
+            this.hambTrans.play();
+        }
+    }
+
+    @FXML
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
+=====================================================================
+Found a 14 line (125 tokens) duplication in the following files: 
+Starting at line 137 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractMenuDrawerScreenController.java
+Starting at line 61 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractPersonScreenController.java
+
+        });
+    }
+
+    private void initLabels() {
+        this.labelName.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALLER));
+        this.labelSurname.setGraphic(ViewUtilities.iconSetter(Material.ACCOUNT_BOX, IconDim.SMALLER));
+        this.labelNickname.setGraphic(ViewUtilities.iconSetter(Material.PERM_IDENTITY, IconDim.SMALLER));
+        this.labelEmail.setGraphic(ViewUtilities.iconSetter(Material.EMAIL, IconDim.SMALLER));
+        this.labelAge.setGraphic(ViewUtilities.iconSetter(Material.CAKE, IconDim.SMALLER));
+        this.labelTelephone.setGraphic(ViewUtilities.iconSetter(Material.PHONE, IconDim.SMALLER));
+
+    }
+
+    private void initListView() {
+=====================================================================
+Found a 13 line (99 tokens) duplication in the following files: 
+Starting at line 270 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 249 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+
+            this.notifyBack();
+        } else if ((obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_ENTERED))
+                || event.getEventType().equals(MouseEvent.MOUSE_EXITED)) {
+            if (event.getEventType().equals(MouseEvent.MOUSE_ENTERED)) {
+                this.playAudio(SoundFX.BACK_BOTTON);
+            }
+            this.hambTrans.setRate(this.hambTrans.getRate() * -1);
+            this.hambTrans.play();
+        }
+    }
+
+    @FXML
+    private void showDrawerModules() { // NOPMD
+=====================================================================
+Found a 19 line (93 tokens) duplication in the following files: 
+Starting at line 302 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 267 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION1);
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION2);
+        }
+    }
+
+    // ################################################ GETTERS ###################################################
+
+    /**
+     * The drawer {@link JFXListView}.
+     *
+     * @return the {@link JFXListView}
+     */
+    public JFXListView<Label> getDrawerListView() {
+=====================================================================
+Found a 10 line (92 tokens) duplication in the following files: 
+Starting at line 267 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+Starting at line 273 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractTheoryScreenController.java
+
+        if (event.getButton().equals(MouseButton.SECONDARY)) {
+            this.mainBorderPanel.setTop(this.toolbarBorder);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION1);
+        } else if (event.getButton().equals(MouseButton.PRIMARY) && (this.mainBorderPanel.getTop() != null)) {
+            this.mainBorderPanel.setTop(null);
+            fade.play();
+            this.playAudio(SoundFX.SELECTION2);
+        }
+    }
+=====================================================================
+Found a 16 line (85 tokens) duplication in the following files: 
+Starting at line 64 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/fileio/ControllerIOObjectImpl.java
+Starting at line 81 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/fileio/ControllerIOObjectImpl.java
+
+            return (UserStatistics) obj.readObject();
+        } catch (final FileNotFoundException e) {
+            this.fileNotFoundExp(this.collUi);
+            LOG.error("File not found Error!", e);
+        } catch (final ClassNotFoundException e) {
+            this.strangeExp(this.collUi);
+            LOG.error("Class not found Error!", e);
+        } catch (final IOException e) {
+            this.strangeIOExp(this.collUi);
+            LOG.error("File not Found!", e);
+        }
+        return null;
+    }
+
+    @Override
+    public User readUserFile(final String nickname) {
+=====================================================================
+Found a 10 line (82 tokens) duplication in the following files: 
+Starting at line 130 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/factories/ListViewFactory.java
+Starting at line 156 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/factories/ListViewFactory.java
+
+        case TRUE_FALSE:
+            listView.getItems().stream().map(t -> (JFXRadioButton) t.getRight()).forEach(t -> t.setOnAction(k -> {
+                if (t.getText().equals("F")) {
+                    t.setText("T");
+                } else {
+                    t.setText("F");
+                }
+                ExerciseScreenController.getInstance().playAudio(SoundFX.SELECTION1);
+            }));
+            break;
+=====================================================================
+Found a 19 line (73 tokens) duplication in the following files: 
+Starting at line 55 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/utilities/AnswerToController.java
+Starting at line 87 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/utilities/QuestionToView.java
+
+        result = prime * result + ((this.mappaTextField == null) ? 0 : this.mappaTextField.hashCode());
+        return result;
+    }
+
+    /* (non-Javadoc)
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (this.getClass() != obj.getClass()) {
+            return false;
+        }
+        final AnswerToController other = (AnswerToController) obj;
+=====================================================================
+Found a 10 line (71 tokens) duplication in the following files: 
+Starting at line 175 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+Starting at line 218 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+
+            fail("should throw an IllegalArgumentException,not a " + e.getClass());
+        }
+
+        unitAnswers.clear();
+
+        // Test more answers than expected
+
+        unitAnswers.add(Arrays.asList(Optional.of("ciquita"), Optional.of("pilato"), Optional.of("fuffa")));
+        // add more Answers than expected (4 instead of 3)
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true), Optional.of(true)));
+=====================================================================
+Found a 17 line (70 tokens) duplication in the following files: 
+Starting at line 186 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+Starting at line 205 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+
+                Optional.of("Kamehameha"), Optional.of("zazu"), Optional.of("bubu"), Optional.of("cobra 11")));
+        // the given answer mustn't be more than the expected answers
+        try {
+            new UnitCheckerImpl(unit, unitAnswers, 0, Levels.EASY);
+            fail("invalid given answers ");
+        } catch (final IllegalArgumentException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalArgumentException,not a  " + e.getClass());
+        }
+
+        unitAnswers.clear();
+
+        // Test empty answers
+
+        // add empty Answers list to exercise 0 (multiple choice exercise)
+        unitAnswers.add(Collections.emptyList());
+=====================================================================
+Found a 11 line (67 tokens) duplication in the following files: 
+Starting at line 259 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 229 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractTheoryScreenController.java
+
+                    text.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
+                });
+    }
+
+    // ############################################## HANDLERS ###################################################
+    @FXML
+    private void handleBackMenu(final Event event) { // NOPMD
+        final Object obj = event.getSource();
+        if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
+            this.environment.displayScreen(FXMLScreens.MENU);
+            this.environment.translateTransition();
+=====================================================================
+Found a 8 line (64 tokens) duplication in the following files: 
+Starting at line 100 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/fileio/FileManagerImpl.java
+Starting at line 162 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/fileio/FileManagerImpl.java
+
+    public static String getEsName(final int index) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                        FileManagerImpl.class.getResourceAsStream(ControllerFolderPaths.STD_DIR_ES.getPath()
+                                + ControllerFileName.UNIT_NAME_F.getName()
+                                + ControllerFileName.UNIT_NAME_F_EXTENSION.getName()),
+                        "UTF-8"))) {
+            return reader.lines().collect(Collectors.toList()).get(index);
+=====================================================================
+Found a 10 line (64 tokens) duplication in the following files: 
+Starting at line 260 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 241 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+
+                });
+    }
+
+    // ############################################## HANDLERS ###################################################
+    @FXML
+    private void handleBackMenu(final Event event) { // NOPMD
+        final Object obj = event.getSource();
+        if (obj.equals(this.hamburgerMenu) && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
+            this.environment.displayScreen(FXMLScreens.MENU);
+            this.environment.translateTransition();
+=====================================================================
+Found a 7 line (63 tokens) duplication in the following files: 
+Starting at line 151 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/ControllerLogicImpl.java
+Starting at line 430 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/ControllerLogicImpl.java
+
+        this.upViewPersonStats(user, nickname);
+
+        Platform.runLater(() -> this.uisStatistic
+                .forEach(
+                        (jfxcontroller) -> jfxcontroller.setAchivements((this.actualUser.getReachedUnitID(Levels.EASY)),
+                                (this.actualUser.getReachedUnitID(Levels.MEDIUM)),
+                                (this.actualUser.getReachedUnitID(Levels.HARD)))));
+=====================================================================
+Found a 10 line (60 tokens) duplication in the following files: 
+Starting at line 289 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractExerciseScreenController.java
+Starting at line 258 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractStatisticsScreenController.java
+Starting at line 259 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/abstracts/AbstractTheoryScreenController.java
+
+    }
+
+    @FXML
+    private void tabPaneClicked(final MouseEvent event) { // NOPMD
+        final FadeTransition fade = new FadeTransition(javafx.util.Duration.seconds(Duration.SHORTEST.getValue()),
+                this.mainBorderPanel);
+        fade.setFromValue(0.5);
+        fade.setToValue(1);
+        fade.setAutoReverse(true);
+        if (this.drawerLevels.isShown()) {
+=====================================================================
+Found a 16 line (58 tokens) duplication in the following files: 
+Starting at line 57 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/model/checker/CheckLogImpl.java
+Starting at line 97 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/model/exercises/ExerciseImpl.java
+Starting at line 54 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/model/exercises/UnitImpl.java
+Starting at line 55 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/utilities/AnswerToController.java
+Starting at line 87 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/utilities/QuestionToView.java
+
+        result = (prime * result) + ((this.log == null) ? 0 : this.log.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (this.getClass() != obj.getClass()) {
+            return false;
+        }
+        final CheckLogImpl other = (CheckLogImpl) obj;
+=====================================================================
+Found a 5 line (55 tokens) duplication in the following files: 
+Starting at line 112 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/checker/ControllerInputCheckImpl.java
+Starting at line 125 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/checker/ControllerInputCheckImpl.java
+Starting at line 138 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/checker/ControllerInputCheckImpl.java
+Starting at line 151 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/checker/ControllerInputCheckImpl.java
+Starting at line 164 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/checker/ControllerInputCheckImpl.java
+
+    private void informUis1(final Collection<UIStatistics> ser, final String str) {
+        if ((ser != null) && (!ser.isEmpty())) {
+            Platform.runLater(() -> {
+                ser.forEach(
+                        (jfxcontroller) -> jfxcontroller.showNotificationPopup(ERROR_STR + str,
+=====================================================================
+Found a 10 line (54 tokens) duplication in the following files: 
+Starting at line 186 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+Starting at line 205 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+Starting at line 238 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+
+                Optional.of("Kamehameha"), Optional.of("zazu"), Optional.of("bubu"), Optional.of("cobra 11")));
+        // the given answer mustn't be more than the expected answers
+        try {
+            new UnitCheckerImpl(unit, unitAnswers, 0, Levels.EASY);
+            fail("invalid given answers ");
+        } catch (final IllegalArgumentException e) {
+            e.printStackTrace();
+        } catch (final Exception e) {
+            fail("should throw an IllegalArgumentException,not a  " + e.getClass());
+        }
+=====================================================================
+Found a 12 line (53 tokens) duplication in the following files: 
+Starting at line 133 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/MenuScreenController.java
+Starting at line 80 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/TheoryScreenController.java
+
+        this.drawerController.clearListOfPlayers();
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+
+    }
+
+    @Override
+    public void playAudio(final SoundFX sound) {
+=====================================================================
+Found a 6 line (53 tokens) duplication in the following files: 
+Starting at line 290 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/MenuScreenController.java
+Starting at line 323 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/StatisticsScreenController.java
+
+        protected void setProfileImageView(final Image image) {
+            this.paneImageView.setBackground(new Background(new BackgroundImage(image, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                    new BackgroundSize(IMAGE_WIDTH, IMAGE_HEIGHT, false, false,
+                            false, false))));
+        }
+=====================================================================
+Found a 12 line (52 tokens) duplication in the following files: 
+Starting at line 79 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+Starting at line 226 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/test/TestChecker.java
+
+        unitAnswers.add(Arrays.asList(Optional.of("banana"), Optional.of("pilates"), Optional.of("fuffa"))); // answer 0
+                                                                                                             // correct,
+                                                                                                             // others
+                                                                                                             // incorrect
+
+        // add Answers to exercise 1 (true/false)
+        unitAnswers.add(Arrays.asList(Optional.of(false), Optional.of(false), Optional.of(true))); // answer 0
+                                                                                                   // incorrect, others
+                                                                                                   // correct
+
+        // add Answers to exercise 2 (complete)
+        unitAnswers.add(Arrays.asList(Optional.of("Thor"), Optional.of("Hulk"), Optional.of("b"), Optional.of("kiki"),
+=====================================================================
+Found a 10 line (52 tokens) duplication in the following files: 
+Starting at line 168 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/ExerciseScreenController.java
+Starting at line 134 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/MenuScreenController.java
+Starting at line 81 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/TheoryScreenController.java
+
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+    }
+
+    @Override
+    public void setViewModule(final QuestionToView dataOutToView) {
+=====================================================================
+Found a 7 line (50 tokens) duplication in the following files: 
+Starting at line 226 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/ControllerExerciseImpl.java
+Starting at line 255 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/controller/ControllerExerciseImpl.java
+
+                    audBuilder.addQuestion(pair.getX(),
+                            pair.getY()
+                                    .stream()
+                                    .map(answer -> answer.equals("F") ? false : true)
+                                    .collect(Collectors.toList()));
+                });
+                listEs.add(audBuilder.build());
+=====================================================================
+Found a 5 line (50 tokens) duplication in the following files: 
+Starting at line 69 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/factories/GeneralFactory.java
+Starting at line 74 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/factories/GeneralFactory.java
+
+        case THEORY:
+            menu1 = new Label(help);
+            menu1.setGraphic(ViewUtilities.iconSetter(Material.HELP, IconDim.SMALL));
+            menuListView.getItems().addAll(menu1, menu2, menu3, menu4, menu5, menu6, menu7, menu8);
+            break;
+=====================================================================
+Found a 11 line (50 tokens) duplication in the following files: 
+Starting at line 133 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/MenuScreenController.java
+Starting at line 212 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/StatisticsScreenController.java
+Starting at line 80 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-caminati-gyordan-giulianini-luca-kiade-sara-jlearn/src/com/jlearn/view/screens/TheoryScreenController.java
+
+        this.drawerController.clearListOfPlayers();
+    }
+
+    @Override
+    public void showNotificationPopup(final String title, final String message, final Duration secondsDuration,
+            final NotificationType notiType, final EventHandler<NotificationEvent> ev) {
+        this.environment.showNotificationPopup(title, message, secondsDuration, notiType, ev);
+
+    }
+
+    @Override
